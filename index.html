@@ -86,6 +86,12 @@
     .btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 9px; }
     .btn-full { width: 100%; }
 
+    .forgot-link {
+      background: none; border: none; color: #60a5fa; font-family: inherit;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 2px 0;
+    }
+    .forgot-link:hover { text-decoration: underline; color: #93c5fd; }
+
     .container { max-width: 1240px; margin: 0 auto; padding: 24px 18px 70px; }
     .hidden { display: none !important; }
     .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -260,6 +266,9 @@
         <div class="field">
           <label>Password (min 6 characters)</label>
           <input type="password" id="authPass" minlength="6" required placeholder="••••••••" />
+        </div>
+        <div id="forgotWrap" style="text-align:right; margin-top:-6px; margin-bottom:14px;">
+          <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot Password?</button>
         </div>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
       </form>
@@ -462,6 +471,7 @@
             <div class="field"><label>Shopper / Buyer</label><select id="bazMemberSelect" required></select></div>
             <div class="field"><label>Date</label><input type="date" id="bazDate" required /></div>
             <div class="field"><label>Items Purchased</label><input type="text" id="bazItems" required placeholder="e.g., Chicken, Rice, Oil, Onion" /></div>
+            <div class="field"><label>Quantity</label><input type="text" id="bazQty" placeholder="e.g., 2 kg, 5 pcs, 1 L" /></div>
             <div class="field"><label>Total Cost (৳)</label><input type="number" id="bazCost" min="1" required placeholder="e.g., 1450" /></div>
             <button type="submit" class="btn btn-amber btn-full">Save Bazar Entry</button>
           </form>
@@ -484,7 +494,7 @@
     <!-- TAB 5: BAZAR LOG -->
     <section id="tab-bazar" class="metal-card panel hidden">
       <div class="panel-title"><span>🛒 Transparent Bazar History</span><span id="bazarTotalHeader" class="mono" style="color:#fbbf24;"></span></div>
-      <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost (৳)</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
+      <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Quantity</th><th>Cost (৳)</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
     </section>
 
     <!-- TAB 6: PAYMENTS LOG -->
@@ -577,6 +587,7 @@
         <div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div>
         <div class="field"><label>Shopper / Buyer</label><select id="editBazBuyer" required></select></div>
         <div class="field"><label>Items Purchased</label><input type="text" id="editBazItems" required /></div>
+        <div class="field"><label>Quantity</label><input type="text" id="editBazQty" placeholder="e.g., 2 kg, 5 pcs, 1 L" /></div>
         <div class="field"><label>Total Cost (৳)</label><input type="number" id="editBazCost" min="1" required /></div>
         <div style="display:flex; gap:10px; margin-top:16px;">
           <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button>
@@ -608,7 +619,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, updateDoc, collection, query, where, getDocs, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -681,7 +692,7 @@
     const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
     const genId = (p) => p + "_" + Math.random().toString(36).slice(2, 9);
     function genCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
-    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3200); }
 
     document.addEventListener("mousemove", (e) => {
       document.querySelectorAll(".metal-card").forEach((c) => {
@@ -729,6 +740,7 @@
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("nameField").classList.toggle("hidden", mode === "login");
+      document.getElementById("forgotWrap").classList.toggle("hidden", mode !== "login");
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
       document.getElementById("btnModeLogin").className = mode === "login" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
       document.getElementById("btnModeReg").className = mode === "register" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
@@ -752,6 +764,21 @@
         }
       } catch (err) { showToast(err.message.replace("Firebase:", "").trim()); }
       finally { btn.disabled = false; }
+    }
+
+    async function handleForgotPassword() {
+      const emailInput = document.getElementById("authEmail");
+      const email = emailInput.value.trim();
+      if (!email) {
+        emailInput.focus();
+        return showToast("Enter your email address first, then click Forgot Password.");
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast("Password reset link sent! Check your email inbox or spam folder.");
+      } catch (err) {
+        showToast(err.message.replace("Firebase:", "").trim());
+      }
     }
 
     async function logout() { await signOut(auth); showToast("Logged out."); }
@@ -937,9 +964,10 @@
       e.preventDefault();
       if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const buyerId = document.getElementById("bazMemberSelect").value, date = document.getElementById("bazDate").value || getTodayInfo().key;
-      const items = document.getElementById("bazItems").value.trim(), cost = parseFloat(document.getElementById("bazCost").value);
-      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])] });
-      document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = "";
+      const items = document.getElementById("bazItems").value.trim(), qty = document.getElementById("bazQty").value.trim();
+      const cost = parseFloat(document.getElementById("bazCost").value);
+      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, qty, cost }, ...(currentMess.bazarLogs || [])] });
+      document.getElementById("bazItems").value = ""; document.getElementById("bazQty").value = ""; document.getElementById("bazCost").value = "";
       showToast(`Logged ৳${cost} bazar expense!`);
     }
     function openEditBazar(id) {
@@ -947,7 +975,8 @@
       const b = (currentMess.bazarLogs || []).find((x) => x.id === id); if (!b) return;
       document.getElementById("editBazId").value = b.id; document.getElementById("editBazDate").value = b.date;
       document.getElementById("editBazBuyer").value = b.buyerId; document.getElementById("editBazItems").value = b.items;
-      document.getElementById("editBazCost").value = b.cost; document.getElementById("editBazarModal").classList.remove("hidden");
+      document.getElementById("editBazQty").value = b.qty || ""; document.getElementById("editBazCost").value = b.cost;
+      document.getElementById("editBazarModal").classList.remove("hidden");
     }
     async function saveEditedBazar(e) {
       e.preventDefault();
@@ -955,7 +984,8 @@
       const id = document.getElementById("editBazId").value;
       const updated = (currentMess.bazarLogs || []).map((b) => b.id !== id ? b : {
         ...b, date: document.getElementById("editBazDate").value, buyerId: document.getElementById("editBazBuyer").value,
-        items: document.getElementById("editBazItems").value.trim(), cost: parseFloat(document.getElementById("editBazCost").value)
+        items: document.getElementById("editBazItems").value.trim(), qty: document.getElementById("editBazQty").value.trim(),
+        cost: parseFloat(document.getElementById("editBazCost").value)
       });
       await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: updated });
       closeModal("editBazarModal"); showToast("Bazar entry updated!");
@@ -1058,7 +1088,7 @@
       if (!hasMess) { document.getElementById("hubUserName").textContent = currentUserProfile.name; return; }
 
       const uid = currentAuthUser.uid, mess = currentMess, names = mess.memberNames || {}, memberIds = mess.memberIds || [];
-      const isOwner = uid === mess.ownerId, isManager = uid === mess.managerId;
+      const isOwner = uid === mess.ownerId, isManager = uid === mess.managerId, canSeeAllLedger = isOwner || isManager;
       const utilities = mess.utilities || [], bazarLogs = mess.bazarLogs || [], paymentLogs = mess.paymentLogs || [], leaves = mess.leaves || [];
 
       ["depDate","bazDate","leaveStart","leaveEnd"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
@@ -1106,7 +1136,10 @@
       document.getElementById("burnLabel").textContent = `${burnPct.toFixed(1)}%`;
       document.getElementById("burnFill").style.width = `${burnPct}%`;
 
-      document.getElementById("ledgerNote").textContent = isManager ? "Manager View: Auto-adds +2 meals at 12:00 AM daily" : "Auto-adds +2 meals at 12:00 AM daily unless OFF";
+      document.getElementById("ledgerNote").textContent = canSeeAllLedger
+        ? "Manager/Owner View: Showing all members (Auto +2 meals at 12:00 AM)"
+        : "Personal View: Showing your data only";
+
       const lb = document.getElementById("ledgerBody"), rtb = document.getElementById("repTableBody");
       lb.innerHTML = ""; rtb.innerHTML = "";
 
@@ -1121,7 +1154,10 @@
         else if (ms.id === mess.ownerId) roleTag = '<span class="pill pill-owner">Owner</span>';
         else if (ms.id === mess.managerId) roleTag = '<span class="pill pill-manager">Manager</span>';
 
-        lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
+        if (canSeeAllLedger || ms.id === uid) {
+          lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
+        }
+
         rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td class="rep-bold">${ms.total}</td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td class="rep-bold">${fmtNum(totalCost)}</td><td>${fmtInt(ms.paid)}</td><td class="rep-bold">${absBal > 0.005 ? fmtNum(absBal) : "0"}</td><td>${badge}</td></tr>`;
       });
 
@@ -1145,8 +1181,8 @@
       document.getElementById("bazarTotalHeader").textContent = `Total: ৳${fmtInt(totalBazar)}`;
       document.getElementById("bazarBody").innerHTML = bazarLogs.length ? bazarLogs.map((b) => {
         const act = isManager ? `<button class="btn btn-amber btn-sm" onclick="openEditBazar('${b.id}')">✏️ Edit</button><button class="btn btn-crimson btn-sm" onclick="deleteBazar('${b.id}')">🗑️</button>` : `<span style="color:var(--text-muted); font-size:0.78rem;">View Only</span>`;
-        return `<tr><td class="mono" style="color:var(--text-muted);">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:#fbbf24; font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex; gap:6px;">${act}</td></tr>`;
-      }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:26px;">No bazar entries logged yet.</td></tr>`;
+        return `<tr><td class="mono" style="color:var(--text-muted);">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:#93c5fd;">${b.qty || "—"}</td><td class="mono" style="color:#fbbf24; font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex; gap:6px;">${act}</td></tr>`;
+      }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:26px;">No bazar entries logged yet.</td></tr>`;
 
       document.getElementById("paymentsTotalHeader").textContent = `Total: ৳${fmtInt(totalCollected)}`;
       document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => {
@@ -1166,7 +1202,7 @@
     }
 
     Object.assign(window, {
-      setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, openAndPrintReport, switchTab,
+      setAuthMode, handleAuth, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, openAndPrintReport, switchTab,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, cancelLeave, addPayment, openEditPayment, saveEditedPayment, deletePayment,
       addBazar, openEditBazar, saveEditedBazar, deleteBazar, closeModal, addUtility, deleteUtility, resetMonthCycle,
