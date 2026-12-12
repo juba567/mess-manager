@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AlloyMess — Real-Time Metalmorphism Mess Manager</title>
+  <title>AlloyMess — Real-Time Metalmorphism Mess &amp; Cash Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -192,6 +192,7 @@
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
     .tab-btn { padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
     .tab-btn.active { background: var(--accent-primary); border-color: rgba(255, 255, 255, 0.45); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
+    .tab-btn-cash { border-color: rgba(52, 211, 153, 0.35); color: #6ee7b7; }
 
     /* Smooth Tab Entrance Animation */
     .tab-anim { animation: tabFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -210,6 +211,33 @@
     .bal-pos { color: #34d399; font-weight: 700; }
     .bal-neg { color: #fb7185; font-weight: 700; }
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+
+    /* Personal Cash Manager Graphs & Layout */
+    .cash-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: start; margin-top: 18px; }
+    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .cash-type-btn {
+      padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,11,18,0.75);
+      color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .cash-type-btn.active-inc { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-color: rgba(110,231,183,0.6); box-shadow: 0 4px 16px rgba(16,185,129,0.35); }
+    .cash-type-btn.active-exp { background: linear-gradient(135deg, #be123c, #f43f5e); color: #fff; border-color: rgba(253,164,175,0.6); box-shadow: 0 4px 16px rgba(244,63,94,0.35); }
+
+    .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 10px 0; }
+    .donut-ring {
+      width: 156px; height: 156px; border-radius: 50%; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.25);
+      transition: background 0.5s ease;
+    }
+    .donut-hole {
+      width: 104px; height: 104px; border-radius: 50%; background: #0b0f19;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .cat-bar-row { margin-bottom: 12px; }
+    .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
+    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(0,0,0,0.55); overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+    .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
 
     /* Meal Calendar */
     .cal-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
@@ -295,7 +323,7 @@
 
     /* ================= MOBILE RESPONSIVE POLISH ================= */
     @media (max-width: 900px) {
-      .cal-layout { grid-template-columns: 1fr; }
+      .cal-layout, .cash-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .container { padding: 14px 12px 96px; }
@@ -355,7 +383,7 @@
     @media print {
       body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
       .ambient-bg, #particleCanvas, .metal-grain, .topbar, .kpi-grid, .burn-card, .nav-tabs, .mobile-dock, .mobile-more-sheet,
-      #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
+      #tab-ledger, #tab-cash, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop { display: none !important; }
       .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       #tab-report { display: block !important; }
@@ -383,7 +411,7 @@
     <div class="metal-card auth-box">
       <div style="text-align:center; margin-bottom:22px;">
         <h1 class="chrome-text" style="font-size:2.3rem;">AlloyMess</h1>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">Real-Time Cloud Mess Manager</p>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">Real-Time Cloud Mess &amp; Cash Manager</p>
         <div id="firebaseConfigBanner" class="hidden" style="margin-top:12px; padding:10px; border-radius:10px; background:rgba(245,158,11,0.16); border:1px solid rgba(251,191,36,0.45); font-size:0.78rem; color:#fde68a;"></div>
       </div>
 
@@ -480,6 +508,7 @@
     <!-- Desktop Navigation -->
     <nav class="nav-tabs">
       <button class="tab-btn active" data-tab="ledger" onclick="switchTab('ledger')">📊 Ledger</button>
+      <button class="tab-btn tab-btn-cash" data-tab="cash" onclick="switchTab('cash')">💰 My Cash</button>
       <button class="tab-btn" data-tab="calendar" onclick="switchTab('calendar')">🍽️ Meal Calendar</button>
       <button class="tab-btn" data-tab="leave" onclick="switchTab('leave')">✈️ Leave</button>
       <button id="tabBtnManager" class="tab-btn" data-tab="manager" onclick="switchTab('manager')">🛠️ Manager Desk</button>
@@ -493,9 +522,9 @@
     <!-- Mobile Floating Bottom Dock -->
     <nav class="mobile-dock" aria-label="Mobile Navigation">
       <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico">📊</span><span>Ledger</span></button>
+      <button class="dock-btn" data-tab="cash" onclick="switchTab('cash')"><span class="dock-ico">💰</span><span>My Cash</span></button>
       <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="dock-ico">🍽️</span><span>Meals</span></button>
       <button class="dock-btn" data-tab="leave" onclick="switchTab('leave')"><span class="dock-ico">✈️</span><span>Leave</span></button>
-      <button class="dock-btn" data-tab="bazar" onclick="switchTab('bazar')"><span class="dock-ico">🛒</span><span>Bazar</span></button>
       <button id="dockBtnMore" class="dock-btn" onclick="toggleMobileMore()"><span class="dock-ico">☰</span><span>More</span></button>
     </nav>
 
@@ -503,22 +532,134 @@
     <div id="mobileMoreSheet" class="mobile-more-sheet hidden" onclick="toggleMobileMore(false)">
       <div class="metal-card mobile-more-card" onclick="event.stopPropagation()">
         <button id="mobBtnManager" class="btn btn-amber btn-sm" onclick="switchTab('manager')">🛠️ Manager Desk</button>
+        <button class="btn btn-amber btn-sm" onclick="switchTab('bazar')">🛒 Bazar Log</button>
         <button class="btn btn-emerald btn-sm" onclick="switchTab('payments')">💵 Payments Log</button>
         <button class="btn btn-cyan btn-sm" onclick="switchTab('utilities')">⚡ Other Cost</button>
         <button class="btn btn-primary btn-sm" onclick="switchTab('report')">📄 Mess Report</button>
         <button id="mobBtnOwner" class="btn btn-ghost btn-sm" onclick="switchTab('owner')">👑 Owner Panel</button>
-        <button class="btn btn-ghost btn-sm" onclick="toggleMobileMore(false)">✕ Close</button>
+        <button class="btn btn-ghost btn-sm" style="grid-column: span 2;" onclick="toggleMobileMore(false)">✕ Close</button>
       </div>
     </div>
 
-    <!-- TAB 1: LEDGER -->
+    <!-- TAB 1: LEDGER (Member sees own row only; Manager sees all rows) -->
     <section id="tab-ledger" class="metal-card panel tab-anim">
-      <div class="panel-title"><span>Member Pay, Cost &amp; Settlement Breakdown</span><span id="ledgerNote" style="font-size:0.8rem; color:var(--text-muted); font-weight:400;"></span></div>
+      <div class="panel-title">
+        <span id="ledgerHeadingTitle">Member Pay, Cost &amp; Settlement Breakdown</span>
+        <span id="ledgerNote" style="font-size:0.8rem; color:var(--text-muted); font-weight:400;"></span>
+      </div>
       <div class="table-wrap">
         <table class="app-table">
           <thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
           <tbody id="ledgerBody"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- TAB 1B: MY CASH (PERSONAL CASH MANAGER + GRAPHS — 100% PRIVATE TO EACH MEMBER) -->
+    <section id="tab-cash" class="hidden tab-anim">
+      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+        <div class="metal-card alloy-emerald kpi-card">
+          <div class="kpi-label">Personal Income</div>
+          <div id="cashKpiInc" class="kpi-value mono">৳0</div>
+          <div id="cashKpiIncSub" class="kpi-sub">0 income entries</div>
+        </div>
+        <div class="metal-card alloy-crimson kpi-card">
+          <div class="kpi-label">Personal Expense / Cost</div>
+          <div id="cashKpiExp" class="kpi-value mono">৳0</div>
+          <div id="cashKpiExpSub" class="kpi-sub">0 expense entries</div>
+        </div>
+        <div id="cashKpiBalCard" class="metal-card alloy-cobalt kpi-card">
+          <div class="kpi-label">My Wallet Balance</div>
+          <div id="cashKpiBal" class="kpi-value mono">৳0</div>
+          <div class="kpi-sub">Private to your account</div>
+        </div>
+      </div>
+
+      <div class="cash-grid">
+        <!-- Left: Add Personal Income / Expense Form -->
+        <div class="metal-card panel">
+          <div class="panel-title" style="margin-bottom:10px;">
+            <span>💳 Log Personal Transaction</span>
+            <span class="pill" style="font-size:0.68rem; color:#6ee7b7;">🔒 Private</span>
+          </div>
+          <div class="cash-type-switch">
+            <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
+            <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense / Cost</button>
+          </div>
+          <form onsubmit="addPersonalCashEntry(event)">
+            <div class="field">
+              <label>Category</label>
+              <select id="cashCategory" required></select>
+            </div>
+            <div class="field">
+              <label>Amount (৳)</label>
+              <input type="number" id="cashAmount" min="1" step="any" required placeholder="e.g., 500" />
+            </div>
+            <div class="field">
+              <label>Date</label>
+              <input type="date" id="cashDate" required />
+            </div>
+            <div class="field">
+              <label>Note / Description</label>
+              <input type="text" id="cashNote" placeholder="e.g., Tuition fee / Rickshaw & Snacks" />
+            </div>
+            <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income Entry</button>
+          </form>
+        </div>
+
+        <!-- Right: Interactive Graph View -->
+        <div class="metal-card panel">
+          <div class="panel-title">
+            <span>📈 Cash Flow &amp; Expense Graph</span>
+            <span id="cashSavingsRatePill" class="pill mono" style="color:#34d399;">0% Saved</span>
+          </div>
+
+          <div class="donut-wrap">
+            <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#10b981 0% 50%, #f43f5e 50% 100%);">
+              <div class="donut-hole">
+                <span style="font-size:0.64rem; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.06em;">Spent</span>
+                <span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800; color:#fff;">0%</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; min-width:165px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.86rem;">
+                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981; margin-right:6px;"></span>Income</span>
+                <strong id="legendIncVal" class="mono" style="color:#34d399;">৳0</strong>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.86rem;">
+                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f43f5e; margin-right:6px;"></span>Expense</span>
+                <strong id="legendExpVal" class="mono" style="color:#fb7185;">৳0</strong>
+              </div>
+              <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.86rem;">
+                <span style="color:var(--text-muted);">Net Cash</span>
+                <strong id="legendNetVal" class="mono">৳0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; border-top:1px solid rgba(255,255,255,0.1); padding-top:16px;">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:700; margin-bottom:12px;">Expense Breakdown by Category</div>
+            <div id="cashCategoryBars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Cash Ledger History -->
+      <div class="metal-card panel" style="margin-top:18px;">
+        <div class="panel-title">
+          <span>🧾 Personal Cash History</span>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
+            <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
+            <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="app-table">
+            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount (৳)</th><th>Action</th></tr></thead>
+            <tbody id="cashHistoryBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -800,9 +941,9 @@
 
     function detectTimeSlot() {
       const hr = new Date().getHours();
-      if (hr >= 5 && hr < 12) return "morning";   // 05:00 AM - 11:59 AM
-      if (hr >= 12 && hr < 18) return "noon";     // 12:00 PM - 05:59 PM
-      return "night";                             // 06:00 PM - 04:59 AM
+      if (hr >= 5 && hr < 12) return "morning";
+      if (hr >= 12 && hr < 18) return "noon";
+      return "night";
     }
 
     function applyTimeTheme() {
@@ -950,6 +1091,151 @@
       });
     });
 
+    /* ============================================================
+       PERSONAL CASH MANAGER LOGIC & GRAPH RENDERER
+       ============================================================ */
+    let cashEntryType = "income";
+    let cashHistoryFilter = "all";
+
+    const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Loan Received", "Other Income"];
+    const EXPENSE_CATS = ["Mess Deposit", "Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
+    const CAT_COLORS = {
+      "Mess Deposit": "#10b981",
+      "Food & Snacks": "#f59e0b",
+      "Transport / Rickshaw": "#3b82f6",
+      "Mobile & Internet": "#06b6d4",
+      "Shopping & Clothes": "#a855f7",
+      "Bills & Study": "#ec4899",
+      "Other Cost": "#f43f5e"
+    };
+
+    function setCashEntryType(type) {
+      cashEntryType = type;
+      const btnInc = document.getElementById("btnCashTypeInc");
+      const btnExp = document.getElementById("btnCashTypeExp");
+      const subBtn = document.getElementById("btnCashSubmit");
+      const catSel = document.getElementById("cashCategory");
+      if (!btnInc || !btnExp || !catSel) return;
+
+      btnInc.className = type === "income" ? "cash-type-btn active-inc" : "cash-type-btn";
+      btnExp.className = type === "expense" ? "cash-type-btn active-exp" : "cash-type-btn";
+      subBtn.className = type === "income" ? "btn btn-emerald btn-full" : "btn btn-crimson btn-full";
+      subBtn.textContent = type === "income" ? "+ Add Income Entry" : "− Add Expense / Cost Entry";
+
+      const list = type === "income" ? INCOME_CATS : EXPENSE_CATS;
+      catSel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function setCashFilter(f) {
+      cashHistoryFilter = f;
+      document.getElementById("filterCashAll").classList.toggle("on", f === "all");
+      document.getElementById("filterCashInc").classList.toggle("on", f === "income");
+      document.getElementById("filterCashExp").classList.toggle("on", f === "expense");
+      renderPersonalCash();
+    }
+
+    async function addPersonalCashEntry(e) {
+      e.preventDefault();
+      if (!currentAuthUser || !currentUserProfile) return;
+      const category = document.getElementById("cashCategory").value;
+      const amount = parseFloat(document.getElementById("cashAmount").value);
+      const date = document.getElementById("cashDate").value || getTodayInfo().key;
+      const note = document.getElementById("cashNote").value.trim() || category;
+
+      const existing = currentUserProfile.personalCash || [];
+      const newEntry = { id: genId("pc"), type: cashEntryType, category, amount, date, note };
+      await updateDoc(doc(db, "users", currentAuthUser.uid), {
+        personalCash: [newEntry, ...existing]
+      });
+      document.getElementById("cashAmount").value = "";
+      document.getElementById("cashNote").value = "";
+      showToast(cashEntryType === "income" ? `+৳${amount} income added!` : `-৳${amount} expense recorded!`);
+    }
+
+    async function deletePersonalCashEntry(id) {
+      if (!currentAuthUser || !currentUserProfile) return;
+      if (!confirm("Delete this personal cash record?")) return;
+      const updated = (currentUserProfile.personalCash || []).filter((x) => x.id !== id);
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
+      showToast("Record deleted.");
+    }
+
+    function renderPersonalCash() {
+      if (!currentUserProfile) return;
+      const entries = currentUserProfile.personalCash || [];
+      const incList = entries.filter((x) => x.type === "income");
+      const expList = entries.filter((x) => x.type === "expense");
+
+      const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const netBal = totalInc - totalExp;
+
+      document.getElementById("cashKpiInc").textContent = `৳${fmtInt(totalInc)}`;
+      document.getElementById("cashKpiIncSub").textContent = `${incList.length} income entries`;
+      document.getElementById("cashKpiExp").textContent = `৳${fmtInt(totalExp)}`;
+      document.getElementById("cashKpiExpSub").textContent = `${expList.length} expense entries`;
+      document.getElementById("cashKpiBal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
+      document.getElementById("cashKpiBalCard").className = `metal-card kpi-card ${netBal >= 0 ? "alloy-cobalt" : "alloy-crimson"}`;
+
+      // Donut Chart Update
+      const totalFlow = totalInc + totalExp;
+      const incDeg = totalFlow > 0 ? Math.round((totalInc / totalFlow) * 360) : 180;
+      const spentPct = totalInc > 0 ? Math.min(100, Math.round((totalExp / totalInc) * 100)) : (totalExp > 0 ? 100 : 0);
+      const savedPct = totalInc > 0 ? Math.max(0, Math.round(((totalInc - totalExp) / totalInc) * 100)) : 0;
+
+      document.getElementById("cashDonutRing").style.background =
+        totalFlow > 0
+          ? `conic-gradient(#10b981 0deg ${incDeg}deg, #f43f5e ${incDeg}deg 360deg)`
+          : `conic-gradient(rgba(255,255,255,0.12) 0deg 360deg)`;
+      document.getElementById("cashSpentPctText").textContent = `${spentPct}%`;
+      document.getElementById("cashSavingsRatePill").textContent = `${savedPct}% Saved`;
+      document.getElementById("legendIncVal").textContent = `৳${fmtInt(totalInc)}`;
+      document.getElementById("legendExpVal").textContent = `৳${fmtInt(totalExp)}`;
+      document.getElementById("legendNetVal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
+      document.getElementById("legendNetVal").style.color = netBal >= 0 ? "#34d399" : "#fb7185";
+
+      // Category Bar Graph
+      const catTotals = {};
+      expList.forEach((x) => {
+        catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount || 0);
+      });
+      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      const barsEl = document.getElementById("cashCategoryBars");
+      if (!sortedCats.length) {
+        barsEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:12px 0;">No expense records yet to plot category graph.</p>`;
+      } else {
+        barsEl.innerHTML = sortedCats.map(([cat, val]) => {
+          const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
+          const color = CAT_COLORS[cat] || "#3b82f6";
+          return `
+            <div class="cat-bar-row">
+              <div class="cat-bar-head">
+                <span><strong>${cat}</strong> <span style="color:var(--text-muted);">(${pct}%)</span></span>
+                <span class="mono" style="color:${color}; font-weight:700;">৳${fmtInt(val)}</span>
+              </div>
+              <div class="cat-bar-track">
+                <div class="cat-bar-fill" style="width:${pct}%; background:${color}; box-shadow: 0 0 10px ${color};"></div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // History Table
+      const filtered = entries.filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter);
+      const bodyEl = document.getElementById("cashHistoryBody");
+      bodyEl.innerHTML = filtered.length ? filtered.map((item) => {
+        const isInc = item.type === "income";
+        return `<tr>
+          <td class="mono" style="color:var(--text-muted);">${item.date}</td>
+          <td><span class="pill" style="background:${isInc ? "rgba(16,185,129,0.2)" : "rgba(244,63,94,0.2)"}; border-color:${isInc ? "rgba(52,211,153,0.5)" : "rgba(251,113,133,0.5)"}; color:${isInc ? "#34d399" : "#fb7185"};">${isInc ? "Income" : "Expense"}</span></td>
+          <td><strong>${item.category}</strong></td>
+          <td style="color:var(--text-muted);">${item.note || "—"}</td>
+          <td class="mono ${isInc ? "bal-pos" : "bal-neg"}">${isInc ? "+" : "−"}৳${fmtInt(item.amount)}</td>
+          <td><button class="btn btn-crimson btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No personal cash entries yet. Add your income or expense above!</td></tr>`;
+    }
+
     /* Auth & Real-Time Firestore Listeners */
     onAuthStateChanged(auth, async (user) => {
       clearTimeout(bootGuard);
@@ -960,10 +1246,11 @@
       if (!user) { document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
 
       selectedCalMemberId = user.uid;
+      setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) {
-          await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null });
+          await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] });
           return;
         }
         currentUserProfile = snap.data();
@@ -1003,7 +1290,7 @@
           const name = document.getElementById("authName").value.trim();
           if (!name) { btn.disabled = false; return showToast("Please enter your full name."); }
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email, messId: null });
+          await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email, messId: null, personalCash: [] });
           showToast("Account created!");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
@@ -1274,7 +1561,7 @@
 
     function switchTab(tabName) {
       toggleMobileMore(false);
-      ["ledger","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
+      ["ledger","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
         const el = document.getElementById(`tab-${t}`);
         el.classList.toggle("hidden", t !== tabName);
         if (t === tabName) {
@@ -1284,7 +1571,7 @@
         }
       });
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-      const primaryDockTabs = ["ledger", "calendar", "leave", "bazar"];
+      const primaryDockTabs = ["ledger", "cash", "calendar", "leave"];
       document.querySelectorAll(".dock-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
       const moreBtn = document.getElementById("dockBtnMore");
       if (moreBtn) moreBtn.classList.toggle("active", !primaryDockTabs.includes(tabName));
@@ -1292,10 +1579,11 @@
 
     /* Render Engine */
     function renderCalendarSection(uid, mess, memberIds, isManager) {
-      if (!selectedCalMemberId || !memberIds.includes(selectedCalMemberId)) selectedCalMemberId = uid;
+      if (!isManager || !selectedCalMemberId || !memberIds.includes(selectedCalMemberId)) selectedCalMemberId = uid;
       const t = getTodayInfo(), names = mess.memberNames || {};
       updateMidnightCountdown();
-      document.getElementById("calMemberSelect").innerHTML = memberIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
+      const visibleCalIds = isManager ? memberIds : [uid];
+      document.getElementById("calMemberSelect").innerHTML = visibleCalIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
       document.getElementById("calMonthTitle").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
 
       const firstDay = new Date(calYear, calMonth, 1).getDay(), dim = new Date(calYear, calMonth + 1, 0).getDate(), maxC = getCountableDaysInCalMonth();
@@ -1340,7 +1628,7 @@
       const isOwner = uid === mess.ownerId, isManager = uid === mess.managerId;
       const utilities = mess.utilities || [], bazarLogs = mess.bazarLogs || [], paymentLogs = mess.paymentLogs || [], leaves = mess.leaves || [];
 
-      ["depDate","bazDate","leaveStart","leaveEnd"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
+      ["depDate","bazDate","leaveStart","leaveEnd","cashDate"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
 
       document.getElementById("dashMessName").textContent = mess.name;
       document.getElementById("dashCodeBadge").textContent = mess.code;
@@ -1387,7 +1675,14 @@
       document.getElementById("burnLabel").textContent = `${burnPct.toFixed(1)}%`;
       document.getElementById("burnFill").style.width = `${burnPct}%`;
 
-      document.getElementById("ledgerNote").textContent = isManager ? "Manager View: Auto-adds +2 meals at 12:00 AM daily" : "Auto-adds +2 meals at 12:00 AM daily unless OFF";
+      // Privacy-aware Ledger Header
+      document.getElementById("ledgerHeadingTitle").textContent = isManager
+        ? "All Members Pay, Cost & Settlement Breakdown"
+        : "Your Personal Mess Ledger";
+      document.getElementById("ledgerNote").textContent = isManager
+        ? "Manager View: Showing all members"
+        : "Member View: Showing your personal data only";
+
       const lb = document.getElementById("ledgerBody"), rtb = document.getElementById("repTableBody");
       lb.innerHTML = ""; rtb.innerHTML = "";
 
@@ -1402,7 +1697,10 @@
         else if (ms.id === mess.ownerId) roleTag = '<span class="pill pill-owner">Owner</span>';
         else if (ms.id === mess.managerId) roleTag = '<span class="pill pill-manager">Manager</span>';
 
-        lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
+        // In Ledger: Manager sees ALL members; normal Member sees ONLY their own row!
+        if (isManager || ms.id === uid) {
+          lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
+        }
         rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td class="rep-bold">${ms.total}</td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td class="rep-bold">${fmtNum(totalCost)}</td><td>${fmtInt(ms.paid)}</td><td class="rep-bold">${absBal > 0.005 ? fmtNum(absBal) : "0"}</td><td>${badge}</td></tr>`;
       });
 
@@ -1416,6 +1714,7 @@
       document.getElementById("repSumCollected").textContent = fmtInt(totalCollected);
       document.getElementById("repFooterLeft").textContent = `${mess.name} · generated ${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
 
+      renderPersonalCash();
       renderCalendarSection(uid, mess, memberIds, isManager);
 
       document.getElementById("leaveBody").innerHTML = leaves.length ? leaves.map((lv) => {
@@ -1448,6 +1747,7 @@
 
     Object.assign(window, {
       setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, openAndPrintReport, switchTab, toggleMobileMore, cycleTimeTheme,
+      setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, cancelLeave, addPayment, openEditPayment, saveEditedPayment, deletePayment,
       addBazar, openEditBazar, saveEditedBazar, deleteBazar, closeModal, addUtility, deleteUtility, resetMonthCycle,
