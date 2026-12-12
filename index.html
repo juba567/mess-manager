@@ -2,15 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AlloyMess — Real-Time Metalmorphism Mess Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #06080e;
-      --metal-surface: linear-gradient(145deg, rgba(30, 38, 58, 0.86), rgba(12, 16, 26, 0.95));
+      /* Default: Night (Obsidian & Deep Violet) */
+      --bg-obsidian: #05070d;
+      --bg-gradient: linear-gradient(160deg, #04060b 0%, #0b1120 52%, #050811 100%);
+      --orb-1: rgba(59, 130, 246, 0.24);
+      --orb-2: rgba(168, 85, 247, 0.24);
+      --orb-3: rgba(6, 182, 212, 0.16);
+      --orb-4: rgba(16, 185, 129, 0.16);
+      --particle-rgb: 147, 197, 253;
+      --metal-surface: linear-gradient(145deg, rgba(28, 36, 56, 0.84), rgba(11, 15, 25, 0.94));
       --chrome-border: rgba(255, 255, 255, 0.16);
       --chrome-highlight: rgba(255, 255, 255, 0.38);
+      --accent-primary: linear-gradient(135deg, #2563eb, #7c3aed);
+      --accent-glow: rgba(99, 102, 241, 0.38);
       --text-main: #f4f7fd;
       --text-muted: #94a3c0;
       --cobalt: #3b82f6; --cobalt-glow: rgba(59, 130, 246, 0.38);
@@ -20,20 +29,81 @@
       --violet: #a855f7; --violet-glow: rgba(168, 85, 247, 0.38);
       --cyan: #06b6d4; --cyan-glow: rgba(6, 182, 212, 0.38);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Outfit', sans-serif; background: var(--bg-obsidian); color: var(--text-main); min-height: 100vh; overflow-x: hidden; position: relative; }
+
+    /* 🌅 MORNING THEME (05:00 AM - 11:59 AM): Dawn Amber & Warm Gold Metal */
+    body[data-time-theme="morning"] {
+      --bg-obsidian: #0b0908;
+      --bg-gradient: linear-gradient(160deg, #0d0a08 0%, #1b1512 48%, #0f131f 100%);
+      --orb-1: rgba(245, 158, 11, 0.26);
+      --orb-2: rgba(249, 115, 22, 0.22);
+      --orb-3: rgba(253, 224, 71, 0.14);
+      --orb-4: rgba(56, 189, 248, 0.14);
+      --particle-rgb: 253, 186, 116;
+      --metal-surface: linear-gradient(145deg, rgba(44, 34, 28, 0.84), rgba(17, 14, 15, 0.94));
+      --chrome-border: rgba(253, 224, 71, 0.18);
+      --chrome-highlight: rgba(253, 186, 116, 0.44);
+      --accent-primary: linear-gradient(135deg, #d97706, #ea580c);
+      --accent-glow: rgba(245, 158, 11, 0.4);
+    }
+
+    /* ☀️ NOON THEME (12:00 PM - 05:59 PM): Solar Steel & Crisp Cyan Chrome */
+    body[data-time-theme="noon"] {
+      --bg-obsidian: #060d14;
+      --bg-gradient: linear-gradient(160deg, #07111b 0%, #0e2030 50%, #08131d 100%);
+      --orb-1: rgba(6, 182, 212, 0.28);
+      --orb-2: rgba(56, 189, 248, 0.24);
+      --orb-3: rgba(16, 185, 129, 0.18);
+      --orb-4: rgba(148, 163, 184, 0.18);
+      --particle-rgb: 103, 232, 249;
+      --metal-surface: linear-gradient(145deg, rgba(24, 44, 62, 0.84), rgba(10, 20, 30, 0.94));
+      --chrome-border: rgba(103, 232, 249, 0.2);
+      --chrome-highlight: rgba(186, 230, 253, 0.46);
+      --accent-primary: linear-gradient(135deg, #0284c7, #06b6d4);
+      --accent-glow: rgba(6, 182, 212, 0.42);
+    }
+
+    /* 🌙 NIGHT THEME (06:00 PM - 04:59 AM): Obsidian & Neon Violet */
+    body[data-time-theme="night"] {
+      --bg-obsidian: #05070d;
+      --bg-gradient: linear-gradient(160deg, #04060b 0%, #0b1120 52%, #050811 100%);
+      --orb-1: rgba(59, 130, 246, 0.24);
+      --orb-2: rgba(168, 85, 247, 0.24);
+      --orb-3: rgba(6, 182, 212, 0.16);
+      --orb-4: rgba(16, 185, 129, 0.16);
+      --particle-rgb: 147, 197, 253;
+      --metal-surface: linear-gradient(145deg, rgba(28, 36, 56, 0.84), rgba(11, 15, 25, 0.94));
+      --chrome-border: rgba(255, 255, 255, 0.16);
+      --chrome-highlight: rgba(255, 255, 255, 0.38);
+      --accent-primary: linear-gradient(135deg, #2563eb, #7c3aed);
+      --accent-glow: rgba(99, 102, 241, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.8s ease;
+    }
 
     .ambient-bg {
-      position: fixed; inset: 0; z-index: -2;
+      position: fixed; inset: 0; z-index: -3;
       background:
-        radial-gradient(circle at 12% 16%, rgba(59, 130, 246, 0.22), transparent 42%),
-        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.22), transparent 44%),
-        radial-gradient(circle at 80% 85%, rgba(6, 182, 212, 0.16), transparent 42%),
-        radial-gradient(circle at 20% 86%, rgba(16, 185, 129, 0.16), transparent 44%),
-        linear-gradient(160deg, #05070c 0%, #0d1322 52%, #060912 100%);
+        radial-gradient(circle at 12% 16%, var(--orb-1), transparent 44%),
+        radial-gradient(circle at 86% 20%, var(--orb-2), transparent 46%),
+        radial-gradient(circle at 80% 85%, var(--orb-3), transparent 44%),
+        radial-gradient(circle at 20% 86%, var(--orb-4), transparent 46%),
+        var(--bg-gradient);
+      transition: background 0.8s ease;
+    }
+    #particleCanvas {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.65;
     }
     .metal-grain {
-      position: fixed; inset: 0; z-index: -1; opacity: 0.05; pointer-events: none;
+      position: fixed; inset: 0; z-index: -1; opacity: 0.045; pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -41,7 +111,8 @@
       position: relative; background: var(--metal-surface); border-radius: 20px;
       border: 1px solid var(--chrome-border); border-top-color: var(--chrome-highlight); border-left-color: rgba(255, 255, 255, 0.24);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.24), inset 0 -12px 26px rgba(0, 0, 0, 0.38);
-      backdrop-filter: blur(18px); overflow: hidden; transition: transform 0.22s ease, box-shadow 0.22s ease;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.7s ease, border-color 0.7s ease;
     }
     .metal-card::before {
       content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
@@ -63,89 +134,93 @@
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     input, select {
-      width: 100%; padding: 11px 14px; border-radius: 12px; background: rgba(7, 10, 18, 0.88);
+      width: 100%; padding: 12px 14px; border-radius: 12px; background: rgba(7, 10, 18, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.68);
-      color: var(--text-main); font-family: inherit; font-size: 0.94rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus { border-color: var(--cobalt); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.68), 0 0 0 3px rgba(59, 130, 246, 0.22); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px;
       border-radius: 12px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; transition: transform 0.18s ease, filter 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; transition: transform 0.18s ease, filter 0.18s ease, background 0.6s ease;
+      touch-action: manipulation;
     }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
-    .btn:active { transform: translateY(1px); }
+    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
+    .btn-primary { background: var(--accent-primary); box-shadow: 0 8px 22px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
     .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
     .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
     .btn-cyan { background: linear-gradient(135deg, #0891b2, #06b6d4); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
     .btn-crimson { background: linear-gradient(135deg, #be123c, #f43f5e); box-shadow: 0 8px 20px rgba(244, 63, 94, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
     .btn-ghost { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03)); color: var(--text-main); }
-    .btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
     .btn-full { width: 100%; }
 
-    .forgot-link {
-      background: none; border: none; color: #60a5fa; font-family: inherit;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 2px 0;
-    }
-    .forgot-link:hover { text-decoration: underline; color: #93c5fd; }
-
-    .container { max-width: 1240px; margin: 0 auto; padding: 24px 18px 70px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 16px 80px; }
     .hidden { display: none !important; }
-    .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .auth-box { width: 100%; max-width: 450px; padding: 32px; }
-    .hub-grid { width: 100%; max-width: 900px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .auth-box { width: 100%; max-width: 450px; padding: 28px 24px; }
+    .hub-grid { width: 100%; max-width: 900px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
 
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; display: inline-block; animation: pulseDot 2s infinite; }
     @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
 
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 22px; margin-bottom: 22px; }
-    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin-bottom: 18px; }
+    .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); }
     .pill-owner { background: rgba(168, 85, 247, 0.24); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
     .pill-manager { background: rgba(245, 158, 11, 0.24); border-color: rgba(251, 191, 36, 0.55); color: #fef3c7; }
     .pill-member { background: rgba(59, 130, 246, 0.22); border-color: rgba(96, 165, 250, 0.5); color: #dbeafe; }
     .pill-code { cursor: pointer; background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(59,130,246,0.24)); border-color: rgba(110,231,183,0.5); }
+    .pill-theme { cursor: pointer; background: rgba(255, 255, 255, 0.09); border-color: var(--chrome-highlight); transition: transform 0.15s ease; }
+    .pill-theme:active { transform: scale(0.95); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
-    .kpi-card { padding: 20px 22px; }
-    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(255,255,255,0.74); }
-    .kpi-value { font-size: 1.95rem; font-weight: 800; margin: 8px 0 4px; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 0.82rem; color: rgba(255,255,255,0.68); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi-card { padding: 18px 20px; }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(255,255,255,0.74); }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.8rem; color: rgba(255,255,255,0.68); }
 
-    .burn-card { padding: 16px 22px; margin-bottom: 22px; }
-    .burn-header { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-    .burn-track { width: 100%; height: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7); }
+    .burn-card { padding: 15px 20px; margin-bottom: 18px; }
+    .burn-header { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
+    .burn-track { width: 100%; height: 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7); }
     .burn-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #3b82f6, #f59e0b); box-shadow: 0 0 14px rgba(59, 130, 246, 0.65); transition: width 0.5s ease; }
 
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    /* Desktop Top Tabs */
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
     .tab-btn { padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
-    .tab-btn.active { background: linear-gradient(135deg, rgba(59,130,246,0.38), rgba(168,85,247,0.38)); border-color: rgba(147, 197, 253, 0.7); color: #fff; box-shadow: 0 6px 20px rgba(59,130,246,0.28); }
+    .tab-btn.active { background: var(--accent-primary); border-color: rgba(255, 255, 255, 0.45); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
 
-    .panel { padding: 24px; }
-    .panel-title { font-size: 1.18rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .table-wrap { overflow-x: auto; }
+    /* Smooth Tab Entrance Animation */
+    .tab-anim { animation: tabFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes tabFadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel { padding: 22px; }
+    .panel-title { font-size: 1.14rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.app-table { width: 100%; border-collapse: collapse; text-align: left; }
-    table.app-table th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.14); white-space: nowrap; }
-    table.app-table td { padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.92rem; white-space: nowrap; }
+    table.app-table th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,0.14); white-space: nowrap; }
+    table.app-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; white-space: nowrap; }
     table.app-table tr:hover td { background: rgba(255,255,255,0.03); }
     .bal-pos { color: #34d399; font-weight: 700; }
     .bal-neg { color: #fb7185; font-weight: 700; }
-    .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 
     /* Meal Calendar */
     .cal-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 900px) { .cal-layout { grid-template-columns: 1fr; } }
-    .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-    .cal-month-nav { display: flex; align-items: center; gap: 10px; }
-    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 8px; text-align: center; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .cal-month-nav { display: flex; align-items: center; gap: 8px; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-day {
-      aspect-ratio: 1 / 1; min-height: 64px; border-radius: 14px; background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(10,14,24,0.85));
+      aspect-ratio: 1 / 1; min-height: 58px; border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(10,14,24,0.85));
       border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 1px 1px rgba(255,255,255,0.12), 0 6px 14px rgba(0,0,0,0.35);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7px 4px; cursor: pointer; transition: all 0.18s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 3px; cursor: pointer; transition: all 0.18s ease;
     }
     .cal-day:hover { transform: translateY(-2px); border-color: rgba(96, 165, 250, 0.55); background: linear-gradient(145deg, rgba(59,130,246,0.22), rgba(15,23,42,0.9)); }
     .cal-day.empty { background: transparent; border: none; box-shadow: none; cursor: default; pointer-events: none; }
@@ -153,15 +228,15 @@
     .cal-day.today-ring { box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.7), 0 6px 14px rgba(0,0,0,0.35); }
     .cal-day.leave-day { background: linear-gradient(145deg, rgba(159, 18, 57, 0.35), rgba(20, 12, 22, 0.9)); border-color: rgba(251, 113, 133, 0.45); }
     .cal-day.selected { opacity: 1; border: 1.5px solid #60a5fa; background: linear-gradient(145deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.35)); box-shadow: 0 0 20px rgba(59, 130, 246, 0.45), inset 0 1px 2px rgba(255,255,255,0.4); }
-    .cal-day-num { font-size: 0.84rem; font-weight: 700; color: var(--text-main); }
-    .cal-meal-badge { font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
+    .cal-day-num { font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
+    .cal-meal-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
     .badge-guest { background: rgba(168, 85, 247, 0.3); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.55); }
     .badge-high { background: rgba(16, 185, 129, 0.25); color: #34d399; border: 1px solid rgba(52,211,153,0.45); }
     .badge-mid { background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1px solid rgba(251,191,36,0.45); }
     .badge-zero { background: rgba(244, 63, 94, 0.22); color: #fb7185; border: 1px solid rgba(251,113,133,0.45); }
 
-    .midnight-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); font-size: 0.8rem; margin-bottom: 14px; }
-    .meal-toggle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .midnight-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); font-size: 0.78rem; margin-bottom: 14px; }
+    .meal-toggle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
     .meal-toggle-btn {
       padding: 16px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8, 11, 18, 0.8);
       box-shadow: inset 0 2px 8px rgba(0,0,0,0.7); color: var(--text-muted); cursor: pointer;
@@ -171,7 +246,7 @@
     .meal-toggle-btn .status { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
     .meal-toggle-btn.on { background: linear-gradient(145deg, rgba(16, 185, 129, 0.35), rgba(6, 78, 59, 0.85)); border-color: rgba(52, 211, 153, 0.75); color: #ecfdf5; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.4); }
     .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: rgba(8, 11, 18, 0.75); border: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
-    .mini-chip { padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,11,18,0.8); color: var(--text-muted); transition: all 0.15s; }
+    .mini-chip { padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,11,18,0.8); color: var(--text-muted); transition: all 0.15s; }
     .mini-chip.on { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-color: rgba(110,231,183,0.6); box-shadow: 0 0 10px rgba(16,185,129,0.35); }
 
     /* Official Framed Mess Report */
@@ -209,15 +284,77 @@
     table.rep-summary-table tr.sum-collected td { background: #323728; color: #f5ede8; font-weight: 700; border-color: #323728; }
     .rep-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: #9e9b93; margin-top: 40px; padding-top: 12px; }
 
+    /* Mobile Floating Bottom Dock & Drawer */
+    .mobile-dock { display: none; }
+    .mobile-more-sheet { display: none; }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 5, 10, 0.78); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .modal-box { width: 100%; max-width: 440px; padding: 26px; }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(96, 165, 250, 0.6); box-shadow: 0 12px 32px rgba(0,0,0,0.65); color: #fff; font-weight: 600; z-index: 1100; opacity: 0; transform: translateY(12px); transition: all 0.25s ease; pointer-events: none; }
+    .modal-box { width: 100%; max-width: 440px; padding: 24px; }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 12px; background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(96, 165, 250, 0.6); box-shadow: 0 12px 32px rgba(0,0,0,0.65); color: #fff; font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: all 0.25s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ================= MOBILE RESPONSIVE POLISH ================= */
+    @media (max-width: 900px) {
+      .cal-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 14px 12px 96px; }
+      .topbar { padding: 14px 16px; border-radius: 18px; }
+      .topbar h2 { font-size: 1.32rem !important; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-card { padding: 14px; border-radius: 16px; }
+      .kpi-label { font-size: 0.66rem; }
+      .kpi-value { font-size: 1.38rem; margin: 4px 0 2px; }
+      .kpi-sub { font-size: 0.72rem; }
+      .burn-card { padding: 13px 15px; border-radius: 16px; }
+      .panel { padding: 16px 14px; border-radius: 18px; }
+      .cal-day { min-height: 46px; border-radius: 10px; padding: 4px 2px; }
+      .cal-day-num { font-size: 0.76rem; }
+      .cal-meal-badge { font-size: 0.62rem; padding: 1px 5px; }
+      .report-inner-frame { padding: 18px 14px; min-height: auto; }
+      .report-title { font-size: 1.25rem; }
+      .toast { bottom: 84px; right: 12px; left: 12px; text-align: center; }
+
+      /* Hide horizontal wrap tabs on mobile, show sleek floating bottom dock */
+      .nav-tabs { display: none; }
+      .mobile-dock {
+        display: flex; align-items: center; justify-content: space-around;
+        position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 950;
+        padding: 7px 6px; border-radius: 20px;
+        background: linear-gradient(145deg, rgba(22, 29, 46, 0.92), rgba(10, 14, 24, 0.96));
+        border: 1px solid var(--chrome-highlight);
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      }
+      .dock-btn {
+        flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 3px; padding: 6px 4px; border-radius: 13px; border: none; background: transparent;
+        color: var(--text-muted); font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .dock-btn .dock-ico { font-size: 1.15rem; line-height: 1; }
+      .dock-btn.active {
+        background: var(--accent-primary); color: #fff;
+        box-shadow: 0 4px 14px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      }
+
+      /* Mobile More Drawer */
+      .mobile-more-sheet {
+        display: block; position: fixed; inset: 0; z-index: 980;
+        background: rgba(3, 5, 10, 0.72); backdrop-filter: blur(6px);
+      }
+      .mobile-more-sheet.hidden { display: none !important; }
+      .mobile-more-card {
+        position: absolute; bottom: 82px; left: 12px; right: 12px;
+        padding: 16px; border-radius: 20px;
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      }
+    }
 
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
-      .ambient-bg, .metal-grain, .topbar, .kpi-grid, .burn-card, .nav-tabs,
+      .ambient-bg, #particleCanvas, .metal-grain, .topbar, .kpi-grid, .burn-card, .nav-tabs, .mobile-dock, .mobile-more-sheet,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop { display: none !important; }
       .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
@@ -227,8 +364,9 @@
     }
   </style>
 </head>
-<body>
+<body data-time-theme="night">
   <div class="ambient-bg"></div>
+  <canvas id="particleCanvas"></canvas>
   <div class="metal-grain"></div>
   <div id="toast" class="toast"></div>
 
@@ -267,9 +405,6 @@
           <label>Password (min 6 characters)</label>
           <input type="password" id="authPass" minlength="6" required placeholder="••••••••" />
         </div>
-        <div id="forgotWrap" style="text-align:right; margin-top:-6px; margin-bottom:14px;">
-          <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot Password?</button>
-        </div>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
       </form>
     </div>
@@ -301,7 +436,7 @@
           <h3 style="font-size:1.3rem; margin-bottom:6px;">🔗 Join via Invite Code</h3>
           <p style="font-size:0.85rem; color:rgba(255,255,255,0.78); margin-bottom:18px;">Enter the invite code shared by your Mess Owner. Entry is blocked automatically once the mess is full.</p>
           <form onsubmit="joinMess(event)">
-            <div class="field"><label>Mess Group Code</label><input type="text" id="joinCodeInput" class="mono" required placeholder="e.g., LIM4GB" style="text-transform:uppercase;" /></div>
+            <div class="field"><label>Mess Group Code</label><input type="text" id="joinCodeInput" class="mono" required placeholder="e.g., REUKAB" style="text-transform:uppercase;" /></div>
             <button type="submit" id="btnJoinMess" class="btn btn-emerald btn-full">Connect to Mess</button>
           </form>
         </div>
@@ -317,11 +452,12 @@
         <span id="dashCodeBadge" class="pill pill-code mono" title="Click to copy invite code" onclick="copyInviteCode()">CODE</span>
         <span id="dashSlotBadge" class="pill">0 / 0 Slots</span>
         <span id="dashRoleBadge" class="pill">ROLE</span>
-        <span class="pill" style="color:#6ee7b7;"><span class="sync-dot"></span> Live Sync</span>
+        <span class="pill" style="color:#6ee7b7;"><span class="sync-dot"></span> Live</span>
+        <span id="themeCyclePill" class="pill pill-theme" title="Tap to switch Morning / Noon / Night / Auto theme" onclick="cycleTimeTheme()">🌙 Night (Auto)</span>
       </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span id="currentUserTag" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;"></span>
-        <button class="btn btn-primary btn-sm" onclick="openAndPrintReport()">📄 Mess Report</button>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="currentUserTag" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;"></span>
+        <button class="btn btn-primary btn-sm" onclick="openAndPrintReport()">📄 Report</button>
         <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
       </div>
     </header>
@@ -335,12 +471,13 @@
 
     <section class="metal-card burn-card">
       <div class="burn-header">
-        <span><strong>Overall Fund Utilization:</strong> <span id="burnLabel" class="mono">0%</span> of deposits spent on bazar</span>
-        <span style="color:var(--text-muted);">Other (Equal) Expense / Member: <strong id="kpiUtilityShare" class="mono" style="color:#22d3ee;">৳0</strong></span>
+        <span><strong>Fund Utilization:</strong> <span id="burnLabel" class="mono">0%</span> spent on bazar</span>
+        <span style="color:var(--text-muted);">Other Cost / Member: <strong id="kpiUtilityShare" class="mono" style="color:#22d3ee;">৳0</strong></span>
       </div>
       <div class="burn-track"><div id="burnFill" class="burn-fill"></div></div>
     </section>
 
+    <!-- Desktop Navigation -->
     <nav class="nav-tabs">
       <button class="tab-btn active" data-tab="ledger" onclick="switchTab('ledger')">📊 Ledger</button>
       <button class="tab-btn" data-tab="calendar" onclick="switchTab('calendar')">🍽️ Meal Calendar</button>
@@ -353,9 +490,30 @@
       <button id="tabBtnOwner" class="tab-btn" data-tab="owner" onclick="switchTab('owner')">👑 Owner</button>
     </nav>
 
+    <!-- Mobile Floating Bottom Dock -->
+    <nav class="mobile-dock" aria-label="Mobile Navigation">
+      <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico">📊</span><span>Ledger</span></button>
+      <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="dock-ico">🍽️</span><span>Meals</span></button>
+      <button class="dock-btn" data-tab="leave" onclick="switchTab('leave')"><span class="dock-ico">✈️</span><span>Leave</span></button>
+      <button class="dock-btn" data-tab="bazar" onclick="switchTab('bazar')"><span class="dock-ico">🛒</span><span>Bazar</span></button>
+      <button id="dockBtnMore" class="dock-btn" onclick="toggleMobileMore()"><span class="dock-ico">☰</span><span>More</span></button>
+    </nav>
+
+    <!-- Mobile More Drawer -->
+    <div id="mobileMoreSheet" class="mobile-more-sheet hidden" onclick="toggleMobileMore(false)">
+      <div class="metal-card mobile-more-card" onclick="event.stopPropagation()">
+        <button id="mobBtnManager" class="btn btn-amber btn-sm" onclick="switchTab('manager')">🛠️ Manager Desk</button>
+        <button class="btn btn-emerald btn-sm" onclick="switchTab('payments')">💵 Payments Log</button>
+        <button class="btn btn-cyan btn-sm" onclick="switchTab('utilities')">⚡ Other Cost</button>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('report')">📄 Mess Report</button>
+        <button id="mobBtnOwner" class="btn btn-ghost btn-sm" onclick="switchTab('owner')">👑 Owner Panel</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleMobileMore(false)">✕ Close</button>
+      </div>
+    </div>
+
     <!-- TAB 1: LEDGER -->
-    <section id="tab-ledger" class="metal-card panel">
-      <div class="panel-title"><span>Member Pay, Cost &amp; Settlement Breakdown</span><span id="ledgerNote" style="font-size:0.82rem; color:var(--text-muted); font-weight:400;"></span></div>
+    <section id="tab-ledger" class="metal-card panel tab-anim">
+      <div class="panel-title"><span>Member Pay, Cost &amp; Settlement Breakdown</span><span id="ledgerNote" style="font-size:0.8rem; color:var(--text-muted); font-weight:400;"></span></div>
       <div class="table-wrap">
         <table class="app-table">
           <thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
@@ -365,17 +523,17 @@
     </section>
 
     <!-- TAB 2: MEAL CALENDAR -->
-    <section id="tab-calendar" class="hidden">
+    <section id="tab-calendar" class="hidden tab-anim">
       <div class="cal-layout">
         <div class="metal-card panel">
           <div class="cal-controls">
             <div class="cal-month-nav">
               <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀</button>
-              <h3 id="calMonthTitle" class="chrome-text" style="font-size:1.25rem; min-width:165px; text-align:center;">December 2026</h3>
+              <h3 id="calMonthTitle" class="chrome-text" style="font-size:1.18rem; min-width:150px; text-align:center;">December 2026</h3>
               <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">▶</button>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Member:</span>
+              <span style="font-size:0.76rem; color:var(--text-muted);">Member:</span>
               <select id="calMemberSelect" style="width:auto; padding:7px 12px; font-size:0.86rem;" onchange="onCalMemberChange(this.value)"></select>
             </div>
           </div>
@@ -412,7 +570,7 @@
         </div>
       </div>
 
-      <div id="managerDailyMatrix" class="metal-card panel hidden" style="margin-top:20px;">
+      <div id="managerDailyMatrix" class="metal-card panel hidden" style="margin-top:18px;">
         <div class="panel-title">
           <span>🛠️ Manager Quick Roll-Call for <span id="matrixDateLabel" class="mono" style="color:#60a5fa;"></span></span>
           <button class="btn btn-emerald btn-sm" onclick="markAllMembersDefaultOn()">✓ Reset All to Default ON (2)</button>
@@ -427,7 +585,7 @@
     </section>
 
     <!-- TAB 3: LEAVE -->
-    <section id="tab-leave" class="hidden">
+    <section id="tab-leave" class="hidden tab-anim">
       <div class="cal-layout">
         <div class="metal-card alloy-crimson panel">
           <h3 class="panel-title">✈️ Schedule Mess Leave (Auto Meal OFF)</h3>
@@ -453,7 +611,7 @@
     </section>
 
     <!-- TAB 4: MANAGER DESK -->
-    <section id="tab-manager" class="hidden">
+    <section id="tab-manager" class="hidden tab-anim">
       <div class="forms-grid">
         <div class="metal-card alloy-emerald panel">
           <h3 class="panel-title">💵 Record Member Payment</h3>
@@ -471,7 +629,6 @@
             <div class="field"><label>Shopper / Buyer</label><select id="bazMemberSelect" required></select></div>
             <div class="field"><label>Date</label><input type="date" id="bazDate" required /></div>
             <div class="field"><label>Items Purchased</label><input type="text" id="bazItems" required placeholder="e.g., Chicken, Rice, Oil, Onion" /></div>
-            <div class="field"><label>Quantity</label><input type="text" id="bazQty" placeholder="e.g., 2 kg, 5 pcs, 1 L" /></div>
             <div class="field"><label>Total Cost (৳)</label><input type="number" id="bazCost" min="1" required placeholder="e.g., 1450" /></div>
             <button type="submit" class="btn btn-amber btn-full">Save Bazar Entry</button>
           </form>
@@ -485,32 +642,32 @@
           </form>
         </div>
       </div>
-      <div class="metal-card alloy-crimson panel" style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+      <div class="metal-card alloy-crimson panel" style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
         <div><h3 style="font-size:1.05rem;">🔄 Start New Monthly Cycle</h3><p style="font-size:0.84rem; color:rgba(255,255,255,0.78);">Resets all payments, bazar logs, leaves, and meal overrides for the new month.</p></div>
         <button class="btn btn-crimson" onclick="resetMonthCycle()">Close &amp; Reset Month</button>
       </div>
     </section>
 
     <!-- TAB 5: BAZAR LOG -->
-    <section id="tab-bazar" class="metal-card panel hidden">
+    <section id="tab-bazar" class="metal-card panel hidden tab-anim">
       <div class="panel-title"><span>🛒 Transparent Bazar History</span><span id="bazarTotalHeader" class="mono" style="color:#fbbf24;"></span></div>
-      <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Quantity</th><th>Cost (৳)</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
+      <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost (৳)</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
     </section>
 
     <!-- TAB 6: PAYMENTS LOG -->
-    <section id="tab-payments" class="metal-card panel hidden">
+    <section id="tab-payments" class="metal-card panel hidden tab-anim">
       <div class="panel-title"><span>💵 Member Payment History</span><span id="paymentsTotalHeader" class="mono" style="color:#34d399;"></span></div>
       <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount (৳)</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
     </section>
 
     <!-- TAB 7: OTHER COST -->
-    <section id="tab-utilities" class="metal-card panel hidden">
+    <section id="tab-utilities" class="metal-card panel hidden tab-anim">
       <div class="panel-title"><span>⚡ Other (Equal) Expenses</span><span id="utilTotalHeader" class="mono" style="color:#22d3ee;"></span></div>
       <div class="table-wrap"><table class="app-table"><thead><tr><th>Expense Category</th><th>Total Amount (৳)</th><th>Per Member Share (৳)</th><th>Action</th></tr></thead><tbody id="utilitiesBody"></tbody></table></div>
     </section>
 
     <!-- TAB 8: REPORT -->
-    <section id="tab-report" class="hidden">
+    <section id="tab-report" class="hidden tab-anim">
       <div class="metal-card panel report-toolbar">
         <div><h3 style="font-size:1.1rem;">📄 Official Monthly Mess Report</h3><p style="font-size:0.82rem; color:var(--text-muted);">Live preview of your printable PDF settlement sheet.</p></div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -558,7 +715,7 @@
     </section>
 
     <!-- TAB 9: OWNER -->
-    <section id="tab-owner" class="hidden">
+    <section id="tab-owner" class="hidden tab-anim">
       <div class="forms-grid">
         <div class="metal-card alloy-violet panel">
           <h3 class="panel-title">👑 Transfer Mess Manager Role</h3>
@@ -587,7 +744,6 @@
         <div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div>
         <div class="field"><label>Shopper / Buyer</label><select id="editBazBuyer" required></select></div>
         <div class="field"><label>Items Purchased</label><input type="text" id="editBazItems" required /></div>
-        <div class="field"><label>Quantity</label><input type="text" id="editBazQty" placeholder="e.g., 2 kg, 5 pcs, 1 L" /></div>
         <div class="field"><label>Total Cost (৳)</label><input type="number" id="editBazCost" min="1" required /></div>
         <div style="display:flex; gap:10px; margin-top:16px;">
           <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button>
@@ -619,7 +775,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, updateDoc, collection, query, where, getDocs, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -636,6 +792,98 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     isSupported().then((ok) => { if (ok) getAnalytics(app); }).catch(() => {});
+
+    /* ============================================================
+       TIME-ADAPTIVE THEME ENGINE (MORNING / NOON / NIGHT)
+       ============================================================ */
+    let themeOverride = localStorage.getItem("alloy_theme_mode") || "auto";
+
+    function detectTimeSlot() {
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 12) return "morning";   // 05:00 AM - 11:59 AM
+      if (hr >= 12 && hr < 18) return "noon";     // 12:00 PM - 05:59 PM
+      return "night";                             // 06:00 PM - 04:59 AM
+    }
+
+    function applyTimeTheme() {
+      const activeTheme = themeOverride === "auto" ? detectTimeSlot() : themeOverride;
+      document.body.setAttribute("data-time-theme", activeTheme);
+      const pill = document.getElementById("themeCyclePill");
+      if (pill) {
+        const labels = { morning: "🌅 Morning", noon: "☀️ Noon", night: "🌙 Night" };
+        pill.textContent = themeOverride === "auto" ? `${labels[activeTheme]} (Auto)` : `${labels[activeTheme]} (Locked)`;
+      }
+    }
+
+    function cycleTimeTheme() {
+      const order = ["auto", "morning", "noon", "night"];
+      const next = order[(order.indexOf(themeOverride) + 1) % order.length];
+      themeOverride = next;
+      localStorage.setItem("alloy_theme_mode", next);
+      applyTimeTheme();
+      const names = { auto: "Auto (Time-Based)", morning: "🌅 Morning Theme", noon: "☀️ Noon Theme", night: "🌙 Night Theme" };
+      showToast(`Theme switched to ${names[next]}`);
+    }
+
+    applyTimeTheme();
+    setInterval(applyTimeTheme, 60000);
+
+    /* ============================================================
+       LIGHTWEIGHT 3D PARTICLE WEB BACKGROUND
+       ============================================================ */
+    (function initParticles() {
+      const canvas = document.getElementById("particleCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w, h, pts = [];
+      const count = window.innerWidth < 768 ? 26 : 48;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.6
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const rgb = getComputedStyle(document.body).getPropertyValue("--particle-rgb").trim() || "147, 197, 253";
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, 0.55)`;
+          ctx.fill();
+
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 115) * 0.16})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
 
     function finishBootToAuth(warningMsg = "") {
       document.getElementById("loadingView").classList.add("hidden");
@@ -692,7 +940,7 @@
     const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
     const genId = (p) => p + "_" + Math.random().toString(36).slice(2, 9);
     function genCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
-    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3200); }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); }
 
     document.addEventListener("mousemove", (e) => {
       document.querySelectorAll(".metal-card").forEach((c) => {
@@ -740,7 +988,6 @@
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("nameField").classList.toggle("hidden", mode === "login");
-      document.getElementById("forgotWrap").classList.toggle("hidden", mode !== "login");
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
       document.getElementById("btnModeLogin").className = mode === "login" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
       document.getElementById("btnModeReg").className = mode === "register" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
@@ -764,21 +1011,6 @@
         }
       } catch (err) { showToast(err.message.replace("Firebase:", "").trim()); }
       finally { btn.disabled = false; }
-    }
-
-    async function handleForgotPassword() {
-      const emailInput = document.getElementById("authEmail");
-      const email = emailInput.value.trim();
-      if (!email) {
-        emailInput.focus();
-        return showToast("Enter your email address first, then click Forgot Password.");
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showToast("Password reset link sent! Check your email inbox or spam folder.");
-      } catch (err) {
-        showToast(err.message.replace("Firebase:", "").trim());
-      }
     }
 
     async function logout() { await signOut(auth); showToast("Logged out."); }
@@ -964,10 +1196,9 @@
       e.preventDefault();
       if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const buyerId = document.getElementById("bazMemberSelect").value, date = document.getElementById("bazDate").value || getTodayInfo().key;
-      const items = document.getElementById("bazItems").value.trim(), qty = document.getElementById("bazQty").value.trim();
-      const cost = parseFloat(document.getElementById("bazCost").value);
-      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, qty, cost }, ...(currentMess.bazarLogs || [])] });
-      document.getElementById("bazItems").value = ""; document.getElementById("bazQty").value = ""; document.getElementById("bazCost").value = "";
+      const items = document.getElementById("bazItems").value.trim(), cost = parseFloat(document.getElementById("bazCost").value);
+      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])] });
+      document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = "";
       showToast(`Logged ৳${cost} bazar expense!`);
     }
     function openEditBazar(id) {
@@ -975,8 +1206,7 @@
       const b = (currentMess.bazarLogs || []).find((x) => x.id === id); if (!b) return;
       document.getElementById("editBazId").value = b.id; document.getElementById("editBazDate").value = b.date;
       document.getElementById("editBazBuyer").value = b.buyerId; document.getElementById("editBazItems").value = b.items;
-      document.getElementById("editBazQty").value = b.qty || ""; document.getElementById("editBazCost").value = b.cost;
-      document.getElementById("editBazarModal").classList.remove("hidden");
+      document.getElementById("editBazCost").value = b.cost; document.getElementById("editBazarModal").classList.remove("hidden");
     }
     async function saveEditedBazar(e) {
       e.preventDefault();
@@ -984,8 +1214,7 @@
       const id = document.getElementById("editBazId").value;
       const updated = (currentMess.bazarLogs || []).map((b) => b.id !== id ? b : {
         ...b, date: document.getElementById("editBazDate").value, buyerId: document.getElementById("editBazBuyer").value,
-        items: document.getElementById("editBazItems").value.trim(), qty: document.getElementById("editBazQty").value.trim(),
-        cost: parseFloat(document.getElementById("editBazCost").value)
+        items: document.getElementById("editBazItems").value.trim(), cost: parseFloat(document.getElementById("editBazCost").value)
       });
       await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: updated });
       closeModal("editBazarModal"); showToast("Bazar entry updated!");
@@ -1036,9 +1265,29 @@
     }
     function copyInviteCode() { const c = document.getElementById("dashCodeBadge").textContent; navigator.clipboard?.writeText(c); showToast(`Copied invite code: ${c}`); }
     const openAndPrintReport = () => switchTab("report");
+
+    function toggleMobileMore(forceState) {
+      const sheet = document.getElementById("mobileMoreSheet");
+      if (typeof forceState === "boolean") sheet.classList.toggle("hidden", !forceState);
+      else sheet.classList.toggle("hidden");
+    }
+
     function switchTab(tabName) {
-      ["ledger","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName));
+      toggleMobileMore(false);
+      ["ledger","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
+        const el = document.getElementById(`tab-${t}`);
+        el.classList.toggle("hidden", t !== tabName);
+        if (t === tabName) {
+          el.classList.remove("tab-anim");
+          void el.offsetWidth;
+          el.classList.add("tab-anim");
+        }
+      });
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      const primaryDockTabs = ["ledger", "calendar", "leave", "bazar"];
+      document.querySelectorAll(".dock-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      const moreBtn = document.getElementById("dockBtnMore");
+      if (moreBtn) moreBtn.classList.toggle("active", !primaryDockTabs.includes(tabName));
     }
 
     /* Render Engine */
@@ -1088,24 +1337,26 @@
       if (!hasMess) { document.getElementById("hubUserName").textContent = currentUserProfile.name; return; }
 
       const uid = currentAuthUser.uid, mess = currentMess, names = mess.memberNames || {}, memberIds = mess.memberIds || [];
-      const isOwner = uid === mess.ownerId, isManager = uid === mess.managerId, canSeeAllLedger = isOwner || isManager;
+      const isOwner = uid === mess.ownerId, isManager = uid === mess.managerId;
       const utilities = mess.utilities || [], bazarLogs = mess.bazarLogs || [], paymentLogs = mess.paymentLogs || [], leaves = mess.leaves || [];
 
       ["depDate","bazDate","leaveStart","leaveEnd"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
 
       document.getElementById("dashMessName").textContent = mess.name;
       document.getElementById("dashCodeBadge").textContent = mess.code;
-      document.getElementById("dashSlotBadge").textContent = `${memberIds.length} / ${mess.maxMembers} Members`;
+      document.getElementById("dashSlotBadge").textContent = `${memberIds.length}/${mess.maxMembers}`;
       document.getElementById("currentUserTag").textContent = `👤 ${currentUserProfile.name}`;
 
       const rb = document.getElementById("dashRoleBadge");
-      if (isOwner && isManager) { rb.textContent = "👑 OWNER & MANAGER"; rb.className = "pill pill-owner"; }
+      if (isOwner && isManager) { rb.textContent = "👑 OWNER & MGR"; rb.className = "pill pill-owner"; }
       else if (isOwner) { rb.textContent = "👑 OWNER"; rb.className = "pill pill-owner"; }
       else if (isManager) { rb.textContent = "🛠️ MANAGER"; rb.className = "pill pill-manager"; }
       else { rb.textContent = "👤 MEMBER"; rb.className = "pill pill-member"; }
 
       document.getElementById("tabBtnManager").classList.toggle("hidden", !isManager);
       document.getElementById("tabBtnOwner").classList.toggle("hidden", !isOwner);
+      document.getElementById("mobBtnManager").classList.toggle("hidden", !isManager);
+      document.getElementById("mobBtnOwner").classList.toggle("hidden", !isOwner);
       document.getElementById("leaveMemberField").classList.toggle("hidden", !isManager);
 
       const totalBazar = bazarLogs.reduce((s, b) => s + Number(b.cost), 0);
@@ -1136,10 +1387,7 @@
       document.getElementById("burnLabel").textContent = `${burnPct.toFixed(1)}%`;
       document.getElementById("burnFill").style.width = `${burnPct}%`;
 
-      document.getElementById("ledgerNote").textContent = canSeeAllLedger
-        ? "Manager/Owner View: Showing all members (Auto +2 meals at 12:00 AM)"
-        : "Personal View: Showing your data only";
-
+      document.getElementById("ledgerNote").textContent = isManager ? "Manager View: Auto-adds +2 meals at 12:00 AM daily" : "Auto-adds +2 meals at 12:00 AM daily unless OFF";
       const lb = document.getElementById("ledgerBody"), rtb = document.getElementById("repTableBody");
       lb.innerHTML = ""; rtb.innerHTML = "";
 
@@ -1154,10 +1402,7 @@
         else if (ms.id === mess.ownerId) roleTag = '<span class="pill pill-owner">Owner</span>';
         else if (ms.id === mess.managerId) roleTag = '<span class="pill pill-manager">Manager</span>';
 
-        if (canSeeAllLedger || ms.id === uid) {
-          lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
-        }
-
+        lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
         rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td class="rep-bold">${ms.total}</td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td class="rep-bold">${fmtNum(totalCost)}</td><td>${fmtInt(ms.paid)}</td><td class="rep-bold">${absBal > 0.005 ? fmtNum(absBal) : "0"}</td><td>${badge}</td></tr>`;
       });
 
@@ -1181,8 +1426,8 @@
       document.getElementById("bazarTotalHeader").textContent = `Total: ৳${fmtInt(totalBazar)}`;
       document.getElementById("bazarBody").innerHTML = bazarLogs.length ? bazarLogs.map((b) => {
         const act = isManager ? `<button class="btn btn-amber btn-sm" onclick="openEditBazar('${b.id}')">✏️ Edit</button><button class="btn btn-crimson btn-sm" onclick="deleteBazar('${b.id}')">🗑️</button>` : `<span style="color:var(--text-muted); font-size:0.78rem;">View Only</span>`;
-        return `<tr><td class="mono" style="color:var(--text-muted);">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:#93c5fd;">${b.qty || "—"}</td><td class="mono" style="color:#fbbf24; font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex; gap:6px;">${act}</td></tr>`;
-      }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:26px;">No bazar entries logged yet.</td></tr>`;
+        return `<tr><td class="mono" style="color:var(--text-muted);">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:#fbbf24; font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex; gap:6px;">${act}</td></tr>`;
+      }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:26px;">No bazar entries logged yet.</td></tr>`;
 
       document.getElementById("paymentsTotalHeader").textContent = `Total: ৳${fmtInt(totalCollected)}`;
       document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => {
@@ -1202,7 +1447,7 @@
     }
 
     Object.assign(window, {
-      setAuthMode, handleAuth, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, openAndPrintReport, switchTab,
+      setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, openAndPrintReport, switchTab, toggleMobileMore, cycleTimeTheme,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, cancelLeave, addPayment, openEditPayment, saveEditedPayment, deletePayment,
       addBazar, openEditBazar, saveEditedBazar, deleteBazar, closeModal, addUtility, deleteUtility, resetMonthCycle,
