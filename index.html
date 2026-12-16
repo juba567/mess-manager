@@ -7,138 +7,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wine: #4f252a;
-      --rose: #e06464;
-      --coral: #f1745e;
-      --sand: #edd0ac;
-      --blush: #fbc3b9;
-      --card-surface: rgba(245, 224, 200, 0.84);
-      --card-strong: #f3dcc2;
-      --input-bg: rgba(250, 234, 217, 0.88);
-      --border-soft: rgba(79, 37, 42, 0.16);
-      --text-main: #4f252a;
-      --text-muted: #7c4b50;
-      --text-light: #fdf0e4;
+      --wine: #4f252a; --rose: #e06464; --coral: #f1745e; --sand: #edd0ac; --blush: #fbc3b9;
+      --card-surface: rgba(245, 224, 200, 0.84); --card-strong: #f3dcc2; --input-bg: rgba(250, 234, 217, 0.88);
+      --text-main: #4f252a; --text-muted: #7c4b50; --text-light: #fdf0e4;
       --shadow-soft: 0 12px 32px -8px rgba(79, 37, 42, 0.16);
       --shadow-hero: 0 20px 44px -12px rgba(79, 37, 42, 0.42);
       --sidebar-w: 256px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { max-width: 100%; overflow-x: hidden; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--sand);
-      color: var(--text-main);
-      min-height: 100vh;
-      position: relative;
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--text-main); min-height: 100vh; position: relative; }
 
-    /* ================= LIVE BIG BUBBLING BACKGROUND ================= */
-    .bubble-stage {
-      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-      background: linear-gradient(155deg, #edd0ac 0%, #fbc3b9 52%, #e8c49e 100%);
-    }
-    .big-bubble {
-      position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72;
-      animation: floatBubble linear infinite alternate;
-      will-change: transform;
-    }
-    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(224, 100, 100, 0.48), rgba(241, 116, 94, 0.1)); animation-duration: 16s; }
-    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: radial-gradient(circle, rgba(241, 116, 94, 0.45), rgba(237, 208, 172, 0.12)); animation-duration: 20s; animation-delay: -5s; }
-    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: radial-gradient(circle, rgba(79, 37, 42, 0.2), rgba(251, 195, 185, 0.18)); animation-duration: 14s; animation-delay: -3s; }
-    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: radial-gradient(circle, rgba(251, 195, 185, 0.65), rgba(224, 100, 100, 0.12)); animation-duration: 18s; animation-delay: -8s; }
-    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: radial-gradient(circle, rgba(224, 100, 100, 0.35), transparent); animation-duration: 12s; animation-delay: -2s; }
+    /* Live Big Bubbling Background */
+    .bubble-stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(155deg, #edd0ac 0%, #fbc3b9 52%, #e8c49e 100%); }
+    .big-bubble { position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72; animation: floatBubble linear infinite alternate; will-change: transform; }
+    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(224,100,100,0.48), rgba(241,116,94,0.1)); animation-duration: 16s; }
+    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: radial-gradient(circle, rgba(241,116,94,0.45), rgba(237,208,172,0.12)); animation-duration: 20s; animation-delay: -5s; }
+    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: radial-gradient(circle, rgba(79,37,42,0.2), rgba(251,195,185,0.18)); animation-duration: 14s; animation-delay: -3s; }
+    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: radial-gradient(circle, rgba(251,195,185,0.65), rgba(224,100,100,0.12)); animation-duration: 18s; animation-delay: -8s; }
+    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: radial-gradient(circle, rgba(224,100,100,0.35), transparent); animation-duration: 12s; animation-delay: -2s; }
+    @keyframes floatBubble { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(38px,-42px) scale(1.1); } 100% { transform: translate(-28px,34px) scale(0.95); } }
 
-    @keyframes floatBubble {
-      0%   { transform: translate(0px, 0px) scale(1); }
-      50%  { transform: translate(38px, -42px) scale(1.1); }
-      100% { transform: translate(-28px, 34px) scale(0.95); }
-    }
-
-    /* ================= BENTO CARDS & SURFACES ================= */
-    .bento-card {
-      background: var(--card-surface);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-radius: 24px;
-      border: 1px solid rgba(79, 37, 42, 0.14);
-      box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(253, 240, 228, 0.55);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      min-width: 0;
-    }
-    .bento-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -10px rgba(79, 37, 42, 0.22); }
-
+    .bento-card { background: var(--card-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 24px; border: 1px solid rgba(79,37,42,0.14); box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(253,240,228,0.55); transition: transform 0.2s, box-shadow 0.2s; min-width: 0; }
+    .bento-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -10px rgba(79,37,42,0.22); }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
     .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
     .auth-box { width: 100%; max-width: 440px; padding: 32px 28px; }
     .hub-grid { width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 
-    /* ================= FORM & BUTTONS ================= */
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
-    input, select {
-      width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--input-bg);
-      border: 1.5px solid rgba(79, 37, 42, 0.2); color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: 0.2s;
-    }
-    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(224, 100, 100, 0.2); background: #faeade; }
+    input, select { width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--input-bg); border: 1.5px solid rgba(79,37,42,0.2); color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: 0.2s; }
+    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(224,100,100,0.2); background: #faeade; }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px;
-      border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
-      border: 1px solid transparent; color: var(--text-light); transition: 0.18s ease; touch-action: manipulation;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1px solid transparent; color: var(--text-light); transition: 0.18s; touch-action: manipulation; }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, var(--wine), var(--rose)); box-shadow: 0 8px 20px -4px rgba(79, 37, 42, 0.4); }
-    .btn-peach { background: linear-gradient(135deg, var(--rose), var(--coral)); box-shadow: 0 8px 20px -4px rgba(224, 100, 100, 0.38); }
-    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); box-shadow: 0 8px 18px -4px rgba(45, 106, 79, 0.32); }
-    .btn-telegram { background: linear-gradient(135deg, var(--wine), #6e353c); border-color: rgba(237, 208, 172, 0.35); color: var(--sand); }
-    .btn-ghost { background: rgba(237, 208, 172, 0.55); color: var(--wine); border-color: rgba(79, 37, 42, 0.22); }
+    .btn-primary { background: linear-gradient(135deg, var(--wine), var(--rose)); box-shadow: 0 8px 20px -4px rgba(79,37,42,0.4); }
+    .btn-peach { background: linear-gradient(135deg, var(--rose), var(--coral)); box-shadow: 0 8px 20px -4px rgba(224,100,100,0.38); }
+    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); box-shadow: 0 8px 18px -4px rgba(45,106,79,0.32); }
+    .btn-telegram { background: linear-gradient(135deg, var(--wine), #6e353c); border-color: rgba(237,208,172,0.35); color: var(--sand); }
+    .btn-ghost { background: rgba(237,208,172,0.55); color: var(--wine); border-color: rgba(79,37,42,0.22); }
     .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 11px; }
     .btn-full { width: 100%; }
 
-    /* ================= WORKSPACE SHELL (DEEP WINE SIDEBAR + MAIN) ================= */
     .workspace { display: flex; min-height: 100vh; width: 100%; }
-    .sidebar {
-      width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
-      background: var(--wine);
-      border-right: 1px solid rgba(237, 208, 172, 0.16);
-      padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
-      color: var(--sand);
-    }
+    .sidebar { width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; background: var(--wine); border-right: 1px solid rgba(237,208,172,0.16); padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; color: var(--sand); }
     .side-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 0 6px; }
-    .side-logo {
-      width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); font-weight: 800; font-size: 1.1rem;
-      box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.35); flex-shrink: 0;
-    }
+    .side-logo { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); font-weight: 800; font-size: 1.1rem; box-shadow: 0 8px 16px -4px rgba(0,0,0,0.35); flex-shrink: 0; }
     .side-nav { display: flex; flex-direction: column; gap: 4px; }
-    .side-item {
-      display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 13px; border: none;
-      background: transparent; color: rgba(237, 208, 172, 0.78); font-family: inherit; font-weight: 700; font-size: 0.88rem;
-      cursor: pointer; text-align: left; transition: 0.18s;
-    }
-    .side-item:hover { background: rgba(251, 195, 185, 0.12); color: var(--blush); }
-    .side-item.active {
-      background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light);
-      box-shadow: 0 8px 18px -5px rgba(0, 0, 0, 0.38);
-    }
-    .side-tg-box {
-      margin-top: 16px; padding: 14px; border-radius: 18px;
-      background: rgba(251, 195, 185, 0.1); border: 1px solid rgba(251, 195, 185, 0.22);
-    }
-
+    .side-item { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 13px; border: none; background: transparent; color: rgba(237,208,172,0.78); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: left; transition: 0.18s; }
+    .side-item:hover { background: rgba(251,195,185,0.12); color: var(--blush); }
+    .side-item.active { background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); box-shadow: 0 8px 18px -5px rgba(0,0,0,0.38); }
+    .side-tg-box { margin-top: 16px; padding: 14px; border-radius: 18px; background: rgba(251,195,185,0.1); border: 1px solid rgba(251,195,185,0.22); }
     .main-area { flex: 1; min-width: 0; width: 100%; margin-left: var(--sidebar-w); padding: 24px 28px 90px; max-width: 1260px; }
 
-    /* ================= NATIVE MOBILE WALLET HERO & BENTO ================= */
     .top-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .top-brand-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
     .top-brand-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid rgba(79, 37, 42, 0.2); background: rgba(237, 208, 172, 0.7); color: var(--wine); white-space: nowrap; }
-    .pill-crimson { background: rgba(224, 100, 100, 0.22); border-color: rgba(224, 100, 100, 0.45); color: var(--wine); }
-    .pill-peach { background: rgba(251, 195, 185, 0.75); border-color: rgba(241, 116, 94, 0.45); color: var(--wine); }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid rgba(79,37,42,0.2); background: rgba(237,208,172,0.7); color: var(--wine); white-space: nowrap; }
+    .pill-crimson { background: rgba(224,100,100,0.22); border-color: rgba(224,100,100,0.45); color: var(--wine); }
+    .pill-peach { background: rgba(251,195,185,0.75); border-color: rgba(241,116,94,0.45); color: var(--wine); }
     .pill-code { cursor: pointer; background: var(--wine); border-color: var(--wine); color: var(--sand); }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); display: inline-block; animation: pulseDot 2s infinite; }
     @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -146,36 +77,16 @@
     .bento-top-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 20px; }
     .bento-top-grid > *, .cal-layout > *, .cash-grid > *, .forms-grid > * { min-width: 0; }
 
-    /* Revolut-style Wine -> Rose -> Coral Hero Wallet Card */
-    .wallet-hero {
-      position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: var(--text-light);
-      background: linear-gradient(135deg, #4f252a 0%, #e06464 58%, #f1745e 100%);
-      box-shadow: var(--shadow-hero);
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 215px;
-    }
-    .wallet-hero::after {
-      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(237, 208, 172, 0.32), transparent 70%);
-      top: -60px; right: -40px; pointer-events: none;
-    }
+    .wallet-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: var(--text-light); background: linear-gradient(135deg, #4f252a 0%, #e06464 58%, #f1745e 100%); box-shadow: var(--shadow-hero); display: flex; flex-direction: column; justify-content: space-between; min-height: 215px; }
+    .wallet-hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(237,208,172,0.32), transparent 70%); top: -60px; right: -40px; pointer-events: none; }
     .hero-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sand); font-weight: 700; }
     .hero-amount { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: var(--text-light); }
     .hero-sub-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--blush); margin-top: 6px; }
-
-    /* Revolut Circular Quick Actions */
     .quick-actions { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
-    .qa-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none;
-      color: var(--text-light); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
-    }
-    .qa-circle {
-      width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      background: rgba(79, 37, 42, 0.35); backdrop-filter: blur(8px); border: 1px solid rgba(237, 208, 172, 0.45);
-      font-size: 1.15rem; transition: 0.18s;
-    }
-    .qa-btn:hover .qa-circle { background: rgba(79, 37, 42, 0.55); transform: translateY(-2px); }
+    .qa-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; color: var(--text-light); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .qa-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(79,37,42,0.35); backdrop-filter: blur(8px); border: 1px solid rgba(237,208,172,0.45); font-size: 1.15rem; transition: 0.18s; }
+    .qa-btn:hover .qa-circle { background: rgba(79,37,42,0.55); transform: translateY(-2px); }
 
-    /* Right Bento Mini Stats 2x2 */
     .bento-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .mini-kpi { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .mini-kpi-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); font-weight: 700; }
@@ -186,43 +97,38 @@
     .panel-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--wine); }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
     table.app-table { width: 100%; border-collapse: collapse; text-align: left; }
-    table.app-table th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1.5px solid rgba(79, 37, 42, 0.18); white-space: nowrap; }
-    table.app-table td { padding: 12px; border-bottom: 1px solid rgba(79, 37, 42, 0.09); font-size: 0.89rem; white-space: nowrap; }
-    table.app-table tr:hover td { background: rgba(251, 195, 185, 0.32); }
+    table.app-table th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1.5px solid rgba(79,37,42,0.18); white-space: nowrap; }
+    table.app-table td { padding: 12px; border-bottom: 1px solid rgba(79,37,42,0.09); font-size: 0.89rem; white-space: nowrap; }
+    table.app-table tr:hover td { background: rgba(251,195,185,0.32); }
     .bal-pos { color: #2d6a4f; font-weight: 800; }
     .bal-neg { color: #c93b3b; font-weight: 800; }
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 
-    /* Personal Cash Manager */
     .cash-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .cash-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; margin-top: 16px; }
-    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: rgba(79, 37, 42, 0.1); padding: 5px; border-radius: 14px; }
+    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: rgba(79,37,42,0.1); padding: 5px; border-radius: 14px; }
     .cash-type-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .cash-type-btn.active-inc { background: var(--sand); color: #2d6a4f; box-shadow: 0 4px 10px rgba(79, 37, 42, 0.12); }
-    .cash-type-btn.active-exp { background: var(--rose); color: var(--text-light); box-shadow: 0 4px 10px rgba(79, 37, 42, 0.18); }
+    .cash-type-btn.active-inc { background: var(--sand); color: #2d6a4f; box-shadow: 0 4px 10px rgba(79,37,42,0.12); }
+    .cash-type-btn.active-exp { background: var(--rose); color: var(--text-light); box-shadow: 0 4px 10px rgba(79,37,42,0.18); }
     .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 8px 0; }
-    .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(79, 37, 42, 0.18); flex-shrink: 0; }
+    .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(79,37,42,0.18); flex-shrink: 0; }
     .donut-hole { width: 100px; height: 100px; border-radius: 50%; background: var(--card-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .cat-bar-row { margin-bottom: 11px; }
     .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
-    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(79, 37, 42, 0.12); overflow: hidden; }
+    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(79,37,42,0.12); overflow: hidden; }
     .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
 
-    /* Meal Calendar */
     .cal-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
     .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .cal-month-nav { display: flex; align-items: center; gap: 8px; }
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-day {
-      aspect-ratio: 1 / 1; min-height: 54px; border-radius: 14px; background: rgba(250, 234, 217, 0.75); border: 1px solid rgba(79, 37, 42, 0.15);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; cursor: pointer; transition: 0.16s;
-    }
+    .cal-day { aspect-ratio: 1 / 1; min-height: 54px; border-radius: 14px; background: rgba(250,234,217,0.75); border: 1px solid rgba(79,37,42,0.15); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; cursor: pointer; transition: 0.16s; }
     .cal-day:hover { border-color: var(--rose); background: var(--blush); }
     .cal-day.empty { background: transparent; border: none; pointer-events: none; }
     .cal-day.future-day { opacity: 0.55; border-style: dashed; }
     .cal-day.today-ring { box-shadow: inset 0 0 0 2px var(--wine); }
-    .cal-day.leave-day { background: rgba(224, 100, 100, 0.25); border-color: var(--rose); }
+    .cal-day.leave-day { background: rgba(224,100,100,0.25); border-color: var(--rose); }
     .cal-day.selected { opacity: 1; border: 2px solid var(--wine); background: var(--blush); }
     .cal-day-num { font-size: 0.8rem; font-weight: 700; }
     .cal-meal-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
@@ -231,18 +137,14 @@
     .badge-mid { background: var(--coral); color: var(--text-light); }
     .badge-zero { background: var(--rose); color: var(--text-light); }
 
-    .midnight-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-radius: 14px; background: rgba(251, 195, 185, 0.55); border: 1px solid rgba(224, 100, 100, 0.35); font-size: 0.78rem; margin-bottom: 12px; color: var(--wine); }
+    .midnight-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-radius: 14px; background: rgba(251,195,185,0.55); border: 1px solid rgba(224,100,100,0.35); font-size: 0.78rem; margin-bottom: 12px; color: var(--wine); }
     .meal-toggle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
-    .meal-toggle-btn {
-      padding: 15px 10px; border-radius: 16px; border: 1.5px solid rgba(79, 37, 42, 0.18); background: var(--input-bg); color: var(--text-muted);
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: inherit; font-weight: 700; transition: 0.2s;
-    }
-    .meal-toggle-btn.on { background: linear-gradient(135deg, var(--wine), var(--rose)); border-color: transparent; color: var(--text-light); box-shadow: 0 10px 20px -5px rgba(79, 37, 42, 0.38); }
-    .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: var(--input-bg); border: 1px solid rgba(79, 37, 42, 0.15); margin-bottom: 14px; }
-    .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(79, 37, 42, 0.2); background: var(--input-bg); color: var(--wine); }
+    .meal-toggle-btn { padding: 15px 10px; border-radius: 16px; border: 1.5px solid rgba(79,37,42,0.18); background: var(--input-bg); color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: inherit; font-weight: 700; transition: 0.2s; }
+    .meal-toggle-btn.on { background: linear-gradient(135deg, var(--wine), var(--rose)); border-color: transparent; color: var(--text-light); box-shadow: 0 10px 20px -5px rgba(79,37,42,0.38); }
+    .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: var(--input-bg); border: 1px solid rgba(79,37,42,0.15); margin-bottom: 14px; }
+    .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(79,37,42,0.2); background: var(--input-bg); color: var(--wine); }
     .mini-chip.on { background: var(--wine); color: var(--sand); border-color: var(--wine); }
 
-    /* Official Printable Report */
     .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .report-sheet { background: #f5ede8; color: #2c2d27; max-width: 860px; margin: 0 auto; padding: 10px; border: 1.5px solid #3c3e35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .report-inner-frame { border: 1px solid #4d4f45; padding: 34px 30px 26px; min-height: 960px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -266,74 +168,43 @@
     table.rep-summary-table tr.sum-collected td { background: #323728; color: #f5ede8; font-weight: 700; }
     .rep-footer { display: flex; justify-content: space-between; font-size: 0.68rem; color: #9e9b93; margin-top: 36px; }
 
-    /* Modals & Toast */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(79, 37, 42, 0.55); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(79,37,42,0.55); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
     .modal-box { width: 100%; max-width: 440px; padding: 26px; background: var(--card-strong); }
-    .sheet-handle { display: none; width: 42px; height: 4px; border-radius: 99px; background: rgba(79, 37, 42, 0.25); margin: 0 auto 14px; }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--wine); color: var(--sand); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; box-shadow: 0 12px 28px rgba(79, 37, 42, 0.4); }
+    .sheet-handle { display: none; width: 42px; height: 4px; border-radius: 99px; background: rgba(79,37,42,0.25); margin: 0 auto 14px; }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--wine); color: var(--sand); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; box-shadow: 0 12px 28px rgba(79,37,42,0.4); }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Mobile Dock */
-    .mobile-dock, .mobile-more-sheet { display: none; }
-    .mob-only-logo { display: none; }
+    .mobile-dock, .mobile-more-sheet, .mob-only-logo { display: none; }
 
-    /* ================= NATIVE MOBILE EXPERIENCE (<= 960px) ================= */
     @media (max-width: 960px) {
       .sidebar { display: none; }
-      .main-area {
-        margin-left: 0;
-        padding: 14px 12px calc(92px + env(safe-area-inset-bottom));
-      }
+      .main-area { margin-left: 0; padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
       .bento-top-grid, .cal-layout, .cash-grid { grid-template-columns: 1fr; gap: 14px; }
       .bento-card:hover { transform: none; }
-
-      /* Clean Mobile Top App Bar */
-      .top-strip {
-        gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px;
-        background: var(--card-surface); border: 1px solid rgba(79, 37, 42, 0.14);
-        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      }
+      .top-strip { gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px; background: var(--card-surface); border: 1px solid rgba(79,37,42,0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
       .mob-only-logo { display: flex; width: 32px; height: 32px; font-size: 0.95rem; border-radius: 10px; }
       #dashMessName { font-size: 1.08rem !important; }
       #currentUserTag { display: none; }
       .pill { padding: 4px 8px; font-size: 0.68rem; }
-
-      /* Native Revolut-style Mobile Wallet Hero */
       .wallet-hero { padding: 20px 18px; border-radius: 22px; min-height: auto; }
       .hero-label { font-size: 0.68rem; }
       .hero-amount { font-size: 2rem; margin: 2px 0; }
       .hero-sub-row { font-size: 0.78rem; gap: 8px; }
-      .quick-actions {
-        display: flex; justify-content: space-between; gap: 6px; margin-top: 16px;
-        flex-wrap: nowrap; width: 100%;
-      }
+      .quick-actions { display: flex; justify-content: space-between; gap: 6px; margin-top: 16px; flex-wrap: nowrap; width: 100%; }
       .qa-btn { flex: 1; font-size: 0.67rem; gap: 4px; }
       .qa-circle { width: 42px; height: 42px; font-size: 1.08rem; }
-
-      /* Compact 2x2 Mini KPIs */
       .bento-mini-grid { gap: 10px; }
       .mini-kpi { padding: 13px 14px; border-radius: 18px; }
       .mini-kpi-lbl { font-size: 0.64rem; }
       .mini-kpi-val { font-size: 1.24rem; }
       .mini-kpi-sub { font-size: 0.7rem; }
-
-      /* My Cash Mobile KPI: 2 on top, Wallet Balance full-width below */
       .cash-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .cash-kpi-grid .mini-kpi:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-
-      /* Panels & Tables */
       .panel { padding: 16px 14px; border-radius: 20px; }
       .panel-title { font-size: 1rem; margin-bottom: 12px; }
       table.app-table th { padding: 9px 10px; font-size: 0.66rem; }
       table.app-table td { padding: 10px; font-size: 0.82rem; }
-      /* Sticky first column for effortless mobile swiping */
-      table.app-table th:first-child, table.app-table td:first-child {
-        position: sticky; left: 0; z-index: 2;
-        background: var(--card-strong);
-        box-shadow: 2px 0 6px -2px rgba(79, 37, 42, 0.14);
-      }
-
-      /* Mobile Meal Calendar Fix (No Overflow!) */
+      table.app-table th:first-child, table.app-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--card-strong); box-shadow: 2px 0 6px -2px rgba(79,37,42,0.14); }
       .cal-controls { flex-direction: column; align-items: stretch; gap: 8px; }
       .cal-month-nav { justify-content: space-between; width: 100%; }
       #calMemberSelect { width: 100% !important; }
@@ -344,47 +215,21 @@
       .cal-meal-badge { font-size: 0.6rem; padding: 1px 5px; }
       .midnight-banner { font-size: 0.72rem; padding: 9px 11px; }
       .meal-toggle-btn { padding: 13px 8px; }
-
-      /* Report Mobile Preview */
       .report-inner-frame { padding: 16px 12px; min-height: auto; }
       .report-title { font-size: 1.15rem; }
-
-      /* Auth & Hub Mobile */
       .auth-box { padding: 24px 18px; }
-
-      /* Native Bottom-Sheet Modals */
       .modal-backdrop { align-items: flex-end; padding: 0; }
-      .modal-box {
-        max-width: 100%; border-radius: 24px 24px 0 0;
-        padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
-        animation: sheetUp 0.22s ease;
-      }
+      .modal-box { max-width: 100%; border-radius: 24px 24px 0 0; padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); animation: sheetUp 0.22s ease; }
       .sheet-handle { display: block; }
       @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-
       .toast { bottom: calc(82px + env(safe-area-inset-bottom)); right: 12px; left: 12px; text-align: center; }
-
-      /* Floating Wine Mobile Dock */
-      .mobile-dock {
-        display: flex; align-items: center; justify-content: space-around;
-        position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 950;
-        padding: 6px; border-radius: 22px; background: rgba(79, 37, 42, 0.96);
-        border: 1px solid rgba(237, 208, 172, 0.28); box-shadow: 0 14px 36px -6px rgba(79, 37, 42, 0.5);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      }
-      .dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 15px; border: none; background: transparent; color: rgba(237, 208, 172, 0.74); font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer; transition: 0.18s; }
+      .mobile-dock { display: flex; align-items: center; justify-content: space-around; position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 950; padding: 6px; border-radius: 22px; background: rgba(79,37,42,0.96); border: 1px solid rgba(237,208,172,0.28); box-shadow: 0 14px 36px -6px rgba(79,37,42,0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+      .dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 15px; border: none; background: transparent; color: rgba(237,208,172,0.74); font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer; transition: 0.18s; }
       .dock-btn .dock-ico { font-size: 1.12rem; line-height: 1; }
-      .dock-btn.active { background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.35); }
-
-      /* Native Bottom-Sheet More Drawer */
-      .mobile-more-sheet { display: block; position: fixed; inset: 0; z-index: 980; background: rgba(79, 37, 42, 0.5); backdrop-filter: blur(6px); }
+      .dock-btn.active { background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); box-shadow: 0 6px 14px -3px rgba(0,0,0,0.35); }
+      .mobile-more-sheet { display: block; position: fixed; inset: 0; z-index: 980; background: rgba(79,37,42,0.5); backdrop-filter: blur(6px); }
       .mobile-more-sheet.hidden { display: none !important; }
-      .mobile-more-card {
-        position: absolute; bottom: 0; left: 0; right: 0;
-        padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
-        border-radius: 24px 24px 0 0; background: var(--card-strong);
-        animation: sheetUp 0.22s ease;
-      }
+      .mobile-more-card { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--card-strong); animation: sheetUp 0.22s ease; }
       .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     }
 
@@ -401,13 +246,8 @@
   </style>
 </head>
 <body>
-  <!-- LIVE BIG BUBBLING BACKGROUND -->
   <div class="bubble-stage">
-    <div class="big-bubble b1"></div>
-    <div class="big-bubble b2"></div>
-    <div class="big-bubble b3"></div>
-    <div class="big-bubble b4"></div>
-    <div class="big-bubble b5"></div>
+    <div class="big-bubble b1"></div><div class="big-bubble b2"></div><div class="big-bubble b3"></div><div class="big-bubble b4"></div><div class="big-bubble b5"></div>
   </div>
   <div id="toast" class="toast"></div>
 
@@ -471,7 +311,7 @@
     </div>
   </section>
 
-  <!-- MAIN WORKSPACE (LEFT SIDEBAR + BENTO WALLET) -->
+  <!-- MAIN WORKSPACE -->
   <div id="dashView" class="workspace hidden">
     <aside class="sidebar">
       <div>
@@ -495,7 +335,6 @@
           <button id="sideBtnOwner" class="side-item" data-tab="owner" onclick="switchTab('owner')">👑 Owner Panel</button>
         </nav>
       </div>
-
       <div>
         <div class="side-tg-box">
           <div style="font-size:0.78rem; font-weight:800; color:var(--sand); margin-bottom:4px;">✈️ Telegram Bot Sync</div>
@@ -507,6 +346,7 @@
     </aside>
 
     <main class="main-area">
+      <!-- TOP BAR (Clean — Bot button removed) -->
       <header class="top-strip">
         <div class="top-brand-left">
           <div class="side-logo mob-only-logo">A</div>
@@ -517,7 +357,6 @@
         </div>
         <div class="top-brand-right">
           <span id="currentUserTag" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);"></span>
-          <button class="btn btn-primary btn-sm" onclick="openTelegramModal()">✈️ Bot</button>
         </div>
       </header>
 
@@ -532,7 +371,6 @@
               <span>Cash in Hand: <strong id="kpiCashHand" class="mono">৳0</strong></span>
             </div>
           </div>
-
           <div class="quick-actions">
             <button class="qa-btn" onclick="switchTab('cash')"><span class="qa-circle">💰</span><span>My Cash</span></button>
             <button class="qa-btn" onclick="switchTab('calendar')"><span class="qa-circle">🍽️</span><span>Meals</span></button>
@@ -543,26 +381,10 @@
         </div>
 
         <div class="bento-mini-grid">
-          <div class="bento-card mini-kpi">
-            <div class="mini-kpi-lbl">Overall Bazar</div>
-            <div id="kpiTotalBazar" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div>
-            <div id="kpiBazarCount" class="mini-kpi-sub">0 entries</div>
-          </div>
-          <div class="bento-card mini-kpi">
-            <div class="mini-kpi-lbl">Total Collected</div>
-            <div id="kpiTotalDeposit" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div>
-            <div id="kpiPayCount" class="mini-kpi-sub">0 entries</div>
-          </div>
-          <div class="bento-card mini-kpi">
-            <div class="mini-kpi-lbl">Fund Utilized</div>
-            <div id="burnLabel" class="mini-kpi-val mono" style="color:var(--coral);">0%</div>
-            <div class="mini-kpi-sub">of total deposits</div>
-          </div>
-          <div class="bento-card mini-kpi">
-            <div class="mini-kpi-lbl">Other / Member</div>
-            <div id="kpiUtilityShare" class="mini-kpi-val mono">৳0</div>
-            <div class="mini-kpi-sub">equal shared cost</div>
-          </div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Overall Bazar</div><div id="kpiTotalBazar" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div><div id="kpiBazarCount" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Total Collected</div><div id="kpiTotalDeposit" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div><div id="kpiPayCount" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Fund Utilized</div><div id="burnLabel" class="mini-kpi-val mono" style="color:var(--coral);">0%</div><div class="mini-kpi-sub">of total deposits</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Other / Member</div><div id="kpiUtilityShare" class="mini-kpi-val mono">৳0</div><div class="mini-kpi-sub">equal shared cost</div></div>
         </div>
       </section>
 
@@ -572,12 +394,7 @@
           <span id="ledgerHeadingTitle">Your Personal Mess Ledger</span>
           <span id="ledgerNote" style="font-size:0.76rem; color:var(--text-muted); font-weight:500;"></span>
         </div>
-        <div class="table-wrap">
-          <table class="app-table">
-            <thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
-            <tbody id="ledgerBody"></tbody>
-          </table>
-        </div>
+        <div class="table-wrap"><table class="app-table"><thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
       </section>
 
       <!-- TAB 2: MY CASH -->
@@ -585,10 +402,7 @@
         <div class="cash-kpi-grid">
           <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
           <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi">
-            <div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private to you</div></div>
-            <div id="cashKpiBal" class="mini-kpi-val mono">৳0</div>
-          </div>
+          <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private to you</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
         </div>
 
         <div class="cash-grid">
@@ -651,10 +465,7 @@
               </div>
               <select id="calMemberSelect" style="width:auto; padding:8px 12px; font-size:0.86rem;" onchange="onCalMemberChange(this.value)"></select>
             </div>
-            <div class="midnight-banner">
-              <span>🕛 Auto +2 meals at 12:00 AM daily</span>
-              <span id="midnightCountdown" class="mono" style="font-weight:700;">--h --m</span>
-            </div>
+            <div class="midnight-banner"><span>🕛 Auto +2 meals at 12:00 AM daily</span><span id="midnightCountdown" class="mono" style="font-weight:700;">--h --m</span></div>
             <div class="cal-weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
             <div id="calGrid" class="cal-grid"></div>
           </div>
@@ -771,7 +582,6 @@
       <button id="dockBtnMore" class="dock-btn" onclick="toggleMobileMore()"><span class="dock-ico">☰</span><span>More</span></button>
     </nav>
 
-    <!-- MOBILE BOTTOM-SHEET MORE DRAWER -->
     <div id="mobileMoreSheet" class="mobile-more-sheet hidden" onclick="toggleMobileMore(false)">
       <div class="bento-card mobile-more-card" onclick="event.stopPropagation()">
         <div class="sheet-handle"></div>
@@ -793,16 +603,13 @@
     </div>
   </div>
 
-  <!-- TELEGRAM BOT CONNECT MODAL -->
+  <!-- TELEGRAM MODAL -->
   <div id="telegramModal" class="modal-backdrop hidden" onclick="closeModal('telegramModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <h3 class="panel-title">✈️ Connect Telegram Bot</h3>
       <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">Link your account with <strong>@DhakaBasaBot</strong> to log meals, personal income/expense, and receive 12:01 AM daily rate alerts.</p>
-      <div class="field">
-        <label>Your Personal Link Command</label>
-        <input type="text" id="tgCommandPreview" class="mono" readonly style="font-size:0.85rem;" />
-      </div>
+      <div class="field"><label>Your Personal Link Command</label><input type="text" id="tgCommandPreview" class="mono" readonly style="font-size:0.85rem;" /></div>
       <div style="display:flex; gap:10px; margin-top:14px;">
         <button type="button" class="btn btn-ghost btn-full" onclick="copyTgCommand()">📋 Copy Command</button>
         <a href="https://t.me/DhakaBasaBot" target="_blank" class="btn btn-primary btn-full" style="text-decoration:none;">Open Bot ↗</a>
@@ -870,22 +677,15 @@
     function genCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
     function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2800); }
 
-    /* Telegram Bot Modal */
     function openTelegramModal() {
       toggleMobileMore(false);
       if (!currentMess || !currentUserProfile) return;
-      const isMgr = currentAuthUser.uid === currentMess.managerId;
-      const cmdPrefix = isMgr ? "admin" : "link";
+      const cmdPrefix = currentAuthUser.uid === currentMess.managerId ? "admin" : "link";
       document.getElementById("tgCommandPreview").value = `${cmdPrefix} ${currentMess.code} ${currentUserProfile.email}`;
       document.getElementById("telegramModal").classList.remove("hidden");
     }
-    function copyTgCommand() {
-      const val = document.getElementById("tgCommandPreview").value;
-      navigator.clipboard?.writeText(val);
-      showToast("Copied! Paste this in @DhakaBasaBot");
-    }
+    function copyTgCommand() { navigator.clipboard?.writeText(document.getElementById("tgCommandPreview").value); showToast("Copied! Paste this in @DhakaBasaBot"); }
 
-    /* Personal Cash Manager */
     let cashEntryType = "income", cashHistoryFilter = "all";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Loan Received", "Other Income"];
     const EXPENSE_CATS = ["Mess Deposit", "Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
@@ -953,7 +753,6 @@
       }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:22px;">No entries yet.</td></tr>`;
     }
 
-    /* Auth & Sync */
     onAuthStateChanged(auth, async (user) => {
       clearTimeout(bootGuard);
       if (unsubUser) { unsubUser(); unsubUser = null; }
@@ -1023,7 +822,6 @@
       } catch (err) { showToast(err.message); }
     }
 
-    /* Meal & Leave Engine */
     const isDateOnLeave = (mess, uid, ds) => (mess.leaves || []).some((lv) => lv.memberId === uid && ds >= lv.start && ds <= lv.end);
     function getDayRecord(mess, uid, ds) { const logs = (mess.mealLogs && mess.mealLogs[uid]) || {}; if (logs[ds]) return logs[ds]; if (isDateOnLeave(mess, uid, ds)) return { l: 0, d: 0, g: 0 }; return { l: 1, d: 1, g: 0 }; }
     const getDayMealSum = (r) => (r.l || 0) + (r.d || 0) + (r.g || 0);
