@@ -3,33 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AlloyMess — Warm Terracotta &amp; Sand Wallet Mess Manager</title>
+  <title>AlloyMess — Mess &amp; Personal Wallet Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --wine: #4f252a; --rose: #e06464; --coral: #f1745e; --sand: #edd0ac; --blush: #fbc3b9;
+      --bg-stage: linear-gradient(155deg, #edd0ac 0%, #fbc3b9 52%, #e8c49e 100%);
+      --b1-bg: radial-gradient(circle, rgba(224,100,100,0.48), rgba(241,116,94,0.1));
+      --b2-bg: radial-gradient(circle, rgba(241,116,94,0.45), rgba(237,208,172,0.12));
+      --b3-bg: radial-gradient(circle, rgba(79,37,42,0.2), rgba(251,195,185,0.18));
+      --b4-bg: radial-gradient(circle, rgba(251,195,185,0.65), rgba(224,100,100,0.12));
+      --b5-bg: radial-gradient(circle, rgba(224,100,100,0.35), transparent);
       --card-surface: rgba(245, 224, 200, 0.84); --card-strong: #f3dcc2; --input-bg: rgba(250, 234, 217, 0.88);
+      --border-soft: rgba(79, 37, 42, 0.16); --row-hover: rgba(251, 195, 185, 0.32);
       --text-main: #4f252a; --text-muted: #7c4b50; --text-light: #fdf0e4;
+      --hero-bg: linear-gradient(135deg, #4f252a 0%, #e06464 58%, #f1745e 100%);
+      --sidebar-bg: #4f252a; --sidebar-text: rgba(237,208,172,0.8); --sidebar-active: linear-gradient(135deg, #e06464, #f1745e);
+      --dock-bg: rgba(79, 37, 42, 0.96);
+      --btn-pri: linear-gradient(135deg, #4f252a, #e06464); --btn-sec: linear-gradient(135deg, #e06464, #f1745e);
+      --pos-col: #2d6a4f; --neg-col: #c93b3b;
       --shadow-soft: 0 12px 32px -8px rgba(79, 37, 42, 0.16);
       --shadow-hero: 0 20px 44px -12px rgba(79, 37, 42, 0.42);
       --sidebar-w: 256px;
     }
+
+    /* DARK MODE: Black (#000000) -> Deep Teal (#013737) -> Teal (#007979) -> Bright Teal (#00b8b8) -> Neon Cyan (#00ffff) */
+    body[data-theme="dark"] {
+      --wine: #00ffff; --rose: #00b8b8; --coral: #007979; --sand: #000000; --blush: #013737;
+      --bg-stage: linear-gradient(155deg, #000000 0%, #012b2b 55%, #001414 100%);
+      --b1-bg: radial-gradient(circle, rgba(0,255,255,0.22), rgba(0,121,121,0.05));
+      --b2-bg: radial-gradient(circle, rgba(0,184,184,0.24), rgba(1,55,55,0.06));
+      --b3-bg: radial-gradient(circle, rgba(0,121,121,0.28), transparent);
+      --b4-bg: radial-gradient(circle, rgba(0,255,255,0.16), transparent);
+      --b5-bg: radial-gradient(circle, rgba(0,184,184,0.2), transparent);
+      --card-surface: rgba(1, 40, 40, 0.82); --card-strong: #022f30; --input-bg: rgba(0, 18, 18, 0.88);
+      --border-soft: rgba(0, 255, 255, 0.18); --row-hover: rgba(0, 184, 184, 0.14);
+      --text-main: #e6ffff; --text-muted: #7dd3d3; --text-light: #001c1c;
+      --hero-bg: linear-gradient(135deg, #000000 0%, #013737 42%, #007979 80%, #00b8b8 100%);
+      --sidebar-bg: #000a0a; --sidebar-text: rgba(125,211,211,0.82); --sidebar-active: linear-gradient(135deg, #007979, #00b8b8);
+      --dock-bg: rgba(0, 14, 14, 0.96);
+      --btn-pri: linear-gradient(135deg, #007979, #00b8b8); --btn-sec: linear-gradient(135deg, #00b8b8, #00ffff);
+      --pos-col: #00ffff; --neg-col: #ff6b81;
+      --shadow-soft: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+      --shadow-hero: 0 20px 44px -12px rgba(0, 255, 255, 0.18);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--text-main); min-height: 100vh; position: relative; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--text-main); min-height: 100vh; position: relative; transition: background 0.35s, color 0.35s; }
 
     /* Live Big Bubbling Background */
-    .bubble-stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(155deg, #edd0ac 0%, #fbc3b9 52%, #e8c49e 100%); }
+    .bubble-stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg-stage); transition: background 0.4s; }
     .big-bubble { position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72; animation: floatBubble linear infinite alternate; will-change: transform; }
-    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(224,100,100,0.48), rgba(241,116,94,0.1)); animation-duration: 16s; }
-    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: radial-gradient(circle, rgba(241,116,94,0.45), rgba(237,208,172,0.12)); animation-duration: 20s; animation-delay: -5s; }
-    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: radial-gradient(circle, rgba(79,37,42,0.2), rgba(251,195,185,0.18)); animation-duration: 14s; animation-delay: -3s; }
-    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: radial-gradient(circle, rgba(251,195,185,0.65), rgba(224,100,100,0.12)); animation-duration: 18s; animation-delay: -8s; }
-    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: radial-gradient(circle, rgba(224,100,100,0.35), transparent); animation-duration: 12s; animation-delay: -2s; }
+    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: var(--b1-bg); animation-duration: 16s; }
+    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: var(--b2-bg); animation-duration: 20s; animation-delay: -5s; }
+    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: var(--b3-bg); animation-duration: 14s; animation-delay: -3s; }
+    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: var(--b4-bg); animation-duration: 18s; animation-delay: -8s; }
+    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: var(--b5-bg); animation-duration: 12s; animation-delay: -2s; }
     @keyframes floatBubble { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(38px,-42px) scale(1.1); } 100% { transform: translate(-28px,34px) scale(0.95); } }
 
-    .bento-card { background: var(--card-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 24px; border: 1px solid rgba(79,37,42,0.14); box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(253,240,228,0.55); transition: transform 0.2s, box-shadow 0.2s; min-width: 0; }
-    .bento-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -10px rgba(79,37,42,0.22); }
+    .bento-card { background: var(--card-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 24px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft); transition: transform 0.2s, box-shadow 0.2s, background 0.35s; min-width: 0; }
+    .bento-card:hover { transform: translateY(-2px); }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
     .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
@@ -38,84 +72,101 @@
 
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
-    input, select { width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--input-bg); border: 1.5px solid rgba(79,37,42,0.2); color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: 0.2s; }
-    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(224,100,100,0.2); background: #faeade; }
+    input, select { width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--input-bg); border: 1.5px solid var(--border-soft); color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: 0.2s; }
+    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(0,184,184,0.2); }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1px solid transparent; color: var(--text-light); transition: 0.18s; touch-action: manipulation; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1px solid transparent; color: #fff; transition: 0.18s; touch-action: manipulation; }
+    body[data-theme="dark"] .btn-peach { color: #001a1a; }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, var(--wine), var(--rose)); box-shadow: 0 8px 20px -4px rgba(79,37,42,0.4); }
-    .btn-peach { background: linear-gradient(135deg, var(--rose), var(--coral)); box-shadow: 0 8px 20px -4px rgba(224,100,100,0.38); }
-    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); box-shadow: 0 8px 18px -4px rgba(45,106,79,0.32); }
-    .btn-telegram { background: linear-gradient(135deg, var(--wine), #6e353c); border-color: rgba(237,208,172,0.35); color: var(--sand); }
-    .btn-ghost { background: rgba(237,208,172,0.55); color: var(--wine); border-color: rgba(79,37,42,0.22); }
+    .btn-primary { background: var(--btn-pri); }
+    .btn-peach { background: var(--btn-sec); }
+    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); }
+    .btn-telegram { background: var(--sidebar-bg); border-color: var(--border-soft); color: var(--text-main); }
+    body:not([data-theme="dark"]) .btn-telegram { color: #edd0ac; }
+    .btn-ghost { background: var(--input-bg); color: var(--text-main); border-color: var(--border-soft); }
     .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 11px; }
     .btn-full { width: 100%; }
 
     .workspace { display: flex; min-height: 100vh; width: 100%; }
-    .sidebar { width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; background: var(--wine); border-right: 1px solid rgba(237,208,172,0.16); padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; color: var(--sand); }
+    .sidebar { width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; background: var(--sidebar-bg); border-right: 1px solid var(--border-soft); padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
     .side-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 0 6px; }
-    .side-logo { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); font-weight: 800; font-size: 1.1rem; box-shadow: 0 8px 16px -4px rgba(0,0,0,0.35); flex-shrink: 0; }
+    .side-logo { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--btn-sec); color: #fff; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+    body[data-theme="dark"] .side-logo { color: #001a1a; }
     .side-nav { display: flex; flex-direction: column; gap: 4px; }
-    .side-item { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 13px; border: none; background: transparent; color: rgba(237,208,172,0.78); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: left; transition: 0.18s; }
-    .side-item:hover { background: rgba(251,195,185,0.12); color: var(--blush); }
-    .side-item.active { background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); box-shadow: 0 8px 18px -5px rgba(0,0,0,0.38); }
-    .side-tg-box { margin-top: 16px; padding: 14px; border-radius: 18px; background: rgba(251,195,185,0.1); border: 1px solid rgba(251,195,185,0.22); }
+    .side-item { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 13px; border: none; background: transparent; color: var(--sidebar-text); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: left; transition: 0.18s; }
+    .side-item:hover { background: rgba(255,255,255,0.08); }
+    .side-item.active { background: var(--sidebar-active); color: #fff; }
+    .side-tg-box { margin-top: 16px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
     .main-area { flex: 1; min-width: 0; width: 100%; margin-left: var(--sidebar-w); padding: 24px 28px 90px; max-width: 1260px; }
 
     .top-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .top-brand-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
     .top-brand-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid rgba(79,37,42,0.2); background: rgba(237,208,172,0.7); color: var(--wine); white-space: nowrap; }
-    .pill-crimson { background: rgba(224,100,100,0.22); border-color: rgba(224,100,100,0.45); color: var(--wine); }
-    .pill-peach { background: rgba(251,195,185,0.75); border-color: rgba(241,116,94,0.45); color: var(--wine); }
-    .pill-code { cursor: pointer; background: var(--wine); border-color: var(--wine); color: var(--sand); }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); display: inline-block; animation: pulseDot 2s infinite; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid var(--border-soft); background: var(--input-bg); color: var(--text-main); white-space: nowrap; }
+    .pill-code { cursor: pointer; background: var(--sidebar-bg); border-color: var(--border-soft); color: #edd0ac; }
+    body[data-theme="dark"] .pill-code { color: #00ffff; border-color: rgba(0,255,255,0.4); }
+    .mode-toggle-btn { cursor: pointer; padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1px solid var(--border-soft); background: var(--card-strong); color: var(--text-main); display: inline-flex; align-items: center; gap: 5px; font-family: inherit; transition: 0.18s; }
+    .mode-toggle-btn:hover { transform: translateY(-1px); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); display: inline-block; animation: pulseDot 2s infinite; }
     @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .bento-top-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 20px; }
     .bento-top-grid > *, .cal-layout > *, .cash-grid > *, .forms-grid > * { min-width: 0; }
 
-    .wallet-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: var(--text-light); background: linear-gradient(135deg, #4f252a 0%, #e06464 58%, #f1745e 100%); box-shadow: var(--shadow-hero); display: flex; flex-direction: column; justify-content: space-between; min-height: 215px; }
-    .wallet-hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(237,208,172,0.32), transparent 70%); top: -60px; right: -40px; pointer-events: none; }
-    .hero-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sand); font-weight: 700; }
-    .hero-amount { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: var(--text-light); }
-    .hero-sub-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--blush); margin-top: 6px; }
+    .wallet-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: #fdf0e4; background: var(--hero-bg); box-shadow: var(--shadow-hero); display: flex; flex-direction: column; justify-content: space-between; min-height: 215px; border: 1px solid rgba(255,255,255,0.12); }
+    .wallet-hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%); top: -60px; right: -40px; pointer-events: none; }
+    .hero-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; font-weight: 700; }
+    .hero-amount { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: #fff; }
+    body[data-theme="dark"] .hero-amount { color: #00ffff; }
+    .hero-sub-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; opacity: 0.9; margin-top: 6px; }
     .quick-actions { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
-    .qa-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; color: var(--text-light); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .qa-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(79,37,42,0.35); backdrop-filter: blur(8px); border: 1px solid rgba(237,208,172,0.45); font-size: 1.15rem; transition: 0.18s; }
-    .qa-btn:hover .qa-circle { background: rgba(79,37,42,0.55); transform: translateY(-2px); }
+    .qa-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .qa-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.28); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); font-size: 1.15rem; transition: 0.18s; }
+    .qa-btn:hover .qa-circle { background: rgba(0,0,0,0.45); transform: translateY(-2px); }
 
     .bento-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .mini-kpi { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .mini-kpi-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); font-weight: 700; }
-    .mini-kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--wine); margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .mini-kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; letter-spacing: -0.02em; }
     .mini-kpi-sub { font-size: 0.74rem; color: var(--text-muted); }
 
+    /* Ledger Sub-Tabs & Personal 3-Box Grid */
+    .sub-tab-bar { display: inline-flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); }
+    .sub-tab-btn { padding: 7px 16px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: 0.18s; }
+    .sub-tab-btn.active { background: var(--btn-pri); color: #fff; }
+    .personal-ledger-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 4px; }
+    .pl-box { padding: 20px; border-radius: 20px; background: var(--input-bg); border: 1px solid var(--border-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .pl-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
+    .pl-big { font-size: 2rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.03em; }
+    .pl-sub { font-size: 0.78rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
+    .pl-sub strong { color: var(--text-main); }
+
     .panel { padding: 22px; }
-    .panel-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--wine); }
+    .panel-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--text-main); }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
     table.app-table { width: 100%; border-collapse: collapse; text-align: left; }
-    table.app-table th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1.5px solid rgba(79,37,42,0.18); white-space: nowrap; }
-    table.app-table td { padding: 12px; border-bottom: 1px solid rgba(79,37,42,0.09); font-size: 0.89rem; white-space: nowrap; }
-    table.app-table tr:hover td { background: rgba(251,195,185,0.32); }
-    .bal-pos { color: #2d6a4f; font-weight: 800; }
-    .bal-neg { color: #c93b3b; font-weight: 800; }
+    table.app-table th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1.5px solid var(--border-soft); white-space: nowrap; }
+    table.app-table td { padding: 12px; border-bottom: 1px solid var(--border-soft); font-size: 0.89rem; white-space: nowrap; }
+    table.app-table tr:hover td { background: var(--row-hover); }
+    .bal-pos { color: var(--pos-col); font-weight: 800; }
+    .bal-neg { color: var(--neg-col); font-weight: 800; }
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 
     .cash-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .cash-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; margin-top: 16px; }
-    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: rgba(79,37,42,0.1); padding: 5px; border-radius: 14px; }
+    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: var(--input-bg); padding: 5px; border-radius: 14px; border: 1px solid var(--border-soft); }
     .cash-type-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .cash-type-btn.active-inc { background: var(--sand); color: #2d6a4f; box-shadow: 0 4px 10px rgba(79,37,42,0.12); }
-    .cash-type-btn.active-exp { background: var(--rose); color: var(--text-light); box-shadow: 0 4px 10px rgba(79,37,42,0.18); }
+    .cash-type-btn.active-inc { background: var(--card-strong); color: var(--pos-col); }
+    .cash-type-btn.active-exp { background: var(--rose); color: #fff; }
+    body[data-theme="dark"] .cash-type-btn.active-exp { color: #001a1a; }
     .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 8px 0; }
-    .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(79,37,42,0.18); flex-shrink: 0; }
+    .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .donut-hole { width: 100px; height: 100px; border-radius: 50%; background: var(--card-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .cat-bar-row { margin-bottom: 11px; }
     .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
-    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(79,37,42,0.12); overflow: hidden; }
+    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: var(--input-bg); overflow: hidden; }
     .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
 
     .cal-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
@@ -123,28 +174,26 @@
     .cal-month-nav { display: flex; align-items: center; gap: 8px; }
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-day { aspect-ratio: 1 / 1; min-height: 54px; border-radius: 14px; background: rgba(250,234,217,0.75); border: 1px solid rgba(79,37,42,0.15); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; cursor: pointer; transition: 0.16s; }
-    .cal-day:hover { border-color: var(--rose); background: var(--blush); }
+    .cal-day { aspect-ratio: 1 / 1; min-height: 54px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; cursor: pointer; transition: 0.16s; }
+    .cal-day:hover { border-color: var(--rose); }
     .cal-day.empty { background: transparent; border: none; pointer-events: none; }
-    .cal-day.future-day { opacity: 0.55; border-style: dashed; }
+    .cal-day.future-day { opacity: 0.5; border-style: dashed; }
     .cal-day.today-ring { box-shadow: inset 0 0 0 2px var(--wine); }
-    .cal-day.leave-day { background: rgba(224,100,100,0.25); border-color: var(--rose); }
-    .cal-day.selected { opacity: 1; border: 2px solid var(--wine); background: var(--blush); }
+    .cal-day.leave-day { background: rgba(224,100,100,0.22); border-color: var(--rose); }
+    .cal-day.selected { opacity: 1; border: 2px solid var(--wine); background: var(--row-hover); }
     .cal-day-num { font-size: 0.8rem; font-weight: 700; }
-    .cal-meal-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
-    .badge-guest { background: var(--wine); color: var(--sand); }
-    .badge-high { background: #2d6a4f; color: var(--text-light); }
-    .badge-mid { background: var(--coral); color: var(--text-light); }
-    .badge-zero { background: var(--rose); color: var(--text-light); }
+    .cal-meal-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; color: #fff; }
+    .badge-guest { background: #6d28d9; } .badge-high { background: #2d6a4f; } .badge-mid { background: #d97706; } .badge-zero { background: #c93b3b; }
 
-    .midnight-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-radius: 14px; background: rgba(251,195,185,0.55); border: 1px solid rgba(224,100,100,0.35); font-size: 0.78rem; margin-bottom: 12px; color: var(--wine); }
+    .midnight-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); font-size: 0.78rem; margin-bottom: 12px; }
     .meal-toggle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
-    .meal-toggle-btn { padding: 15px 10px; border-radius: 16px; border: 1.5px solid rgba(79,37,42,0.18); background: var(--input-bg); color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: inherit; font-weight: 700; transition: 0.2s; }
-    .meal-toggle-btn.on { background: linear-gradient(135deg, var(--wine), var(--rose)); border-color: transparent; color: var(--text-light); box-shadow: 0 10px 20px -5px rgba(79,37,42,0.38); }
-    .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: var(--input-bg); border: 1px solid rgba(79,37,42,0.15); margin-bottom: 14px; }
-    .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(79,37,42,0.2); background: var(--input-bg); color: var(--wine); }
-    .mini-chip.on { background: var(--wine); color: var(--sand); border-color: var(--wine); }
+    .meal-toggle-btn { padding: 15px 10px; border-radius: 16px; border: 1.5px solid var(--border-soft); background: var(--input-bg); color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: inherit; font-weight: 700; transition: 0.2s; }
+    .meal-toggle-btn.on { background: var(--btn-pri); border-color: transparent; color: #fff; }
+    .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: var(--input-bg); border: 1px solid var(--border-soft); margin-bottom: 14px; }
+    .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border-soft); background: var(--input-bg); color: var(--text-main); }
+    .mini-chip.on { background: var(--btn-pri); color: #fff; border-color: transparent; }
 
+    /* Official Printable Report */
     .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .report-sheet { background: #f5ede8; color: #2c2d27; max-width: 860px; margin: 0 auto; padding: 10px; border: 1.5px solid #3c3e35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .report-inner-frame { border: 1px solid #4d4f45; padding: 34px 30px 26px; min-height: 960px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -157,21 +206,21 @@
     table.rep-table th { background: #323728; color: #f4efe8; font-size: 0.65rem; padding: 9px 6px; border: 1px solid #6b685f; text-align: right; }
     table.rep-table th:first-child, table.rep-table td:first-child { text-align: left; padding-left: 10px; }
     table.rep-table th:last-child, table.rep-table td:last-child { text-align: center; }
-    table.rep-table td { padding: 8px 6px; border: 1px solid #aba69d; text-align: right; background: #f5ede8; }
+    table.rep-table td { padding: 8px 6px; border: 1px solid #aba69d; text-align: right; background: #f5ede8; color: #2c2d27; }
     table.rep-table tr.rep-total-row td { background: #e7d3c1; font-weight: 700; }
     .rep-badge { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; font-size: 0.64rem; font-weight: 800; color: #fff; }
     .rep-badge-r { background: #1e7145; } .rep-badge-p { background: #b52b2b; } .rep-badge-z { background: #8f8d88; }
     table.rep-summary-table { width: 330px; max-width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; }
-    table.rep-summary-table td { padding: 7px 10px; border: 1px solid #aba69d; background: #f5ede8; }
+    table.rep-summary-table td { padding: 7px 10px; border: 1px solid #aba69d; background: #f5ede8; color: #2c2d27; }
     table.rep-summary-table td:last-child { text-align: right; font-weight: 700; }
     table.rep-summary-table tr.sum-cost td { background: #e7d3c1; font-weight: 700; }
     table.rep-summary-table tr.sum-collected td { background: #323728; color: #f5ede8; font-weight: 700; }
     .rep-footer { display: flex; justify-content: space-between; font-size: 0.68rem; color: #9e9b93; margin-top: 36px; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(79,37,42,0.55); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
     .modal-box { width: 100%; max-width: 440px; padding: 26px; background: var(--card-strong); }
-    .sheet-handle { display: none; width: 42px; height: 4px; border-radius: 99px; background: rgba(79,37,42,0.25); margin: 0 auto 14px; }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--wine); color: var(--sand); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; box-shadow: 0 12px 28px rgba(79,37,42,0.4); }
+    .sheet-handle { display: none; width: 42px; height: 4px; border-radius: 99px; background: var(--border-soft); margin: 0 auto 14px; }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--sidebar-bg); color: #fff; border: 1px solid var(--border-soft); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     .mobile-dock, .mobile-more-sheet, .mob-only-logo { display: none; }
@@ -179,11 +228,11 @@
     @media (max-width: 960px) {
       .sidebar { display: none; }
       .main-area { margin-left: 0; padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
-      .bento-top-grid, .cal-layout, .cash-grid { grid-template-columns: 1fr; gap: 14px; }
+      .bento-top-grid, .cal-layout, .cash-grid, .personal-ledger-grid { grid-template-columns: 1fr; gap: 12px; }
       .bento-card:hover { transform: none; }
-      .top-strip { gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px; background: var(--card-surface); border: 1px solid rgba(79,37,42,0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+      .top-strip { gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px; background: var(--card-surface); border: 1px solid var(--border-soft); backdrop-filter: blur(14px); }
       .mob-only-logo { display: flex; width: 32px; height: 32px; font-size: 0.95rem; border-radius: 10px; }
-      #dashMessName { font-size: 1.08rem !important; }
+      #dashMessName { font-size: 1.05rem !important; }
       #currentUserTag { display: none; }
       .pill { padding: 4px 8px; font-size: 0.68rem; }
       .wallet-hero { padding: 20px 18px; border-radius: 22px; min-height: auto; }
@@ -202,9 +251,11 @@
       .cash-kpi-grid .mini-kpi:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
       .panel { padding: 16px 14px; border-radius: 20px; }
       .panel-title { font-size: 1rem; margin-bottom: 12px; }
+      .pl-box { padding: 16px; }
+      .pl-big { font-size: 1.65rem; }
       table.app-table th { padding: 9px 10px; font-size: 0.66rem; }
       table.app-table td { padding: 10px; font-size: 0.82rem; }
-      table.app-table th:first-child, table.app-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--card-strong); box-shadow: 2px 0 6px -2px rgba(79,37,42,0.14); }
+      table.app-table th:first-child, table.app-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--card-strong); }
       .cal-controls { flex-direction: column; align-items: stretch; gap: 8px; }
       .cal-month-nav { justify-content: space-between; width: 100%; }
       #calMemberSelect { width: 100% !important; }
@@ -213,8 +264,6 @@
       .cal-day { min-height: 44px; border-radius: 10px; padding: 4px 1px; }
       .cal-day-num { font-size: 0.72rem; }
       .cal-meal-badge { font-size: 0.6rem; padding: 1px 5px; }
-      .midnight-banner { font-size: 0.72rem; padding: 9px 11px; }
-      .meal-toggle-btn { padding: 13px 8px; }
       .report-inner-frame { padding: 16px 12px; min-height: auto; }
       .report-title { font-size: 1.15rem; }
       .auth-box { padding: 24px 18px; }
@@ -223,11 +272,11 @@
       .sheet-handle { display: block; }
       @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
       .toast { bottom: calc(82px + env(safe-area-inset-bottom)); right: 12px; left: 12px; text-align: center; }
-      .mobile-dock { display: flex; align-items: center; justify-content: space-around; position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 950; padding: 6px; border-radius: 22px; background: rgba(79,37,42,0.96); border: 1px solid rgba(237,208,172,0.28); box-shadow: 0 14px 36px -6px rgba(79,37,42,0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-      .dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 15px; border: none; background: transparent; color: rgba(237,208,172,0.74); font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer; transition: 0.18s; }
+      .mobile-dock { display: flex; align-items: center; justify-content: space-around; position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 950; padding: 6px; border-radius: 22px; background: var(--dock-bg); border: 1px solid var(--border-soft); backdrop-filter: blur(20px); }
+      .dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 15px; border: none; background: transparent; color: var(--sidebar-text); font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer; }
       .dock-btn .dock-ico { font-size: 1.12rem; line-height: 1; }
-      .dock-btn.active { background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); box-shadow: 0 6px 14px -3px rgba(0,0,0,0.35); }
-      .mobile-more-sheet { display: block; position: fixed; inset: 0; z-index: 980; background: rgba(79,37,42,0.5); backdrop-filter: blur(6px); }
+      .dock-btn.active { background: var(--sidebar-active); color: #fff; }
+      .mobile-more-sheet { display: block; position: fixed; inset: 0; z-index: 980; background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); }
       .mobile-more-sheet.hidden { display: none !important; }
       .mobile-more-card { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--card-strong); animation: sheetUp 0.22s ease; }
       .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -245,7 +294,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="dark">
   <div class="bubble-stage">
     <div class="big-bubble b1"></div><div class="big-bubble b2"></div><div class="big-bubble b3"></div><div class="big-bubble b4"></div><div class="big-bubble b5"></div>
   </div>
@@ -255,7 +304,7 @@
   <section id="loadingView" class="center-wrap">
     <div class="bento-card" style="padding:32px 40px; text-align:center;">
       <div class="side-logo" style="margin:0 auto 12px; width:48px; height:48px; font-size:1.3rem;">A</div>
-      <h2 style="font-weight:800; color:var(--wine);">AlloyMess Wallet</h2>
+      <h2 style="font-weight:800;">Mess Wallet</h2>
       <p style="color:var(--text-muted); font-size:0.88rem; margin-top:6px;">Syncing real-time cloud data...</p>
     </div>
   </section>
@@ -265,7 +314,7 @@
     <div class="bento-card auth-box">
       <div style="text-align:center; margin-bottom:22px;">
         <div class="side-logo" style="margin:0 auto 10px; width:48px; height:48px; font-size:1.3rem;">A</div>
-        <h1 style="font-size:2rem; font-weight:800; color:var(--wine);">AlloyMess</h1>
+        <h1 style="font-size:2rem; font-weight:800;">Mess</h1>
         <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Next-Gen Mess &amp; Personal Wallet</p>
       </div>
       <div style="display:flex; gap:8px; margin-bottom:18px;">
@@ -286,14 +335,14 @@
     <div style="width:100%; max-width:880px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.75rem; font-weight:800; color:var(--wine);">Welcome, <span id="hubUserName"></span></h2>
+          <h2 style="font-size:1.75rem; font-weight:800;">Welcome, <span id="hubUserName"></span></h2>
           <p style="color:var(--text-muted); font-size:0.9rem;">Create a new mess workspace or join with a group code.</p>
         </div>
         <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
       </div>
       <div class="hub-grid">
         <div class="bento-card panel">
-          <h3 style="color:var(--wine); margin-bottom:10px;">👑 Create New Mess</h3>
+          <h3 style="margin-bottom:10px;">👑 Create New Mess</h3>
           <form onsubmit="createMess(event)">
             <div class="field"><label>Mess Name</label><input type="text" id="newMessName" required placeholder="e.g., LIFE" /></div>
             <div class="field"><label>Fixed Members</label><input type="number" id="newMessLimit" min="2" max="30" value="6" required /></div>
@@ -318,8 +367,8 @@
         <div class="side-brand">
           <div class="side-logo">A</div>
           <div>
-            <div id="sideMessName" style="font-weight:800; font-size:1.05rem; color:var(--sand);">Mess Name</div>
-            <div style="font-size:0.72rem; color:var(--blush);"><span class="sync-dot"></span> Live Cloud Sync</div>
+            <div id="sideMessName" style="font-weight:800; font-size:1.05rem; color:#fff;">Mess Name</div>
+            <div style="font-size:0.72rem; color:var(--sidebar-text);"><span class="sync-dot"></span> Live Cloud Sync</div>
           </div>
         </div>
         <nav class="side-nav">
@@ -337,8 +386,8 @@
       </div>
       <div>
         <div class="side-tg-box">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--sand); margin-bottom:4px;">✈️ Telegram Bot Sync</div>
-          <p style="font-size:0.72rem; color:var(--blush); margin-bottom:10px;">Log meals, cash &amp; get 12:01 AM alerts.</p>
+          <div style="font-size:0.78rem; font-weight:800; color:#fff; margin-bottom:4px;">✈️ Telegram Bot Sync</div>
+          <p style="font-size:0.72rem; color:var(--sidebar-text); margin-bottom:10px;">Log meals, cash &amp; get 12:01 AM alerts.</p>
           <button class="btn btn-peach btn-sm btn-full" onclick="openTelegramModal()">Connect Telegram Bot</button>
         </div>
         <button class="btn btn-telegram btn-sm btn-full" style="margin-top:10px;" onclick="logout()">Logout</button>
@@ -346,17 +395,18 @@
     </aside>
 
     <main class="main-area">
-      <!-- TOP BAR (Clean — Bot button removed) -->
+      <!-- TOP BAR WITH MODE CHANGE BUTTON -->
       <header class="top-strip">
         <div class="top-brand-left">
           <div class="side-logo mob-only-logo">A</div>
-          <h2 id="dashMessName" style="font-weight:800; font-size:1.35rem; color:var(--wine);">Mess</h2>
+          <h2 id="dashMessName" style="font-weight:800; font-size:1.35rem;">Mess</h2>
           <span id="dashCodeBadge" class="pill pill-code mono" onclick="copyInviteCode()">CODE</span>
-          <span id="dashSlotBadge" class="pill pill-peach">0/0</span>
-          <span id="dashRoleBadge" class="pill pill-crimson">ROLE</span>
+          <span id="dashSlotBadge" class="pill">0/0</span>
+          <span id="dashRoleBadge" class="pill">ROLE</span>
         </div>
         <div class="top-brand-right">
           <span id="currentUserTag" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);"></span>
+          <button id="themeToggleBtn" class="mode-toggle-btn" onclick="toggleThemeMode()">☀️ Light</button>
         </div>
       </header>
 
@@ -382,32 +432,72 @@
 
         <div class="bento-mini-grid">
           <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Overall Bazar</div><div id="kpiTotalBazar" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div><div id="kpiBazarCount" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Total Collected</div><div id="kpiTotalDeposit" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div><div id="kpiPayCount" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Total Collected</div><div id="kpiTotalDeposit" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="kpiPayCount" class="mini-kpi-sub">0 entries</div></div>
           <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Fund Utilized</div><div id="burnLabel" class="mini-kpi-val mono" style="color:var(--coral);">0%</div><div class="mini-kpi-sub">of total deposits</div></div>
           <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Other / Member</div><div id="kpiUtilityShare" class="mini-kpi-val mono">৳0</div><div class="mini-kpi-sub">equal shared cost</div></div>
         </div>
       </section>
 
-      <!-- TAB 1: LEDGER -->
+      <!-- TAB 1: LEDGER (2 SUB-TABS: PERSONAL [DEFAULT] + FULL [ALL MEMBERS]) -->
       <section id="tab-ledger" class="bento-card panel">
         <div class="panel-title">
-          <span id="ledgerHeadingTitle">Your Personal Mess Ledger</span>
-          <span id="ledgerNote" style="font-size:0.76rem; color:var(--text-muted); font-weight:500;"></span>
+          <div class="sub-tab-bar">
+            <button id="btnLedgerPersonal" class="sub-tab-btn active" onclick="switchLedgerSubTab('personal')">👤 Personal</button>
+            <button id="btnLedgerFull" class="sub-tab-btn" onclick="switchLedgerSubTab('full')">📋 Full</button>
+          </div>
+          <span id="personalStatusPill" class="pill mono">Settled</span>
         </div>
-        <div class="table-wrap"><table class="app-table"><thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+
+        <!-- SUB-TAB A: PERSONAL (DEFAULT OPEN) -->
+        <div id="ledger-sub-personal" class="personal-ledger-grid">
+          <div class="pl-box">
+            <div class="pl-title">🍽️ Total Meal</div>
+            <div id="plTotalMeal" class="pl-big mono">0</div>
+            <div class="pl-sub">
+              <span>Lunch: <strong id="plLunch" class="mono">0</strong></span>
+              <span>Dinner: <strong id="plDinner" class="mono">0</strong></span>
+              <span>Guest: <strong id="plGuest" class="mono">0</strong></span>
+            </div>
+          </div>
+
+          <div class="pl-box">
+            <div class="pl-title">💵 You Paid</div>
+            <div id="plPaid" class="pl-big mono" style="color:var(--pos-col);">৳0</div>
+            <div class="pl-sub">
+              <span>Balance: <strong id="plBalance" class="mono">৳0</strong></span>
+            </div>
+          </div>
+
+          <div class="pl-box">
+            <div class="pl-title">🧾 You Cost</div>
+            <div id="plTotalCost" class="pl-big mono" style="color:var(--rose);">৳0</div>
+            <div class="pl-sub">
+              <span>Meal Cost: <strong id="plMealCost" class="mono">৳0</strong></span>
+              <span>Other Cost: <strong id="plOtherCost" class="mono">৳0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: FULL LEDGER (VISIBLE TO EVERYONE) -->
+        <div id="ledger-sub-full" class="table-wrap hidden">
+          <table class="app-table">
+            <thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- TAB 2: MY CASH -->
       <section id="tab-cash" class="hidden">
         <div class="cash-kpi-grid">
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--neg-col);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
           <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private to you</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
         </div>
 
         <div class="cash-grid">
           <div class="bento-card panel">
-            <div class="panel-title"><span>💳 Log Transaction</span><span class="pill pill-peach">🔒 Private</span></div>
+            <div class="panel-title"><span>💳 Log Transaction</span><span class="pill">🔒 Private</span></div>
             <div class="cash-type-switch">
               <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
               <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
@@ -424,16 +514,16 @@
           <div class="bento-card panel">
             <div class="panel-title"><span>📈 Cash Flow Graph</span><span id="cashSavingsRatePill" class="pill pill-code mono">0% Saved</span></div>
             <div class="donut-wrap">
-              <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#edd0ac 0deg 360deg);">
+              <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#007979 0deg 360deg);">
                 <div class="donut-hole"><span style="font-size:0.64rem; color:var(--text-muted); font-weight:700;">SPENT</span><span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800;">0%</span></div>
               </div>
               <div style="display:flex; flex-direction:column; gap:9px; min-width:155px; flex:1; max-width:220px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Income</span><strong id="legendIncVal" class="mono" style="color:#2d6a4f;">৳0</strong></div>
-                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Expense</span><strong id="legendExpVal" class="mono" style="color:var(--rose);">৳0</strong></div>
-                <div style="border-top:1px solid rgba(79,37,42,0.16); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Net Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Income</span><strong id="legendIncVal" class="mono" style="color:var(--pos-col);">৳0</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Expense</span><strong id="legendExpVal" class="mono" style="color:var(--neg-col);">৳0</strong></div>
+                <div style="border-top:1px solid var(--border-soft); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Net Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
               </div>
             </div>
-            <div style="margin-top:16px; border-top:1px solid rgba(79,37,42,0.16); padding-top:14px;">
+            <div style="margin-top:16px; border-top:1px solid var(--border-soft); padding-top:14px;">
               <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:10px;">Expense by Category</div>
               <div id="cashCategoryBars"></div>
             </div>
@@ -472,7 +562,7 @@
 
           <div class="bento-card panel">
             <div class="panel-title"><span>🗓️ <span id="calSelectedDateLabel">Date</span></span><span id="calDayTotalPill" class="pill pill-code mono">2 Meals</span></div>
-            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Editing: <strong id="calEditingUserName" style="color:var(--wine);"></strong></p>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Editing: <strong id="calEditingUserName"></strong></p>
             <div class="meal-toggle-grid">
               <button id="toggleL" class="meal-toggle-btn" onclick="toggleMealSlot('l')"><span style="font-size:1.4rem;">☀️</span><span>Lunch</span><span id="statusL" style="font-size:0.7rem;">ON</span></button>
               <button id="toggleD" class="meal-toggle-btn" onclick="toggleMealSlot('d')"><span style="font-size:1.4rem;">🌙</span><span>Dinner</span><span id="statusD" style="font-size:0.7rem;">ON</span></button>
@@ -521,7 +611,7 @@
       <!-- TAB 5: MANAGER DESK -->
       <section id="tab-manager" class="hidden">
         <div class="forms-grid">
-          <div class="bento-card panel"><h3 class="panel-title" style="color:#2d6a4f;">💵 Record Payment</h3><form onsubmit="addPayment(event)"><div class="field"><label>Member</label><select id="depMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="depDate" required /></div><div class="field"><label>Amount (৳)</label><input type="number" id="depAmount" min="1" required /></div><div class="field"><label>Note</label><input type="text" id="depNote" placeholder="bKash / Cash" /></div><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></form></div>
+          <div class="bento-card panel"><h3 class="panel-title" style="color:var(--pos-col);">💵 Record Payment</h3><form onsubmit="addPayment(event)"><div class="field"><label>Member</label><select id="depMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="depDate" required /></div><div class="field"><label>Amount (৳)</label><input type="number" id="depAmount" min="1" required /></div><div class="field"><label>Note</label><input type="text" id="depNote" placeholder="bKash / Cash" /></div><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></form></div>
           <div class="bento-card panel"><h3 class="panel-title" style="color:var(--rose);">🛒 Log Bazar</h3><form onsubmit="addBazar(event)"><div class="field"><label>Shopper</label><select id="bazMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="bazDate" required /></div><div class="field"><label>Items</label><input type="text" id="bazItems" required placeholder="Chicken, Rice, Oil" /></div><div class="field"><label>Cost (৳)</label><input type="number" id="bazCost" min="1" required /></div><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></form></div>
           <div class="bento-card panel"><h3 class="panel-title">⚡ Other Cost</h3><form onsubmit="addUtility(event)"><div class="field"><label>Title</label><input type="text" id="utilTitle" required placeholder="Wi-Fi / Gas / Maid" /></div><div class="field"><label>Total (৳)</label><input type="number" id="utilAmount" min="1" required /></div><button type="submit" class="btn btn-primary btn-full">Split Equally</button></form></div>
         </div>
@@ -533,7 +623,7 @@
 
       <!-- TAB 6-8: LOGS -->
       <section id="tab-bazar" class="bento-card panel hidden"><div class="panel-title"><span>🛒 Bazar History</span><span id="bazarTotalHeader" class="mono" style="color:var(--rose);"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div></section>
-      <section id="tab-payments" class="bento-card panel hidden"><div class="panel-title"><span>💵 Payments History</span><span id="paymentsTotalHeader" class="mono" style="color:#2d6a4f;"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div></section>
+      <section id="tab-payments" class="bento-card panel hidden"><div class="panel-title"><span>💵 Payments History</span><span id="paymentsTotalHeader" class="mono" style="color:var(--pos-col);"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div></section>
       <section id="tab-utilities" class="bento-card panel hidden"><div class="panel-title"><span>⚡ Other Expenses</span><span id="utilTotalHeader" class="mono"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Category</th><th>Total</th><th>Per Member</th><th>Action</th></tr></thead><tbody id="utilitiesBody"></tbody></table></div></section>
 
       <!-- TAB 9: REPORT -->
@@ -568,7 +658,7 @@
       <section id="tab-owner" class="hidden">
         <div class="forms-grid">
           <div class="bento-card panel"><h3 class="panel-title">👑 Transfer Manager</h3><form onsubmit="transferManager(event)"><div class="field"><label>New Manager</label><select id="ownerManagerSelect" required></select></div><button type="submit" class="btn btn-primary btn-full">Assign Manager</button></form></div>
-          <div class="bento-card panel"><h3 class="panel-title">🔐 Capacity &amp; Code</h3><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">Capacity: <b id="ownerLimitText" style="color:var(--wine);"></b></p><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">Code: <span id="ownerCodeText" class="mono" style="color:#2d6a4f; font-weight:800;"></span></p><button class="btn btn-ghost btn-full" onclick="regenerateCode()">🔄 Regenerate Code</button></div>
+          <div class="bento-card panel"><h3 class="panel-title">🔐 Capacity &amp; Code</h3><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">Capacity: <b id="ownerLimitText"></b></p><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">Code: <span id="ownerCodeText" class="mono" style="color:var(--pos-col); font-weight:800;"></span></p><button class="btn btn-ghost btn-full" onclick="regenerateCode()">🔄 Regenerate Code</button></div>
         </div>
       </section>
     </main>
@@ -586,7 +676,7 @@
       <div class="bento-card mobile-more-card" onclick="event.stopPropagation()">
         <div class="sheet-handle"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <strong id="mobUserLabel" style="font-size:0.88rem; color:var(--wine);">Menu</strong>
+          <strong id="mobUserLabel" style="font-size:0.88rem;">Menu</strong>
           <button class="btn btn-ghost btn-sm" onclick="toggleMobileMore(false)">✕</button>
         </div>
         <div class="more-grid">
@@ -642,6 +732,31 @@
     const db = getFirestore(app);
     isSupported().then((ok) => { if (ok) getAnalytics(app); }).catch(() => {});
 
+    /* LIGHT / DARK THEME TOGGLE (DARK DEFAULT) */
+    let currentTheme = localStorage.getItem("alloy_ui_theme") || "dark";
+    function applyTheme() {
+      document.body.setAttribute("data-theme", currentTheme);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = currentTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+    function toggleThemeMode() {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      localStorage.setItem("alloy_ui_theme", currentTheme);
+      applyTheme();
+      showToast(currentTheme === "dark" ? "🌙 Dark Teal Mode enabled" : "☀️ Light Terracotta Mode enabled");
+    }
+    applyTheme();
+
+    /* LEDGER SUB-TAB SWITCHER (PERSONAL DEFAULT) */
+    let activeLedgerSubTab = "personal";
+    function switchLedgerSubTab(sub) {
+      activeLedgerSubTab = sub;
+      document.getElementById("ledger-sub-personal").classList.toggle("hidden", sub !== "personal");
+      document.getElementById("ledger-sub-full").classList.toggle("hidden", sub !== "full");
+      document.getElementById("btnLedgerPersonal").classList.toggle("active", sub === "personal");
+      document.getElementById("btnLedgerFull").classList.toggle("active", sub === "full");
+    }
+
     const bootGuard = setTimeout(() => {
       if (!document.getElementById("loadingView").classList.contains("hidden")) {
         document.getElementById("loadingView").classList.add("hidden");
@@ -689,7 +804,7 @@
     let cashEntryType = "income", cashHistoryFilter = "all";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Loan Received", "Other Income"];
     const EXPENSE_CATS = ["Mess Deposit", "Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
-    const CAT_COLORS = { "Mess Deposit": "#2d6a4f", "Food & Snacks": "#f1745e", "Transport / Rickshaw": "#e06464", "Mobile & Internet": "#4f252a", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#c93b3b", "Other Cost": "#7c4b50" };
+    const CAT_COLORS = { "Mess Deposit": "#00b8b8", "Food & Snacks": "#f1745e", "Transport / Rickshaw": "#e06464", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#c93b3b", "Other Cost": "#7c4b50" };
 
     function setCashEntryType(type) {
       cashEntryType = type;
@@ -727,12 +842,12 @@
       document.getElementById("cashKpiExp").textContent = `৳${fmtInt(totalExp)}`;
       document.getElementById("cashKpiExpSub").textContent = `${expList.length} entries`;
       document.getElementById("cashKpiBal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
-      document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "#2d6a4f" : "#c93b3b";
+      document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "var(--pos-col)" : "var(--neg-col)";
 
       const totalFlow = totalInc + totalExp, incDeg = totalFlow > 0 ? Math.round((totalInc / totalFlow) * 360) : 180;
       const spentPct = totalInc > 0 ? Math.min(100, Math.round((totalExp / totalInc) * 100)) : (totalExp > 0 ? 100 : 0);
       const savedPct = totalInc > 0 ? Math.max(0, Math.round(((totalInc - totalExp) / totalInc) * 100)) : 0;
-      document.getElementById("cashDonutRing").style.background = totalFlow > 0 ? `conic-gradient(#2d6a4f 0deg ${incDeg}deg, #e06464 ${incDeg}deg 360deg)` : `conic-gradient(#edd0ac 0deg 360deg)`;
+      document.getElementById("cashDonutRing").style.background = totalFlow > 0 ? `conic-gradient(#00b8b8 0deg ${incDeg}deg, #e06464 ${incDeg}deg 360deg)` : `conic-gradient(var(--border-soft) 0deg 360deg)`;
       document.getElementById("cashSpentPctText").textContent = `${spentPct}%`;
       document.getElementById("cashSavingsRatePill").textContent = `${savedPct}% Saved`;
       document.getElementById("legendIncVal").textContent = `৳${fmtInt(totalInc)}`;
@@ -742,14 +857,14 @@
       const catTotals = {}; expList.forEach((x) => { catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount || 0); });
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
       document.getElementById("cashCategoryBars").innerHTML = sortedCats.length ? sortedCats.map(([cat, val]) => {
-        const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0, color = CAT_COLORS[cat] || "#e06464";
+        const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0, color = CAT_COLORS[cat] || "#00b8b8";
         return `<div class="cat-bar-row"><div class="cat-bar-head"><span><strong>${cat}</strong> (${pct}%)</span><span class="mono" style="color:${color};font-weight:700;">৳${fmtInt(val)}</span></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
       }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records yet.</p>`;
 
       const filtered = entries.filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter);
       document.getElementById("cashHistoryBody").innerHTML = filtered.length ? filtered.map((item) => {
         const isInc = item.type === "income";
-        return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill ${isInc ? "pill-code" : "pill-crimson"}">${isInc ? "Income" : "Expense"}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${isInc ? "bal-pos" : "bal-neg"}">${isInc ? "+" : "−"}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
+        return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill">${isInc ? "Income" : "Expense"}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${isInc ? "bal-pos" : "bal-neg"}">${isInc ? "+" : "−"}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
       }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:22px;">No entries yet.</td></tr>`;
     }
 
@@ -1044,9 +1159,6 @@
       const burnPct = totalCollected > 0 ? Math.min(100, (totalBazar / totalCollected) * 100) : 0;
       document.getElementById("burnLabel").textContent = `${burnPct.toFixed(1)}%`;
 
-      document.getElementById("ledgerHeadingTitle").textContent = isManager ? "All Members Settlement" : "Your Personal Mess Ledger";
-      document.getElementById("ledgerNote").textContent = isManager ? "Manager View" : "Private View";
-
       const lb = document.getElementById("ledgerBody"), rtb = document.getElementById("repTableBody");
       lb.innerHTML = ""; rtb.innerHTML = "";
       memberStats.forEach((ms) => {
@@ -1056,9 +1168,26 @@
         else if (diff < -0.005) { badge = '<span class="rep-badge rep-badge-p">P</span>'; statusTxt = '<span class="bal-neg">Payable</span>'; }
         let roleTag = ms.id === mess.ownerId && ms.id === mess.managerId ? "Owner/Mgr" : ms.id === mess.ownerId ? "Owner" : ms.id === mess.managerId ? "Manager" : "Member";
 
-        if (isManager || ms.id === uid) {
-          lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--rose);font-size:0.74rem;">(You)</span>' : ""}</td><td><span class="pill pill-peach">${roleTag}</span></td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
+        /* Populate Personal 3-Box View for Current User */
+        if (ms.id === uid) {
+          document.getElementById("plTotalMeal").textContent = ms.total;
+          document.getElementById("plLunch").textContent = ms.lunch;
+          document.getElementById("plDinner").textContent = ms.dinner;
+          document.getElementById("plGuest").textContent = ms.guest;
+          document.getElementById("plPaid").textContent = `৳${fmtInt(ms.paid)}`;
+          document.getElementById("plTotalCost").textContent = `৳${fmtNum(totalCost)}`;
+          document.getElementById("plMealCost").textContent = `৳${fmtNum(mealCost)}`;
+          document.getElementById("plOtherCost").textContent = `৳${fmtNum(otherCost)}`;
+          const balEl = document.getElementById("plBalance");
+          balEl.textContent = `${diff >= 0 ? "+" : "−"}৳${fmtNum(absBal)}`;
+          balEl.className = `mono ${diff >= 0 ? "bal-pos" : "bal-neg"}`;
+          const sp = document.getElementById("personalStatusPill");
+          sp.textContent = diff > 0.005 ? `Receivable: ৳${fmtNum(absBal)}` : diff < -0.005 ? `Payable: ৳${fmtNum(absBal)}` : "Settled";
+          sp.style.color = diff > 0.005 ? "var(--pos-col)" : diff < -0.005 ? "var(--neg-col)" : "var(--text-muted)";
         }
+
+        /* Full Tab shows ALL members for everyone */
+        lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--rose);font-size:0.74rem;">(You)</span>' : ""}</td><td><span class="pill">${roleTag}</span></td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
         rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td><b>${ms.total}</b></td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td><b>${fmtNum(totalCost)}</b></td><td>${fmtInt(ms.paid)}</td><td><b>${absBal > 0.005 ? fmtNum(absBal) : "0"}</b></td><td>${badge}</td></tr>`;
       });
 
@@ -1081,7 +1210,7 @@
       document.getElementById("bazarBody").innerHTML = bazarLogs.length ? bazarLogs.map((b) => `<tr><td class="mono">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:var(--rose);font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditBazar('${b.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deleteBazar('${b.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No bazar entries.</td></tr>`;
 
       document.getElementById("paymentsTotalHeader").textContent = `Total: ৳${fmtInt(totalCollected)}`;
-      document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => `<tr><td class="mono">${p.date}</td><td><strong>${names[p.memberId] || "Member"}</strong></td><td>${p.note || "Deposit"}</td><td class="mono" style="color:#2d6a4f;font-weight:700;">৳${fmtInt(p.amount)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-emerald btn-sm" onclick="openEditPayment('${p.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No payments yet.</td></tr>`;
+      document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => `<tr><td class="mono">${p.date}</td><td><strong>${names[p.memberId] || "Member"}</strong></td><td>${p.note || "Deposit"}</td><td class="mono" style="color:var(--pos-col);font-weight:700;">৳${fmtInt(p.amount)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-emerald btn-sm" onclick="openEditPayment('${p.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No payments yet.</td></tr>`;
 
       document.getElementById("utilTotalHeader").textContent = `Total: ৳${fmtInt(totalUtilities)}`;
       document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => `<tr><td><strong>${ut.title}</strong></td><td class="mono">৳${fmtInt(ut.amount)}</td><td class="mono">৳${fmtNum(ut.amount / memberIds.length)}</td><td>${isManager ? `<button class="btn btn-primary btn-sm" onclick="deleteUtility('${ut.id}')">Remove</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No other expenses.</td></tr>`;
@@ -1095,6 +1224,7 @@
     }
 
     Object.assign(window, {
+      toggleThemeMode, switchLedgerSubTab,
       setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
