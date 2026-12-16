@@ -3,524 +3,663 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AlloyMess — Real-Time Metalmorphism Mess &amp; Cash Manager</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <title>AlloyMess — Warm Terracotta &amp; Sand Wallet Mess Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Default: Night (Obsidian & Deep Violet) */
-      --bg-obsidian: #05070d;
-      --bg-gradient: linear-gradient(160deg, #04060b 0%, #0b1120 52%, #050811 100%);
-      --orb-1: rgba(59, 130, 246, 0.24);
-      --orb-2: rgba(168, 85, 247, 0.24);
-      --orb-3: rgba(6, 182, 212, 0.16);
-      --orb-4: rgba(16, 185, 129, 0.16);
-      --particle-rgb: 147, 197, 253;
-      --metal-surface: linear-gradient(145deg, rgba(28, 36, 56, 0.84), rgba(11, 15, 25, 0.94));
-      --chrome-border: rgba(255, 255, 255, 0.16);
-      --chrome-highlight: rgba(255, 255, 255, 0.38);
-      --accent-primary: linear-gradient(135deg, #2563eb, #7c3aed);
-      --accent-glow: rgba(99, 102, 241, 0.38);
-      --text-main: #f4f7fd;
-      --text-muted: #94a3c0;
-      --cobalt: #3b82f6; --cobalt-glow: rgba(59, 130, 246, 0.38);
-      --emerald: #10b981; --emerald-glow: rgba(16, 185, 129, 0.38);
-      --amber: #f59e0b; --amber-glow: rgba(245, 158, 11, 0.38);
-      --crimson: #f43f5e; --crimson-glow: rgba(244, 63, 94, 0.38);
-      --violet: #a855f7; --violet-glow: rgba(168, 85, 247, 0.38);
-      --cyan: #06b6d4; --cyan-glow: rgba(6, 182, 212, 0.38);
-    }
-
-    /* 🌅 MORNING THEME (05:00 AM - 11:59 AM): Dawn Amber & Warm Gold Metal */
-    body[data-time-theme="morning"] {
-      --bg-obsidian: #0b0908;
-      --bg-gradient: linear-gradient(160deg, #0d0a08 0%, #1b1512 48%, #0f131f 100%);
-      --orb-1: rgba(245, 158, 11, 0.26);
-      --orb-2: rgba(249, 115, 22, 0.22);
-      --orb-3: rgba(253, 224, 71, 0.14);
-      --orb-4: rgba(56, 189, 248, 0.14);
-      --particle-rgb: 253, 186, 116;
-      --metal-surface: linear-gradient(145deg, rgba(44, 34, 28, 0.84), rgba(17, 14, 15, 0.94));
-      --chrome-border: rgba(253, 224, 71, 0.18);
-      --chrome-highlight: rgba(253, 186, 116, 0.44);
-      --accent-primary: linear-gradient(135deg, #d97706, #ea580c);
-      --accent-glow: rgba(245, 158, 11, 0.4);
-    }
-
-    /* ☀️ NOON THEME (12:00 PM - 05:59 PM): Solar Steel & Crisp Cyan Chrome */
-    body[data-time-theme="noon"] {
-      --bg-obsidian: #060d14;
-      --bg-gradient: linear-gradient(160deg, #07111b 0%, #0e2030 50%, #08131d 100%);
-      --orb-1: rgba(6, 182, 212, 0.28);
-      --orb-2: rgba(56, 189, 248, 0.24);
-      --orb-3: rgba(16, 185, 129, 0.18);
-      --orb-4: rgba(148, 163, 184, 0.18);
-      --particle-rgb: 103, 232, 249;
-      --metal-surface: linear-gradient(145deg, rgba(24, 44, 62, 0.84), rgba(10, 20, 30, 0.94));
-      --chrome-border: rgba(103, 232, 249, 0.2);
-      --chrome-highlight: rgba(186, 230, 253, 0.46);
-      --accent-primary: linear-gradient(135deg, #0284c7, #06b6d4);
-      --accent-glow: rgba(6, 182, 212, 0.42);
-    }
-
-    /* 🌙 NIGHT THEME (06:00 PM - 04:59 AM): Obsidian & Neon Violet */
-    body[data-time-theme="night"] {
-      --bg-obsidian: #05070d;
-      --bg-gradient: linear-gradient(160deg, #04060b 0%, #0b1120 52%, #050811 100%);
-      --orb-1: rgba(59, 130, 246, 0.24);
-      --orb-2: rgba(168, 85, 247, 0.24);
-      --orb-3: rgba(6, 182, 212, 0.16);
-      --orb-4: rgba(16, 185, 129, 0.16);
-      --particle-rgb: 147, 197, 253;
-      --metal-surface: linear-gradient(145deg, rgba(28, 36, 56, 0.84), rgba(11, 15, 25, 0.94));
-      --chrome-border: rgba(255, 255, 255, 0.16);
-      --chrome-highlight: rgba(255, 255, 255, 0.38);
-      --accent-primary: linear-gradient(135deg, #2563eb, #7c3aed);
-      --accent-glow: rgba(99, 102, 241, 0.38);
+      --wine: #4f252a;
+      --rose: #e06464;
+      --coral: #f1745e;
+      --sand: #edd0ac;
+      --blush: #fbc3b9;
+      --card-surface: rgba(245, 224, 200, 0.84);
+      --card-strong: #f3dcc2;
+      --input-bg: rgba(250, 234, 217, 0.88);
+      --border-soft: rgba(79, 37, 42, 0.16);
+      --text-main: #4f252a;
+      --text-muted: #7c4b50;
+      --text-light: #fdf0e4;
+      --shadow-soft: 0 12px 32px -8px rgba(79, 37, 42, 0.16);
+      --shadow-hero: 0 20px 44px -12px rgba(79, 37, 42, 0.42);
+      --sidebar-w: 256px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--bg-obsidian);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--sand);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      transition: background 0.8s ease;
     }
 
-    .ambient-bg {
-      position: fixed; inset: 0; z-index: -3;
-      background:
-        radial-gradient(circle at 12% 16%, var(--orb-1), transparent 44%),
-        radial-gradient(circle at 86% 20%, var(--orb-2), transparent 46%),
-        radial-gradient(circle at 80% 85%, var(--orb-3), transparent 44%),
-        radial-gradient(circle at 20% 86%, var(--orb-4), transparent 46%),
-        var(--bg-gradient);
-      transition: background 0.8s ease;
+    /* ================= LIVE BIG BUBBLING BACKGROUND ================= */
+    .bubble-stage {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background: linear-gradient(155deg, #edd0ac 0%, #fbc3b9 52%, #e8c49e 100%);
     }
-    #particleCanvas {
-      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.65;
+    .big-bubble {
+      position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72;
+      animation: floatBubble linear infinite alternate;
     }
-    .metal-grain {
-      position: fixed; inset: 0; z-index: -1; opacity: 0.045; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(224, 100, 100, 0.48), rgba(241, 116, 94, 0.1)); animation-duration: 16s; }
+    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: radial-gradient(circle, rgba(241, 116, 94, 0.45), rgba(237, 208, 172, 0.12)); animation-duration: 20s; animation-delay: -5s; }
+    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: radial-gradient(circle, rgba(79, 37, 42, 0.2), rgba(251, 195, 185, 0.18)); animation-duration: 14s; animation-delay: -3s; }
+    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: radial-gradient(circle, rgba(251, 195, 185, 0.65), rgba(224, 100, 100, 0.12)); animation-duration: 18s; animation-delay: -8s; }
+    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: radial-gradient(circle, rgba(224, 100, 100, 0.35), transparent); animation-duration: 12s; animation-delay: -2s; }
+
+    @keyframes floatBubble {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      50%  { transform: translate(38px, -42px) scale(1.1); }
+      100% { transform: translate(-28px, 34px) scale(0.95); }
     }
 
-    .metal-card {
-      position: relative; background: var(--metal-surface); border-radius: 20px;
-      border: 1px solid var(--chrome-border); border-top-color: var(--chrome-highlight); border-left-color: rgba(255, 255, 255, 0.24);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.24), inset 0 -12px 26px rgba(0, 0, 0, 0.38);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: hidden;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.7s ease, border-color 0.7s ease;
+    /* ================= BENTO CARDS & SURFACES ================= */
+    .bento-card {
+      background: var(--card-surface);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      border: 1px solid rgba(79, 37, 42, 0.14);
+      box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(253, 240, 228, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .metal-card::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.13), transparent 55%);
-    }
-    .metal-card:hover::before { opacity: 1; }
-    .metal-card:hover { transform: translateY(-2px); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68), inset 0 1px 2px rgba(255, 255, 255, 0.34); }
+    .bento-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -10px rgba(79, 37, 42, 0.22); }
 
-    .alloy-cobalt { background: linear-gradient(140deg, rgba(29, 78, 216, 0.52), rgba(14, 21, 40, 0.94)); border-top-color: rgba(96, 165, 250, 0.8); box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px -6px var(--cobalt-glow), inset 0 1px 1px rgba(147, 197, 253, 0.42); }
-    .alloy-amber { background: linear-gradient(140deg, rgba(146, 64, 14, 0.52), rgba(20, 17, 26, 0.94)); border-top-color: rgba(251, 191, 36, 0.8); box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px -6px var(--amber-glow), inset 0 1px 1px rgba(253, 224, 71, 0.38); }
-    .alloy-emerald { background: linear-gradient(140deg, rgba(6, 95, 70, 0.52), rgba(12, 22, 26, 0.94)); border-top-color: rgba(52, 211, 153, 0.8); box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px -6px var(--emerald-glow), inset 0 1px 1px rgba(110, 231, 183, 0.38); }
-    .alloy-crimson { background: linear-gradient(140deg, rgba(159, 18, 57, 0.52), rgba(22, 13, 24, 0.94)); border-top-color: rgba(251, 113, 133, 0.8); box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px -6px var(--crimson-glow), inset 0 1px 1px rgba(253, 164, 175, 0.38); }
-    .alloy-violet { background: linear-gradient(140deg, rgba(107, 33, 168, 0.52), rgba(18, 14, 32, 0.94)); border-top-color: rgba(192, 132, 252, 0.8); box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px -6px var(--violet-glow), inset 0 1px 1px rgba(216, 180, 254, 0.38); }
-    .alloy-cyan { background: linear-gradient(140deg, rgba(14, 116, 144, 0.52), rgba(12, 20, 32, 0.94)); border-top-color: rgba(34, 211, 238, 0.8); box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 26px -6px var(--cyan-glow), inset 0 1px 1px rgba(103, 232, 249, 0.38); }
-
-    .chrome-text { background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 48%, #94a3b8 52%, #e2e8f0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; letter-spacing: -0.02em; }
     .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+    .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .auth-box { width: 100%; max-width: 440px; padding: 32px 28px; }
+    .hub-grid { width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
 
+    /* ================= FORM & BUTTONS ================= */
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .field label { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
     input, select {
-      width: 100%; padding: 12px 14px; border-radius: 12px; background: rgba(7, 10, 18, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.68);
-      color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--input-bg);
+      border: 1.5px solid rgba(79, 37, 42, 0.2); color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: 0.2s;
     }
-    input:focus, select:focus { border-color: var(--cobalt); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.68), 0 0 0 3px rgba(59, 130, 246, 0.22); }
+    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(224, 100, 100, 0.2); background: #faeade; }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px;
-      border-radius: 12px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; transition: transform 0.18s ease, filter 0.18s ease, background 0.6s ease;
-      touch-action: manipulation;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px;
+      border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: 1px solid transparent; color: var(--text-light); transition: 0.18s ease; touch-action: manipulation;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .btn-primary { background: var(--accent-primary); box-shadow: 0 8px 22px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
-    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
-    .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
-    .btn-cyan { background: linear-gradient(135deg, #0891b2, #06b6d4); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
-    .btn-crimson { background: linear-gradient(135deg, #be123c, #f43f5e); box-shadow: 0 8px 20px rgba(244, 63, 94, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.42); }
-    .btn-ghost { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03)); color: var(--text-main); }
-    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--wine), var(--rose)); box-shadow: 0 8px 20px -4px rgba(79, 37, 42, 0.4); }
+    .btn-peach { background: linear-gradient(135deg, var(--rose), var(--coral)); box-shadow: 0 8px 20px -4px rgba(224, 100, 100, 0.38); }
+    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); box-shadow: 0 8px 18px -4px rgba(45, 106, 79, 0.32); }
+    .btn-telegram { background: linear-gradient(135deg, var(--wine), #6e353c); border-color: rgba(237, 208, 172, 0.35); color: var(--sand); }
+    .btn-ghost { background: rgba(237, 208, 172, 0.55); color: var(--wine); border-color: rgba(79, 37, 42, 0.22); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 11px; }
     .btn-full { width: 100%; }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 20px 16px 80px; }
-    .hidden { display: none !important; }
-    .center-wrap { min-height: 94vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .auth-box { width: 100%; max-width: 450px; padding: 28px 24px; }
-    .hub-grid { width: 100%; max-width: 900px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; display: inline-block; animation: pulseDot 2s infinite; }
-    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
-
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin-bottom: 18px; }
-    .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); }
-    .pill-owner { background: rgba(168, 85, 247, 0.24); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
-    .pill-manager { background: rgba(245, 158, 11, 0.24); border-color: rgba(251, 191, 36, 0.55); color: #fef3c7; }
-    .pill-member { background: rgba(59, 130, 246, 0.22); border-color: rgba(96, 165, 250, 0.5); color: #dbeafe; }
-    .pill-code { cursor: pointer; background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(59,130,246,0.24)); border-color: rgba(110,231,183,0.5); }
-    .pill-theme { cursor: pointer; background: rgba(255, 255, 255, 0.09); border-color: var(--chrome-highlight); transition: transform 0.15s ease; }
-    .pill-theme:active { transform: scale(0.95); }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .kpi-card { padding: 18px 20px; }
-    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(255,255,255,0.74); }
-    .kpi-value { font-size: 1.85rem; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 0.8rem; color: rgba(255,255,255,0.68); }
-
-    .burn-card { padding: 15px 20px; margin-bottom: 18px; }
-    .burn-header { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
-    .burn-track { width: 100%; height: 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7); }
-    .burn-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #3b82f6, #f59e0b); box-shadow: 0 0 14px rgba(59, 130, 246, 0.65); transition: width 0.5s ease; }
-
-    /* Desktop Top Tabs */
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
-    .tab-btn { padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
-    .tab-btn.active { background: var(--accent-primary); border-color: rgba(255, 255, 255, 0.45); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
-    .tab-btn-cash { border-color: rgba(52, 211, 153, 0.35); color: #6ee7b7; }
-
-    /* Smooth Tab Entrance Animation */
-    .tab-anim { animation: tabFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes tabFadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ================= WORKSPACE SHELL (DEEP WINE SIDEBAR + MAIN) ================= */
+    .workspace { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+      background: var(--wine);
+      border-right: 1px solid rgba(237, 208, 172, 0.16);
+      padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+      color: var(--sand);
     }
+    .side-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 0 6px; }
+    .side-logo {
+      width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); font-weight: 800; font-size: 1.1rem;
+      box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.35);
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 13px; border: none;
+      background: transparent; color: rgba(237, 208, 172, 0.78); font-family: inherit; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; text-align: left; transition: 0.18s;
+    }
+    .side-item:hover { background: rgba(251, 195, 185, 0.12); color: var(--blush); }
+    .side-item.active {
+      background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light);
+      box-shadow: 0 8px 18px -5px rgba(0, 0, 0, 0.38);
+    }
+    .side-tg-box {
+      margin-top: 16px; padding: 14px; border-radius: 18px;
+      background: rgba(251, 195, 185, 0.1); border: 1px solid rgba(251, 195, 185, 0.22);
+    }
+
+    .main-area { flex: 1; margin-left: var(--sidebar-w); padding: 24px 28px 90px; max-width: 1260px; }
+
+    /* ================= NATIVE MOBILE WALLET HERO & BENTO ================= */
+    .top-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid rgba(79, 37, 42, 0.2); background: rgba(237, 208, 172, 0.7); color: var(--wine); }
+    .pill-crimson { background: rgba(224, 100, 100, 0.22); border-color: rgba(224, 100, 100, 0.45); color: var(--wine); }
+    .pill-peach { background: rgba(251, 195, 185, 0.75); border-color: rgba(241, 116, 94, 0.45); color: var(--wine); }
+    .pill-code { cursor: pointer; background: var(--wine); border-color: var(--wine); color: var(--sand); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); display: inline-block; animation: pulseDot 2s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .bento-top-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 20px; }
+
+    /* Revolut-style Wine -> Rose -> Coral Hero Wallet Card */
+    .wallet-hero {
+      position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: var(--text-light);
+      background: linear-gradient(135deg, #4f252a 0%, #e06464 58%, #f1745e 100%);
+      box-shadow: var(--shadow-hero);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 215px;
+    }
+    .wallet-hero::after {
+      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(237, 208, 172, 0.32), transparent 70%);
+      top: -60px; right: -40px; pointer-events: none;
+    }
+    .hero-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sand); font-weight: 700; }
+    .hero-amount { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: var(--text-light); }
+    .hero-sub-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--blush); margin-top: 6px; }
+
+    /* Revolut Circular Quick Actions */
+    .quick-actions { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+    .qa-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none;
+      color: var(--text-light); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .qa-circle {
+      width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: rgba(79, 37, 42, 0.35); backdrop-filter: blur(8px); border: 1px solid rgba(237, 208, 172, 0.45);
+      font-size: 1.15rem; transition: 0.18s;
+    }
+    .qa-btn:hover .qa-circle { background: rgba(79, 37, 42, 0.55); transform: translateY(-2px); }
+
+    /* Right Bento Mini Stats 2x2 */
+    .bento-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mini-kpi { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .mini-kpi-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); font-weight: 700; }
+    .mini-kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--wine); margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .mini-kpi-sub { font-size: 0.74rem; color: var(--text-muted); }
 
     .panel { padding: 22px; }
-    .panel-title { font-size: 1.14rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .panel-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--wine); }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.app-table { width: 100%; border-collapse: collapse; text-align: left; }
-    table.app-table th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,0.14); white-space: nowrap; }
-    table.app-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; white-space: nowrap; }
-    table.app-table tr:hover td { background: rgba(255,255,255,0.03); }
-    .bal-pos { color: #34d399; font-weight: 700; }
-    .bal-neg { color: #fb7185; font-weight: 700; }
-    .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    table.app-table th { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1.5px solid rgba(79, 37, 42, 0.18); white-space: nowrap; }
+    table.app-table td { padding: 12px; border-bottom: 1px solid rgba(79, 37, 42, 0.09); font-size: 0.89rem; white-space: nowrap; }
+    table.app-table tr:hover td { background: rgba(251, 195, 185, 0.32); }
+    .bal-pos { color: #2d6a4f; font-weight: 800; }
+    .bal-neg { color: #c93b3b; font-weight: 800; }
+    .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
 
-    /* Personal Cash Manager Graphs & Layout */
-    .cash-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: start; margin-top: 18px; }
-    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .cash-type-btn {
-      padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,11,18,0.75);
-      color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: all 0.2s;
-    }
-    .cash-type-btn.active-inc { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-color: rgba(110,231,183,0.6); box-shadow: 0 4px 16px rgba(16,185,129,0.35); }
-    .cash-type-btn.active-exp { background: linear-gradient(135deg, #be123c, #f43f5e); color: #fff; border-color: rgba(253,164,175,0.6); box-shadow: 0 4px 16px rgba(244,63,94,0.35); }
-
-    .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 10px 0; }
-    .donut-ring {
-      width: 156px; height: 156px; border-radius: 50%; position: relative;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.25);
-      transition: background 0.5s ease;
-    }
-    .donut-hole {
-      width: 104px; height: 104px; border-radius: 50%; background: #0b0f19;
-      border: 1px solid rgba(255,255,255,0.12);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    }
-    .cat-bar-row { margin-bottom: 12px; }
+    /* Personal Cash Manager */
+    .cash-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; margin-top: 16px; }
+    .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: rgba(79, 37, 42, 0.1); padding: 5px; border-radius: 14px; }
+    .cash-type-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .cash-type-btn.active-inc { background: var(--sand); color: #2d6a4f; box-shadow: 0 4px 10px rgba(79, 37, 42, 0.12); }
+    .cash-type-btn.active-exp { background: var(--rose); color: var(--text-light); box-shadow: 0 4px 10px rgba(79, 37, 42, 0.18); }
+    .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 8px 0; }
+    .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(79, 37, 42, 0.18); }
+    .donut-hole { width: 100px; height: 100px; border-radius: 50%; background: var(--card-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .cat-bar-row { margin-bottom: 11px; }
     .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
-    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(0,0,0,0.55); overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+    .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(79, 37, 42, 0.12); overflow: hidden; }
     .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
 
     /* Meal Calendar */
-    .cal-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
-    .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .cal-month-nav { display: flex; align-items: center; gap: 8px; }
-    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
+    .cal-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+    .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-day {
-      aspect-ratio: 1 / 1; min-height: 58px; border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(10,14,24,0.85));
-      border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 1px 1px rgba(255,255,255,0.12), 0 6px 14px rgba(0,0,0,0.35);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 3px; cursor: pointer; transition: all 0.18s ease;
+      aspect-ratio: 1 / 1; min-height: 54px; border-radius: 14px; background: rgba(250, 234, 217, 0.75); border: 1px solid rgba(79, 37, 42, 0.15);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; cursor: pointer; transition: 0.16s;
     }
-    .cal-day:hover { transform: translateY(-2px); border-color: rgba(96, 165, 250, 0.55); background: linear-gradient(145deg, rgba(59,130,246,0.22), rgba(15,23,42,0.9)); }
-    .cal-day.empty { background: transparent; border: none; box-shadow: none; cursor: default; pointer-events: none; }
-    .cal-day.future-day { opacity: 0.58; border-style: dashed; }
-    .cal-day.today-ring { box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.7), 0 6px 14px rgba(0,0,0,0.35); }
-    .cal-day.leave-day { background: linear-gradient(145deg, rgba(159, 18, 57, 0.35), rgba(20, 12, 22, 0.9)); border-color: rgba(251, 113, 133, 0.45); }
-    .cal-day.selected { opacity: 1; border: 1.5px solid #60a5fa; background: linear-gradient(145deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.35)); box-shadow: 0 0 20px rgba(59, 130, 246, 0.45), inset 0 1px 2px rgba(255,255,255,0.4); }
-    .cal-day-num { font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
-    .cal-meal-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
-    .badge-guest { background: rgba(168, 85, 247, 0.3); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.55); }
-    .badge-high { background: rgba(16, 185, 129, 0.25); color: #34d399; border: 1px solid rgba(52,211,153,0.45); }
-    .badge-mid { background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1px solid rgba(251,191,36,0.45); }
-    .badge-zero { background: rgba(244, 63, 94, 0.22); color: #fb7185; border: 1px solid rgba(251,113,133,0.45); }
+    .cal-day:hover { border-color: var(--rose); background: var(--blush); }
+    .cal-day.empty { background: transparent; border: none; pointer-events: none; }
+    .cal-day.future-day { opacity: 0.55; border-style: dashed; }
+    .cal-day.today-ring { box-shadow: inset 0 0 0 2px var(--wine); }
+    .cal-day.leave-day { background: rgba(224, 100, 100, 0.25); border-color: var(--rose); }
+    .cal-day.selected { opacity: 1; border: 2px solid var(--wine); background: var(--blush); }
+    .cal-day-num { font-size: 0.8rem; font-weight: 700; }
+    .cal-meal-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; }
+    .badge-guest { background: var(--wine); color: var(--sand); }
+    .badge-high { background: #2d6a4f; color: var(--text-light); }
+    .badge-mid { background: var(--coral); color: var(--text-light); }
+    .badge-zero { background: var(--rose); color: var(--text-light); }
 
-    .midnight-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); font-size: 0.78rem; margin-bottom: 14px; }
+    .midnight-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-radius: 14px; background: rgba(251, 195, 185, 0.55); border: 1px solid rgba(224, 100, 100, 0.35); font-size: 0.78rem; margin-bottom: 12px; color: var(--wine); }
     .meal-toggle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
     .meal-toggle-btn {
-      padding: 16px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8, 11, 18, 0.8);
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.7); color: var(--text-muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; font-weight: 700; transition: all 0.2s ease;
+      padding: 15px 10px; border-radius: 16px; border: 1.5px solid rgba(79, 37, 42, 0.18); background: var(--input-bg); color: var(--text-muted);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: inherit; font-weight: 700; transition: 0.2s;
     }
-    .meal-toggle-btn .icon { font-size: 1.45rem; }
-    .meal-toggle-btn .status { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .meal-toggle-btn.on { background: linear-gradient(145deg, rgba(16, 185, 129, 0.35), rgba(6, 78, 59, 0.85)); border-color: rgba(52, 211, 153, 0.75); color: #ecfdf5; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.4); }
-    .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: rgba(8, 11, 18, 0.75); border: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
-    .mini-chip { padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,11,18,0.8); color: var(--text-muted); transition: all 0.15s; }
-    .mini-chip.on { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-color: rgba(110,231,183,0.6); box-shadow: 0 0 10px rgba(16,185,129,0.35); }
+    .meal-toggle-btn.on { background: linear-gradient(135deg, var(--wine), var(--rose)); border-color: transparent; color: var(--text-light); box-shadow: 0 10px 20px -5px rgba(79, 37, 42, 0.38); }
+    .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: var(--input-bg); border: 1px solid rgba(79, 37, 42, 0.15); margin-bottom: 14px; }
+    .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(79, 37, 42, 0.2); background: var(--input-bg); color: var(--wine); }
+    .mini-chip.on { background: var(--wine); color: var(--sand); border-color: var(--wine); }
 
-    /* Official Framed Mess Report */
-    .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .report-sheet { background: #f5ede8; color: #2c2d27; max-width: 860px; margin: 0 auto; padding: 10px; border: 1.5px solid #3c3e35; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .report-inner-frame { border: 1px solid #4d4f45; padding: 34px 30px 26px; min-height: 980px; display: flex; flex-direction: column; justify-content: space-between; }
-    .report-header { text-align: center; margin-bottom: 28px; }
-    .report-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.75rem; font-weight: 700; letter-spacing: 0.12em; color: #232620; text-transform: uppercase; }
+    /* Official Printable Report */
+    .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .report-sheet { background: #f5ede8; color: #2c2d27; max-width: 860px; margin: 0 auto; padding: 10px; border: 1.5px solid #3c3e35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-inner-frame { border: 1px solid #4d4f45; padding: 34px 30px 26px; min-height: 960px; display: flex; flex-direction: column; justify-content: space-between; }
+    .report-header { text-align: center; margin-bottom: 24px; }
+    .report-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.12em; color: #232620; text-transform: uppercase; }
     .report-title .gold-dot { color: #d6a468; margin: 0 8px; }
-    .report-divider { width: 310px; max-width: 80%; height: 2.5px; background: #d6a468; margin: 12px auto; border-radius: 2px; }
-    .report-subtitle { font-family: 'Outfit', sans-serif; font-size: 0.74rem; letter-spacing: 0.16em; color: #7c7a72; text-transform: uppercase; font-weight: 600; }
-
-    table.rep-table { width: 100%; border-collapse: collapse; font-family: 'Outfit', sans-serif; font-size: 0.78rem; margin-bottom: 10px; }
-    table.rep-table th { background: #323728; color: #f4efe8; font-weight: 600; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 7px; border: 1px solid #6b685f; text-align: right; }
-    table.rep-table th:first-child { text-align: left; padding-left: 10px; }
-    table.rep-table th:last-child { text-align: center; }
-    table.rep-table td { padding: 8px 7px; border: 1px solid #aba69d; color: #2c2d27; text-align: right; background: #f5ede8; vertical-align: middle; }
-    table.rep-table td:first-child { text-align: left; padding-left: 10px; font-weight: 500; }
-    table.rep-table td:last-child { text-align: center; }
-    table.rep-table td.rep-bold { font-weight: 700; }
-    table.rep-table tr.rep-total-row td { background: #e7d3c1; font-weight: 700; color: #232620; border-top: 1.5px solid #8a857b; }
-
+    .report-divider { width: 300px; max-width: 80%; height: 2.5px; background: #d6a468; margin: 12px auto; }
+    .report-subtitle { font-size: 0.74rem; letter-spacing: 0.15em; color: #7c7a72; text-transform: uppercase; font-weight: 600; }
+    table.rep-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-bottom: 10px; }
+    table.rep-table th { background: #323728; color: #f4efe8; font-size: 0.65rem; padding: 9px 6px; border: 1px solid #6b685f; text-align: right; }
+    table.rep-table th:first-child, table.rep-table td:first-child { text-align: left; padding-left: 10px; }
+    table.rep-table th:last-child, table.rep-table td:last-child { text-align: center; }
+    table.rep-table td { padding: 8px 6px; border: 1px solid #aba69d; text-align: right; background: #f5ede8; }
+    table.rep-table tr.rep-total-row td { background: #e7d3c1; font-weight: 700; }
     .rep-badge { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; font-size: 0.64rem; font-weight: 800; color: #fff; }
-    .rep-badge-r { background: #1e7145; }
-    .rep-badge-p { background: #b52b2b; }
-    .rep-badge-z { background: #8f8d88; }
-    .rep-legend { font-size: 0.68rem; color: #6b6a64; margin-bottom: 28px; }
-    .rep-legend strong { color: #2c2d27; }
-    .rep-summary-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.1em; color: #232620; text-transform: uppercase; margin-bottom: 6px; }
-    .rep-summary-bar { width: 72px; height: 2.5px; background: #d6a468; margin-bottom: 14px; }
-    table.rep-summary-table { width: 340px; max-width: 100%; border-collapse: collapse; font-family: 'Outfit', sans-serif; font-size: 0.8rem; }
-    table.rep-summary-table td { padding: 7px 10px; border: 1px solid #aba69d; color: #2c2d27; background: #f5ede8; }
+    .rep-badge-r { background: #1e7145; } .rep-badge-p { background: #b52b2b; } .rep-badge-z { background: #8f8d88; }
+    table.rep-summary-table { width: 330px; max-width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; }
+    table.rep-summary-table td { padding: 7px 10px; border: 1px solid #aba69d; background: #f5ede8; }
     table.rep-summary-table td:last-child { text-align: right; font-weight: 700; }
     table.rep-summary-table tr.sum-cost td { background: #e7d3c1; font-weight: 700; }
-    table.rep-summary-table tr.sum-collected td { background: #323728; color: #f5ede8; font-weight: 700; border-color: #323728; }
-    .rep-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: #9e9b93; margin-top: 40px; padding-top: 12px; }
+    table.rep-summary-table tr.sum-collected td { background: #323728; color: #f5ede8; font-weight: 700; }
+    .rep-footer { display: flex; justify-content: space-between; font-size: 0.68rem; color: #9e9b93; margin-top: 36px; }
 
-    /* Mobile Floating Bottom Dock & Drawer */
-    .mobile-dock { display: none; }
-    .mobile-more-sheet { display: none; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 5, 10, 0.78); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .modal-box { width: 100%; max-width: 440px; padding: 24px; }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 12px; background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(96, 165, 250, 0.6); box-shadow: 0 12px 32px rgba(0,0,0,0.65); color: #fff; font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: all 0.25s ease; pointer-events: none; }
+    /* Modals & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(79, 37, 42, 0.55); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .modal-box { width: 100%; max-width: 440px; padding: 26px; background: var(--card-strong); }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--wine); color: var(--sand); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; box-shadow: 0 12px 28px rgba(79, 37, 42, 0.4); }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* ================= MOBILE RESPONSIVE POLISH ================= */
-    @media (max-width: 900px) {
-      .cal-layout, .cash-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 768px) {
-      .container { padding: 14px 12px 96px; }
-      .topbar { padding: 14px 16px; border-radius: 18px; }
-      .topbar h2 { font-size: 1.32rem !important; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .kpi-card { padding: 14px; border-radius: 16px; }
-      .kpi-label { font-size: 0.66rem; }
-      .kpi-value { font-size: 1.38rem; margin: 4px 0 2px; }
-      .kpi-sub { font-size: 0.72rem; }
-      .burn-card { padding: 13px 15px; border-radius: 16px; }
-      .panel { padding: 16px 14px; border-radius: 18px; }
-      .cal-day { min-height: 46px; border-radius: 10px; padding: 4px 2px; }
-      .cal-day-num { font-size: 0.76rem; }
-      .cal-meal-badge { font-size: 0.62rem; padding: 1px 5px; }
-      .report-inner-frame { padding: 18px 14px; min-height: auto; }
-      .report-title { font-size: 1.25rem; }
-      .toast { bottom: 84px; right: 12px; left: 12px; text-align: center; }
+    /* Mobile Dock (Deep Wine) */
+    .mobile-dock, .mobile-more-sheet { display: none; }
 
-      /* Hide horizontal wrap tabs on mobile, show sleek floating bottom dock */
-      .nav-tabs { display: none; }
+    @media (max-width: 960px) {
+      .sidebar { display: none; }
+      .main-area { margin-left: 0; padding: 16px 14px 98px; }
+      .bento-top-grid, .cal-layout, .cash-grid { grid-template-columns: 1fr; }
+      .toast { bottom: 86px; right: 12px; left: 12px; text-align: center; }
       .mobile-dock {
         display: flex; align-items: center; justify-content: space-around;
         position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 950;
-        padding: 7px 6px; border-radius: 20px;
-        background: linear-gradient(145deg, rgba(22, 29, 46, 0.92), rgba(10, 14, 24, 0.96));
-        border: 1px solid var(--chrome-highlight);
-        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+        padding: 7px 6px; border-radius: 22px; background: rgba(79, 37, 42, 0.95);
+        border: 1px solid rgba(237, 208, 172, 0.25); box-shadow: 0 14px 36px -6px rgba(79, 37, 42, 0.45);
         backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       }
-      .dock-btn {
-        flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 3px; padding: 6px 4px; border-radius: 13px; border: none; background: transparent;
-        color: var(--text-muted); font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
-        transition: all 0.18s ease;
-      }
+      .dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 14px; border: none; background: transparent; color: rgba(237, 208, 172, 0.72); font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
       .dock-btn .dock-ico { font-size: 1.15rem; line-height: 1; }
-      .dock-btn.active {
-        background: var(--accent-primary); color: #fff;
-        box-shadow: 0 4px 14px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      }
-
-      /* Mobile More Drawer */
-      .mobile-more-sheet {
-        display: block; position: fixed; inset: 0; z-index: 980;
-        background: rgba(3, 5, 10, 0.72); backdrop-filter: blur(6px);
-      }
+      .dock-btn.active { background: linear-gradient(135deg, var(--rose), var(--coral)); color: var(--text-light); box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.35); }
+      .mobile-more-sheet { display: block; position: fixed; inset: 0; z-index: 980; background: rgba(79, 37, 42, 0.45); backdrop-filter: blur(5px); }
       .mobile-more-sheet.hidden { display: none !important; }
-      .mobile-more-card {
-        position: absolute; bottom: 82px; left: 12px; right: 12px;
-        padding: 16px; border-radius: 20px;
-        display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-      }
+      .mobile-more-card { position: absolute; bottom: 84px; left: 12px; right: 12px; padding: 16px; border-radius: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: var(--card-strong); }
     }
 
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
-      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
-      .ambient-bg, #particleCanvas, .metal-grain, .topbar, .kpi-grid, .burn-card, .nav-tabs, .mobile-dock, .mobile-more-sheet,
+      body { background: #fff !important; }
+      .bubble-stage, .sidebar, .top-strip, .bento-top-grid, .mobile-dock, .mobile-more-sheet,
       #tab-ledger, #tab-cash, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop { display: none !important; }
-      .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .main-area { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       #tab-report { display: block !important; }
-      .report-sheet { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .report-inner-frame { min-height: 262mm !important; }
+      .report-sheet { max-width: 100% !important; }
     }
   </style>
 </head>
-<body data-time-theme="night">
-  <div class="ambient-bg"></div>
-  <canvas id="particleCanvas"></canvas>
-  <div class="metal-grain"></div>
+<body>
+  <!-- LIVE BIG BUBBLING BACKGROUND -->
+  <div class="bubble-stage">
+    <div class="big-bubble b1"></div>
+    <div class="big-bubble b2"></div>
+    <div class="big-bubble b3"></div>
+    <div class="big-bubble b4"></div>
+    <div class="big-bubble b5"></div>
+  </div>
   <div id="toast" class="toast"></div>
 
-  <!-- LOADING SCREEN -->
+  <!-- LOADING -->
   <section id="loadingView" class="center-wrap">
-    <div class="metal-card" style="padding:28px 36px; text-align:center; max-width:420px;">
-      <h2 class="chrome-text" style="font-size:1.7rem;">AlloyMess Cloud</h2>
-      <p id="loadingStatusText" style="color:var(--text-muted); font-size:0.9rem; margin-top:8px;">Connecting to meal-mess-90936...</p>
+    <div class="bento-card" style="padding:32px 40px; text-align:center;">
+      <div class="side-logo" style="margin:0 auto 12px; width:48px; height:48px; font-size:1.3rem;">A</div>
+      <h2 style="font-weight:800; color:var(--wine);">AlloyMess Wallet</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-top:6px;">Syncing real-time cloud data...</p>
     </div>
   </section>
 
-  <!-- 1. AUTH VIEW -->
+  <!-- AUTH VIEW -->
   <section id="authView" class="center-wrap hidden">
-    <div class="metal-card auth-box">
+    <div class="bento-card auth-box">
       <div style="text-align:center; margin-bottom:22px;">
-        <h1 class="chrome-text" style="font-size:2.3rem;">AlloyMess</h1>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">Real-Time Cloud Mess &amp; Cash Manager</p>
-        <div id="firebaseConfigBanner" class="hidden" style="margin-top:12px; padding:10px; border-radius:10px; background:rgba(245,158,11,0.16); border:1px solid rgba(251,191,36,0.45); font-size:0.78rem; color:#fde68a;"></div>
+        <div class="side-logo" style="margin:0 auto 10px; width:48px; height:48px; font-size:1.3rem;">A</div>
+        <h1 style="font-size:2rem; font-weight:800; color:var(--wine);">AlloyMess</h1>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Next-Gen Mess &amp; Personal Wallet</p>
       </div>
-
       <div style="display:flex; gap:8px; margin-bottom:18px;">
         <button id="btnModeLogin" class="btn btn-primary btn-full" onclick="setAuthMode('login')">Login</button>
         <button id="btnModeReg" class="btn btn-ghost btn-full" onclick="setAuthMode('register')">Open Account</button>
       </div>
-
       <form id="authForm" onsubmit="handleAuth(event)">
-        <div id="nameField" class="field hidden">
-          <label>Full Name</label>
-          <input type="text" id="authName" placeholder="e.g., Ahamed Jubayer" />
-        </div>
-        <div class="field">
-          <label>Email Address</label>
-          <input type="email" id="authEmail" required placeholder="member@mess.com" />
-        </div>
-        <div class="field">
-          <label>Password (min 6 characters)</label>
-          <input type="password" id="authPass" minlength="6" required placeholder="••••••••" />
-        </div>
+        <div id="nameField" class="field hidden"><label>Full Name</label><input type="text" id="authName" placeholder="e.g., Ahamed Jubayer" /></div>
+        <div class="field"><label>Email Address</label><input type="email" id="authEmail" required placeholder="member@mess.com" /></div>
+        <div class="field"><label>Password (min 6 chars)</label><input type="password" id="authPass" minlength="6" required placeholder="••••••••" /></div>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
       </form>
     </div>
   </section>
 
-  <!-- 2. MESS HUB VIEW -->
+  <!-- MESS HUB VIEW -->
   <section id="hubView" class="center-wrap hidden">
-    <div style="width:100%; max-width:900px;">
+    <div style="width:100%; max-width:880px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 class="chrome-text" style="font-size:1.85rem;">Welcome, <span id="hubUserName"></span></h2>
-          <p style="color:var(--text-muted); font-size:0.9rem;">Create a mess group as Owner or connect to an existing mess using a group code.</p>
+          <h2 style="font-size:1.8rem; font-weight:800; color:var(--wine);">Welcome, <span id="hubUserName"></span></h2>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Create a new mess workspace or join with a group code.</p>
         </div>
         <button class="btn btn-ghost" onclick="logout()">Logout</button>
       </div>
-
       <div class="hub-grid">
-        <div class="metal-card alloy-violet panel">
-          <h3 style="font-size:1.3rem; margin-bottom:6px;">👑 Create New Mess</h3>
-          <p style="font-size:0.85rem; color:rgba(255,255,255,0.78); margin-bottom:18px;">You become the <b>Owner</b> and initial <b>Manager</b>. Fixed member limit is locked on creation.</p>
+        <div class="bento-card panel">
+          <h3 style="color:var(--wine); margin-bottom:8px;">👑 Create New Mess</h3>
           <form onsubmit="createMess(event)">
             <div class="field"><label>Mess Name</label><input type="text" id="newMessName" required placeholder="e.g., LIFE" /></div>
-            <div class="field"><label>Fixed Number of Members</label><input type="number" id="newMessLimit" min="2" max="30" value="6" required /></div>
-            <button type="submit" id="btnCreateMess" class="btn btn-primary btn-full">Create Mess &amp; Generate Code</button>
+            <div class="field"><label>Fixed Members</label><input type="number" id="newMessLimit" min="2" max="30" value="6" required /></div>
+            <button type="submit" class="btn btn-primary btn-full">Create Mess &amp; Code</button>
           </form>
         </div>
-
-        <div class="metal-card alloy-cobalt panel">
-          <h3 style="font-size:1.3rem; margin-bottom:6px;">🔗 Join via Invite Code</h3>
-          <p style="font-size:0.85rem; color:rgba(255,255,255,0.78); margin-bottom:18px;">Enter the invite code shared by your Mess Owner. Entry is blocked automatically once the mess is full.</p>
+        <div class="bento-card panel">
+          <h3 style="color:var(--rose); margin-bottom:8px;">🔗 Join via Invite Code</h3>
           <form onsubmit="joinMess(event)">
             <div class="field"><label>Mess Group Code</label><input type="text" id="joinCodeInput" class="mono" required placeholder="e.g., REUKAB" style="text-transform:uppercase;" /></div>
-            <button type="submit" id="btnJoinMess" class="btn btn-emerald btn-full">Connect to Mess</button>
+            <button type="submit" class="btn btn-peach btn-full">Connect to Mess</button>
           </form>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. MAIN DASHBOARD VIEW -->
-  <main id="dashView" class="container hidden">
-    <header class="metal-card topbar">
-      <div class="brand-row">
-        <h2 id="dashMessName" class="chrome-text" style="font-size:1.55rem;">Mess Name</h2>
-        <span id="dashCodeBadge" class="pill pill-code mono" title="Click to copy invite code" onclick="copyInviteCode()">CODE</span>
-        <span id="dashSlotBadge" class="pill">0 / 0 Slots</span>
-        <span id="dashRoleBadge" class="pill">ROLE</span>
-        <span class="pill" style="color:#6ee7b7;"><span class="sync-dot"></span> Live</span>
-        <span id="themeCyclePill" class="pill pill-theme" title="Tap to switch Morning / Noon / Night / Auto theme" onclick="cycleTimeTheme()">🌙 Night (Auto)</span>
+  <!-- MAIN WORKSPACE (LEFT SIDEBAR + BENTO WALLET) -->
+  <div id="dashView" class="workspace hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="side-brand">
+          <div class="side-logo">A</div>
+          <div>
+            <div id="sideMessName" style="font-weight:800; font-size:1.05rem; color:var(--sand);">Mess Name</div>
+            <div style="font-size:0.72rem; color:var(--blush);"><span class="sync-dot"></span> Live Cloud Sync</div>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <button class="side-item active" data-tab="ledger" onclick="switchTab('ledger')">📊 Ledger</button>
+          <button class="side-item" data-tab="cash" onclick="switchTab('cash')">💰 My Cash Wallet</button>
+          <button class="side-item" data-tab="calendar" onclick="switchTab('calendar')">🍽️ Meal Calendar</button>
+          <button class="side-item" data-tab="leave" onclick="switchTab('leave')">✈️ Leave</button>
+          <button id="sideBtnManager" class="side-item" data-tab="manager" onclick="switchTab('manager')">🛠️ Manager Desk</button>
+          <button class="side-item" data-tab="bazar" onclick="switchTab('bazar')">🛒 Bazar Log</button>
+          <button class="side-item" data-tab="payments" onclick="switchTab('payments')">💵 Payments Log</button>
+          <button class="side-item" data-tab="utilities" onclick="switchTab('utilities')">⚡ Other Cost</button>
+          <button class="side-item" data-tab="report" onclick="switchTab('report')">📄 Mess Report</button>
+          <button id="sideBtnOwner" class="side-item" data-tab="owner" onclick="switchTab('owner')">👑 Owner Panel</button>
+        </nav>
       </div>
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span id="currentUserTag" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;"></span>
-        <button class="btn btn-primary btn-sm" onclick="openAndPrintReport()">📄 Report</button>
-        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+
+      <div>
+        <div class="side-tg-box">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--sand); margin-bottom:4px;">✈️ Telegram Bot Sync</div>
+          <p style="font-size:0.72rem; color:var(--blush); margin-bottom:10px;">Log meals, cash &amp; get 12:01 AM alerts.</p>
+          <button class="btn btn-peach btn-sm btn-full" onclick="openTelegramModal()">Connect Telegram Bot</button>
+        </div>
+        <button class="btn btn-telegram btn-sm btn-full" style="margin-top:10px;" onclick="logout()">Logout</button>
       </div>
-    </header>
+    </aside>
 
-    <section class="kpi-grid">
-      <div class="metal-card alloy-cobalt kpi-card"><div class="kpi-label">Live Meal Rate</div><div id="kpiMealRate" class="kpi-value mono">৳0.00</div><div id="kpiTotalMeals" class="kpi-sub">0 total meals</div></div>
-      <div class="metal-card alloy-amber kpi-card"><div class="kpi-label">Overall Bazar Cost</div><div id="kpiTotalBazar" class="kpi-value mono">৳0</div><div id="kpiBazarCount" class="kpi-sub">0 grocery entries</div></div>
-      <div class="metal-card alloy-emerald kpi-card"><div class="kpi-label">Total Collected</div><div id="kpiTotalDeposit" class="kpi-value mono">৳0</div><div id="kpiPayCount" class="kpi-sub">0 payment entries</div></div>
-      <div id="kpiCashCard" class="metal-card alloy-violet kpi-card"><div class="kpi-label">Mess Cash in Hand</div><div id="kpiCashHand" class="kpi-value mono">৳0</div><div id="kpiCashSub" class="kpi-sub">Collected minus Total Cost</div></div>
-    </section>
+    <main class="main-area">
+      <header class="top-strip">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 id="dashMessName" style="font-weight:800; font-size:1.35rem; color:var(--wine);">Mess</h2>
+          <span id="dashCodeBadge" class="pill pill-code mono" onclick="copyInviteCode()">CODE</span>
+          <span id="dashSlotBadge" class="pill pill-peach">0/0</span>
+          <span id="dashRoleBadge" class="pill pill-crimson">ROLE</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="currentUserTag" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);"></span>
+          <button class="btn btn-primary btn-sm" onclick="openTelegramModal()">✈️ Bot</button>
+        </div>
+      </header>
 
-    <section class="metal-card burn-card">
-      <div class="burn-header">
-        <span><strong>Fund Utilization:</strong> <span id="burnLabel" class="mono">0%</span> spent on bazar</span>
-        <span style="color:var(--text-muted);">Other Cost / Member: <strong id="kpiUtilityShare" class="mono" style="color:#22d3ee;">৳0</strong></span>
-      </div>
-      <div class="burn-track"><div id="burnFill" class="burn-fill"></div></div>
-    </section>
+      <section class="bento-top-grid">
+        <div class="wallet-hero">
+          <div>
+            <div class="hero-label">Live Running Meal Rate</div>
+            <div id="kpiMealRate" class="hero-amount mono">৳0.00</div>
+            <div class="hero-sub-row">
+              <span id="kpiTotalMeals">0 total meals</span>
+              <span>•</span>
+              <span>Cash in Hand: <strong id="kpiCashHand" class="mono">৳0</strong></span>
+            </div>
+          </div>
 
-    <!-- Desktop Navigation -->
-    <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="ledger" onclick="switchTab('ledger')">📊 Ledger</button>
-      <button class="tab-btn tab-btn-cash" data-tab="cash" onclick="switchTab('cash')">💰 My Cash</button>
-      <button class="tab-btn" data-tab="calendar" onclick="switchTab('calendar')">🍽️ Meal Calendar</button>
-      <button class="tab-btn" data-tab="leave" onclick="switchTab('leave')">✈️ Leave</button>
-      <button id="tabBtnManager" class="tab-btn" data-tab="manager" onclick="switchTab('manager')">🛠️ Manager Desk</button>
-      <button class="tab-btn" data-tab="bazar" onclick="switchTab('bazar')">🛒 Bazar Log</button>
-      <button class="tab-btn" data-tab="payments" onclick="switchTab('payments')">💵 Payments Log</button>
-      <button class="tab-btn" data-tab="utilities" onclick="switchTab('utilities')">⚡ Other Cost</button>
-      <button class="tab-btn" data-tab="report" onclick="switchTab('report')">📄 Report</button>
-      <button id="tabBtnOwner" class="tab-btn" data-tab="owner" onclick="switchTab('owner')">👑 Owner</button>
-    </nav>
+          <div class="quick-actions">
+            <button class="qa-btn" onclick="switchTab('cash')"><span class="qa-circle">💰</span><span>My Cash</span></button>
+            <button class="qa-btn" onclick="switchTab('calendar')"><span class="qa-circle">🍽️</span><span>Meals</span></button>
+            <button class="qa-btn" onclick="openTelegramModal()"><span class="qa-circle">✈️</span><span>Telegram</span></button>
+            <button class="qa-btn" onclick="switchTab('report')"><span class="qa-circle">📄</span><span>Report</span></button>
+            <button id="qaManagerBtn" class="qa-btn hidden" onclick="switchTab('manager')"><span class="qa-circle">🛠️</span><span>Manage</span></button>
+          </div>
+        </div>
 
-    <!-- Mobile Floating Bottom Dock -->
-    <nav class="mobile-dock" aria-label="Mobile Navigation">
+        <div class="bento-mini-grid">
+          <div class="bento-card mini-kpi">
+            <div class="mini-kpi-lbl">Overall Bazar</div>
+            <div id="kpiTotalBazar" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div>
+            <div id="kpiBazarCount" class="mini-kpi-sub">0 entries</div>
+          </div>
+          <div class="bento-card mini-kpi">
+            <div class="mini-kpi-lbl">Total Collected</div>
+            <div id="kpiTotalDeposit" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div>
+            <div id="kpiPayCount" class="mini-kpi-sub">0 entries</div>
+          </div>
+          <div class="bento-card mini-kpi">
+            <div class="mini-kpi-lbl">Fund Utilized</div>
+            <div id="burnLabel" class="mini-kpi-val mono" style="color:var(--coral);">0%</div>
+            <div class="mini-kpi-sub">of total deposits</div>
+          </div>
+          <div class="bento-card mini-kpi">
+            <div class="mini-kpi-lbl">Other / Member</div>
+            <div id="kpiUtilityShare" class="mini-kpi-val mono">৳0</div>
+            <div class="mini-kpi-sub">equal shared cost</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: LEDGER -->
+      <section id="tab-ledger" class="bento-card panel">
+        <div class="panel-title">
+          <span id="ledgerHeadingTitle">Your Personal Mess Ledger</span>
+          <span id="ledgerNote" style="font-size:0.78rem; color:var(--text-muted); font-weight:500;"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="app-table">
+            <thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: MY CASH -->
+      <section id="tab-cash" class="hidden">
+        <div class="bento-mini-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:#2d6a4f;">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--rose);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">My Wallet Balance</div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div><div class="mini-kpi-sub">🔒 Private to you</div></div>
+        </div>
+
+        <div class="cash-grid">
+          <div class="bento-card panel">
+            <div class="panel-title"><span>💳 Log Transaction</span><span class="pill pill-peach">🔒 Private</span></div>
+            <div class="cash-type-switch">
+              <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
+              <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
+            </div>
+            <form onsubmit="addPersonalCashEntry(event)">
+              <div class="field"><label>Category</label><select id="cashCategory" required></select></div>
+              <div class="field"><label>Amount (৳)</label><input type="number" id="cashAmount" min="1" step="any" required placeholder="e.g., 500" /></div>
+              <div class="field"><label>Date</label><input type="date" id="cashDate" required /></div>
+              <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Tuition / Rickshaw" /></div>
+              <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income</button>
+            </form>
+          </div>
+
+          <div class="bento-card panel">
+            <div class="panel-title"><span>📈 Cash Flow Graph</span><span id="cashSavingsRatePill" class="pill pill-code mono">0% Saved</span></div>
+            <div class="donut-wrap">
+              <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#edd0ac 0deg 360deg);">
+                <div class="donut-hole"><span style="font-size:0.64rem; color:var(--text-muted); font-weight:700;">SPENT</span><span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800;">0%</span></div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:9px; min-width:165px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Income</span><strong id="legendIncVal" class="mono" style="color:#2d6a4f;">৳0</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Expense</span><strong id="legendExpVal" class="mono" style="color:var(--rose);">৳0</strong></div>
+                <div style="border-top:1px solid rgba(79,37,42,0.16); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Net Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
+              </div>
+            </div>
+            <div style="margin-top:16px; border-top:1px solid rgba(79,37,42,0.16); padding-top:14px;">
+              <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:10px;">Expense by Category</div>
+              <div id="cashCategoryBars"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card panel" style="margin-top:18px;">
+          <div class="panel-title">
+            <span>🧾 Personal History</span>
+            <div style="display:flex; gap:6px;">
+              <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
+              <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
+              <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="cashHistoryBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MEAL CALENDAR -->
+      <section id="tab-calendar" class="hidden">
+        <div class="cal-layout">
+          <div class="bento-card panel">
+            <div class="cal-controls">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀</button>
+                <h3 id="calMonthTitle" style="font-size:1.1rem; min-width:140px; text-align:center;">December 2026</h3>
+                <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">▶</button>
+              </div>
+              <select id="calMemberSelect" style="width:auto; padding:7px 12px; font-size:0.85rem;" onchange="onCalMemberChange(this.value)"></select>
+            </div>
+            <div class="midnight-banner">
+              <span>🕛 Auto-adds +2 meals at 12:00 AM daily.</span>
+              <span id="midnightCountdown" class="mono" style="font-weight:700;">--h --m</span>
+            </div>
+            <div class="cal-weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+            <div id="calGrid" class="cal-grid"></div>
+          </div>
+
+          <div class="bento-card panel">
+            <div class="panel-title"><span>🗓️ <span id="calSelectedDateLabel">Date</span></span><span id="calDayTotalPill" class="pill pill-code mono">2 Meals</span></div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Editing: <strong id="calEditingUserName" style="color:var(--wine);"></strong></p>
+            <div class="meal-toggle-grid">
+              <button id="toggleL" class="meal-toggle-btn" onclick="toggleMealSlot('l')"><span style="font-size:1.4rem;">☀️</span><span>Lunch</span><span id="statusL" style="font-size:0.7rem;">ON</span></button>
+              <button id="toggleD" class="meal-toggle-btn" onclick="toggleMealSlot('d')"><span style="font-size:1.4rem;">🌙</span><span>Dinner</span><span id="statusD" style="font-size:0.7rem;">ON</span></button>
+            </div>
+            <div class="guest-stepper">
+              <div><strong>👥 Guest Meal</strong><div style="font-size:0.74rem; color:var(--text-muted);">Extra +1 meal</div></div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <button class="btn btn-primary btn-sm" onclick="adjustGuestMeal(-1)">−</button>
+                <span id="calGuestCount" class="mono" style="font-weight:800;">0</span>
+                <button class="btn btn-emerald btn-sm" onclick="adjustGuestMeal(1)">+</button>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <button class="btn btn-emerald btn-sm" onclick="setDayPreset(1,1)">✓ Both ON</button>
+              <button class="btn btn-primary btn-sm" onclick="setDayPreset(0,0)">✕ Day OFF</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="managerDailyMatrix" class="bento-card panel hidden" style="margin-top:18px;">
+          <div class="panel-title"><span>🛠️ Manager Roll-Call: <span id="matrixDateLabel" class="mono" style="color:var(--rose);"></span></span><button class="btn btn-emerald btn-sm" onclick="markAllMembersDefaultOn()">✓ Reset All ON</button></div>
+          <div class="table-wrap"><table class="app-table"><thead><tr><th>Member</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LEAVE -->
+      <section id="tab-leave" class="hidden">
+        <div class="cal-layout">
+          <div class="bento-card panel">
+            <h3 class="panel-title">✈️ Schedule Leave</h3>
+            <form onsubmit="submitLeave(event)">
+              <div id="leaveMemberField" class="field hidden"><label>Member</label><select id="leaveMemberSelect"></select></div>
+              <div class="field"><label>From</label><input type="date" id="leaveStart" required /></div>
+              <div class="field"><label>To (Inclusive)</label><input type="date" id="leaveEnd" required /></div>
+              <div class="field"><label>Note</label><input type="text" id="leaveNote" placeholder="Going home" /></div>
+              <button type="submit" class="btn btn-primary btn-full">Apply Leave &amp; Auto-OFF</button>
+            </form>
+          </div>
+          <div class="bento-card panel">
+            <div class="panel-title"><span>📅 Active Leaves</span></div>
+            <div class="table-wrap"><table class="app-table"><thead><tr><th>Member</th><th>From</th><th>To</th><th>Days</th><th>Note</th><th>Action</th></tr></thead><tbody id="leaveBody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MANAGER DESK -->
+      <section id="tab-manager" class="hidden">
+        <div class="forms-grid">
+          <div class="bento-card panel"><h3 class="panel-title" style="color:#2d6a4f;">💵 Record Payment</h3><form onsubmit="addPayment(event)"><div class="field"><label>Member</label><select id="depMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="depDate" required /></div><div class="field"><label>Amount (৳)</label><input type="number" id="depAmount" min="1" required /></div><div class="field"><label>Note</label><input type="text" id="depNote" placeholder="bKash / Cash" /></div><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></form></div>
+          <div class="bento-card panel"><h3 class="panel-title" style="color:var(--rose);">🛒 Log Bazar</h3><form onsubmit="addBazar(event)"><div class="field"><label>Shopper</label><select id="bazMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="bazDate" required /></div><div class="field"><label>Items</label><input type="text" id="bazItems" required placeholder="Chicken, Rice, Oil" /></div><div class="field"><label>Cost (৳)</label><input type="number" id="bazCost" min="1" required /></div><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></form></div>
+          <div class="bento-card panel"><h3 class="panel-title">⚡ Other Cost</h3><form onsubmit="addUtility(event)"><div class="field"><label>Title</label><input type="text" id="utilTitle" required placeholder="Wi-Fi / Gas / Maid" /></div><div class="field"><label>Total (৳)</label><input type="number" id="utilAmount" min="1" required /></div><button type="submit" class="btn btn-primary btn-full">Split Equally</button></form></div>
+        </div>
+        <div class="bento-card panel" style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div><h3>🔄 Start New Monthly Cycle</h3><p style="font-size:0.84rem; color:var(--text-muted);">Resets payments, bazar, leaves, and meal overrides.</p></div>
+          <button class="btn btn-primary" onclick="resetMonthCycle()">Close &amp; Reset Month</button>
+        </div>
+      </section>
+
+      <!-- TAB 6-8: LOGS -->
+      <section id="tab-bazar" class="bento-card panel hidden"><div class="panel-title"><span>🛒 Bazar History</span><span id="bazarTotalHeader" class="mono" style="color:var(--rose);"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div></section>
+      <section id="tab-payments" class="bento-card panel hidden"><div class="panel-title"><span>💵 Payments History</span><span id="paymentsTotalHeader" class="mono" style="color:#2d6a4f;"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div></section>
+      <section id="tab-utilities" class="bento-card panel hidden"><div class="panel-title"><span>⚡ Other Expenses</span><span id="utilTotalHeader" class="mono"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Category</th><th>Total</th><th>Per Member</th><th>Action</th></tr></thead><tbody id="utilitiesBody"></tbody></table></div></section>
+
+      <!-- TAB 9: REPORT -->
+      <section id="tab-report" class="hidden">
+        <div class="bento-card panel report-toolbar">
+          <div><h3 style="font-size:1.08rem;">📄 Official Monthly Mess Report</h3><p style="font-size:0.8rem; color:var(--text-muted);">Printable A4 settlement sheet</p></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀ Prev</button>
+            <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">Next ▶</button>
+            <button class="btn btn-emerald btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+          </div>
+        </div>
+        <div class="report-sheet"><div class="report-inner-frame">
+          <div>
+            <div class="report-header"><div class="report-title">MESS REPORT <span class="gold-dot">•</span> <span id="repMonthYear">DEC 2026</span></div><div class="report-divider"></div><div id="repSubtitle" class="report-subtitle">MESS</div></div>
+            <div class="table-wrap"><table class="rep-table"><thead><tr><th>MEMBER</th><th>LUNCH</th><th>DINNER</th><th>GUEST</th><th>TOTAL<br>MEAL</th><th>MEAL<br>COST</th><th>OTHER<br>COST</th><th>TOTAL<br>COST</th><th>PAID</th><th>BALANCE</th><th>STATUS</th></tr></thead><tbody id="repTableBody"></tbody></table></div>
+            <div style="font-size:0.68rem; color:#6b6a64; margin-bottom:22px;"><strong>*R</strong> = Receivable &nbsp;&nbsp; <strong>*P</strong> = Payable &nbsp;&nbsp; · &nbsp;&nbsp; All amounts in BDT (৳)</div>
+            <div style="font-family:'Cinzel',serif; font-weight:700; letter-spacing:0.1em;">SUMMARY</div>
+            <table class="rep-summary-table"><tbody>
+              <tr><td>Meal rate</td><td id="repSumMealRate">0.00</td></tr>
+              <tr><td>Total bazar</td><td id="repSumBazar">0</td></tr>
+              <tr><td>Other expenses</td><td id="repSumOther">0</td></tr>
+              <tr class="sum-cost"><td>Total cost</td><td id="repSumTotalCost">0</td></tr>
+              <tr class="sum-collected"><td>Total collected</td><td id="repSumCollected">0</td></tr>
+            </tbody></table>
+          </div>
+          <div class="rep-footer"><span id="repFooterLeft">Mess</span><span>Auto-generated report</span></div>
+        </div></div>
+      </section>
+
+      <!-- TAB 10: OWNER -->
+      <section id="tab-owner" class="hidden">
+        <div class="forms-grid">
+          <div class="bento-card panel"><h3 class="panel-title">👑 Transfer Manager</h3><form onsubmit="transferManager(event)"><div class="field"><label>New Manager</label><select id="ownerManagerSelect" required></select></div><button type="submit" class="btn btn-primary btn-full">Assign Manager</button></form></div>
+          <div class="bento-card panel"><h3 class="panel-title">🔐 Capacity &amp; Code</h3><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">Capacity: <b id="ownerLimitText" style="color:var(--wine);"></b></p><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">Code: <span id="ownerCodeText" class="mono" style="color:#2d6a4f; font-weight:800;"></span></p><button class="btn btn-ghost btn-full" onclick="regenerateCode()">🔄 Regenerate Code</button></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE FLOATING DOCK -->
+    <nav class="mobile-dock">
       <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico">📊</span><span>Ledger</span></button>
       <button class="dock-btn" data-tab="cash" onclick="switchTab('cash')"><span class="dock-ico">💰</span><span>My Cash</span></button>
       <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="dock-ico">🍽️</span><span>Meals</span></button>
@@ -528,391 +667,40 @@
       <button id="dockBtnMore" class="dock-btn" onclick="toggleMobileMore()"><span class="dock-ico">☰</span><span>More</span></button>
     </nav>
 
-    <!-- Mobile More Drawer -->
     <div id="mobileMoreSheet" class="mobile-more-sheet hidden" onclick="toggleMobileMore(false)">
-      <div class="metal-card mobile-more-card" onclick="event.stopPropagation()">
-        <button id="mobBtnManager" class="btn btn-amber btn-sm" onclick="switchTab('manager')">🛠️ Manager Desk</button>
-        <button class="btn btn-amber btn-sm" onclick="switchTab('bazar')">🛒 Bazar Log</button>
-        <button class="btn btn-emerald btn-sm" onclick="switchTab('payments')">💵 Payments Log</button>
-        <button class="btn btn-cyan btn-sm" onclick="switchTab('utilities')">⚡ Other Cost</button>
-        <button class="btn btn-primary btn-sm" onclick="switchTab('report')">📄 Mess Report</button>
-        <button id="mobBtnOwner" class="btn btn-ghost btn-sm" onclick="switchTab('owner')">👑 Owner Panel</button>
-        <button class="btn btn-ghost btn-sm" style="grid-column: span 2;" onclick="toggleMobileMore(false)">✕ Close</button>
+      <div class="bento-card mobile-more-card" onclick="event.stopPropagation()">
+        <button id="mobBtnManager" class="btn btn-peach btn-sm" onclick="switchTab('manager')">🛠️ Manager</button>
+        <button class="btn btn-primary btn-sm" onclick="openTelegramModal()">✈️ Telegram Bot</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchTab('bazar')">🛒 Bazar</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchTab('payments')">💵 Payments</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchTab('utilities')">⚡ Other Cost</button>
+        <button class="btn btn-peach btn-sm" onclick="switchTab('report')">📄 Report</button>
+        <button id="mobBtnOwner" class="btn btn-ghost btn-sm" onclick="switchTab('owner')">👑 Owner</button>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
       </div>
-    </div>
-
-    <!-- TAB 1: LEDGER (Member sees own row only; Manager sees all rows) -->
-    <section id="tab-ledger" class="metal-card panel tab-anim">
-      <div class="panel-title">
-        <span id="ledgerHeadingTitle">Member Pay, Cost &amp; Settlement Breakdown</span>
-        <span id="ledgerNote" style="font-size:0.8rem; color:var(--text-muted); font-weight:400;"></span>
-      </div>
-      <div class="table-wrap">
-        <table class="app-table">
-          <thead><tr><th>Member</th><th>Role</th><th>Lunch</th><th>Dinner</th><th>Guest</th><th>Total Meal</th><th>Total Cost</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
-          <tbody id="ledgerBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 1B: MY CASH (PERSONAL CASH MANAGER + GRAPHS — 100% PRIVATE TO EACH MEMBER) -->
-    <section id="tab-cash" class="hidden tab-anim">
-      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
-        <div class="metal-card alloy-emerald kpi-card">
-          <div class="kpi-label">Personal Income</div>
-          <div id="cashKpiInc" class="kpi-value mono">৳0</div>
-          <div id="cashKpiIncSub" class="kpi-sub">0 income entries</div>
-        </div>
-        <div class="metal-card alloy-crimson kpi-card">
-          <div class="kpi-label">Personal Expense / Cost</div>
-          <div id="cashKpiExp" class="kpi-value mono">৳0</div>
-          <div id="cashKpiExpSub" class="kpi-sub">0 expense entries</div>
-        </div>
-        <div id="cashKpiBalCard" class="metal-card alloy-cobalt kpi-card">
-          <div class="kpi-label">My Wallet Balance</div>
-          <div id="cashKpiBal" class="kpi-value mono">৳0</div>
-          <div class="kpi-sub">Private to your account</div>
-        </div>
-      </div>
-
-      <div class="cash-grid">
-        <!-- Left: Add Personal Income / Expense Form -->
-        <div class="metal-card panel">
-          <div class="panel-title" style="margin-bottom:10px;">
-            <span>💳 Log Personal Transaction</span>
-            <span class="pill" style="font-size:0.68rem; color:#6ee7b7;">🔒 Private</span>
-          </div>
-          <div class="cash-type-switch">
-            <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
-            <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense / Cost</button>
-          </div>
-          <form onsubmit="addPersonalCashEntry(event)">
-            <div class="field">
-              <label>Category</label>
-              <select id="cashCategory" required></select>
-            </div>
-            <div class="field">
-              <label>Amount (৳)</label>
-              <input type="number" id="cashAmount" min="1" step="any" required placeholder="e.g., 500" />
-            </div>
-            <div class="field">
-              <label>Date</label>
-              <input type="date" id="cashDate" required />
-            </div>
-            <div class="field">
-              <label>Note / Description</label>
-              <input type="text" id="cashNote" placeholder="e.g., Tuition fee / Rickshaw & Snacks" />
-            </div>
-            <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income Entry</button>
-          </form>
-        </div>
-
-        <!-- Right: Interactive Graph View -->
-        <div class="metal-card panel">
-          <div class="panel-title">
-            <span>📈 Cash Flow &amp; Expense Graph</span>
-            <span id="cashSavingsRatePill" class="pill mono" style="color:#34d399;">0% Saved</span>
-          </div>
-
-          <div class="donut-wrap">
-            <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#10b981 0% 50%, #f43f5e 50% 100%);">
-              <div class="donut-hole">
-                <span style="font-size:0.64rem; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.06em;">Spent</span>
-                <span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800; color:#fff;">0%</span>
-              </div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px; min-width:165px;">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.86rem;">
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981; margin-right:6px;"></span>Income</span>
-                <strong id="legendIncVal" class="mono" style="color:#34d399;">৳0</strong>
-              </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.86rem;">
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f43f5e; margin-right:6px;"></span>Expense</span>
-                <strong id="legendExpVal" class="mono" style="color:#fb7185;">৳0</strong>
-              </div>
-              <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.86rem;">
-                <span style="color:var(--text-muted);">Net Cash</span>
-                <strong id="legendNetVal" class="mono">৳0</strong>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top:18px; border-top:1px solid rgba(255,255,255,0.1); padding-top:16px;">
-            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:700; margin-bottom:12px;">Expense Breakdown by Category</div>
-            <div id="cashCategoryBars"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Personal Cash Ledger History -->
-      <div class="metal-card panel" style="margin-top:18px;">
-        <div class="panel-title">
-          <span>🧾 Personal Cash History</span>
-          <div style="display:flex; gap:6px;">
-            <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
-            <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
-            <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="app-table">
-            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount (৳)</th><th>Action</th></tr></thead>
-            <tbody id="cashHistoryBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: MEAL CALENDAR -->
-    <section id="tab-calendar" class="hidden tab-anim">
-      <div class="cal-layout">
-        <div class="metal-card panel">
-          <div class="cal-controls">
-            <div class="cal-month-nav">
-              <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀</button>
-              <h3 id="calMonthTitle" class="chrome-text" style="font-size:1.18rem; min-width:150px; text-align:center;">December 2026</h3>
-              <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">▶</button>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size:0.76rem; color:var(--text-muted);">Member:</span>
-              <select id="calMemberSelect" style="width:auto; padding:7px 12px; font-size:0.86rem;" onchange="onCalMemberChange(this.value)"></select>
-            </div>
-          </div>
-          <div class="midnight-banner">
-            <span>🕛 <strong>Day-by-Day Auto-Count:</strong> Adds +2 meals every night at <strong>12:00 AM</strong> unless turned OFF.</span>
-            <span id="midnightCountdown" class="mono" style="color:#34d399; font-weight:700;">Next 12:00 AM in --h --m</span>
-          </div>
-          <div class="cal-weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
-          <div id="calGrid" class="cal-grid"></div>
-        </div>
-
-        <div class="metal-card alloy-cobalt panel">
-          <div class="panel-title" style="margin-bottom:6px;">
-            <span>🗓️ <span id="calSelectedDateLabel">2026-12-11</span></span>
-            <span id="calDayTotalPill" class="pill mono" style="background:rgba(16,185,129,0.28); border-color:rgba(52,211,153,0.6);">2 Meals</span>
-          </div>
-          <p style="font-size:0.84rem; color:rgba(255,255,255,0.76); margin-bottom:12px;">Editing meals for: <strong id="calEditingUserName" style="color:#fff;"></strong></p>
-          <div class="meal-toggle-grid">
-            <button id="toggleL" class="meal-toggle-btn" onclick="toggleMealSlot('l')"><span class="icon">☀️</span><span>Lunch</span><span id="statusL" class="status">ON (+1)</span></button>
-            <button id="toggleD" class="meal-toggle-btn" onclick="toggleMealSlot('d')"><span class="icon">🌙</span><span>Dinner</span><span id="statusD" class="status">ON (+1)</span></button>
-          </div>
-          <div class="guest-stepper">
-            <div><div style="font-size:0.88rem; font-weight:700;">👥 Guest Meal</div><div style="font-size:0.75rem; color:var(--text-muted);">Tap + to add 1 extra meal</div></div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <button class="btn btn-crimson btn-sm" onclick="adjustGuestMeal(-1)">−</button>
-              <span id="calGuestCount" class="mono" style="font-size:1.1rem; font-weight:800; min-width:34px; text-align:center;">0</span>
-              <button class="btn btn-emerald btn-sm" onclick="adjustGuestMeal(1)">+</button>
-            </div>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <button class="btn btn-emerald btn-sm" onclick="setDayPreset(1,1)">✓ Both ON (2)</button>
-            <button class="btn btn-crimson btn-sm" onclick="setDayPreset(0,0)">✕ Turn Day OFF (0)</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="managerDailyMatrix" class="metal-card panel hidden" style="margin-top:18px;">
-        <div class="panel-title">
-          <span>🛠️ Manager Quick Roll-Call for <span id="matrixDateLabel" class="mono" style="color:#60a5fa;"></span></span>
-          <button class="btn btn-emerald btn-sm" onclick="markAllMembersDefaultOn()">✓ Reset All to Default ON (2)</button>
-        </div>
-        <div class="table-wrap">
-          <table class="app-table">
-            <thead><tr><th>Member</th><th>Lunch</th><th>Dinner</th><th>Guest Meal (+1)</th><th>Day Total</th></tr></thead>
-            <tbody id="matrixBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: LEAVE -->
-    <section id="tab-leave" class="hidden tab-anim">
-      <div class="cal-layout">
-        <div class="metal-card alloy-crimson panel">
-          <h3 class="panel-title">✈️ Schedule Mess Leave (Auto Meal OFF)</h3>
-          <p style="font-size:0.85rem; color:rgba(255,255,255,0.8); margin-bottom:16px;">Enter the dates you will be away. All meals (Lunch &amp; Dinner) will automatically turn <strong>OFF</strong> for every day in that range.</p>
-          <form onsubmit="submitLeave(event)">
-            <div id="leaveMemberField" class="field hidden"><label>Member (Manager can schedule for anyone)</label><select id="leaveMemberSelect"></select></div>
-            <div class="field"><label>Away From (Start Date)</label><input type="date" id="leaveStart" required /></div>
-            <div class="field"><label>Until (End Date — Inclusive)</label><input type="date" id="leaveEnd" required /></div>
-            <div class="field"><label>Reason / Note (Optional)</label><input type="text" id="leaveNote" placeholder="e.g., Going home" /></div>
-            <button type="submit" class="btn btn-crimson btn-full">Apply Leave &amp; Auto-OFF Meals</button>
-          </form>
-        </div>
-        <div class="metal-card panel">
-          <div class="panel-title"><span>📅 Active Leave Schedule</span><span style="font-size:0.8rem; color:var(--text-muted); font-weight:400;">Canceling restores Auto-ON</span></div>
-          <div class="table-wrap">
-            <table class="app-table">
-              <thead><tr><th>Member</th><th>From</th><th>To</th><th>Days</th><th>Note</th><th>Action</th></tr></thead>
-              <tbody id="leaveBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: MANAGER DESK -->
-    <section id="tab-manager" class="hidden tab-anim">
-      <div class="forms-grid">
-        <div class="metal-card alloy-emerald panel">
-          <h3 class="panel-title">💵 Record Member Payment</h3>
-          <form onsubmit="addPayment(event)">
-            <div class="field"><label>Select Member</label><select id="depMemberSelect" required></select></div>
-            <div class="field"><label>Date</label><input type="date" id="depDate" required /></div>
-            <div class="field"><label>Amount Paid (৳)</label><input type="number" id="depAmount" min="1" required placeholder="e.g., 1500" /></div>
-            <div class="field"><label>Note (Optional)</label><input type="text" id="depNote" placeholder="e.g., bKash / Cash" /></div>
-            <button type="submit" class="btn btn-emerald btn-full">Save Payment Entry</button>
-          </form>
-        </div>
-        <div class="metal-card alloy-amber panel">
-          <h3 class="panel-title">🛒 Log Bazar Expense</h3>
-          <form onsubmit="addBazar(event)">
-            <div class="field"><label>Shopper / Buyer</label><select id="bazMemberSelect" required></select></div>
-            <div class="field"><label>Date</label><input type="date" id="bazDate" required /></div>
-            <div class="field"><label>Items Purchased</label><input type="text" id="bazItems" required placeholder="e.g., Chicken, Rice, Oil, Onion" /></div>
-            <div class="field"><label>Total Cost (৳)</label><input type="number" id="bazCost" min="1" required placeholder="e.g., 1450" /></div>
-            <button type="submit" class="btn btn-amber btn-full">Save Bazar Entry</button>
-          </form>
-        </div>
-        <div class="metal-card alloy-cyan panel">
-          <h3 class="panel-title">⚡ Add Other (Equal) Expense</h3>
-          <form onsubmit="addUtility(event)">
-            <div class="field"><label>Expense Title (Wi-Fi, Gas, Electricity, Maid)</label><input type="text" id="utilTitle" required placeholder="e.g., Wi-Fi & Electricity" /></div>
-            <div class="field"><label>Total Bill Amount (৳)</label><input type="number" id="utilAmount" min="1" required placeholder="e.g., 1200" /></div>
-            <button type="submit" class="btn btn-cyan btn-full">Split Equally Across Members</button>
-          </form>
-        </div>
-      </div>
-      <div class="metal-card alloy-crimson panel" style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-        <div><h3 style="font-size:1.05rem;">🔄 Start New Monthly Cycle</h3><p style="font-size:0.84rem; color:rgba(255,255,255,0.78);">Resets all payments, bazar logs, leaves, and meal overrides for the new month.</p></div>
-        <button class="btn btn-crimson" onclick="resetMonthCycle()">Close &amp; Reset Month</button>
-      </div>
-    </section>
-
-    <!-- TAB 5: BAZAR LOG -->
-    <section id="tab-bazar" class="metal-card panel hidden tab-anim">
-      <div class="panel-title"><span>🛒 Transparent Bazar History</span><span id="bazarTotalHeader" class="mono" style="color:#fbbf24;"></span></div>
-      <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost (৳)</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
-    </section>
-
-    <!-- TAB 6: PAYMENTS LOG -->
-    <section id="tab-payments" class="metal-card panel hidden tab-anim">
-      <div class="panel-title"><span>💵 Member Payment History</span><span id="paymentsTotalHeader" class="mono" style="color:#34d399;"></span></div>
-      <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount (৳)</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
-    </section>
-
-    <!-- TAB 7: OTHER COST -->
-    <section id="tab-utilities" class="metal-card panel hidden tab-anim">
-      <div class="panel-title"><span>⚡ Other (Equal) Expenses</span><span id="utilTotalHeader" class="mono" style="color:#22d3ee;"></span></div>
-      <div class="table-wrap"><table class="app-table"><thead><tr><th>Expense Category</th><th>Total Amount (৳)</th><th>Per Member Share (৳)</th><th>Action</th></tr></thead><tbody id="utilitiesBody"></tbody></table></div>
-    </section>
-
-    <!-- TAB 8: REPORT -->
-    <section id="tab-report" class="hidden tab-anim">
-      <div class="metal-card panel report-toolbar">
-        <div><h3 style="font-size:1.1rem;">📄 Official Monthly Mess Report</h3><p style="font-size:0.82rem; color:var(--text-muted);">Live preview of your printable PDF settlement sheet.</p></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀ Prev Month</button>
-          <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">Next Month ▶</button>
-          <button class="btn btn-emerald" onclick="window.print()">🖨️ Print / Save PDF</button>
-        </div>
-      </div>
-
-      <div id="reportPrintArea" class="report-sheet">
-        <div class="report-inner-frame">
-          <div>
-            <div class="report-header">
-              <div class="report-title">MESS REPORT <span class="gold-dot">•</span> <span id="repMonthYear">DECEMBER 2026</span></div>
-              <div class="report-divider"></div>
-              <div id="repSubtitle" class="report-subtitle">LIFE · CODE LIM4GB · 6 MEMBERS</div>
-            </div>
-            <div class="table-wrap">
-              <table class="rep-table">
-                <thead>
-                  <tr><th>MEMBER</th><th>LUNCH</th><th>DINNER</th><th>GUEST</th><th>TOTAL<br>MEAL</th><th>MEAL<br>COST</th><th>OTHER<br>COST</th><th>TOTAL<br>COST</th><th>PAID</th><th>BALANCE</th><th>STATUS</th></tr>
-                </thead>
-                <tbody id="repTableBody"></tbody>
-              </table>
-            </div>
-            <div class="rep-legend"><strong>*R</strong> = Receivable &nbsp;&nbsp; <strong>*P</strong> = Payable &nbsp;&nbsp; · &nbsp;&nbsp; All amounts in BDT (৳)</div>
-            <div class="rep-summary-title">SUMMARY</div>
-            <div class="rep-summary-bar"></div>
-            <table class="rep-summary-table">
-              <tbody>
-                <tr><td>Meal rate</td><td id="repSumMealRate">0.00</td></tr>
-                <tr><td>Total bazar</td><td id="repSumBazar">0</td></tr>
-                <tr><td>Other (equal) expenses</td><td id="repSumOther">0</td></tr>
-                <tr class="sum-cost"><td>Total cost</td><td id="repSumTotalCost">0</td></tr>
-                <tr class="sum-collected"><td>Total collected</td><td id="repSumCollected">0</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="rep-footer">
-            <span id="repFooterLeft">Life · generated 11 Dec 2026</span>
-            <span>This PDF is automatically generated</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 9: OWNER -->
-    <section id="tab-owner" class="hidden tab-anim">
-      <div class="forms-grid">
-        <div class="metal-card alloy-violet panel">
-          <h3 class="panel-title">👑 Transfer Mess Manager Role</h3>
-          <p style="font-size:0.86rem; color:rgba(255,255,255,0.78); margin-bottom:16px;">Only the Mess Owner can appoint or rotate the Mess Manager. Editing permissions transfer immediately.</p>
-          <form onsubmit="transferManager(event)">
-            <div class="field"><label>Select New Mess Manager</label><select id="ownerManagerSelect" required></select></div>
-            <button type="submit" class="btn btn-primary btn-full">Assign as Mess Manager</button>
-          </form>
-        </div>
-        <div class="metal-card panel">
-          <h3 class="panel-title">🔐 Group Capacity &amp; Invite Code</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">Fixed Member Capacity: <b id="ownerLimitText" style="color:#fff;"></b></p>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:18px;">Active Group Code: <span id="ownerCodeText" class="mono" style="color:#34d399; font-weight:700;"></span></p>
-          <button class="btn btn-ghost btn-full" onclick="regenerateCode()">🔄 Regenerate Invite Code</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- EDIT BAZAR MODAL -->
-  <div id="editBazarModal" class="modal-backdrop hidden">
-    <div class="metal-card alloy-amber modal-box">
-      <h3 class="panel-title">✏️ Edit Bazar Entry</h3>
-      <form onsubmit="saveEditedBazar(event)">
-        <input type="hidden" id="editBazId" />
-        <div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div>
-        <div class="field"><label>Shopper / Buyer</label><select id="editBazBuyer" required></select></div>
-        <div class="field"><label>Items Purchased</label><input type="text" id="editBazItems" required /></div>
-        <div class="field"><label>Total Cost (৳)</label><input type="number" id="editBazCost" min="1" required /></div>
-        <div style="display:flex; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button>
-          <button type="submit" class="btn btn-amber btn-full">Save Changes</button>
-        </div>
-      </form>
     </div>
   </div>
 
-  <!-- EDIT PAYMENT MODAL -->
-  <div id="editPaymentModal" class="modal-backdrop hidden">
-    <div class="metal-card alloy-emerald modal-box">
-      <h3 class="panel-title">✏️ Edit Payment Entry</h3>
-      <form onsubmit="saveEditedPayment(event)">
-        <input type="hidden" id="editPayId" />
-        <div class="field"><label>Date</label><input type="date" id="editPayDate" required /></div>
-        <div class="field"><label>Member</label><select id="editPayMember" required></select></div>
-        <div class="field"><label>Amount Paid (৳)</label><input type="number" id="editPayAmount" min="1" required /></div>
-        <div class="field"><label>Note</label><input type="text" id="editPayNote" /></div>
-        <div style="display:flex; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editPaymentModal')">Cancel</button>
-          <button type="submit" class="btn btn-emerald btn-full">Save Changes</button>
-        </div>
-      </form>
+  <!-- TELEGRAM BOT CONNECT MODAL -->
+  <div id="telegramModal" class="modal-backdrop hidden" onclick="closeModal('telegramModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <h3 class="panel-title">✈️ Connect Telegram Bot</h3>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">Link your account with <strong>@DhakaBasaBot</strong> to log meals, personal income/expense, and receive 12:01 AM daily rate alerts.</p>
+      <div class="field">
+        <label>Your Personal Link Command</label>
+        <input type="text" id="tgCommandPreview" class="mono" readonly style="font-size:0.85rem;" />
+      </div>
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button type="button" class="btn btn-ghost btn-full" onclick="copyTgCommand()">📋 Copy Command</button>
+        <a href="https://t.me/DhakaBasaBot" target="_blank" class="btn btn-primary btn-full" style="text-decoration:none;">Open Bot ↗</a>
+      </div>
     </div>
   </div>
 
-  <!-- FIREBASE v11.6.1 MODULAR SDK (CONFIGURED FOR meal-mess-90936) -->
+  <!-- EDIT MODALS -->
+  <div id="editBazarModal" class="modal-backdrop hidden"><div class="bento-card modal-box"><h3 class="panel-title">✏️ Edit Bazar</h3><form onsubmit="saveEditedBazar(event)"><input type="hidden" id="editBazId" /><div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div><div class="field"><label>Shopper</label><select id="editBazBuyer" required></select></div><div class="field"><label>Items</label><input type="text" id="editBazItems" required /></div><div class="field"><label>Cost</label><input type="number" id="editBazCost" min="1" required /></div><div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save</button></div></form></div></div>
+  <div id="editPaymentModal" class="modal-backdrop hidden"><div class="bento-card modal-box"><h3 class="panel-title">✏️ Edit Payment</h3><form onsubmit="saveEditedPayment(event)"><input type="hidden" id="editPayId" /><div class="field"><label>Date</label><input type="date" id="editPayDate" required /></div><div class="field"><label>Member</label><select id="editPayMember" required></select></div><div class="field"><label>Amount</label><input type="number" id="editPayAmount" min="1" required /></div><div class="field"><label>Note</label><input type="text" id="editPayNote" /></div><div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editPaymentModal')">Cancel</button><button type="submit" class="btn btn-emerald btn-full">Save</button></div></form></div></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
@@ -934,123 +722,20 @@
     const db = getFirestore(app);
     isSupported().then((ok) => { if (ok) getAnalytics(app); }).catch(() => {});
 
-    /* ============================================================
-       TIME-ADAPTIVE THEME ENGINE (MORNING / NOON / NIGHT)
-       ============================================================ */
-    let themeOverride = localStorage.getItem("alloy_theme_mode") || "auto";
-
-    function detectTimeSlot() {
-      const hr = new Date().getHours();
-      if (hr >= 5 && hr < 12) return "morning";
-      if (hr >= 12 && hr < 18) return "noon";
-      return "night";
-    }
-
-    function applyTimeTheme() {
-      const activeTheme = themeOverride === "auto" ? detectTimeSlot() : themeOverride;
-      document.body.setAttribute("data-time-theme", activeTheme);
-      const pill = document.getElementById("themeCyclePill");
-      if (pill) {
-        const labels = { morning: "🌅 Morning", noon: "☀️ Noon", night: "🌙 Night" };
-        pill.textContent = themeOverride === "auto" ? `${labels[activeTheme]} (Auto)` : `${labels[activeTheme]} (Locked)`;
-      }
-    }
-
-    function cycleTimeTheme() {
-      const order = ["auto", "morning", "noon", "night"];
-      const next = order[(order.indexOf(themeOverride) + 1) % order.length];
-      themeOverride = next;
-      localStorage.setItem("alloy_theme_mode", next);
-      applyTimeTheme();
-      const names = { auto: "Auto (Time-Based)", morning: "🌅 Morning Theme", noon: "☀️ Noon Theme", night: "🌙 Night Theme" };
-      showToast(`Theme switched to ${names[next]}`);
-    }
-
-    applyTimeTheme();
-    setInterval(applyTimeTheme, 60000);
-
-    /* ============================================================
-       LIGHTWEIGHT 3D PARTICLE WEB BACKGROUND
-       ============================================================ */
-    (function initParticles() {
-      const canvas = document.getElementById("particleCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let w, h, pts = [];
-      const count = window.innerWidth < 768 ? 26 : 48;
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      window.addEventListener("resize", resize);
-      resize();
-
-      for (let i = 0; i < count; i++) {
-        pts.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.6 + 0.6
-        });
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        const rgb = getComputedStyle(document.body).getPropertyValue("--particle-rgb").trim() || "147, 197, 253";
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, 0.55)`;
-          ctx.fill();
-
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j];
-            const dist = Math.hypot(p.x - q.x, p.y - q.y);
-            if (dist < 115) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 115) * 0.16})`;
-              ctx.lineWidth = 0.7;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-
-    function finishBootToAuth(warningMsg = "") {
-      document.getElementById("loadingView").classList.add("hidden");
-      document.getElementById("authView").classList.remove("hidden");
-      if (warningMsg) {
-        const b = document.getElementById("firebaseConfigBanner");
-        b.textContent = warningMsg;
-        b.classList.remove("hidden");
-      }
-    }
-
     const bootGuard = setTimeout(() => {
       if (!document.getElementById("loadingView").classList.contains("hidden")) {
-        finishBootToAuth("⚠️ Connection slow — please sign in below.");
+        document.getElementById("loadingView").classList.add("hidden");
+        document.getElementById("authView").classList.remove("hidden");
       }
     }, 4000);
 
     let authMode = "login", currentAuthUser = null, currentUserProfile = null, currentMess = null, currentMessId = null, unsubUser = null, unsubMess = null;
     const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     const SHORT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-
     const formatDateKey = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     const getTodayInfo = () => { const n = new Date(); return { now: n, year: n.getFullYear(), month: n.getMonth(), day: n.getDate(), key: formatDateKey(n.getFullYear(), n.getMonth(), n.getDate()) }; };
 
-    let lastKnownToday = getTodayInfo();
-    let calYear = lastKnownToday.year, calMonth = lastKnownToday.month, selectedDateStr = lastKnownToday.key, selectedCalMemberId = null;
+    let lastKnownToday = getTodayInfo(), calYear = lastKnownToday.year, calMonth = lastKnownToday.month, selectedDateStr = lastKnownToday.key, selectedCalMemberId = null;
 
     function updateMidnightCountdown() {
       const n = new Date(), nxt = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 0);
@@ -1058,218 +743,123 @@
       const el = document.getElementById("midnightCountdown");
       if (el) el.textContent = `Next 12:00 AM in ${h}h ${m}m`;
     }
-
     setInterval(() => {
       updateMidnightCountdown();
       const cur = getTodayInfo();
-      if (cur.key !== lastKnownToday.key) {
-        const wasToday = selectedDateStr === lastKnownToday.key;
-        lastKnownToday = cur; calYear = cur.year; calMonth = cur.month;
-        if (wasToday) selectedDateStr = cur.key;
-        renderApp();
-        showToast("🕛 12:00 AM — New day started! Auto-added 2 meals (Lunch + Dinner).");
-      }
+      if (cur.key !== lastKnownToday.key) { lastKnownToday = cur; calYear = cur.year; calMonth = cur.month; selectedDateStr = cur.key; renderApp(); }
     }, 10000);
 
     const parseLocalDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-    function getDateRangeArray(startStr, endStr) {
-      const dates = [], cur = parseLocalDate(startStr), end = parseLocalDate(endStr);
-      while (cur <= end) { dates.push(formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate())); cur.setDate(cur.getDate() + 1); }
-      return dates;
-    }
+    function getDateRangeArray(startStr, endStr) { const dates = [], cur = parseLocalDate(startStr), end = parseLocalDate(endStr); while (cur <= end) { dates.push(formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate())); cur.setDate(cur.getDate() + 1); } return dates; }
     const fmtNum = (n, d = 2) => Math.abs(n) < 0.005 ? "0" : Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
     const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
     const genId = (p) => p + "_" + Math.random().toString(36).slice(2, 9);
     function genCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
-    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2800); }
 
-    document.addEventListener("mousemove", (e) => {
-      document.querySelectorAll(".metal-card").forEach((c) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        c.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
+    /* Telegram Bot Modal */
+    function openTelegramModal() {
+      toggleMobileMore(false);
+      if (!currentMess || !currentUserProfile) return;
+      const isMgr = currentAuthUser.uid === currentMess.managerId;
+      const cmdPrefix = isMgr ? "admin" : "link";
+      document.getElementById("tgCommandPreview").value = `${cmdPrefix} ${currentMess.code} ${currentUserProfile.email}`;
+      document.getElementById("telegramModal").classList.remove("hidden");
+    }
+    function copyTgCommand() {
+      const val = document.getElementById("tgCommandPreview").value;
+      navigator.clipboard?.writeText(val);
+      showToast("Copied! Paste this in @DhakaBasaBot");
+    }
 
-    /* ============================================================
-       PERSONAL CASH MANAGER LOGIC & GRAPH RENDERER
-       ============================================================ */
-    let cashEntryType = "income";
-    let cashHistoryFilter = "all";
-
+    /* Personal Cash Manager */
+    let cashEntryType = "income", cashHistoryFilter = "all";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Loan Received", "Other Income"];
     const EXPENSE_CATS = ["Mess Deposit", "Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
-    const CAT_COLORS = {
-      "Mess Deposit": "#10b981",
-      "Food & Snacks": "#f59e0b",
-      "Transport / Rickshaw": "#3b82f6",
-      "Mobile & Internet": "#06b6d4",
-      "Shopping & Clothes": "#a855f7",
-      "Bills & Study": "#ec4899",
-      "Other Cost": "#f43f5e"
-    };
+    const CAT_COLORS = { "Mess Deposit": "#2d6a4f", "Food & Snacks": "#f1745e", "Transport / Rickshaw": "#e06464", "Mobile & Internet": "#4f252a", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#c93b3b", "Other Cost": "#7c4b50" };
 
     function setCashEntryType(type) {
       cashEntryType = type;
-      const btnInc = document.getElementById("btnCashTypeInc");
-      const btnExp = document.getElementById("btnCashTypeExp");
-      const subBtn = document.getElementById("btnCashSubmit");
-      const catSel = document.getElementById("cashCategory");
-      if (!btnInc || !btnExp || !catSel) return;
-
+      const btnInc = document.getElementById("btnCashTypeInc"), btnExp = document.getElementById("btnCashTypeExp"), subBtn = document.getElementById("btnCashSubmit"), catSel = document.getElementById("cashCategory");
+      if (!btnInc || !catSel) return;
       btnInc.className = type === "income" ? "cash-type-btn active-inc" : "cash-type-btn";
       btnExp.className = type === "expense" ? "cash-type-btn active-exp" : "cash-type-btn";
-      subBtn.className = type === "income" ? "btn btn-emerald btn-full" : "btn btn-crimson btn-full";
-      subBtn.textContent = type === "income" ? "+ Add Income Entry" : "− Add Expense / Cost Entry";
-
-      const list = type === "income" ? INCOME_CATS : EXPENSE_CATS;
-      catSel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
+      subBtn.className = type === "income" ? "btn btn-emerald btn-full" : "btn btn-primary btn-full";
+      subBtn.textContent = type === "income" ? "+ Add Income" : "− Add Expense";
+      catSel.innerHTML = (type === "income" ? INCOME_CATS : EXPENSE_CATS).map((c) => `<option value="${c}">${c}</option>`).join("");
     }
-
     function setCashFilter(f) {
       cashHistoryFilter = f;
-      document.getElementById("filterCashAll").classList.toggle("on", f === "all");
-      document.getElementById("filterCashInc").classList.toggle("on", f === "income");
-      document.getElementById("filterCashExp").classList.toggle("on", f === "expense");
+      ["All","Inc","Exp"].forEach((k) => document.getElementById(`filterCash${k}`).classList.toggle("on", (k==="All"&&f==="all")||(k==="Inc"&&f==="income")||(k==="Exp"&&f==="expense")));
       renderPersonalCash();
     }
-
     async function addPersonalCashEntry(e) {
       e.preventDefault();
-      if (!currentAuthUser || !currentUserProfile) return;
-      const category = document.getElementById("cashCategory").value;
-      const amount = parseFloat(document.getElementById("cashAmount").value);
-      const date = document.getElementById("cashDate").value || getTodayInfo().key;
-      const note = document.getElementById("cashNote").value.trim() || category;
-
-      const existing = currentUserProfile.personalCash || [];
-      const newEntry = { id: genId("pc"), type: cashEntryType, category, amount, date, note };
-      await updateDoc(doc(db, "users", currentAuthUser.uid), {
-        personalCash: [newEntry, ...existing]
-      });
-      document.getElementById("cashAmount").value = "";
-      document.getElementById("cashNote").value = "";
-      showToast(cashEntryType === "income" ? `+৳${amount} income added!` : `-৳${amount} expense recorded!`);
+      const category = document.getElementById("cashCategory").value, amount = parseFloat(document.getElementById("cashAmount").value);
+      const date = document.getElementById("cashDate").value || getTodayInfo().key, note = document.getElementById("cashNote").value.trim() || category;
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: [{ id: genId("pc"), type: cashEntryType, category, amount, date, note }, ...(currentUserProfile.personalCash || [])] });
+      document.getElementById("cashAmount").value = ""; document.getElementById("cashNote").value = "";
+      showToast(cashEntryType === "income" ? `+৳${amount} added!` : `-৳${amount} recorded!`);
     }
-
     async function deletePersonalCashEntry(id) {
-      if (!currentAuthUser || !currentUserProfile) return;
-      if (!confirm("Delete this personal cash record?")) return;
-      const updated = (currentUserProfile.personalCash || []).filter((x) => x.id !== id);
-      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
-      showToast("Record deleted.");
+      if (!confirm("Delete this record?")) return;
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: (currentUserProfile.personalCash || []).filter((x) => x.id !== id) });
     }
-
     function renderPersonalCash() {
       if (!currentUserProfile) return;
-      const entries = currentUserProfile.personalCash || [];
-      const incList = entries.filter((x) => x.type === "income");
-      const expList = entries.filter((x) => x.type === "expense");
-
-      const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const netBal = totalInc - totalExp;
-
+      const entries = currentUserProfile.personalCash || [], incList = entries.filter((x) => x.type === "income"), expList = entries.filter((x) => x.type === "expense");
+      const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0), totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0), netBal = totalInc - totalExp;
       document.getElementById("cashKpiInc").textContent = `৳${fmtInt(totalInc)}`;
-      document.getElementById("cashKpiIncSub").textContent = `${incList.length} income entries`;
+      document.getElementById("cashKpiIncSub").textContent = `${incList.length} entries`;
       document.getElementById("cashKpiExp").textContent = `৳${fmtInt(totalExp)}`;
-      document.getElementById("cashKpiExpSub").textContent = `${expList.length} expense entries`;
+      document.getElementById("cashKpiExpSub").textContent = `${expList.length} entries`;
       document.getElementById("cashKpiBal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
-      document.getElementById("cashKpiBalCard").className = `metal-card kpi-card ${netBal >= 0 ? "alloy-cobalt" : "alloy-crimson"}`;
+      document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "#2d6a4f" : "#c93b3b";
 
-      // Donut Chart Update
-      const totalFlow = totalInc + totalExp;
-      const incDeg = totalFlow > 0 ? Math.round((totalInc / totalFlow) * 360) : 180;
+      const totalFlow = totalInc + totalExp, incDeg = totalFlow > 0 ? Math.round((totalInc / totalFlow) * 360) : 180;
       const spentPct = totalInc > 0 ? Math.min(100, Math.round((totalExp / totalInc) * 100)) : (totalExp > 0 ? 100 : 0);
       const savedPct = totalInc > 0 ? Math.max(0, Math.round(((totalInc - totalExp) / totalInc) * 100)) : 0;
-
-      document.getElementById("cashDonutRing").style.background =
-        totalFlow > 0
-          ? `conic-gradient(#10b981 0deg ${incDeg}deg, #f43f5e ${incDeg}deg 360deg)`
-          : `conic-gradient(rgba(255,255,255,0.12) 0deg 360deg)`;
+      document.getElementById("cashDonutRing").style.background = totalFlow > 0 ? `conic-gradient(#2d6a4f 0deg ${incDeg}deg, #e06464 ${incDeg}deg 360deg)` : `conic-gradient(#edd0ac 0deg 360deg)`;
       document.getElementById("cashSpentPctText").textContent = `${spentPct}%`;
       document.getElementById("cashSavingsRatePill").textContent = `${savedPct}% Saved`;
       document.getElementById("legendIncVal").textContent = `৳${fmtInt(totalInc)}`;
       document.getElementById("legendExpVal").textContent = `৳${fmtInt(totalExp)}`;
       document.getElementById("legendNetVal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
-      document.getElementById("legendNetVal").style.color = netBal >= 0 ? "#34d399" : "#fb7185";
 
-      // Category Bar Graph
-      const catTotals = {};
-      expList.forEach((x) => {
-        catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount || 0);
-      });
+      const catTotals = {}; expList.forEach((x) => { catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount || 0); });
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-      const barsEl = document.getElementById("cashCategoryBars");
-      if (!sortedCats.length) {
-        barsEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:12px 0;">No expense records yet to plot category graph.</p>`;
-      } else {
-        barsEl.innerHTML = sortedCats.map(([cat, val]) => {
-          const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
-          const color = CAT_COLORS[cat] || "#3b82f6";
-          return `
-            <div class="cat-bar-row">
-              <div class="cat-bar-head">
-                <span><strong>${cat}</strong> <span style="color:var(--text-muted);">(${pct}%)</span></span>
-                <span class="mono" style="color:${color}; font-weight:700;">৳${fmtInt(val)}</span>
-              </div>
-              <div class="cat-bar-track">
-                <div class="cat-bar-fill" style="width:${pct}%; background:${color}; box-shadow: 0 0 10px ${color};"></div>
-              </div>
-            </div>`;
-        }).join("");
-      }
+      document.getElementById("cashCategoryBars").innerHTML = sortedCats.length ? sortedCats.map(([cat, val]) => {
+        const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0, color = CAT_COLORS[cat] || "#e06464";
+        return `<div class="cat-bar-row"><div class="cat-bar-head"><span><strong>${cat}</strong> (${pct}%)</span><span class="mono" style="color:${color};font-weight:700;">৳${fmtInt(val)}</span></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
+      }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records yet.</p>`;
 
-      // History Table
       const filtered = entries.filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter);
-      const bodyEl = document.getElementById("cashHistoryBody");
-      bodyEl.innerHTML = filtered.length ? filtered.map((item) => {
+      document.getElementById("cashHistoryBody").innerHTML = filtered.length ? filtered.map((item) => {
         const isInc = item.type === "income";
-        return `<tr>
-          <td class="mono" style="color:var(--text-muted);">${item.date}</td>
-          <td><span class="pill" style="background:${isInc ? "rgba(16,185,129,0.2)" : "rgba(244,63,94,0.2)"}; border-color:${isInc ? "rgba(52,211,153,0.5)" : "rgba(251,113,133,0.5)"}; color:${isInc ? "#34d399" : "#fb7185"};">${isInc ? "Income" : "Expense"}</span></td>
-          <td><strong>${item.category}</strong></td>
-          <td style="color:var(--text-muted);">${item.note || "—"}</td>
-          <td class="mono ${isInc ? "bal-pos" : "bal-neg"}">${isInc ? "+" : "−"}৳${fmtInt(item.amount)}</td>
-          <td><button class="btn btn-crimson btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td>
-        </tr>`;
-      }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No personal cash entries yet. Add your income or expense above!</td></tr>`;
+        return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill ${isInc ? "pill-code" : "pill-crimson"}">${isInc ? "Income" : "Expense"}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${isInc ? "bal-pos" : "bal-neg"}">${isInc ? "+" : "−"}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
+      }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:22px;">No entries yet.</td></tr>`;
     }
 
-    /* Auth & Real-Time Firestore Listeners */
+    /* Auth & Sync */
     onAuthStateChanged(auth, async (user) => {
       clearTimeout(bootGuard);
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-
       if (!user) { document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
-
-      selectedCalMemberId = user.uid;
-      setCashEntryType("income");
+      selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
-        if (!snap.exists()) {
-          await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] });
-          return;
-        }
+        if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) {
-          if (unsubMess) { unsubMess(); unsubMess = null; }
-          currentMess = null; currentMessId = null;
-          document.getElementById("loadingView").classList.add("hidden"); renderApp(); return;
-        }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
-          unsubMess = onSnapshot(doc(db, "messes", messId), (mSnap) => {
-            document.getElementById("loadingView").classList.add("hidden");
-            currentMess = mSnap.exists() ? mSnap.data() : null;
-            renderApp();
-          }, (err) => { document.getElementById("loadingView").classList.add("hidden"); showToast("Firestore sync error: " + err.message); });
+          unsubMess = onSnapshot(doc(db, "messes", messId), (mSnap) => { document.getElementById("loadingView").classList.add("hidden"); currentMess = mSnap.exists() ? mSnap.data() : null; renderApp(); });
         } else { document.getElementById("loadingView").classList.add("hidden"); renderApp(); }
-      }, (err) => { document.getElementById("loadingView").classList.add("hidden"); showToast("User profile error: " + err.message); });
+      });
     });
 
     function setAuthMode(mode) {
@@ -1279,98 +869,53 @@
       document.getElementById("btnModeLogin").className = mode === "login" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
       document.getElementById("btnModeReg").className = mode === "register" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
     }
-
     async function handleAuth(e) {
       e.preventDefault();
-      const btn = document.getElementById("authSubmitBtn");
-      const email = document.getElementById("authEmail").value.trim(), pass = document.getElementById("authPass").value.trim();
+      const btn = document.getElementById("authSubmitBtn"), email = document.getElementById("authEmail").value.trim(), pass = document.getElementById("authPass").value.trim();
       btn.disabled = true;
       try {
         if (authMode === "register") {
           const name = document.getElementById("authName").value.trim();
-          if (!name) { btn.disabled = false; return showToast("Please enter your full name."); }
+          if (!name) { btn.disabled = false; return showToast("Enter your full name."); }
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
           await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email, messId: null, personalCash: [] });
-          showToast("Account created!");
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-          showToast("Signed in!");
-        }
-      } catch (err) { showToast(err.message.replace("Firebase:", "").trim()); }
-      finally { btn.disabled = false; }
+        } else { await signInWithEmailAndPassword(auth, email, pass); }
+      } catch (err) { showToast(err.message.replace("Firebase:", "").trim()); } finally { btn.disabled = false; }
     }
-
     async function logout() { await signOut(auth); showToast("Logged out."); }
 
-    /* Create & Join Mess */
     async function createMess(e) {
       e.preventDefault();
-      if (!currentAuthUser || !currentUserProfile) return;
-      const btn = document.getElementById("btnCreateMess");
-      const name = document.getElementById("newMessName").value.trim();
-      const maxMembers = parseInt(document.getElementById("newMessLimit").value, 10);
-      btn.disabled = true;
-      try {
-        const messId = genId("mess"), code = genCode(), uid = currentAuthUser.uid;
-        await setDoc(doc(db, "messes", messId), {
-          id: messId, name, code, maxMembers, ownerId: uid, managerId: uid,
-          memberIds: [uid], memberNames: { [uid]: currentUserProfile.name },
-          mealLogs: { [uid]: {} }, leaves: [], bazarLogs: [], paymentLogs: [], utilities: []
-        });
-        await updateDoc(doc(db, "users", uid), { messId });
-        showToast(`Mess created! Invite Code: ${code}`);
-      } catch (err) { showToast("Error: " + err.message); }
-      finally { btn.disabled = false; }
+      const name = document.getElementById("newMessName").value.trim(), maxMembers = parseInt(document.getElementById("newMessLimit").value, 10);
+      const messId = genId("mess"), code = genCode(), uid = currentAuthUser.uid;
+      await setDoc(doc(db, "messes", messId), { id: messId, name, code, maxMembers, ownerId: uid, managerId: uid, memberIds: [uid], memberNames: { [uid]: currentUserProfile.name }, mealLogs: { [uid]: {} }, leaves: [], bazarLogs: [], paymentLogs: [], utilities: [] });
+      await updateDoc(doc(db, "users", uid), { messId });
+      showToast(`Mess created! Code: ${code}`);
     }
-
     async function joinMess(e) {
       e.preventDefault();
-      if (!currentAuthUser || !currentUserProfile) return;
-      const btn = document.getElementById("btnJoinMess");
       const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
-      btn.disabled = true;
+      const snap = await getDocs(query(collection(db, "messes"), where("code", "==", code)));
+      if (snap.empty) return showToast("Invalid invite code.");
+      const messDoc = snap.docs[0], messRef = doc(db, "messes", messDoc.id), uid = currentAuthUser.uid;
       try {
-        const snap = await getDocs(query(collection(db, "messes"), where("code", "==", code)));
-        if (snap.empty) { btn.disabled = false; return showToast("Invalid group invite code."); }
-        const messDoc = snap.docs[0], messRef = doc(db, "messes", messDoc.id), uid = currentAuthUser.uid;
         await runTransaction(db, async (tx) => {
-          const fresh = await tx.get(messRef);
-          if (!fresh.exists()) throw new Error("Mess no longer exists.");
-          const d = fresh.data(), ids = d.memberIds || [];
+          const fresh = await tx.get(messRef); const d = fresh.data(), ids = d.memberIds || [];
           if (ids.includes(uid)) return;
-          if (ids.length >= d.maxMembers) throw new Error(`Mess is full (${ids.length}/${d.maxMembers} members).`);
+          if (ids.length >= d.maxMembers) throw new Error(`Mess is full (${ids.length}/${d.maxMembers}).`);
           tx.update(messRef, { memberIds: [...ids, uid], [`memberNames.${uid}`]: currentUserProfile.name, [`mealLogs.${uid}`]: {} });
         });
         await updateDoc(doc(db, "users", uid), { messId: messDoc.id });
         showToast(`Joined ${messDoc.data().name}!`);
       } catch (err) { showToast(err.message); }
-      finally { btn.disabled = false; }
     }
 
     /* Meal & Leave Engine */
     const isDateOnLeave = (mess, uid, ds) => (mess.leaves || []).some((lv) => lv.memberId === uid && ds >= lv.start && ds <= lv.end);
-    function getDayRecord(mess, uid, ds) {
-      const logs = (mess.mealLogs && mess.mealLogs[uid]) || {};
-      if (logs[ds]) return logs[ds];
-      if (isDateOnLeave(mess, uid, ds)) return { l: 0, d: 0, g: 0 };
-      return { l: 1, d: 1, g: 0 };
-    }
+    function getDayRecord(mess, uid, ds) { const logs = (mess.mealLogs && mess.mealLogs[uid]) || {}; if (logs[ds]) return logs[ds]; if (isDateOnLeave(mess, uid, ds)) return { l: 0, d: 0, g: 0 }; return { l: 1, d: 1, g: 0 }; }
     const getDayMealSum = (r) => (r.l || 0) + (r.d || 0) + (r.g || 0);
-    function getCountableDaysInCalMonth() {
-      const t = getTodayInfo(), dim = new Date(calYear, calMonth + 1, 0).getDate();
-      if (calYear < t.year || (calYear === t.year && calMonth < t.month)) return dim;
-      if (calYear === t.year && calMonth === t.month) return t.day;
-      return 0;
-    }
-    function getMemberMealBreakdown(mess, uid) {
-      const maxD = getCountableDaysInCalMonth();
-      let lunch = 0, dinner = 0, guest = 0;
-      for (let d = 1; d <= maxD; d++) {
-        const r = getDayRecord(mess, uid, formatDateKey(calYear, calMonth, d));
-        lunch += r.l || 0; dinner += r.d || 0; guest += r.g || 0;
-      }
-      return { lunch, dinner, guest, total: lunch + dinner + guest };
-    }
+    function getCountableDaysInCalMonth() { const t = getTodayInfo(), dim = new Date(calYear, calMonth + 1, 0).getDate(); if (calYear < t.year || (calYear === t.year && calMonth < t.month)) return dim; if (calYear === t.year && calMonth === t.month) return t.day; return 0; }
+    function getMemberMealBreakdown(mess, uid) { const maxD = getCountableDaysInCalMonth(); let lunch = 0, dinner = 0, guest = 0; for (let d = 1; d <= maxD; d++) { const r = getDayRecord(mess, uid, formatDateKey(calYear, calMonth, d)); lunch += r.l || 0; dinner += r.d || 0; guest += r.g || 0; } return { lunch, dinner, guest, total: lunch + dinner + guest }; }
     const getMemberTotalPaid = (mess, uid) => (mess.paymentLogs || []).filter((p) => p.memberId === uid).reduce((s, p) => s + Number(p.amount), 0);
     const canEditCalendarFor = (uid, mess, targetUid) => uid === mess.managerId || uid === targetUid;
 
@@ -1379,211 +924,130 @@
     function onCalMemberChange(uid) { selectedCalMemberId = uid; renderApp(); }
 
     async function toggleMealSlot(slot, overrideUid = null) {
-      if (!currentAuthUser || !currentMess) return;
       const uid = currentAuthUser.uid, tUid = overrideUid || selectedCalMemberId || uid;
-      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("You can only toggle your own meals. Manager can edit all.");
-      const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) };
-      rec[slot] = rec[slot] ? 0 : 1;
+      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
+      const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) }; rec[slot] = rec[slot] ? 0 : 1;
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
     }
-
     async function adjustGuestMeal(delta, overrideUid = null) {
-      if (!currentAuthUser || !currentMess) return;
       const uid = currentAuthUser.uid, tUid = overrideUid || selectedCalMemberId || uid;
-      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("You can only adjust your own guest meals.");
-      const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) };
-      rec.g = Math.max(0, (rec.g || 0) + delta);
+      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
+      const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) }; rec.g = Math.max(0, (rec.g || 0) + delta);
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
-      if (delta > 0) showToast(`Added +1 guest meal to ${(currentMess.memberNames && currentMess.memberNames[tUid]) || "Member"}`);
     }
-
     async function setDayPreset(l, d) {
-      if (!currentAuthUser || !currentMess) return;
       const uid = currentAuthUser.uid, tUid = selectedCalMemberId || uid;
-      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("You can only edit your own meals.");
-      const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr), l, d };
-      if (l === 0 && d === 0) rec.g = 0;
+      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
+      const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr), l, d }; if (l === 0 && d === 0) rec.g = 0;
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
-      showToast(l && d ? "Both meals set ON (2)" : "Turned Day OFF (0 meals)");
     }
-
     async function markAllMembersDefaultOn() {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      const updates = {};
-      (currentMess.memberIds || []).forEach((mid) => {
-        const rec = { ...getDayRecord(currentMess, mid, selectedDateStr), l: 1, d: 1 };
-        updates[`mealLogs.${mid}.${selectedDateStr}`] = rec;
-      });
-      await updateDoc(doc(db, "messes", currentMessId), updates);
-      showToast(`Reset all members to ON (2 meals) on ${selectedDateStr}`);
+      if (currentAuthUser.uid !== currentMess.managerId) return;
+      const updates = {}; (currentMess.memberIds || []).forEach((mid) => { updates[`mealLogs.${mid}.${selectedDateStr}`] = { ...getDayRecord(currentMess, mid, selectedDateStr), l: 1, d: 1 }; });
+      await updateDoc(doc(db, "messes", currentMessId), updates); showToast("Reset all ON!");
     }
-
     async function submitLeave(e) {
       e.preventDefault();
-      if (!currentAuthUser || !currentMess) return;
-      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId;
-      const tUid = isMgr ? document.getElementById("leaveMemberSelect").value : uid;
-      const start = document.getElementById("leaveStart").value, end = document.getElementById("leaveEnd").value;
-      const note = document.getElementById("leaveNote").value.trim() || "On Leave";
-      if (!start || !end || end < start) return showToast("Please pick a valid date range.");
+      const uid = currentAuthUser.uid, tUid = uid === currentMess.managerId ? document.getElementById("leaveMemberSelect").value : uid;
+      const start = document.getElementById("leaveStart").value, end = document.getElementById("leaveEnd").value, note = document.getElementById("leaveNote").value.trim() || "On Leave";
+      if (!start || !end || end < start) return showToast("Invalid range.");
       const range = getDateRangeArray(start, end), updates = {};
       range.forEach((dt) => { updates[`mealLogs.${tUid}.${dt}`] = { l: 0, d: 0, g: 0 }; });
       updates.leaves = [{ id: genId("lv"), memberId: tUid, start, end, note }, ...(currentMess.leaves || [])];
       await updateDoc(doc(db, "messes", currentMessId), updates);
-      document.getElementById("leaveNote").value = "";
-      showToast(`Leave saved: ${range.length} day(s) auto-turned OFF!`);
+      document.getElementById("leaveNote").value = ""; showToast(`Leave saved (${range.length}d OFF)`);
     }
-
     async function cancelLeave(leaveId) {
-      if (!currentAuthUser || !currentMess) return;
       const uid = currentAuthUser.uid, lv = (currentMess.leaves || []).find((x) => x.id === leaveId);
-      if (!lv || (uid !== currentMess.managerId && uid !== lv.memberId)) return showToast("Permission denied.");
+      if (!lv || (uid !== currentMess.managerId && uid !== lv.memberId)) return;
       const map = { ...((currentMess.mealLogs && currentMess.mealLogs[lv.memberId]) || {}) };
       getDateRangeArray(lv.start, lv.end).forEach((dt) => delete map[dt]);
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${lv.memberId}`]: map, leaves: (currentMess.leaves || []).filter((x) => x.id !== leaveId) });
-      showToast("Leave canceled and meals restored to Auto-ON.");
+      showToast("Leave canceled.");
     }
 
-    /* Manager Actions: Payments, Bazar, Utilities */
     async function addPayment(e) {
-      e.preventDefault();
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
       const memberId = document.getElementById("depMemberSelect").value, date = document.getElementById("depDate").value || getTodayInfo().key;
       const amount = parseFloat(document.getElementById("depAmount").value), note = document.getElementById("depNote").value.trim() || "Deposit";
       await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: [{ id: genId("py"), date, memberId, amount, note }, ...(currentMess.paymentLogs || [])] });
-      document.getElementById("depAmount").value = ""; document.getElementById("depNote").value = "";
-      showToast(`Recorded ৳${amount} payment!`);
+      document.getElementById("depAmount").value = ""; document.getElementById("depNote").value = ""; showToast(`Recorded ৳${amount}`);
     }
     function openEditPayment(id) {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const p = (currentMess.paymentLogs || []).find((x) => x.id === id); if (!p) return;
       document.getElementById("editPayId").value = p.id; document.getElementById("editPayDate").value = p.date;
       document.getElementById("editPayMember").value = p.memberId; document.getElementById("editPayAmount").value = p.amount;
       document.getElementById("editPayNote").value = p.note || ""; document.getElementById("editPaymentModal").classList.remove("hidden");
     }
     async function saveEditedPayment(e) {
-      e.preventDefault();
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      const id = document.getElementById("editPayId").value;
-      const updated = (currentMess.paymentLogs || []).map((p) => p.id !== id ? p : {
-        ...p, date: document.getElementById("editPayDate").value, memberId: document.getElementById("editPayMember").value,
-        amount: parseFloat(document.getElementById("editPayAmount").value), note: document.getElementById("editPayNote").value.trim()
-      });
-      await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: updated });
-      closeModal("editPaymentModal"); showToast("Payment updated!");
+      e.preventDefault(); const id = document.getElementById("editPayId").value;
+      const updated = (currentMess.paymentLogs || []).map((p) => p.id !== id ? p : { ...p, date: document.getElementById("editPayDate").value, memberId: document.getElementById("editPayMember").value, amount: parseFloat(document.getElementById("editPayAmount").value), note: document.getElementById("editPayNote").value.trim() });
+      await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: updated }); closeModal("editPaymentModal"); showToast("Updated!");
     }
-    async function deletePayment(id) {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      if (!confirm("Delete this payment entry?")) return;
-      await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: (currentMess.paymentLogs || []).filter((x) => x.id !== id) });
-      showToast("Payment deleted.");
-    }
+    async function deletePayment(id) { if (!confirm("Delete payment?")) return; await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: (currentMess.paymentLogs || []).filter((x) => x.id !== id) }); }
 
     async function addBazar(e) {
-      e.preventDefault();
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
       const buyerId = document.getElementById("bazMemberSelect").value, date = document.getElementById("bazDate").value || getTodayInfo().key;
       const items = document.getElementById("bazItems").value.trim(), cost = parseFloat(document.getElementById("bazCost").value);
       await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])] });
-      document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = "";
-      showToast(`Logged ৳${cost} bazar expense!`);
+      document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = ""; showToast(`Logged ৳${cost}`);
     }
     function openEditBazar(id) {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const b = (currentMess.bazarLogs || []).find((x) => x.id === id); if (!b) return;
       document.getElementById("editBazId").value = b.id; document.getElementById("editBazDate").value = b.date;
       document.getElementById("editBazBuyer").value = b.buyerId; document.getElementById("editBazItems").value = b.items;
       document.getElementById("editBazCost").value = b.cost; document.getElementById("editBazarModal").classList.remove("hidden");
     }
     async function saveEditedBazar(e) {
-      e.preventDefault();
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      const id = document.getElementById("editBazId").value;
-      const updated = (currentMess.bazarLogs || []).map((b) => b.id !== id ? b : {
-        ...b, date: document.getElementById("editBazDate").value, buyerId: document.getElementById("editBazBuyer").value,
-        items: document.getElementById("editBazItems").value.trim(), cost: parseFloat(document.getElementById("editBazCost").value)
-      });
-      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: updated });
-      closeModal("editBazarModal"); showToast("Bazar entry updated!");
+      e.preventDefault(); const id = document.getElementById("editBazId").value;
+      const updated = (currentMess.bazarLogs || []).map((b) => b.id !== id ? b : { ...b, date: document.getElementById("editBazDate").value, buyerId: document.getElementById("editBazBuyer").value, items: document.getElementById("editBazItems").value.trim(), cost: parseFloat(document.getElementById("editBazCost").value) });
+      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: updated }); closeModal("editBazarModal"); showToast("Updated!");
     }
-    async function deleteBazar(id) {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      if (!confirm("Delete this bazar entry?")) return;
-      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: (currentMess.bazarLogs || []).filter((x) => x.id !== id) });
-      showToast("Bazar entry deleted.");
-    }
+    async function deleteBazar(id) { if (!confirm("Delete bazar?")) return; await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: (currentMess.bazarLogs || []).filter((x) => x.id !== id) }); }
 
     const closeModal = (id) => document.getElementById(id).classList.add("hidden");
     async function addUtility(e) {
-      e.preventDefault();
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      const title = document.getElementById("utilTitle").value.trim(), amount = parseFloat(document.getElementById("utilAmount").value);
+      e.preventDefault(); const title = document.getElementById("utilTitle").value.trim(), amount = parseFloat(document.getElementById("utilAmount").value);
       await updateDoc(doc(db, "messes", currentMessId), { utilities: [...(currentMess.utilities || []), { id: genId("ut"), title, amount }] });
-      document.getElementById("utilTitle").value = ""; document.getElementById("utilAmount").value = "";
-      showToast(`Added other expense: ${title}`);
+      document.getElementById("utilTitle").value = ""; document.getElementById("utilAmount").value = ""; showToast("Added!");
     }
-    async function deleteUtility(id) {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      await updateDoc(doc(db, "messes", currentMessId), { utilities: (currentMess.utilities || []).filter((u) => u.id !== id) });
-      showToast("Expense removed.");
-    }
+    async function deleteUtility(id) { await updateDoc(doc(db, "messes", currentMessId), { utilities: (currentMess.utilities || []).filter((u) => u.id !== id) }); }
     async function resetMonthCycle() {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      if (!confirm("Reset all payments, bazar logs, leaves, and meal overrides for the new month?")) return;
+      if (!confirm("Reset all monthly data?")) return;
       const emptyMeals = {}; (currentMess.memberIds || []).forEach((id) => { emptyMeals[id] = {}; });
       await updateDoc(doc(db, "messes", currentMessId), { mealLogs: emptyMeals, bazarLogs: [], paymentLogs: [], leaves: [], utilities: [] });
-      showToast("Monthly cycle reset!"); switchTab("ledger");
+      showToast("Cycle reset!"); switchTab("ledger");
     }
 
-    /* Owner Actions */
     async function transferManager(e) {
-      e.preventDefault();
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.ownerId) return showToast("Owner only.");
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.ownerId) return;
       const newMgrId = document.getElementById("ownerManagerSelect").value;
       await updateDoc(doc(db, "messes", currentMessId), { managerId: newMgrId });
-      showToast(`${(currentMess.memberNames && currentMess.memberNames[newMgrId]) || "Member"} is now the Mess Manager!`);
-      switchTab("ledger");
+      showToast("Manager updated!"); switchTab("ledger");
     }
-    async function regenerateCode() {
-      if (!currentAuthUser || !currentMess || currentAuthUser.uid !== currentMess.ownerId) return;
-      const newCode = genCode();
-      await updateDoc(doc(db, "messes", currentMessId), { code: newCode });
-      showToast(`New Group Code: ${newCode}`);
-    }
-    function copyInviteCode() { const c = document.getElementById("dashCodeBadge").textContent; navigator.clipboard?.writeText(c); showToast(`Copied invite code: ${c}`); }
-    const openAndPrintReport = () => switchTab("report");
-
-    function toggleMobileMore(forceState) {
-      const sheet = document.getElementById("mobileMoreSheet");
-      if (typeof forceState === "boolean") sheet.classList.toggle("hidden", !forceState);
-      else sheet.classList.toggle("hidden");
-    }
+    async function regenerateCode() { const newCode = genCode(); await updateDoc(doc(db, "messes", currentMessId), { code: newCode }); showToast(`New Code: ${newCode}`); }
+    function copyInviteCode() { const c = document.getElementById("dashCodeBadge").textContent; navigator.clipboard?.writeText(c); showToast(`Copied: ${c}`); }
+    function toggleMobileMore(forceState) { const s = document.getElementById("mobileMoreSheet"); s.classList.toggle("hidden", typeof forceState === "boolean" ? !forceState : undefined); }
 
     function switchTab(tabName) {
       toggleMobileMore(false);
       ["ledger","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
-        const el = document.getElementById(`tab-${t}`);
-        el.classList.toggle("hidden", t !== tabName);
-        if (t === tabName) {
-          el.classList.remove("tab-anim");
-          void el.offsetWidth;
-          el.classList.add("tab-anim");
-        }
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-      const primaryDockTabs = ["ledger", "cash", "calendar", "leave"];
+      document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      const primary = ["ledger", "cash", "calendar", "leave"];
       document.querySelectorAll(".dock-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
       const moreBtn = document.getElementById("dockBtnMore");
-      if (moreBtn) moreBtn.classList.toggle("active", !primaryDockTabs.includes(tabName));
+      if (moreBtn) moreBtn.classList.toggle("active", !primary.includes(tabName));
     }
 
-    /* Render Engine */
     function renderCalendarSection(uid, mess, memberIds, isManager) {
       if (!isManager || !selectedCalMemberId || !memberIds.includes(selectedCalMemberId)) selectedCalMemberId = uid;
       const t = getTodayInfo(), names = mess.memberNames || {};
       updateMidnightCountdown();
-      const visibleCalIds = isManager ? memberIds : [uid];
-      document.getElementById("calMemberSelect").innerHTML = visibleCalIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
+      const visibleIds = isManager ? memberIds : [uid];
+      document.getElementById("calMemberSelect").innerHTML = visibleIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
       document.getElementById("calMonthTitle").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
 
       const firstDay = new Date(calYear, calMonth, 1).getDay(), dim = new Date(calYear, calMonth + 1, 0).getDate(), maxC = getCountableDaysInCalMonth();
@@ -1607,11 +1071,7 @@
         document.getElementById("matrixDateLabel").textContent = selectedDateStr;
         document.getElementById("matrixBody").innerHTML = memberIds.map((id) => {
           const r = getDayRecord(mess, id, selectedDateStr), tot = getDayMealSum(r);
-          return `<tr><td><strong>${names[id] || "Member"}</strong></td>
-            <td><button class="mini-chip ${r.l ? "on" : ""}" onclick="toggleMealSlot('l','${id}')">${r.l ? "✓ ON" : "OFF"}</button></td>
-            <td><button class="mini-chip ${r.d ? "on" : ""}" onclick="toggleMealSlot('d','${id}')">${r.d ? "✓ ON" : "OFF"}</button></td>
-            <td><button class="mini-chip" onclick="adjustGuestMeal(-1,'${id}')">−</button><span class="mono" style="margin:0 8px;">${r.g || 0}</span><button class="mini-chip" onclick="adjustGuestMeal(1,'${id}')">+</button></td>
-            <td class="mono" style="font-weight:800; color:${tot > 0 ? "#34d399" : "#fb7185"};">${tot}</td></tr>`;
+          return `<tr><td><strong>${names[id] || "Member"}</strong></td><td><button class="mini-chip ${r.l ? "on" : ""}" onclick="toggleMealSlot('l','${id}')">${r.l ? "✓ ON" : "OFF"}</button></td><td><button class="mini-chip ${r.d ? "on" : ""}" onclick="toggleMealSlot('d','${id}')">${r.d ? "✓ ON" : "OFF"}</button></td><td><button class="mini-chip" onclick="adjustGuestMeal(-1,'${id}')">−</button><span class="mono" style="margin:0 8px;">${r.g || 0}</span><button class="mini-chip" onclick="adjustGuestMeal(1,'${id}')">+</button></td><td class="mono" style="font-weight:800;">${tot}</td></tr>`;
         }).join("");
       }
     }
@@ -1631,20 +1091,19 @@
       ["depDate","bazDate","leaveStart","leaveEnd","cashDate"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
 
       document.getElementById("dashMessName").textContent = mess.name;
+      document.getElementById("sideMessName").textContent = mess.name;
       document.getElementById("dashCodeBadge").textContent = mess.code;
       document.getElementById("dashSlotBadge").textContent = `${memberIds.length}/${mess.maxMembers}`;
       document.getElementById("currentUserTag").textContent = `👤 ${currentUserProfile.name}`;
 
       const rb = document.getElementById("dashRoleBadge");
-      if (isOwner && isManager) { rb.textContent = "👑 OWNER & MGR"; rb.className = "pill pill-owner"; }
-      else if (isOwner) { rb.textContent = "👑 OWNER"; rb.className = "pill pill-owner"; }
-      else if (isManager) { rb.textContent = "🛠️ MANAGER"; rb.className = "pill pill-manager"; }
-      else { rb.textContent = "👤 MEMBER"; rb.className = "pill pill-member"; }
+      rb.textContent = isOwner && isManager ? "👑 OWNER & MGR" : isOwner ? "👑 OWNER" : isManager ? "🛠️ MANAGER" : "👤 MEMBER";
 
-      document.getElementById("tabBtnManager").classList.toggle("hidden", !isManager);
-      document.getElementById("tabBtnOwner").classList.toggle("hidden", !isOwner);
+      document.getElementById("sideBtnManager").classList.toggle("hidden", !isManager);
+      document.getElementById("sideBtnOwner").classList.toggle("hidden", !isOwner);
       document.getElementById("mobBtnManager").classList.toggle("hidden", !isManager);
       document.getElementById("mobBtnOwner").classList.toggle("hidden", !isOwner);
+      document.getElementById("qaManagerBtn").classList.toggle("hidden", !isManager);
       document.getElementById("leaveMemberField").classList.toggle("hidden", !isManager);
 
       const totalBazar = bazarLogs.reduce((s, b) => s + Number(b.cost), 0);
@@ -1664,44 +1123,30 @@
       document.getElementById("kpiMealRate").textContent = `৳${mealRate.toFixed(2)}`;
       document.getElementById("kpiTotalMeals").textContent = `${sumMeals} meals (${SHORT_MONTHS[calMonth]} 1–${getCountableDaysInCalMonth()})`;
       document.getElementById("kpiTotalBazar").textContent = `৳${fmtInt(totalBazar)}`;
-      document.getElementById("kpiBazarCount").textContent = `${bazarLogs.length} grocery entries`;
+      document.getElementById("kpiBazarCount").textContent = `${bazarLogs.length} entries`;
       document.getElementById("kpiTotalDeposit").textContent = `৳${fmtInt(totalCollected)}`;
-      document.getElementById("kpiPayCount").textContent = `${paymentLogs.length} payment entries`;
+      document.getElementById("kpiPayCount").textContent = `${paymentLogs.length} entries`;
       document.getElementById("kpiCashHand").textContent = `${cashInHand >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(cashInHand))}`;
       document.getElementById("kpiUtilityShare").textContent = `৳${fmtNum(utilShare, 0)}`;
-      document.getElementById("kpiCashCard").className = `metal-card kpi-card ${cashInHand >= 0 ? "alloy-violet" : "alloy-crimson"}`;
-
       const burnPct = totalCollected > 0 ? Math.min(100, (totalBazar / totalCollected) * 100) : 0;
       document.getElementById("burnLabel").textContent = `${burnPct.toFixed(1)}%`;
-      document.getElementById("burnFill").style.width = `${burnPct}%`;
 
-      // Privacy-aware Ledger Header
-      document.getElementById("ledgerHeadingTitle").textContent = isManager
-        ? "All Members Pay, Cost & Settlement Breakdown"
-        : "Your Personal Mess Ledger";
-      document.getElementById("ledgerNote").textContent = isManager
-        ? "Manager View: Showing all members"
-        : "Member View: Showing your personal data only";
+      document.getElementById("ledgerHeadingTitle").textContent = isManager ? "All Members Settlement Breakdown" : "Your Personal Mess Ledger";
+      document.getElementById("ledgerNote").textContent = isManager ? "Manager View" : "Member View (Private)";
 
       const lb = document.getElementById("ledgerBody"), rtb = document.getElementById("repTableBody");
       lb.innerHTML = ""; rtb.innerHTML = "";
-
       memberStats.forEach((ms) => {
         const mealCost = ms.total * mealRate, otherCost = utilShare, totalCost = mealCost + otherCost, diff = ms.paid - totalCost, absBal = Math.abs(diff);
         let badge = '<span class="rep-badge rep-badge-z">–</span>', statusTxt = '<span style="color:var(--text-muted);">Settled</span>';
-        if (diff > 0.005) { badge = '<span class="rep-badge rep-badge-r">R</span>'; statusTxt = '<span class="bal-pos">Receivable (R)</span>'; }
-        else if (diff < -0.005) { badge = '<span class="rep-badge rep-badge-p">P</span>'; statusTxt = '<span class="bal-neg">Payable (P)</span>'; }
+        if (diff > 0.005) { badge = '<span class="rep-badge rep-badge-r">R</span>'; statusTxt = '<span class="bal-pos">Receivable</span>'; }
+        else if (diff < -0.005) { badge = '<span class="rep-badge rep-badge-p">P</span>'; statusTxt = '<span class="bal-neg">Payable</span>'; }
+        let roleTag = ms.id === mess.ownerId && ms.id === mess.managerId ? "Owner/Mgr" : ms.id === mess.ownerId ? "Owner" : ms.id === mess.managerId ? "Manager" : "Member";
 
-        let roleTag = '<span class="pill pill-member">Member</span>';
-        if (ms.id === mess.ownerId && ms.id === mess.managerId) roleTag = '<span class="pill pill-owner">Owner / Mgr</span>';
-        else if (ms.id === mess.ownerId) roleTag = '<span class="pill pill-owner">Owner</span>';
-        else if (ms.id === mess.managerId) roleTag = '<span class="pill pill-manager">Manager</span>';
-
-        // In Ledger: Manager sees ALL members; normal Member sees ONLY their own row!
         if (isManager || ms.id === uid) {
-          lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--cobalt); font-size:0.78rem;">(You)</span>' : ""}</td><td>${roleTag}</td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
+          lb.innerHTML += `<tr><td><strong>${ms.name}</strong> ${ms.id === uid ? '<span style="color:var(--rose);font-size:0.75rem;">(You)</span>' : ""}</td><td><span class="pill pill-peach">${roleTag}</span></td><td class="mono">${ms.lunch}</td><td class="mono">${ms.dinner}</td><td class="mono">${ms.guest}</td><td class="mono"><strong>${ms.total}</strong></td><td class="mono">৳${fmtNum(totalCost)}</td><td class="mono">৳${fmtInt(ms.paid)}</td><td class="mono ${diff >= 0 ? "bal-pos" : "bal-neg"}">৳${fmtNum(absBal)}</td><td>${statusTxt}</td></tr>`;
         }
-        rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td class="rep-bold">${ms.total}</td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td class="rep-bold">${fmtNum(totalCost)}</td><td>${fmtInt(ms.paid)}</td><td class="rep-bold">${absBal > 0.005 ? fmtNum(absBal) : "0"}</td><td>${badge}</td></tr>`;
+        rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td><b>${ms.total}</b></td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td><b>${fmtNum(totalCost)}</b></td><td>${fmtInt(ms.paid)}</td><td><b>${absBal > 0.005 ? fmtNum(absBal) : "0"}</b></td><td>${badge}</td></tr>`;
       });
 
       rtb.innerHTML += `<tr class="rep-total-row"><td>Total</td><td>${sumLunch}</td><td>${sumDinner}</td><td>${sumGuest}</td><td>${sumMeals}</td><td>${fmtInt(totalBazar)}</td><td>${fmtInt(totalUtilities)}</td><td>${fmtInt(totalOverallCost)}</td><td>${fmtInt(totalCollected)}</td><td></td><td></td></tr>`;
@@ -1717,36 +1162,28 @@
       renderPersonalCash();
       renderCalendarSection(uid, mess, memberIds, isManager);
 
-      document.getElementById("leaveBody").innerHTML = leaves.length ? leaves.map((lv) => {
-        const canC = isManager || uid === lv.memberId;
-        return `<tr><td><strong>${names[lv.memberId] || "Member"}</strong></td><td class="mono">${lv.start}</td><td class="mono">${lv.end}</td><td class="mono">${getDateRangeArray(lv.start, lv.end).length}d</td><td style="color:var(--text-muted);">${lv.note}</td><td>${canC ? `<button class="btn btn-crimson btn-sm" onclick="cancelLeave('${lv.id}')">Cancel</button>` : "—"}</td></tr>`;
-      }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No leaves scheduled. All meals auto-add at 12:00 AM daily.</td></tr>`;
+      document.getElementById("leaveBody").innerHTML = leaves.length ? leaves.map((lv) => `<tr><td><strong>${names[lv.memberId] || "Member"}</strong></td><td class="mono">${lv.start}</td><td class="mono">${lv.end}</td><td class="mono">${getDateRangeArray(lv.start, lv.end).length}d</td><td>${lv.note}</td><td>${(isManager || uid === lv.memberId) ? `<button class="btn btn-primary btn-sm" onclick="cancelLeave('${lv.id}')">Cancel</button>` : "—"}</td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No leaves scheduled.</td></tr>`;
 
       document.getElementById("bazarTotalHeader").textContent = `Total: ৳${fmtInt(totalBazar)}`;
-      document.getElementById("bazarBody").innerHTML = bazarLogs.length ? bazarLogs.map((b) => {
-        const act = isManager ? `<button class="btn btn-amber btn-sm" onclick="openEditBazar('${b.id}')">✏️ Edit</button><button class="btn btn-crimson btn-sm" onclick="deleteBazar('${b.id}')">🗑️</button>` : `<span style="color:var(--text-muted); font-size:0.78rem;">View Only</span>`;
-        return `<tr><td class="mono" style="color:var(--text-muted);">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:#fbbf24; font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex; gap:6px;">${act}</td></tr>`;
-      }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:26px;">No bazar entries logged yet.</td></tr>`;
+      document.getElementById("bazarBody").innerHTML = bazarLogs.length ? bazarLogs.map((b) => `<tr><td class="mono">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:var(--rose);font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditBazar('${b.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deleteBazar('${b.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No bazar entries.</td></tr>`;
 
       document.getElementById("paymentsTotalHeader").textContent = `Total: ৳${fmtInt(totalCollected)}`;
-      document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => {
-        const act = isManager ? `<button class="btn btn-emerald btn-sm" onclick="openEditPayment('${p.id}')">✏️ Edit</button><button class="btn btn-crimson btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>` : `<span style="color:var(--text-muted); font-size:0.78rem;">View Only</span>`;
-        return `<tr><td class="mono" style="color:var(--text-muted);">${p.date}</td><td><strong>${names[p.memberId] || "Member"}</strong></td><td style="color:var(--text-muted);">${p.note || "Deposit"}</td><td class="mono" style="color:#34d399; font-weight:700;">৳${fmtInt(p.amount)}</td><td style="display:flex; gap:6px;">${act}</td></tr>`;
-      }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:26px;">No payments recorded yet.</td></tr>`;
+      document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => `<tr><td class="mono">${p.date}</td><td><strong>${names[p.memberId] || "Member"}</strong></td><td>${p.note || "Deposit"}</td><td class="mono" style="color:#2d6a4f;font-weight:700;">৳${fmtInt(p.amount)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-emerald btn-sm" onclick="openEditPayment('${p.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No payments yet.</td></tr>`;
 
       document.getElementById("utilTotalHeader").textContent = `Total: ৳${fmtInt(totalUtilities)}`;
-      document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => `<tr><td><strong>${ut.title}</strong></td><td class="mono">৳${fmtInt(ut.amount)}</td><td class="mono" style="color:#22d3ee; font-weight:700;">৳${fmtNum(ut.amount / memberIds.length)}</td><td>${isManager ? `<button class="btn btn-crimson btn-sm" onclick="deleteUtility('${ut.id}')">Remove</button>` : `<span style="color:var(--text-muted); font-size:0.78rem;">View Only</span>`}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:26px;">No other (equal) expenses added yet.</td></tr>`;
+      document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => `<tr><td><strong>${ut.title}</strong></td><td class="mono">৳${fmtInt(ut.amount)}</td><td class="mono">৳${fmtNum(ut.amount / memberIds.length)}</td><td>${isManager ? `<button class="btn btn-primary btn-sm" onclick="deleteUtility('${ut.id}')">Remove</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No other expenses.</td></tr>`;
 
       const opts = memberIds.map((id) => `<option value="${id}">${names[id] || "Member"}</option>`).join("");
       ["depMemberSelect","bazMemberSelect","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
       document.getElementById("ownerManagerSelect").value = mess.managerId;
       document.getElementById("leaveMemberSelect").value = uid;
-      document.getElementById("ownerLimitText").textContent = `${memberIds.length} of ${mess.maxMembers} seats filled`;
+      document.getElementById("ownerLimitText").textContent = `${memberIds.length} of ${mess.maxMembers} seats`;
       document.getElementById("ownerCodeText").textContent = mess.code;
     }
 
     Object.assign(window, {
-      setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, openAndPrintReport, switchTab, toggleMobileMore, cycleTimeTheme,
+      setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
+      openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, cancelLeave, addPayment, openEditPayment, saveEditedPayment, deletePayment,
