@@ -6,7 +6,6 @@
   <title>AlloyMess — Mess &amp; Personal Wallet Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    /* LIGHT MODE: Deep Espresso (#38240D), Chestnut (#713600), Burnt Orange (#C05800), Soft Cream (#FDFBD4) */
     :root {
       --wine: #38240D; --rose: #C05800; --coral: #713600; --sand: #FDFBD4; --blush: #f4eab6;
       --bg-stage: linear-gradient(155deg, #FDFBD4 0%, #f6efc0 55%, #efe5ae 100%);
@@ -28,7 +27,6 @@
       --sidebar-w: 256px;
     }
 
-    /* DARK MODE: Black (#000000) -> Deep Teal (#013737) -> Teal (#007979) -> Bright Teal (#00b8b8) -> Neon Cyan (#00ffff) */
     body[data-theme="dark"] {
       --wine: #00ffff; --rose: #00b8b8; --coral: #007979; --sand: #000000; --blush: #013737;
       --bg-stage: linear-gradient(155deg, #000000 0%, #012b2b 55%, #001414 100%);
@@ -53,7 +51,6 @@
     html, body { max-width: 100%; overflow-x: hidden; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--text-main); min-height: 100vh; position: relative; transition: background 0.35s, color 0.35s; }
 
-    /* Live Big Bubbling Background */
     .bubble-stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg-stage); transition: background 0.4s; }
     .big-bubble { position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72; animation: floatBubble linear infinite alternate; will-change: transform; }
     .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: var(--b1-bg); animation-duration: 16s; }
@@ -85,6 +82,8 @@
     .btn-peach { background: var(--btn-sec); }
     .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); color: #fff; }
     .btn-danger { background: linear-gradient(135deg, #b91c1c, #e11d48); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff; }
+    .btn-violet { background: linear-gradient(135deg, #6d28d9, #8b5cf6); color: #fff; }
     .btn-telegram { background: var(--sidebar-bg); border-color: var(--border-soft); color: #FDFBD4; }
     body[data-theme="dark"] .btn-telegram { color: var(--text-main); }
     .btn-ghost { background: var(--input-bg); color: var(--text-main); border-color: var(--border-soft); }
@@ -134,7 +133,6 @@
     .mini-kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; letter-spacing: -0.02em; }
     .mini-kpi-sub { font-size: 0.74rem; color: var(--text-muted); }
 
-    /* Ledger Sub-Tabs & Personal 3-Box Grid */
     .sub-tab-bar { display: inline-flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); }
     .sub-tab-btn { padding: 7px 16px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: 0.18s; }
     .sub-tab-btn.active { background: var(--btn-pri); color: #FDFBD4; }
@@ -157,13 +155,16 @@
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .cap-stepper { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); margin-bottom: 14px; }
 
-    .cash-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    /* Personal Cash Manager + Haolat (Borrowed/Lent) */
+    .cash-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .cash-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; margin-top: 16px; }
     .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: var(--input-bg); padding: 5px; border-radius: 14px; border: 1px solid var(--border-soft); }
-    .cash-type-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .cash-type-btn.active-inc { background: var(--card-strong); color: var(--pos-col); }
+    .cash-type-btn { padding: 9px 6px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: 0.2s; }
+    .cash-type-btn.active-inc { background: #2d6a4f; color: #fff; }
     .cash-type-btn.active-exp { background: var(--rose); color: #FDFBD4; }
     body[data-theme="dark"] .cash-type-btn.active-exp { color: #001a1a; }
+    .cash-type-btn.active-bor { background: #b45309; color: #fff; }
+    .cash-type-btn.active-len { background: #6d28d9; color: #fff; }
     .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 8px 0; }
     .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .donut-hole { width: 100px; height: 100px; border-radius: 50%; background: var(--card-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -196,7 +197,6 @@
     .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border-soft); background: var(--input-bg); color: var(--text-main); }
     .mini-chip.on { background: var(--btn-pri); color: #FDFBD4; border-color: transparent; }
 
-    /* Official Printable Report */
     .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .report-sheet { background: #f5ede8; color: #2c2d27; max-width: 860px; margin: 0 auto; padding: 10px; border: 1.5px solid #3c3e35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .report-inner-frame { border: 1px solid #4d4f45; padding: 34px 30px 26px; min-height: 960px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -413,7 +413,8 @@
         </div>
       </header>
 
-      <section class="bento-top-grid">
+      <!-- MESS TOP BENTO (HIDDEN AUTOMATICALLY IN MY CASH TAB) -->
+      <section id="messTopBento" class="bento-top-grid">
         <div class="wallet-hero">
           <div>
             <div class="hero-label">Live Running Meal Rate</div>
@@ -486,26 +487,31 @@
         </div>
       </section>
 
-      <!-- TAB 2: MY CASH -->
+      <!-- TAB 2: MY CASH (100% PERSONAL — ZERO MESS/MEAL CLUTTER + HAOLAT TRACKER) -->
       <section id="tab-cash" class="hidden">
         <div class="cash-kpi-grid">
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Personal Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--neg-col);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private to you</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--neg-col);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">📥 Borrowed (নিসি)</div><div id="cashKpiBor" class="mini-kpi-val mono" style="color:#f59e0b;">৳0</div><div id="cashKpiBorSub" class="mini-kpi-sub">You owe</div></div>
+          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">📤 Lent (দিসি)</div><div id="cashKpiLen" class="mini-kpi-val mono" style="color:#8b5cf6;">৳0</div><div id="cashKpiLenSub" class="mini-kpi-sub">You will get</div></div>
+          <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private cash in hand</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
         </div>
 
         <div class="cash-grid">
           <div class="bento-card panel">
-            <div class="panel-title"><span>💳 Log Transaction</span><span class="pill">🔒 Private</span></div>
+            <div class="panel-title"><span>💳 Log Personal Cash</span><span class="pill">🔒 Private</span></div>
             <div class="cash-type-switch">
               <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
               <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
+              <button type="button" id="btnCashTypeBor" class="cash-type-btn" onclick="setCashEntryType('borrowed')">📥 Borrowed (নিসি)</button>
+              <button type="button" id="btnCashTypeLen" class="cash-type-btn" onclick="setCashEntryType('lent')">📤 Lent (দিসি)</button>
             </div>
             <form onsubmit="addPersonalCashEntry(event)">
-              <div class="field"><label>Category</label><select id="cashCategory" required></select></div>
+              <div id="cashCatField" class="field"><label>Category</label><select id="cashCategory"></select></div>
+              <div id="cashPersonField" class="field hidden"><label id="cashPersonLabel">Person Name</label><input type="text" id="cashPerson" placeholder="e.g., Rahim / Friend" /></div>
               <div class="field"><label>Amount (৳)</label><input type="number" id="cashAmount" min="1" step="any" required placeholder="e.g., 500" /></div>
               <div class="field"><label>Date</label><input type="date" id="cashDate" required /></div>
-              <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Tuition / Rickshaw" /></div>
+              <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Optional note" /></div>
               <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income</button>
             </form>
           </div>
@@ -519,7 +525,7 @@
               <div style="display:flex; flex-direction:column; gap:9px; min-width:155px; flex:1; max-width:220px;">
                 <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Income</span><strong id="legendIncVal" class="mono" style="color:var(--pos-col);">৳0</strong></div>
                 <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Expense</span><strong id="legendExpVal" class="mono" style="color:var(--neg-col);">৳0</strong></div>
-                <div style="border-top:1px solid var(--border-soft); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Net Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
+                <div style="border-top:1px solid var(--border-soft); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Wallet Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
               </div>
             </div>
             <div style="margin-top:16px; border-top:1px solid var(--border-soft); padding-top:14px;">
@@ -532,13 +538,15 @@
         <div class="bento-card panel" style="margin-top:16px;">
           <div class="panel-title">
             <span>🧾 Personal History</span>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
               <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
               <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
+              <button class="mini-chip" id="filterCashBor" onclick="setCashFilter('borrowed')">Borrowed</button>
+              <button class="mini-chip" id="filterCashLen" onclick="setCashFilter('lent')">Lent</button>
             </div>
           </div>
-          <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="cashHistoryBody"></tbody></table></div>
+          <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Type</th><th>Category / Person</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="cashHistoryBody"></tbody></table></div>
         </div>
       </section>
 
@@ -620,10 +628,41 @@
         </div>
       </section>
 
-      <!-- TAB 6-8: LOGS -->
-      <section id="tab-bazar" class="bento-card panel hidden"><div class="panel-title"><span>🛒 Bazar History</span><span id="bazarTotalHeader" class="mono" style="color:var(--rose);"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div></section>
-      <section id="tab-payments" class="bento-card panel hidden"><div class="panel-title"><span>💵 Payments History</span><span id="paymentsTotalHeader" class="mono" style="color:var(--pos-col);"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div></section>
-      <section id="tab-utilities" class="bento-card panel hidden"><div class="panel-title"><span>⚡ Other Expenses</span><span id="utilTotalHeader" class="mono"></span></div><div class="table-wrap"><table class="app-table"><thead><tr><th>Category</th><th>Total</th><th>Per Member</th><th>Action</th></tr></thead><tbody id="utilitiesBody"></tbody></table></div></section>
+      <!-- TAB 6: BAZAR LOG (WITH MANAGER FLOATING ADD BUTTON) -->
+      <section id="tab-bazar" class="bento-card panel hidden">
+        <div class="panel-title">
+          <span>🛒 Bazar History</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="bazarTotalHeader" class="mono" style="color:var(--rose); font-size:0.9rem;"></span>
+            <button id="btnQuickAddBazar" class="btn btn-peach btn-sm hidden" onclick="openModal('addBazarModal')">+ Add Bazar</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
+      </section>
+
+      <!-- TAB 7: PAYMENTS LOG (WITH MANAGER FLOATING ADD BUTTON) -->
+      <section id="tab-payments" class="bento-card panel hidden">
+        <div class="panel-title">
+          <span>💵 Payments History</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="paymentsTotalHeader" class="mono" style="color:var(--pos-col); font-size:0.9rem;"></span>
+            <button id="btnQuickAddPayment" class="btn btn-emerald btn-sm hidden" onclick="openModal('addPaymentModal')">+ Add Payment</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
+      </section>
+
+      <!-- TAB 8: OTHER COST (WITH MANAGER FLOATING ADD BUTTON) -->
+      <section id="tab-utilities" class="bento-card panel hidden">
+        <div class="panel-title">
+          <span>⚡ Other Expenses</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="utilTotalHeader" class="mono" style="font-size:0.9rem;"></span>
+            <button id="btnQuickAddUtility" class="btn btn-primary btn-sm hidden" onclick="openModal('addUtilityModal')">+ Add Cost</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="app-table"><thead><tr><th>Category</th><th>Total</th><th>Per Member</th><th>Action</th></tr></thead><tbody id="utilitiesBody"></tbody></table></div>
+      </section>
 
       <!-- TAB 9: REPORT -->
       <section id="tab-report" class="hidden">
@@ -656,18 +695,9 @@
       <!-- TAB 10: OWNER / ADMIN PANEL -->
       <section id="tab-owner" class="hidden">
         <div class="bento-card panel" style="margin-bottom:18px;">
-          <div class="panel-title">
-            <span>👥 All Mess Members</span>
-            <span id="ownerMemberCountPill" class="pill mono">0 Members</span>
-          </div>
-          <div class="table-wrap">
-            <table class="app-table">
-              <thead><tr><th>Member Name</th><th>Role</th><th>Action</th></tr></thead>
-              <tbody id="ownerMembersBody"></tbody>
-            </table>
-          </div>
+          <div class="panel-title"><span>👥 All Mess Members</span><span id="ownerMemberCountPill" class="pill mono">0 Members</span></div>
+          <div class="table-wrap"><table class="app-table"><thead><tr><th>Member Name</th><th>Role</th><th>Action</th></tr></thead><tbody id="ownerMembersBody"></tbody></table></div>
         </div>
-
         <div class="forms-grid">
           <div class="bento-card panel">
             <h3 class="panel-title">👑 Assign New Manager</h3>
@@ -679,10 +709,7 @@
           <div class="bento-card panel">
             <h3 class="panel-title">🔐 Capacity &amp; Invite Code</h3>
             <div class="cap-stepper">
-              <div>
-                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Seat Capacity</div>
-                <div id="ownerLimitText" style="font-size:0.9rem; font-weight:700; margin-top:2px;">0 of 0 seats</div>
-              </div>
+              <div><div style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Seat Capacity</div><div id="ownerLimitText" style="font-size:0.9rem; font-weight:700; margin-top:2px;">0 of 0 seats</div></div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <button type="button" class="btn btn-ghost btn-sm" onclick="adjustCapacity(-1)">−</button>
                 <span id="ownerCapNumber" class="mono" style="font-weight:800; font-size:1.1rem; min-width:26px; text-align:center;">6</span>
@@ -726,12 +753,49 @@
     </div>
   </div>
 
-  <!-- TELEGRAM MODAL -->
+  <!-- FLOATING ADD MODALS FOR MANAGER -->
+  <div id="addBazarModal" class="modal-backdrop hidden" onclick="closeModal('addBazarModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title" style="color:var(--rose);">🛒 Add Bazar Entry</h3>
+      <form onsubmit="addBazarFromModal(event)">
+        <div class="field"><label>Shopper</label><select id="mBazMember" required></select></div>
+        <div class="field"><label>Date</label><input type="date" id="mBazDate" required /></div>
+        <div class="field"><label>Items</label><input type="text" id="mBazItems" required placeholder="Chicken, Rice, Oil" /></div>
+        <div class="field"><label>Cost (৳)</label><input type="number" id="mBazCost" min="1" required /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="addPaymentModal" class="modal-backdrop hidden" onclick="closeModal('addPaymentModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title" style="color:var(--pos-col);">💵 Add Payment</h3>
+      <form onsubmit="addPaymentFromModal(event)">
+        <div class="field"><label>Member</label><select id="mPayMember" required></select></div>
+        <div class="field"><label>Date</label><input type="date" id="mPayDate" required /></div>
+        <div class="field"><label>Amount (৳)</label><input type="number" id="mPayAmount" min="1" required /></div>
+        <div class="field"><label>Note</label><input type="text" id="mPayNote" placeholder="bKash / Cash" /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addPaymentModal')">Cancel</button><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="addUtilityModal" class="modal-backdrop hidden" onclick="closeModal('addUtilityModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title">⚡ Add Other Cost</h3>
+      <form onsubmit="addUtilityFromModal(event)">
+        <div class="field"><label>Title</label><input type="text" id="mUtTitle" required placeholder="Wi-Fi / Gas / Maid" /></div>
+        <div class="field"><label>Total Amount (৳)</label><input type="number" id="mUtAmount" min="1" required /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addUtilityModal')">Cancel</button><button type="submit" class="btn btn-primary btn-full">Split Equally</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TELEGRAM & EDIT MODALS -->
   <div id="telegramModal" class="modal-backdrop hidden" onclick="closeModal('telegramModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <h3 class="panel-title">✈️ Connect Telegram Bot</h3>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">Link your account with <strong>@DhakaBasaBot</strong> to log meals, personal income/expense, and receive 12:01 AM daily rate alerts.</p>
+      <div class="sheet-handle"></div><h3 class="panel-title">✈️ Connect Telegram Bot</h3>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">Link your account with <strong>@DhakaBasaBot</strong> to log meals, personal cash, and receive 12:01 AM daily rate alerts.</p>
       <div class="field"><label>Your Personal Link Command</label><input type="text" id="tgCommandPreview" class="mono" readonly style="font-size:0.85rem;" /></div>
       <div style="display:flex; gap:10px; margin-top:14px;">
         <button type="button" class="btn btn-ghost btn-full" onclick="copyTgCommand()">📋 Copy Command</button>
@@ -740,7 +804,6 @@
     </div>
   </div>
 
-  <!-- EDIT BAZAR MODAL -->
   <div id="editBazarModal" class="modal-backdrop hidden" onclick="closeModal('editBazarModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Bazar</h3>
@@ -755,7 +818,6 @@
     </div>
   </div>
 
-  <!-- EDIT PAYMENT MODAL -->
   <div id="editPaymentModal" class="modal-backdrop hidden" onclick="closeModal('editPaymentModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Payment</h3>
@@ -770,7 +832,6 @@
     </div>
   </div>
 
-  <!-- EDIT LEAVE MODAL (MANAGER) -->
   <div id="editLeaveModal" class="modal-backdrop hidden" onclick="closeModal('editLeaveModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Leave</h3>
@@ -785,7 +846,6 @@
     </div>
   </div>
 
-  <!-- EDIT OTHER COST MODAL (MANAGER) -->
   <div id="editUtilityModal" class="modal-backdrop hidden" onclick="closeModal('editUtilityModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Other Cost</h3>
@@ -875,56 +935,100 @@
     const genId = (p) => p + "_" + Math.random().toString(36).slice(2, 9);
     function genCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
     function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2800); }
+    const openModal = (id) => document.getElementById(id).classList.remove("hidden");
+    const closeModal = (id) => document.getElementById(id).classList.add("hidden");
 
     function openTelegramModal() {
       toggleMobileMore(false);
       if (!currentMess || !currentUserProfile) return;
       const cmdPrefix = currentAuthUser.uid === currentMess.managerId ? "admin" : "link";
       document.getElementById("tgCommandPreview").value = `${cmdPrefix} ${currentMess.code} ${currentUserProfile.email}`;
-      document.getElementById("telegramModal").classList.remove("hidden");
+      openModal("telegramModal");
     }
     function copyTgCommand() { navigator.clipboard?.writeText(document.getElementById("tgCommandPreview").value); showToast("Copied! Paste this in @DhakaBasaBot"); }
 
+    /* PERSONAL CASH + HAOLAT (BORROWED / LENT) */
     let cashEntryType = "income", cashHistoryFilter = "all";
-    const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Loan Received", "Other Income"];
-    const EXPENSE_CATS = ["Mess Deposit", "Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
-    const CAT_COLORS = { "Mess Deposit": "#00b8b8", "Food & Snacks": "#C05800", "Transport / Rickshaw": "#713600", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
+    const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"];
+    const EXPENSE_CATS = ["Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
+    const CAT_COLORS = { "Food & Snacks": "#C05800", "Transport / Rickshaw": "#713600", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
 
     function setCashEntryType(type) {
       cashEntryType = type;
-      const btnInc = document.getElementById("btnCashTypeInc"), btnExp = document.getElementById("btnCashTypeExp"), subBtn = document.getElementById("btnCashSubmit"), catSel = document.getElementById("cashCategory");
-      if (!btnInc || !catSel) return;
-      btnInc.className = type === "income" ? "cash-type-btn active-inc" : "cash-type-btn";
-      btnExp.className = type === "expense" ? "cash-type-btn active-exp" : "cash-type-btn";
-      subBtn.className = type === "income" ? "btn btn-emerald btn-full" : "btn btn-primary btn-full";
-      subBtn.textContent = type === "income" ? "+ Add Income" : "− Add Expense";
-      catSel.innerHTML = (type === "income" ? INCOME_CATS : EXPENSE_CATS).map((c) => `<option value="${c}">${c}</option>`).join("");
+      const btns = { income: ["btnCashTypeInc","active-inc"], expense: ["btnCashTypeExp","active-exp"], borrowed: ["btnCashTypeBor","active-bor"], lent: ["btnCashTypeLen","active-len"] };
+      Object.entries(btns).forEach(([k, [id, cls]]) => {
+        const el = document.getElementById(id);
+        if (el) el.className = k === type ? `cash-type-btn ${cls}` : "cash-type-btn";
+      });
+
+      const isLoan = type === "borrowed" || type === "lent";
+      document.getElementById("cashCatField").classList.toggle("hidden", isLoan);
+      document.getElementById("cashPersonField").classList.toggle("hidden", !isLoan);
+      document.getElementById("cashPerson").required = isLoan;
+      document.getElementById("cashPersonLabel").textContent = type === "borrowed" ? "Borrowed From (কার কাছ থেকে নিসেন)" : "Lent To (কাকে দিসেন)";
+
+      const subBtn = document.getElementById("btnCashSubmit");
+      if (type === "income") { subBtn.className = "btn btn-emerald btn-full"; subBtn.textContent = "+ Add Income"; }
+      else if (type === "expense") { subBtn.className = "btn btn-primary btn-full"; subBtn.textContent = "− Add Expense"; }
+      else if (type === "borrowed") { subBtn.className = "btn btn-amber btn-full"; subBtn.textContent = "📥 Save Borrowed (নিসি)"; }
+      else { subBtn.className = "btn btn-violet btn-full"; subBtn.textContent = "📤 Save Lent (দিসি)"; }
+
+      if (!isLoan) {
+        const catSel = document.getElementById("cashCategory");
+        catSel.innerHTML = (type === "income" ? INCOME_CATS : EXPENSE_CATS).map((c) => `<option value="${c}">${c}</option>`).join("");
+      }
     }
+
     function setCashFilter(f) {
       cashHistoryFilter = f;
-      ["All","Inc","Exp"].forEach((k) => document.getElementById(`filterCash${k}`).classList.toggle("on", (k==="All"&&f==="all")||(k==="Inc"&&f==="income")||(k==="Exp"&&f==="expense")));
+      const map = { all: "filterCashAll", income: "filterCashInc", expense: "filterCashExp", borrowed: "filterCashBor", lent: "filterCashLen" };
+      Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("on", k === f));
       renderPersonalCash();
     }
+
     async function addPersonalCashEntry(e) {
       e.preventDefault();
-      const category = document.getElementById("cashCategory").value, amount = parseFloat(document.getElementById("cashAmount").value);
-      const date = document.getElementById("cashDate").value || getTodayInfo().key, note = document.getElementById("cashNote").value.trim() || category;
-      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: [{ id: genId("pc"), type: cashEntryType, category, amount, date, note }, ...(currentUserProfile.personalCash || [])] });
-      document.getElementById("cashAmount").value = ""; document.getElementById("cashNote").value = "";
-      showToast(cashEntryType === "income" ? `+৳${amount} added!` : `-৳${amount} recorded!`);
+      const isLoan = cashEntryType === "borrowed" || cashEntryType === "lent";
+      const category = isLoan ? document.getElementById("cashPerson").value.trim() : document.getElementById("cashCategory").value;
+      const amount = parseFloat(document.getElementById("cashAmount").value);
+      const date = document.getElementById("cashDate").value || getTodayInfo().key;
+      const note = document.getElementById("cashNote").value.trim() || (cashEntryType === "borrowed" ? "Haolat Nisi" : cashEntryType === "lent" ? "Haolat Disi" : category);
+      await updateDoc(doc(db, "users", currentAuthUser.uid), {
+        personalCash: [{ id: genId("pc"), type: cashEntryType, category, amount, date, note }, ...(currentUserProfile.personalCash || [])]
+      });
+      document.getElementById("cashAmount").value = "";
+      document.getElementById("cashNote").value = "";
+      document.getElementById("cashPerson").value = "";
+      showToast("Saved to My Cash!");
     }
+
     async function deletePersonalCashEntry(id) {
       if (!confirm("Delete this record?")) return;
       await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: (currentUserProfile.personalCash || []).filter((x) => x.id !== id) });
     }
+
     function renderPersonalCash() {
       if (!currentUserProfile) return;
-      const entries = currentUserProfile.personalCash || [], incList = entries.filter((x) => x.type === "income"), expList = entries.filter((x) => x.type === "expense");
-      const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0), totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0), netBal = totalInc - totalExp;
+      const entries = currentUserProfile.personalCash || [];
+      const incList = entries.filter((x) => x.type === "income");
+      const expList = entries.filter((x) => x.type === "expense");
+      const borList = entries.filter((x) => x.type === "borrowed");
+      const lenList = entries.filter((x) => x.type === "lent");
+
+      const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalBor = borList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalLen = lenList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const netBal = (totalInc + totalBor) - (totalExp + totalLen);
+
       document.getElementById("cashKpiInc").textContent = `৳${fmtInt(totalInc)}`;
       document.getElementById("cashKpiIncSub").textContent = `${incList.length} entries`;
       document.getElementById("cashKpiExp").textContent = `৳${fmtInt(totalExp)}`;
       document.getElementById("cashKpiExpSub").textContent = `${expList.length} entries`;
+      document.getElementById("cashKpiBor").textContent = `৳${fmtInt(totalBor)}`;
+      document.getElementById("cashKpiBorSub").textContent = `${borList.length} entries (owe)`;
+      document.getElementById("cashKpiLen").textContent = `৳${fmtInt(totalLen)}`;
+      document.getElementById("cashKpiLenSub").textContent = `${lenList.length} entries (get)`;
       document.getElementById("cashKpiBal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
       document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "var(--pos-col)" : "var(--neg-col)";
 
@@ -946,9 +1050,15 @@
       }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records yet.</p>`;
 
       const filtered = entries.filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter);
+      const typeMeta = {
+        income:   { label: "Income",   sign: "+", cls: "bal-pos" },
+        expense:  { label: "Expense",  sign: "−", cls: "bal-neg" },
+        borrowed: { label: "📥 Borrowed", sign: "+", cls: "bal-pos" },
+        lent:     { label: "📤 Lent",     sign: "−", cls: "bal-neg" }
+      };
       document.getElementById("cashHistoryBody").innerHTML = filtered.length ? filtered.map((item) => {
-        const isInc = item.type === "income";
-        return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill">${isInc ? "Income" : "Expense"}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${isInc ? "bal-pos" : "bal-neg"}">${isInc ? "+" : "−"}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
+        const tm = typeMeta[item.type] || typeMeta.expense;
+        return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill">${tm.label}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${tm.cls}">${tm.sign}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
       }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:22px;">No entries yet.</td></tr>`;
     }
 
@@ -1010,9 +1120,7 @@
       const snap = await getDocs(query(collection(db, "messes"), where("code", "==", code)));
       if (snap.empty) return showToast("Invalid invite code.");
       const messDoc = snap.docs[0], messRef = doc(db, "messes", messDoc.id), uid = currentAuthUser.uid;
-
-      const t = getTodayInfo();
-      const prevOffMeals = {};
+      const t = getTodayInfo(), prevOffMeals = {};
       for (let d = 1; d < t.day; d++) { prevOffMeals[formatDateKey(t.year, t.month, d)] = { l: 0, d: 0, g: 0 }; }
 
       try {
@@ -1040,15 +1148,13 @@
     function onCalMemberChange(uid) { if (currentAuthUser.uid !== currentMess.managerId) return; selectedCalMemberId = uid; renderApp(); }
 
     async function toggleMealSlot(slot, overrideUid = null) {
-      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId;
-      const tUid = isMgr ? (overrideUid || selectedCalMemberId || uid) : uid;
+      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId, tUid = isMgr ? (overrideUid || selectedCalMemberId || uid) : uid;
       if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
       const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) }; rec[slot] = rec[slot] ? 0 : 1;
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
     }
     async function adjustGuestMeal(delta, overrideUid = null) {
-      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId;
-      const tUid = isMgr ? (overrideUid || selectedCalMemberId || uid) : uid;
+      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId, tUid = isMgr ? (overrideUid || selectedCalMemberId || uid) : uid;
       if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
       const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) }; rec.g = Math.max(0, (rec.g || 0) + delta);
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
@@ -1065,7 +1171,6 @@
       await updateDoc(doc(db, "messes", currentMessId), updates); showToast("Reset all ON!");
     }
 
-    /* LEAVE: ADD, EDIT (MANAGER), CANCEL */
     async function submitLeave(e) {
       e.preventDefault();
       const uid = currentAuthUser.uid, tUid = uid === currentMess.managerId ? document.getElementById("leaveMemberSelect").value : uid;
@@ -1080,37 +1185,24 @@
     function openEditLeave(id) {
       if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const lv = (currentMess.leaves || []).find((x) => x.id === id); if (!lv) return;
-      document.getElementById("editLvId").value = lv.id;
-      document.getElementById("editLvMember").value = lv.memberId;
-      document.getElementById("editLvStart").value = lv.start;
-      document.getElementById("editLvEnd").value = lv.end;
-      document.getElementById("editLvNote").value = lv.note || "";
-      document.getElementById("editLeaveModal").classList.remove("hidden");
+      document.getElementById("editLvId").value = lv.id; document.getElementById("editLvMember").value = lv.memberId;
+      document.getElementById("editLvStart").value = lv.start; document.getElementById("editLvEnd").value = lv.end;
+      document.getElementById("editLvNote").value = lv.note || ""; openModal("editLeaveModal");
     }
     async function saveEditedLeave(e) {
       e.preventDefault();
       if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      const id = document.getElementById("editLvId").value;
-      const newMember = document.getElementById("editLvMember").value;
-      const newStart = document.getElementById("editLvStart").value;
-      const newEnd = document.getElementById("editLvEnd").value;
-      const newNote = document.getElementById("editLvNote").value.trim() || "On Leave";
+      const id = document.getElementById("editLvId").value, newMember = document.getElementById("editLvMember").value;
+      const newStart = document.getElementById("editLvStart").value, newEnd = document.getElementById("editLvEnd").value, newNote = document.getElementById("editLvNote").value.trim() || "On Leave";
       if (!newStart || !newEnd || newEnd < newStart) return showToast("Invalid date range.");
-
-      const oldLv = (currentMess.leaves || []).find((x) => x.id === id);
-      if (!oldLv) return;
-
+      const oldLv = (currentMess.leaves || []).find((x) => x.id === id); if (!oldLv) return;
       const mealLogsCopy = JSON.parse(JSON.stringify(currentMess.mealLogs || {}));
-      if (mealLogsCopy[oldLv.memberId]) {
-        getDateRangeArray(oldLv.start, oldLv.end).forEach((dt) => { delete mealLogsCopy[oldLv.memberId][dt]; });
-      }
+      if (mealLogsCopy[oldLv.memberId]) getDateRangeArray(oldLv.start, oldLv.end).forEach((dt) => { delete mealLogsCopy[oldLv.memberId][dt]; });
       if (!mealLogsCopy[newMember]) mealLogsCopy[newMember] = {};
       getDateRangeArray(newStart, newEnd).forEach((dt) => { mealLogsCopy[newMember][dt] = { l: 0, d: 0, g: 0 }; });
-
       const updatedLeaves = (currentMess.leaves || []).map((x) => x.id !== id ? x : { ...x, memberId: newMember, start: newStart, end: newEnd, note: newNote });
       await updateDoc(doc(db, "messes", currentMessId), { mealLogs: mealLogsCopy, leaves: updatedLeaves });
-      closeModal("editLeaveModal");
-      showToast("Leave updated!");
+      closeModal("editLeaveModal"); showToast("Leave updated!");
     }
     async function cancelLeave(leaveId) {
       const uid = currentAuthUser.uid, lv = (currentMess.leaves || []).find((x) => x.id === leaveId);
@@ -1121,18 +1213,26 @@
       showToast("Leave canceled.");
     }
 
+    /* PAYMENTS, BAZAR, UTILITIES — DESK & FLOATING MODALS */
+    async function savePaymentRecord(memberId, date, amount, note) {
+      await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: [{ id: genId("py"), date, memberId, amount, note }, ...(currentMess.paymentLogs || [])] });
+      showToast(`Recorded ৳${amount}`);
+    }
     async function addPayment(e) {
       e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
-      const memberId = document.getElementById("depMemberSelect").value, date = document.getElementById("depDate").value || getTodayInfo().key;
-      const amount = parseFloat(document.getElementById("depAmount").value), note = document.getElementById("depNote").value.trim() || "Deposit";
-      await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: [{ id: genId("py"), date, memberId, amount, note }, ...(currentMess.paymentLogs || [])] });
-      document.getElementById("depAmount").value = ""; document.getElementById("depNote").value = ""; showToast(`Recorded ৳${amount}`);
+      await savePaymentRecord(document.getElementById("depMemberSelect").value, document.getElementById("depDate").value || getTodayInfo().key, parseFloat(document.getElementById("depAmount").value), document.getElementById("depNote").value.trim() || "Deposit");
+      document.getElementById("depAmount").value = ""; document.getElementById("depNote").value = "";
+    }
+    async function addPaymentFromModal(e) {
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
+      await savePaymentRecord(document.getElementById("mPayMember").value, document.getElementById("mPayDate").value || getTodayInfo().key, parseFloat(document.getElementById("mPayAmount").value), document.getElementById("mPayNote").value.trim() || "Deposit");
+      document.getElementById("mPayAmount").value = ""; document.getElementById("mPayNote").value = ""; closeModal("addPaymentModal");
     }
     function openEditPayment(id) {
       const p = (currentMess.paymentLogs || []).find((x) => x.id === id); if (!p) return;
       document.getElementById("editPayId").value = p.id; document.getElementById("editPayDate").value = p.date;
       document.getElementById("editPayMember").value = p.memberId; document.getElementById("editPayAmount").value = p.amount;
-      document.getElementById("editPayNote").value = p.note || ""; document.getElementById("editPaymentModal").classList.remove("hidden");
+      document.getElementById("editPayNote").value = p.note || ""; openModal("editPaymentModal");
     }
     async function saveEditedPayment(e) {
       e.preventDefault(); const id = document.getElementById("editPayId").value;
@@ -1141,18 +1241,25 @@
     }
     async function deletePayment(id) { if (!confirm("Delete payment?")) return; await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: (currentMess.paymentLogs || []).filter((x) => x.id !== id) }); }
 
+    async function saveBazarRecord(buyerId, date, items, cost) {
+      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])] });
+      showToast(`Logged ৳${cost}`);
+    }
     async function addBazar(e) {
       e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
-      const buyerId = document.getElementById("bazMemberSelect").value, date = document.getElementById("bazDate").value || getTodayInfo().key;
-      const items = document.getElementById("bazItems").value.trim(), cost = parseFloat(document.getElementById("bazCost").value);
-      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])] });
-      document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = ""; showToast(`Logged ৳${cost}`);
+      await saveBazarRecord(document.getElementById("bazMemberSelect").value, document.getElementById("bazDate").value || getTodayInfo().key, document.getElementById("bazItems").value.trim(), parseFloat(document.getElementById("bazCost").value));
+      document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = "";
+    }
+    async function addBazarFromModal(e) {
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
+      await saveBazarRecord(document.getElementById("mBazMember").value, document.getElementById("mBazDate").value || getTodayInfo().key, document.getElementById("mBazItems").value.trim(), parseFloat(document.getElementById("mBazCost").value));
+      document.getElementById("mBazItems").value = ""; document.getElementById("mBazCost").value = ""; closeModal("addBazarModal");
     }
     function openEditBazar(id) {
       const b = (currentMess.bazarLogs || []).find((x) => x.id === id); if (!b) return;
       document.getElementById("editBazId").value = b.id; document.getElementById("editBazDate").value = b.date;
       document.getElementById("editBazBuyer").value = b.buyerId; document.getElementById("editBazItems").value = b.items;
-      document.getElementById("editBazCost").value = b.cost; document.getElementById("editBazarModal").classList.remove("hidden");
+      document.getElementById("editBazCost").value = b.cost; openModal("editBazarModal");
     }
     async function saveEditedBazar(e) {
       e.preventDefault(); const id = document.getElementById("editBazId").value;
@@ -1161,29 +1268,30 @@
     }
     async function deleteBazar(id) { if (!confirm("Delete bazar?")) return; await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: (currentMess.bazarLogs || []).filter((x) => x.id !== id) }); }
 
-    /* OTHER COST (UTILITIES): ADD, EDIT (MANAGER), DELETE */
-    const closeModal = (id) => document.getElementById(id).classList.add("hidden");
-    async function addUtility(e) {
-      e.preventDefault(); const title = document.getElementById("utilTitle").value.trim(), amount = parseFloat(document.getElementById("utilAmount").value);
+    async function saveUtilityRecord(title, amount) {
       await updateDoc(doc(db, "messes", currentMessId), { utilities: [...(currentMess.utilities || []), { id: genId("ut"), title, amount }] });
-      document.getElementById("utilTitle").value = ""; document.getElementById("utilAmount").value = ""; showToast("Added!");
+      showToast("Other cost added!");
+    }
+    async function addUtility(e) {
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
+      await saveUtilityRecord(document.getElementById("utilTitle").value.trim(), parseFloat(document.getElementById("utilAmount").value));
+      document.getElementById("utilTitle").value = ""; document.getElementById("utilAmount").value = "";
+    }
+    async function addUtilityFromModal(e) {
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
+      await saveUtilityRecord(document.getElementById("mUtTitle").value.trim(), parseFloat(document.getElementById("mUtAmount").value));
+      document.getElementById("mUtTitle").value = ""; document.getElementById("mUtAmount").value = ""; closeModal("addUtilityModal");
     }
     function openEditUtility(id) {
       if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const u = (currentMess.utilities || []).find((x) => x.id === id); if (!u) return;
-      document.getElementById("editUtId").value = u.id;
-      document.getElementById("editUtTitle").value = u.title;
-      document.getElementById("editUtAmount").value = u.amount;
-      document.getElementById("editUtilityModal").classList.remove("hidden");
+      document.getElementById("editUtId").value = u.id; document.getElementById("editUtTitle").value = u.title;
+      document.getElementById("editUtAmount").value = u.amount; openModal("editUtilityModal");
     }
     async function saveEditedUtility(e) {
-      e.preventDefault();
-      if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
-      const id = document.getElementById("editUtId").value;
-      const title = document.getElementById("editUtTitle").value.trim();
-      const amount = parseFloat(document.getElementById("editUtAmount").value);
-      const updated = (currentMess.utilities || []).map((u) => u.id !== id ? u : { ...u, title, amount });
-      await updateDoc(doc(db, "messes", currentMessId), { utilities: updated });
+      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const id = document.getElementById("editUtId").value, title = document.getElementById("editUtTitle").value.trim(), amount = parseFloat(document.getElementById("editUtAmount").value);
+      await updateDoc(doc(db, "messes", currentMessId), { utilities: (currentMess.utilities || []).map((u) => u.id !== id ? u : { ...u, title, amount }) });
       closeModal("editUtilityModal"); showToast("Other cost updated!");
     }
     async function deleteUtility(id) { await updateDoc(doc(db, "messes", currentMessId), { utilities: (currentMess.utilities || []).filter((u) => u.id !== id) }); }
@@ -1201,46 +1309,31 @@
       if (targetUid === currentMess.ownerId) return showToast("Cannot remove the Mess Owner.");
       const mName = (currentMess.memberNames && currentMess.memberNames[targetUid]) || "Member";
       if (!confirm(`Remove ${mName} from this mess?`)) return;
-
-      const updatedIds = (currentMess.memberIds || []).filter((id) => id !== targetUid);
-      const updates = {
-        memberIds: updatedIds,
-        [`memberNames.${targetUid}`]: deleteField(),
-        [`mealLogs.${targetUid}`]: deleteField(),
-        leaves: (currentMess.leaves || []).filter((lv) => lv.memberId !== targetUid)
-      };
+      const updates = { memberIds: (currentMess.memberIds || []).filter((id) => id !== targetUid), [`memberNames.${targetUid}`]: deleteField(), [`mealLogs.${targetUid}`]: deleteField(), leaves: (currentMess.leaves || []).filter((lv) => lv.memberId !== targetUid) };
       if (currentMess.managerId === targetUid) updates.managerId = currentMess.ownerId;
-
       await updateDoc(doc(db, "messes", currentMessId), updates);
       try { await updateDoc(doc(db, "users", targetUid), { messId: null }); } catch (_) {}
-      showToast(`${mName} removed from mess.`);
+      showToast(`${mName} removed.`);
     }
-
     async function adjustCapacity(delta) {
       const uid = currentAuthUser.uid;
       if (uid !== currentMess.ownerId && uid !== currentMess.managerId) return showToast("Permission denied.");
-      const curLen = (currentMess.memberIds || []).length;
-      const newMax = (currentMess.maxMembers || curLen) + delta;
-      if (newMax < Math.max(2, curLen)) return showToast(`Capacity cannot be below ${Math.max(2, curLen)}.`);
+      const curLen = (currentMess.memberIds || []).length, newMax = (currentMess.maxMembers || curLen) + delta;
+      if (newMax < Math.max(2, curLen)) return showToast(`Min capacity: ${Math.max(2, curLen)}`);
       if (newMax > 50) return showToast("Max limit is 50.");
       await updateDoc(doc(db, "messes", currentMessId), { maxMembers: newMax });
-      showToast(`Capacity updated to ${newMax} seats!`);
+      showToast(`Capacity updated to ${newMax}!`);
     }
-
     async function transferManager(e) {
-      e.preventDefault();
-      const uid = currentAuthUser.uid;
+      e.preventDefault(); const uid = currentAuthUser.uid;
       if (uid !== currentMess.ownerId && uid !== currentMess.managerId) return showToast("Permission denied.");
-      const newMgrId = document.getElementById("ownerManagerSelect").value;
-      await updateDoc(doc(db, "messes", currentMessId), { managerId: newMgrId });
+      await updateDoc(doc(db, "messes", currentMessId), { managerId: document.getElementById("ownerManagerSelect").value });
       showToast("New Manager assigned!"); switchTab("ledger");
     }
-
     async function regenerateCode() {
       const uid = currentAuthUser.uid;
       if (uid !== currentMess.ownerId && uid !== currentMess.managerId) return showToast("Permission denied.");
-      const newCode = genCode();
-      await updateDoc(doc(db, "messes", currentMessId), { code: newCode });
+      const newCode = genCode(); await updateDoc(doc(db, "messes", currentMessId), { code: newCode });
       showToast(`New Code: ${newCode}`);
     }
 
@@ -1249,6 +1342,8 @@
 
     function switchTab(tabName) {
       toggleMobileMore(false);
+      /* Hide mess-meal bento completely when inside My Cash tab */
+      document.getElementById("messTopBento").classList.toggle("hidden", tabName === "cash");
       ["ledger","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
@@ -1265,12 +1360,9 @@
       const t = getTodayInfo(), names = mess.memberNames || {};
       updateMidnightCountdown();
 
-      /* Hide member selector dropdown for non-managers so members only see their own calendar */
       const calSel = document.getElementById("calMemberSelect");
       calSel.classList.toggle("hidden", !isManager);
-      if (isManager) {
-        calSel.innerHTML = memberIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
-      }
+      if (isManager) calSel.innerHTML = memberIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
 
       document.getElementById("calMonthTitle").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
       const firstDay = new Date(calYear, calMonth, 1).getDay(), dim = new Date(calYear, calMonth + 1, 0).getDate(), maxC = getCountableDaysInCalMonth();
@@ -1311,7 +1403,7 @@
       const isOwner = uid === mess.ownerId, isManager = uid === mess.managerId, isAdmin = isOwner || isManager;
       const utilities = mess.utilities || [], bazarLogs = mess.bazarLogs || [], paymentLogs = mess.paymentLogs || [], leaves = mess.leaves || [];
 
-      ["depDate","bazDate","leaveStart","leaveEnd","cashDate"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
+      ["depDate","bazDate","mPayDate","mBazDate","leaveStart","leaveEnd","cashDate"].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = t.key; });
 
       document.getElementById("dashMessName").textContent = mess.name;
       document.getElementById("sideMessName").textContent = mess.name;
@@ -1323,12 +1415,11 @@
       const rb = document.getElementById("dashRoleBadge");
       rb.textContent = isOwner && isManager ? "👑 OWNER & MGR" : isOwner ? "👑 OWNER" : isManager ? "🛠️ MANAGER" : "👤 MEMBER";
 
-      document.getElementById("sideBtnManager").classList.toggle("hidden", !isManager);
+      ["sideBtnManager","mobBtnManager","qaManagerBtn","leaveMemberField","btnQuickAddBazar","btnQuickAddPayment","btnQuickAddUtility"].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !isManager);
+      });
       document.getElementById("sideBtnOwner").classList.toggle("hidden", !isAdmin);
-      document.getElementById("mobBtnManager").classList.toggle("hidden", !isManager);
       document.getElementById("mobBtnOwner").classList.toggle("hidden", !isAdmin);
-      document.getElementById("qaManagerBtn").classList.toggle("hidden", !isManager);
-      document.getElementById("leaveMemberField").classList.toggle("hidden", !isManager);
 
       const totalBazar = bazarLogs.reduce((s, b) => s + Number(b.cost), 0);
       const totalCollected = paymentLogs.reduce((s, p) => s + Number(p.amount), 0);
@@ -1403,14 +1494,9 @@
         const mName = names[id] || "Member";
         const rTag = id === mess.ownerId && id === mess.managerId ? "👑 Owner / Mgr" : id === mess.ownerId ? "👑 Owner" : id === mess.managerId ? "🛠️ Manager" : "👤 Member";
         const canRem = isAdmin && id !== mess.ownerId;
-        return `<tr>
-          <td><strong>${mName}</strong> ${id === uid ? '<span style="color:var(--rose);font-size:0.74rem;">(You)</span>' : ""}</td>
-          <td><span class="pill">${rTag}</span></td>
-          <td>${canRem ? `<button class="btn btn-danger btn-sm" onclick="removeMember('${id}')">🗑️ Remove</button>` : `<span style="color:var(--text-muted);font-size:0.78rem;">Protected</span>`}</td>
-        </tr>`;
+        return `<tr><td><strong>${mName}</strong> ${id === uid ? '<span style="color:var(--rose);font-size:0.74rem;">(You)</span>' : ""}</td><td><span class="pill">${rTag}</span></td><td>${canRem ? `<button class="btn btn-danger btn-sm" onclick="removeMember('${id}')">🗑️ Remove</button>` : `<span style="color:var(--text-muted);font-size:0.78rem;">Protected</span>`}</td></tr>`;
       }).join("");
 
-      /* Leave History with Manager Edit Button */
       document.getElementById("leaveBody").innerHTML = leaves.length ? leaves.map((lv) => {
         const editBtn = isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditLeave('${lv.id}')">✏️</button>` : "";
         const delBtn = (isManager || uid === lv.memberId) ? `<button class="btn btn-primary btn-sm" onclick="cancelLeave('${lv.id}')">Cancel</button>` : "";
@@ -1423,12 +1509,11 @@
       document.getElementById("paymentsTotalHeader").textContent = `Total: ৳${fmtInt(totalCollected)}`;
       document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => `<tr><td class="mono">${p.date}</td><td><strong>${names[p.memberId] || "Member"}</strong></td><td>${p.note || "Deposit"}</td><td class="mono" style="color:var(--pos-col);font-weight:700;">৳${fmtInt(p.amount)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-emerald btn-sm" onclick="openEditPayment('${p.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No payments yet.</td></tr>`;
 
-      /* Other Cost (Utilities) with Manager Edit Button */
       document.getElementById("utilTotalHeader").textContent = `Total: ৳${fmtInt(totalUtilities)}`;
       document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => `<tr><td><strong>${ut.title}</strong></td><td class="mono">৳${fmtInt(ut.amount)}</td><td class="mono">৳${fmtNum(ut.amount / memberIds.length)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditUtility('${ut.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deleteUtility('${ut.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No other expenses.</td></tr>`;
 
       const opts = memberIds.map((id) => `<option value="${id}">${names[id] || "Member"}</option>`).join("");
-      ["depMemberSelect","bazMemberSelect","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember","editLvMember"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
+      ["depMemberSelect","bazMemberSelect","mPayMember","mBazMember","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember","editLvMember"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
       document.getElementById("ownerManagerSelect").value = mess.managerId;
       document.getElementById("leaveMemberSelect").value = uid;
       document.getElementById("ownerLimitText").textContent = `${memberIds.length} of ${mess.maxMembers} seats filled`;
@@ -1437,15 +1522,15 @@
     }
 
     Object.assign(window, {
-      toggleThemeMode, switchLedgerSubTab,
+      toggleThemeMode, switchLedgerSubTab, openModal, closeModal,
       setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
-      addPayment, openEditPayment, saveEditedPayment, deletePayment,
-      addBazar, openEditBazar, saveEditedBazar, deleteBazar,
-      closeModal, addUtility, openEditUtility, saveEditedUtility, deleteUtility, resetMonthCycle,
+      addPayment, addPaymentFromModal, openEditPayment, saveEditedPayment, deletePayment,
+      addBazar, addBazarFromModal, openEditBazar, saveEditedBazar, deleteBazar,
+      addUtility, addUtilityFromModal, openEditUtility, saveEditedUtility, deleteUtility, resetMonthCycle,
       removeMember, adjustCapacity, transferManager, regenerateCode
     });
   </script>
