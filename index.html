@@ -398,7 +398,6 @@
     </aside>
 
     <main class="main-area">
-      <!-- TOP BAR -->
       <header class="top-strip">
         <div class="top-brand-left">
           <div class="side-logo mob-only-logo">A</div>
@@ -487,7 +486,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: MY CASH (100% PERSONAL — ZERO MESS/MEAL CLUTTER + HAOLAT TRACKER) -->
+      <!-- TAB 2: MY CASH -->
       <section id="tab-cash" class="hidden">
         <div class="cash-kpi-grid">
           <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
@@ -522,9 +521,11 @@
               <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#007979 0deg 360deg);">
                 <div class="donut-hole"><span style="font-size:0.64rem; color:var(--text-muted); font-weight:700;">SPENT</span><span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800;">0%</span></div>
               </div>
-              <div style="display:flex; flex-direction:column; gap:9px; min-width:155px; flex:1; max-width:220px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Income</span><strong id="legendIncVal" class="mono" style="color:var(--pos-col);">৳0</strong></div>
-                <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><span>Expense</span><strong id="legendExpVal" class="mono" style="color:var(--neg-col);">৳0</strong></div>
+              <div style="display:flex; flex-direction:column; gap:8px; min-width:165px; flex:1; max-width:230px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#00b8b8;">●</span> Income</span><strong id="legendIncVal" class="mono" style="color:var(--pos-col);">৳0</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#C05800;">●</span> Expense</span><strong id="legendExpVal" class="mono" style="color:var(--neg-col);">৳0</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#f59e0b;">●</span> Borrowed (নিসি)</span><strong id="legendBorVal" class="mono" style="color:#f59e0b;">৳0</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#8b5cf6;">●</span> Lent (দিসি)</span><strong id="legendLenVal" class="mono" style="color:#8b5cf6;">৳0</strong></div>
                 <div style="border-top:1px solid var(--border-soft); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Wallet Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
               </div>
             </div>
@@ -628,7 +629,7 @@
         </div>
       </section>
 
-      <!-- TAB 6: BAZAR LOG (WITH MANAGER FLOATING ADD BUTTON) -->
+      <!-- TAB 6: BAZAR LOG -->
       <section id="tab-bazar" class="bento-card panel hidden">
         <div class="panel-title">
           <span>🛒 Bazar History</span>
@@ -640,7 +641,7 @@
         <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Shopper</th><th>Items</th><th>Cost</th><th>Action</th></tr></thead><tbody id="bazarBody"></tbody></table></div>
       </section>
 
-      <!-- TAB 7: PAYMENTS LOG (WITH MANAGER FLOATING ADD BUTTON) -->
+      <!-- TAB 7: PAYMENTS LOG -->
       <section id="tab-payments" class="bento-card panel hidden">
         <div class="panel-title">
           <span>💵 Payments History</span>
@@ -652,7 +653,7 @@
         <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
       </section>
 
-      <!-- TAB 8: OTHER COST (WITH MANAGER FLOATING ADD BUTTON) -->
+      <!-- TAB 8: OTHER COST -->
       <section id="tab-utilities" class="bento-card panel hidden">
         <div class="panel-title">
           <span>⚡ Other Expenses</span>
@@ -1032,14 +1033,26 @@
       document.getElementById("cashKpiBal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
       document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "var(--pos-col)" : "var(--neg-col)";
 
-      const totalFlow = totalInc + totalExp, incDeg = totalFlow > 0 ? Math.round((totalInc / totalFlow) * 360) : 180;
+      const totalFlow = totalInc + totalExp + totalBor + totalLen;
       const spentPct = totalInc > 0 ? Math.min(100, Math.round((totalExp / totalInc) * 100)) : (totalExp > 0 ? 100 : 0);
       const savedPct = totalInc > 0 ? Math.max(0, Math.round(((totalInc - totalExp) / totalInc) * 100)) : 0;
-      document.getElementById("cashDonutRing").style.background = totalFlow > 0 ? `conic-gradient(#00b8b8 0deg ${incDeg}deg, #C05800 ${incDeg}deg 360deg)` : `conic-gradient(var(--border-soft) 0deg 360deg)`;
+
+      if (totalFlow > 0) {
+        const incEnd = Math.round((totalInc / totalFlow) * 360);
+        const expEnd = incEnd + Math.round((totalExp / totalFlow) * 360);
+        const borEnd = expEnd + Math.round((totalBor / totalFlow) * 360);
+        document.getElementById("cashDonutRing").style.background =
+          `conic-gradient(#00b8b8 0deg ${incEnd}deg, #C05800 ${incEnd}deg ${expEnd}deg, #f59e0b ${expEnd}deg ${borEnd}deg, #8b5cf6 ${borEnd}deg 360deg)`;
+      } else {
+        document.getElementById("cashDonutRing").style.background = `conic-gradient(var(--border-soft) 0deg 360deg)`;
+      }
+
       document.getElementById("cashSpentPctText").textContent = `${spentPct}%`;
       document.getElementById("cashSavingsRatePill").textContent = `${savedPct}% Saved`;
       document.getElementById("legendIncVal").textContent = `৳${fmtInt(totalInc)}`;
       document.getElementById("legendExpVal").textContent = `৳${fmtInt(totalExp)}`;
+      document.getElementById("legendBorVal").textContent = `৳${fmtInt(totalBor)}`;
+      document.getElementById("legendLenVal").textContent = `৳${fmtInt(totalLen)}`;
       document.getElementById("legendNetVal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
 
       const catTotals = {}; expList.forEach((x) => { catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount || 0); });
@@ -1051,8 +1064,8 @@
 
       const filtered = entries.filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter);
       const typeMeta = {
-        income:   { label: "Income",   sign: "+", cls: "bal-pos" },
-        expense:  { label: "Expense",  sign: "−", cls: "bal-neg" },
+        income:   { label: "Income",      sign: "+", cls: "bal-pos" },
+        expense:  { label: "Expense",     sign: "−", cls: "bal-neg" },
         borrowed: { label: "📥 Borrowed", sign: "+", cls: "bal-pos" },
         lent:     { label: "📤 Lent",     sign: "−", cls: "bal-neg" }
       };
@@ -1213,7 +1226,6 @@
       showToast("Leave canceled.");
     }
 
-    /* PAYMENTS, BAZAR, UTILITIES — DESK & FLOATING MODALS */
     async function savePaymentRecord(memberId, date, amount, note) {
       await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: [{ id: genId("py"), date, memberId, amount, note }, ...(currentMess.paymentLogs || [])] });
       showToast(`Recorded ৳${amount}`);
@@ -1342,7 +1354,6 @@
 
     function switchTab(tabName) {
       toggleMobileMore(false);
-      /* Hide mess-meal bento completely when inside My Cash tab */
       document.getElementById("messTopBento").classList.toggle("hidden", tabName === "cash");
       ["ledger","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
