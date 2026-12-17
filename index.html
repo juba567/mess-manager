@@ -6,24 +6,25 @@
   <title>AlloyMess — Mess &amp; Personal Wallet Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
+    /* LIGHT MODE: Deep Espresso (#38240D), Chestnut (#713600), Burnt Orange (#C05800), Soft Cream (#FDFBD4) */
     :root {
-      --wine: #4f252a; --rose: #e06464; --coral: #f1745e; --sand: #edd0ac; --blush: #fbc3b9;
-      --bg-stage: linear-gradient(155deg, #edd0ac 0%, #fbc3b9 52%, #e8c49e 100%);
-      --b1-bg: radial-gradient(circle, rgba(224,100,100,0.48), rgba(241,116,94,0.1));
-      --b2-bg: radial-gradient(circle, rgba(241,116,94,0.45), rgba(237,208,172,0.12));
-      --b3-bg: radial-gradient(circle, rgba(79,37,42,0.2), rgba(251,195,185,0.18));
-      --b4-bg: radial-gradient(circle, rgba(251,195,185,0.65), rgba(224,100,100,0.12));
-      --b5-bg: radial-gradient(circle, rgba(224,100,100,0.35), transparent);
-      --card-surface: rgba(245, 224, 200, 0.84); --card-strong: #f3dcc2; --input-bg: rgba(250, 234, 217, 0.88);
-      --border-soft: rgba(79, 37, 42, 0.16); --row-hover: rgba(251, 195, 185, 0.32);
-      --text-main: #4f252a; --text-muted: #7c4b50; --text-light: #fdf0e4;
-      --hero-bg: linear-gradient(135deg, #4f252a 0%, #e06464 58%, #f1745e 100%);
-      --sidebar-bg: #4f252a; --sidebar-text: rgba(237,208,172,0.8); --sidebar-active: linear-gradient(135deg, #e06464, #f1745e);
-      --dock-bg: rgba(79, 37, 42, 0.96);
-      --btn-pri: linear-gradient(135deg, #4f252a, #e06464); --btn-sec: linear-gradient(135deg, #e06464, #f1745e);
-      --pos-col: #2d6a4f; --neg-col: #c93b3b;
-      --shadow-soft: 0 12px 32px -8px rgba(79, 37, 42, 0.16);
-      --shadow-hero: 0 20px 44px -12px rgba(79, 37, 42, 0.42);
+      --wine: #38240D; --rose: #C05800; --coral: #713600; --sand: #FDFBD4; --blush: #f4eab6;
+      --bg-stage: linear-gradient(155deg, #FDFBD4 0%, #f6efc0 55%, #efe5ae 100%);
+      --b1-bg: radial-gradient(circle, rgba(192,88,0,0.28), rgba(113,54,0,0.06));
+      --b2-bg: radial-gradient(circle, rgba(113,54,0,0.24), rgba(253,251,212,0.1));
+      --b3-bg: radial-gradient(circle, rgba(56,36,13,0.14), transparent);
+      --b4-bg: radial-gradient(circle, rgba(192,88,0,0.22), transparent);
+      --b5-bg: radial-gradient(circle, rgba(113,54,0,0.18), transparent);
+      --card-surface: rgba(253, 251, 212, 0.86); --card-strong: #f7f2c2; --input-bg: rgba(255, 253, 232, 0.9);
+      --border-soft: rgba(56, 36, 13, 0.18); --row-hover: rgba(192, 88, 0, 0.1);
+      --text-main: #38240D; --text-muted: #713600; --text-light: #FDFBD4;
+      --hero-bg: linear-gradient(135deg, #38240D 0%, #713600 52%, #C05800 100%);
+      --sidebar-bg: #38240D; --sidebar-text: rgba(253,251,212,0.78); --sidebar-active: linear-gradient(135deg, #713600, #C05800);
+      --dock-bg: rgba(56, 36, 13, 0.96);
+      --btn-pri: linear-gradient(135deg, #38240D, #713600); --btn-sec: linear-gradient(135deg, #713600, #C05800);
+      --pos-col: #2d6a4f; --neg-col: #b91c1c;
+      --shadow-soft: 0 12px 32px -8px rgba(56, 36, 13, 0.16);
+      --shadow-hero: 0 20px 44px -12px rgba(56, 36, 13, 0.42);
       --sidebar-w: 256px;
     }
 
@@ -73,19 +74,19 @@
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
     input, select { width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--input-bg); border: 1.5px solid var(--border-soft); color: var(--text-main); font-family: inherit; font-size: 16px; outline: none; transition: 0.2s; }
-    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(0,184,184,0.2); }
+    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(192,88,0,0.2); }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1px solid transparent; color: #fff; transition: 0.18s; touch-action: manipulation; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1px solid transparent; color: #FDFBD4; transition: 0.18s; touch-action: manipulation; }
     body[data-theme="dark"] .btn-peach { color: #001a1a; }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--btn-pri); }
     .btn-peach { background: var(--btn-sec); }
-    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); }
+    .btn-emerald { background: linear-gradient(135deg, #2d6a4f, #40916c); color: #fff; }
     .btn-danger { background: linear-gradient(135deg, #b91c1c, #e11d48); color: #fff; }
-    .btn-telegram { background: var(--sidebar-bg); border-color: var(--border-soft); color: var(--text-main); }
-    body:not([data-theme="dark"]) .btn-telegram { color: #edd0ac; }
+    .btn-telegram { background: var(--sidebar-bg); border-color: var(--border-soft); color: #FDFBD4; }
+    body[data-theme="dark"] .btn-telegram { color: var(--text-main); }
     .btn-ghost { background: var(--input-bg); color: var(--text-main); border-color: var(--border-soft); }
     .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 11px; }
     .btn-full { width: 100%; }
@@ -93,7 +94,7 @@
     .workspace { display: flex; min-height: 100vh; width: 100%; }
     .sidebar { width: var(--sidebar-w); flex-shrink: 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; background: var(--sidebar-bg); border-right: 1px solid var(--border-soft); padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
     .side-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 0 6px; }
-    .side-logo { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--btn-sec); color: #fff; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+    .side-logo { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--btn-sec); color: #FDFBD4; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
     body[data-theme="dark"] .side-logo { color: #001a1a; }
     .side-nav { display: flex; flex-direction: column; gap: 4px; }
     .side-item { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 13px; border: none; background: transparent; color: var(--sidebar-text); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: left; transition: 0.18s; }
@@ -106,7 +107,7 @@
     .top-brand-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
     .top-brand-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid var(--border-soft); background: var(--input-bg); color: var(--text-main); white-space: nowrap; }
-    .pill-code { cursor: pointer; background: var(--sidebar-bg); border-color: var(--border-soft); color: #edd0ac; }
+    .pill-code { cursor: pointer; background: var(--sidebar-bg); border-color: var(--border-soft); color: #FDFBD4; }
     body[data-theme="dark"] .pill-code { color: #00ffff; border-color: rgba(0,255,255,0.4); }
     .mode-toggle-btn { cursor: pointer; width: 38px; height: 38px; border-radius: 50%; font-size: 1.05rem; border: 1px solid var(--border-soft); background: var(--card-strong); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; transition: 0.18s; }
     .mode-toggle-btn:hover { transform: translateY(-1px) scale(1.05); }
@@ -116,15 +117,15 @@
     .bento-top-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 20px; }
     .bento-top-grid > *, .cal-layout > *, .cash-grid > *, .forms-grid > * { min-width: 0; }
 
-    .wallet-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: #fdf0e4; background: var(--hero-bg); box-shadow: var(--shadow-hero); display: flex; flex-direction: column; justify-content: space-between; min-height: 215px; border: 1px solid rgba(255,255,255,0.12); }
-    .wallet-hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%); top: -60px; right: -40px; pointer-events: none; }
+    .wallet-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 26px; color: #FDFBD4; background: var(--hero-bg); box-shadow: var(--shadow-hero); display: flex; flex-direction: column; justify-content: space-between; min-height: 215px; border: 1px solid rgba(255,255,255,0.12); }
+    .wallet-hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(253,251,212,0.18), transparent 70%); top: -60px; right: -40px; pointer-events: none; }
     .hero-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; font-weight: 700; }
-    .hero-amount { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: #fff; }
+    .hero-amount { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: #FDFBD4; }
     body[data-theme="dark"] .hero-amount { color: #00ffff; }
     .hero-sub-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; opacity: 0.9; margin-top: 6px; }
     .quick-actions { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
-    .qa-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .qa-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.28); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); font-size: 1.15rem; transition: 0.18s; }
+    .qa-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; color: #FDFBD4; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .qa-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.28); backdrop-filter: blur(8px); border: 1px solid rgba(253,251,212,0.35); font-size: 1.15rem; transition: 0.18s; }
     .qa-btn:hover .qa-circle { background: rgba(0,0,0,0.45); transform: translateY(-2px); }
 
     .bento-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -136,7 +137,7 @@
     /* Ledger Sub-Tabs & Personal 3-Box Grid */
     .sub-tab-bar { display: inline-flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); }
     .sub-tab-btn { padding: 7px 16px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: 0.18s; }
-    .sub-tab-btn.active { background: var(--btn-pri); color: #fff; }
+    .sub-tab-btn.active { background: var(--btn-pri); color: #FDFBD4; }
     .personal-ledger-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 4px; }
     .pl-box { padding: 20px; border-radius: 20px; background: var(--input-bg); border: 1px solid var(--border-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .pl-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
@@ -154,7 +155,6 @@
     .bal-pos { color: var(--pos-col); font-weight: 800; }
     .bal-neg { color: var(--neg-col); font-weight: 800; }
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-
     .cap-stepper { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); margin-bottom: 14px; }
 
     .cash-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -162,7 +162,7 @@
     .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: var(--input-bg); padding: 5px; border-radius: 14px; border: 1px solid var(--border-soft); }
     .cash-type-btn { padding: 9px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .cash-type-btn.active-inc { background: var(--card-strong); color: var(--pos-col); }
-    .cash-type-btn.active-exp { background: var(--rose); color: #fff; }
+    .cash-type-btn.active-exp { background: var(--rose); color: #FDFBD4; }
     body[data-theme="dark"] .cash-type-btn.active-exp { color: #001a1a; }
     .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 8px 0; }
     .donut-ring { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -182,19 +182,19 @@
     .cal-day.empty { background: transparent; border: none; pointer-events: none; }
     .cal-day.future-day { opacity: 0.5; border-style: dashed; }
     .cal-day.today-ring { box-shadow: inset 0 0 0 2px var(--wine); }
-    .cal-day.leave-day { background: rgba(224,100,100,0.22); border-color: var(--rose); }
+    .cal-day.leave-day { background: rgba(192,88,0,0.2); border-color: var(--rose); }
     .cal-day.selected { opacity: 1; border: 2px solid var(--wine); background: var(--row-hover); }
     .cal-day-num { font-size: 0.8rem; font-weight: 700; }
     .cal-meal-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; color: #fff; }
-    .badge-guest { background: #6d28d9; } .badge-high { background: #2d6a4f; } .badge-mid { background: #d97706; } .badge-zero { background: #c93b3b; }
+    .badge-guest { background: #6d28d9; } .badge-high { background: #2d6a4f; } .badge-mid { background: #C05800; } .badge-zero { background: #b91c1c; }
 
     .midnight-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); font-size: 0.78rem; margin-bottom: 12px; }
     .meal-toggle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
     .meal-toggle-btn { padding: 15px 10px; border-radius: 16px; border: 1.5px solid var(--border-soft); background: var(--input-bg); color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: inherit; font-weight: 700; transition: 0.2s; }
-    .meal-toggle-btn.on { background: var(--btn-pri); border-color: transparent; color: #fff; }
+    .meal-toggle-btn.on { background: var(--btn-pri); border-color: transparent; color: #FDFBD4; }
     .guest-stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 16px; background: var(--input-bg); border: 1px solid var(--border-soft); margin-bottom: 14px; }
     .mini-chip { padding: 6px 11px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border-soft); background: var(--input-bg); color: var(--text-main); }
-    .mini-chip.on { background: var(--btn-pri); color: #fff; border-color: transparent; }
+    .mini-chip.on { background: var(--btn-pri); color: #FDFBD4; border-color: transparent; }
 
     /* Official Printable Report */
     .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
@@ -223,7 +223,7 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 18px; }
     .modal-box { width: 100%; max-width: 440px; padding: 26px; background: var(--card-strong); }
     .sheet-handle { display: none; width: 42px; height: 4px; border-radius: 99px; background: var(--border-soft); margin: 0 auto 14px; }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--sidebar-bg); color: #fff; border: 1px solid var(--border-soft); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 14px; background: var(--sidebar-bg); color: #FDFBD4; border: 1px solid var(--border-soft); font-weight: 600; font-size: 0.88rem; z-index: 1100; opacity: 0; transform: translateY(12px); transition: 0.25s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     .mobile-dock, .mobile-more-sheet, .mob-only-logo { display: none; }
@@ -370,7 +370,7 @@
         <div class="side-brand">
           <div class="side-logo">A</div>
           <div>
-            <div id="sideMessName" style="font-weight:800; font-size:1.05rem; color:#fff;">Mess Name</div>
+            <div id="sideMessName" style="font-weight:800; font-size:1.05rem; color:#FDFBD4;">Mess Name</div>
             <div style="font-size:0.72rem; color:var(--sidebar-text);"><span class="sync-dot"></span> Live Cloud Sync</div>
           </div>
         </div>
@@ -389,7 +389,7 @@
       </div>
       <div>
         <div class="side-tg-box">
-          <div style="font-size:0.78rem; font-weight:800; color:#fff; margin-bottom:4px;">✈️ Telegram Bot Sync</div>
+          <div style="font-size:0.78rem; font-weight:800; color:#FDFBD4; margin-bottom:4px;">✈️ Telegram Bot Sync</div>
           <p style="font-size:0.72rem; color:var(--sidebar-text); margin-bottom:10px;">Log meals, cash &amp; get 12:01 AM alerts.</p>
           <button class="btn btn-peach btn-sm btn-full" onclick="openTelegramModal()">Connect Telegram Bot</button>
         </div>
@@ -398,7 +398,7 @@
     </aside>
 
     <main class="main-area">
-      <!-- TOP BAR WITH SYMBOL-ONLY MODE BUTTON -->
+      <!-- TOP BAR -->
       <header class="top-strip">
         <div class="top-brand-left">
           <div class="side-logo mob-only-logo">A</div>
@@ -465,9 +465,7 @@
           <div class="pl-box">
             <div class="pl-title">💵 You Paid</div>
             <div id="plPaid" class="pl-big mono" style="color:var(--pos-col);">৳0</div>
-            <div class="pl-sub">
-              <span>Balance: <strong id="plBalance" class="mono">৳0</strong></span>
-            </div>
+            <div class="pl-sub"><span>Balance: <strong id="plBalance" class="mono">৳0</strong></span></div>
           </div>
 
           <div class="pl-box">
@@ -554,7 +552,7 @@
                 <h3 id="calMonthTitle" style="font-size:1.05rem; min-width:130px; text-align:center;">December 2026</h3>
                 <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">▶</button>
               </div>
-              <select id="calMemberSelect" style="width:auto; padding:8px 12px; font-size:0.86rem;" onchange="onCalMemberChange(this.value)"></select>
+              <select id="calMemberSelect" class="hidden" style="width:auto; padding:8px 12px; font-size:0.86rem;" onchange="onCalMemberChange(this.value)"></select>
             </div>
             <div class="midnight-banner"><span>🕛 Auto +2 meals at 12:00 AM daily</span><span id="midnightCountdown" class="mono" style="font-weight:700;">--h --m</span></div>
             <div class="cal-weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
@@ -655,7 +653,7 @@
         </div></div>
       </section>
 
-      <!-- TAB 10: OWNER / ADMIN PANEL (ALL MEMBERS + REMOVE + ASSIGN MANAGER + CAPACITY) -->
+      <!-- TAB 10: OWNER / ADMIN PANEL -->
       <section id="tab-owner" class="hidden">
         <div class="bento-card panel" style="margin-bottom:18px;">
           <div class="panel-title">
@@ -742,9 +740,63 @@
     </div>
   </div>
 
-  <!-- EDIT MODALS -->
-  <div id="editBazarModal" class="modal-backdrop hidden" onclick="closeModal('editBazarModal')"><div class="bento-card modal-box" onclick="event.stopPropagation()"><div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Bazar</h3><form onsubmit="saveEditedBazar(event)"><input type="hidden" id="editBazId" /><div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div><div class="field"><label>Shopper</label><select id="editBazBuyer" required></select></div><div class="field"><label>Items</label><input type="text" id="editBazItems" required /></div><div class="field"><label>Cost</label><input type="number" id="editBazCost" min="1" required /></div><div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save</button></div></form></div></div>
-  <div id="editPaymentModal" class="modal-backdrop hidden" onclick="closeModal('editPaymentModal')"><div class="bento-card modal-box" onclick="event.stopPropagation()"><div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Payment</h3><form onsubmit="saveEditedPayment(event)"><input type="hidden" id="editPayId" /><div class="field"><label>Date</label><input type="date" id="editPayDate" required /></div><div class="field"><label>Member</label><select id="editPayMember" required></select></div><div class="field"><label>Amount</label><input type="number" id="editPayAmount" min="1" required /></div><div class="field"><label>Note</label><input type="text" id="editPayNote" /></div><div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editPaymentModal')">Cancel</button><button type="submit" class="btn btn-emerald btn-full">Save</button></div></form></div></div>
+  <!-- EDIT BAZAR MODAL -->
+  <div id="editBazarModal" class="modal-backdrop hidden" onclick="closeModal('editBazarModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Bazar</h3>
+      <form onsubmit="saveEditedBazar(event)">
+        <input type="hidden" id="editBazId" />
+        <div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div>
+        <div class="field"><label>Shopper</label><select id="editBazBuyer" required></select></div>
+        <div class="field"><label>Items</label><input type="text" id="editBazItems" required /></div>
+        <div class="field"><label>Cost</label><input type="number" id="editBazCost" min="1" required /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PAYMENT MODAL -->
+  <div id="editPaymentModal" class="modal-backdrop hidden" onclick="closeModal('editPaymentModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Payment</h3>
+      <form onsubmit="saveEditedPayment(event)">
+        <input type="hidden" id="editPayId" />
+        <div class="field"><label>Date</label><input type="date" id="editPayDate" required /></div>
+        <div class="field"><label>Member</label><select id="editPayMember" required></select></div>
+        <div class="field"><label>Amount</label><input type="number" id="editPayAmount" min="1" required /></div>
+        <div class="field"><label>Note</label><input type="text" id="editPayNote" /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editPaymentModal')">Cancel</button><button type="submit" class="btn btn-emerald btn-full">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT LEAVE MODAL (MANAGER) -->
+  <div id="editLeaveModal" class="modal-backdrop hidden" onclick="closeModal('editLeaveModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Leave</h3>
+      <form onsubmit="saveEditedLeave(event)">
+        <input type="hidden" id="editLvId" />
+        <div class="field"><label>Member</label><select id="editLvMember" required></select></div>
+        <div class="field"><label>From</label><input type="date" id="editLvStart" required /></div>
+        <div class="field"><label>To (Inclusive)</label><input type="date" id="editLvEnd" required /></div>
+        <div class="field"><label>Note</label><input type="text" id="editLvNote" /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editLeaveModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT OTHER COST MODAL (MANAGER) -->
+  <div id="editUtilityModal" class="modal-backdrop hidden" onclick="closeModal('editUtilityModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Other Cost</h3>
+      <form onsubmit="saveEditedUtility(event)">
+        <input type="hidden" id="editUtId" />
+        <div class="field"><label>Title</label><input type="text" id="editUtTitle" required /></div>
+        <div class="field"><label>Total Amount (৳)</label><input type="number" id="editUtAmount" min="1" required /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editUtilityModal')">Cancel</button><button type="submit" class="btn btn-primary btn-full">Save</button></div>
+      </form>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -767,7 +819,6 @@
     const db = getFirestore(app);
     isSupported().then((ok) => { if (ok) getAnalytics(app); }).catch(() => {});
 
-    /* SYMBOL-ONLY LIGHT / DARK THEME TOGGLE (DARK DEFAULT) */
     let currentTheme = localStorage.getItem("alloy_ui_theme") || "dark";
     function applyTheme() {
       document.body.setAttribute("data-theme", currentTheme);
@@ -781,7 +832,6 @@
     }
     applyTheme();
 
-    /* LEDGER SUB-TAB SWITCHER (PERSONAL DEFAULT) */
     let activeLedgerSubTab = "personal";
     function switchLedgerSubTab(sub) {
       activeLedgerSubTab = sub;
@@ -838,7 +888,7 @@
     let cashEntryType = "income", cashHistoryFilter = "all";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Loan Received", "Other Income"];
     const EXPENSE_CATS = ["Mess Deposit", "Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
-    const CAT_COLORS = { "Mess Deposit": "#00b8b8", "Food & Snacks": "#f1745e", "Transport / Rickshaw": "#e06464", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#c93b3b", "Other Cost": "#7c4b50" };
+    const CAT_COLORS = { "Mess Deposit": "#00b8b8", "Food & Snacks": "#C05800", "Transport / Rickshaw": "#713600", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
 
     function setCashEntryType(type) {
       cashEntryType = type;
@@ -881,7 +931,7 @@
       const totalFlow = totalInc + totalExp, incDeg = totalFlow > 0 ? Math.round((totalInc / totalFlow) * 360) : 180;
       const spentPct = totalInc > 0 ? Math.min(100, Math.round((totalExp / totalInc) * 100)) : (totalExp > 0 ? 100 : 0);
       const savedPct = totalInc > 0 ? Math.max(0, Math.round(((totalInc - totalExp) / totalInc) * 100)) : 0;
-      document.getElementById("cashDonutRing").style.background = totalFlow > 0 ? `conic-gradient(#00b8b8 0deg ${incDeg}deg, #e06464 ${incDeg}deg 360deg)` : `conic-gradient(var(--border-soft) 0deg 360deg)`;
+      document.getElementById("cashDonutRing").style.background = totalFlow > 0 ? `conic-gradient(#00b8b8 0deg ${incDeg}deg, #C05800 ${incDeg}deg 360deg)` : `conic-gradient(var(--border-soft) 0deg 360deg)`;
       document.getElementById("cashSpentPctText").textContent = `${spentPct}%`;
       document.getElementById("cashSavingsRatePill").textContent = `${savedPct}% Saved`;
       document.getElementById("legendIncVal").textContent = `৳${fmtInt(totalInc)}`;
@@ -891,7 +941,7 @@
       const catTotals = {}; expList.forEach((x) => { catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount || 0); });
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
       document.getElementById("cashCategoryBars").innerHTML = sortedCats.length ? sortedCats.map(([cat, val]) => {
-        const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0, color = CAT_COLORS[cat] || "#00b8b8";
+        const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0, color = CAT_COLORS[cat] || "#C05800";
         return `<div class="cat-bar-row"><div class="cat-bar-head"><span><strong>${cat}</strong> (${pct}%)</span><span class="mono" style="color:${color};font-weight:700;">৳${fmtInt(val)}</span></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
       }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records yet.</p>`;
 
@@ -954,7 +1004,6 @@
       showToast(`Mess created! Code: ${code}`);
     }
 
-    /* JOIN MESS: AUTO-OFF ALL PREVIOUS DAYS OF CURRENT MONTH FOR NEW MEMBER */
     async function joinMess(e) {
       e.preventDefault();
       const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
@@ -964,9 +1013,7 @@
 
       const t = getTodayInfo();
       const prevOffMeals = {};
-      for (let d = 1; d < t.day; d++) {
-        prevOffMeals[formatDateKey(t.year, t.month, d)] = { l: 0, d: 0, g: 0 };
-      }
+      for (let d = 1; d < t.day; d++) { prevOffMeals[formatDateKey(t.year, t.month, d)] = { l: 0, d: 0, g: 0 }; }
 
       try {
         await runTransaction(db, async (tx) => {
@@ -990,22 +1037,24 @@
 
     function changeCalMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } selectedDateStr = formatDateKey(calYear, calMonth, 1); renderApp(); }
     function selectCalDate(ds) { selectedDateStr = ds; renderApp(); }
-    function onCalMemberChange(uid) { selectedCalMemberId = uid; renderApp(); }
+    function onCalMemberChange(uid) { if (currentAuthUser.uid !== currentMess.managerId) return; selectedCalMemberId = uid; renderApp(); }
 
     async function toggleMealSlot(slot, overrideUid = null) {
-      const uid = currentAuthUser.uid, tUid = overrideUid || selectedCalMemberId || uid;
+      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId;
+      const tUid = isMgr ? (overrideUid || selectedCalMemberId || uid) : uid;
       if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
       const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) }; rec[slot] = rec[slot] ? 0 : 1;
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
     }
     async function adjustGuestMeal(delta, overrideUid = null) {
-      const uid = currentAuthUser.uid, tUid = overrideUid || selectedCalMemberId || uid;
+      const uid = currentAuthUser.uid, isMgr = uid === currentMess.managerId;
+      const tUid = isMgr ? (overrideUid || selectedCalMemberId || uid) : uid;
       if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
       const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr) }; rec.g = Math.max(0, (rec.g || 0) + delta);
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
     }
     async function setDayPreset(l, d) {
-      const uid = currentAuthUser.uid, tUid = selectedCalMemberId || uid;
+      const uid = currentAuthUser.uid, tUid = uid === currentMess.managerId ? (selectedCalMemberId || uid) : uid;
       if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.");
       const rec = { ...getDayRecord(currentMess, tUid, selectedDateStr), l, d }; if (l === 0 && d === 0) rec.g = 0;
       await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${selectedDateStr}`]: rec });
@@ -1015,6 +1064,8 @@
       const updates = {}; (currentMess.memberIds || []).forEach((mid) => { updates[`mealLogs.${mid}.${selectedDateStr}`] = { ...getDayRecord(currentMess, mid, selectedDateStr), l: 1, d: 1 }; });
       await updateDoc(doc(db, "messes", currentMessId), updates); showToast("Reset all ON!");
     }
+
+    /* LEAVE: ADD, EDIT (MANAGER), CANCEL */
     async function submitLeave(e) {
       e.preventDefault();
       const uid = currentAuthUser.uid, tUid = uid === currentMess.managerId ? document.getElementById("leaveMemberSelect").value : uid;
@@ -1025,6 +1076,41 @@
       updates.leaves = [{ id: genId("lv"), memberId: tUid, start, end, note }, ...(currentMess.leaves || [])];
       await updateDoc(doc(db, "messes", currentMessId), updates);
       document.getElementById("leaveNote").value = ""; showToast(`Leave saved (${range.length}d OFF)`);
+    }
+    function openEditLeave(id) {
+      if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const lv = (currentMess.leaves || []).find((x) => x.id === id); if (!lv) return;
+      document.getElementById("editLvId").value = lv.id;
+      document.getElementById("editLvMember").value = lv.memberId;
+      document.getElementById("editLvStart").value = lv.start;
+      document.getElementById("editLvEnd").value = lv.end;
+      document.getElementById("editLvNote").value = lv.note || "";
+      document.getElementById("editLeaveModal").classList.remove("hidden");
+    }
+    async function saveEditedLeave(e) {
+      e.preventDefault();
+      if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const id = document.getElementById("editLvId").value;
+      const newMember = document.getElementById("editLvMember").value;
+      const newStart = document.getElementById("editLvStart").value;
+      const newEnd = document.getElementById("editLvEnd").value;
+      const newNote = document.getElementById("editLvNote").value.trim() || "On Leave";
+      if (!newStart || !newEnd || newEnd < newStart) return showToast("Invalid date range.");
+
+      const oldLv = (currentMess.leaves || []).find((x) => x.id === id);
+      if (!oldLv) return;
+
+      const mealLogsCopy = JSON.parse(JSON.stringify(currentMess.mealLogs || {}));
+      if (mealLogsCopy[oldLv.memberId]) {
+        getDateRangeArray(oldLv.start, oldLv.end).forEach((dt) => { delete mealLogsCopy[oldLv.memberId][dt]; });
+      }
+      if (!mealLogsCopy[newMember]) mealLogsCopy[newMember] = {};
+      getDateRangeArray(newStart, newEnd).forEach((dt) => { mealLogsCopy[newMember][dt] = { l: 0, d: 0, g: 0 }; });
+
+      const updatedLeaves = (currentMess.leaves || []).map((x) => x.id !== id ? x : { ...x, memberId: newMember, start: newStart, end: newEnd, note: newNote });
+      await updateDoc(doc(db, "messes", currentMessId), { mealLogs: mealLogsCopy, leaves: updatedLeaves });
+      closeModal("editLeaveModal");
+      showToast("Leave updated!");
     }
     async function cancelLeave(leaveId) {
       const uid = currentAuthUser.uid, lv = (currentMess.leaves || []).find((x) => x.id === leaveId);
@@ -1075,13 +1161,33 @@
     }
     async function deleteBazar(id) { if (!confirm("Delete bazar?")) return; await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: (currentMess.bazarLogs || []).filter((x) => x.id !== id) }); }
 
+    /* OTHER COST (UTILITIES): ADD, EDIT (MANAGER), DELETE */
     const closeModal = (id) => document.getElementById(id).classList.add("hidden");
     async function addUtility(e) {
       e.preventDefault(); const title = document.getElementById("utilTitle").value.trim(), amount = parseFloat(document.getElementById("utilAmount").value);
       await updateDoc(doc(db, "messes", currentMessId), { utilities: [...(currentMess.utilities || []), { id: genId("ut"), title, amount }] });
       document.getElementById("utilTitle").value = ""; document.getElementById("utilAmount").value = ""; showToast("Added!");
     }
+    function openEditUtility(id) {
+      if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const u = (currentMess.utilities || []).find((x) => x.id === id); if (!u) return;
+      document.getElementById("editUtId").value = u.id;
+      document.getElementById("editUtTitle").value = u.title;
+      document.getElementById("editUtAmount").value = u.amount;
+      document.getElementById("editUtilityModal").classList.remove("hidden");
+    }
+    async function saveEditedUtility(e) {
+      e.preventDefault();
+      if (currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const id = document.getElementById("editUtId").value;
+      const title = document.getElementById("editUtTitle").value.trim();
+      const amount = parseFloat(document.getElementById("editUtAmount").value);
+      const updated = (currentMess.utilities || []).map((u) => u.id !== id ? u : { ...u, title, amount });
+      await updateDoc(doc(db, "messes", currentMessId), { utilities: updated });
+      closeModal("editUtilityModal"); showToast("Other cost updated!");
+    }
     async function deleteUtility(id) { await updateDoc(doc(db, "messes", currentMessId), { utilities: (currentMess.utilities || []).filter((u) => u.id !== id) }); }
+
     async function resetMonthCycle() {
       if (!confirm("Reset all monthly data?")) return;
       const emptyMeals = {}; (currentMess.memberIds || []).forEach((id) => { emptyMeals[id] = {}; });
@@ -1089,7 +1195,6 @@
       showToast("Cycle reset!"); switchTab("ledger");
     }
 
-    /* OWNER / MANAGER PANEL ACTIONS */
     async function removeMember(targetUid) {
       const uid = currentAuthUser.uid;
       if (uid !== currentMess.ownerId && uid !== currentMess.managerId) return showToast("Permission denied.");
@@ -1116,7 +1221,7 @@
       if (uid !== currentMess.ownerId && uid !== currentMess.managerId) return showToast("Permission denied.");
       const curLen = (currentMess.memberIds || []).length;
       const newMax = (currentMess.maxMembers || curLen) + delta;
-      if (newMax < Math.max(2, curLen)) return showToast(`Capacity cannot be below ${Math.max(2, curLen)} (active members).`);
+      if (newMax < Math.max(2, curLen)) return showToast(`Capacity cannot be below ${Math.max(2, curLen)}.`);
       if (newMax > 50) return showToast("Max limit is 50.");
       await updateDoc(doc(db, "messes", currentMessId), { maxMembers: newMax });
       showToast(`Capacity updated to ${newMax} seats!`);
@@ -1159,10 +1264,15 @@
       if (!isManager || !selectedCalMemberId || !memberIds.includes(selectedCalMemberId)) selectedCalMemberId = uid;
       const t = getTodayInfo(), names = mess.memberNames || {};
       updateMidnightCountdown();
-      const visibleIds = isManager ? memberIds : [uid];
-      document.getElementById("calMemberSelect").innerHTML = visibleIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
-      document.getElementById("calMonthTitle").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
 
+      /* Hide member selector dropdown for non-managers so members only see their own calendar */
+      const calSel = document.getElementById("calMemberSelect");
+      calSel.classList.toggle("hidden", !isManager);
+      if (isManager) {
+        calSel.innerHTML = memberIds.map((id) => `<option value="${id}" ${id === selectedCalMemberId ? "selected" : ""}>${names[id] || "Member"}${id === uid ? " (You)" : ""}</option>`).join("");
+      }
+
+      document.getElementById("calMonthTitle").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
       const firstDay = new Date(calYear, calMonth, 1).getDay(), dim = new Date(calYear, calMonth + 1, 0).getDate(), maxC = getCountableDaysInCalMonth();
       const grid = document.getElementById("calGrid"); grid.innerHTML = "";
       for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
@@ -1288,7 +1398,6 @@
       renderPersonalCash();
       renderCalendarSection(uid, mess, memberIds, isManager);
 
-      /* Owner Panel: Members List with Remove Button */
       document.getElementById("ownerMemberCountPill").textContent = `${memberIds.length} / ${mess.maxMembers} Members`;
       document.getElementById("ownerMembersBody").innerHTML = memberIds.map((id) => {
         const mName = names[id] || "Member";
@@ -1301,7 +1410,12 @@
         </tr>`;
       }).join("");
 
-      document.getElementById("leaveBody").innerHTML = leaves.length ? leaves.map((lv) => `<tr><td><strong>${names[lv.memberId] || "Member"}</strong></td><td class="mono">${lv.start}</td><td class="mono">${lv.end}</td><td class="mono">${getDateRangeArray(lv.start, lv.end).length}d</td><td>${lv.note}</td><td>${(isManager || uid === lv.memberId) ? `<button class="btn btn-primary btn-sm" onclick="cancelLeave('${lv.id}')">Cancel</button>` : "—"}</td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No leaves scheduled.</td></tr>`;
+      /* Leave History with Manager Edit Button */
+      document.getElementById("leaveBody").innerHTML = leaves.length ? leaves.map((lv) => {
+        const editBtn = isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditLeave('${lv.id}')">✏️</button>` : "";
+        const delBtn = (isManager || uid === lv.memberId) ? `<button class="btn btn-primary btn-sm" onclick="cancelLeave('${lv.id}')">Cancel</button>` : "";
+        return `<tr><td><strong>${names[lv.memberId] || "Member"}</strong></td><td class="mono">${lv.start}</td><td class="mono">${lv.end}</td><td class="mono">${getDateRangeArray(lv.start, lv.end).length}d</td><td>${lv.note}</td><td style="display:flex;gap:6px;">${editBtn}${delBtn || "—"}</td></tr>`;
+      }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No leaves scheduled.</td></tr>`;
 
       document.getElementById("bazarTotalHeader").textContent = `Total: ৳${fmtInt(totalBazar)}`;
       document.getElementById("bazarBody").innerHTML = bazarLogs.length ? bazarLogs.map((b) => `<tr><td class="mono">${b.date}</td><td><strong>${names[b.buyerId] || "Member"}</strong></td><td>${b.items}</td><td class="mono" style="color:var(--rose);font-weight:700;">৳${fmtInt(b.cost)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditBazar('${b.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deleteBazar('${b.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No bazar entries.</td></tr>`;
@@ -1309,11 +1423,12 @@
       document.getElementById("paymentsTotalHeader").textContent = `Total: ৳${fmtInt(totalCollected)}`;
       document.getElementById("paymentsBody").innerHTML = paymentLogs.length ? paymentLogs.map((p) => `<tr><td class="mono">${p.date}</td><td><strong>${names[p.memberId] || "Member"}</strong></td><td>${p.note || "Deposit"}</td><td class="mono" style="color:var(--pos-col);font-weight:700;">৳${fmtInt(p.amount)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-emerald btn-sm" onclick="openEditPayment('${p.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No payments yet.</td></tr>`;
 
+      /* Other Cost (Utilities) with Manager Edit Button */
       document.getElementById("utilTotalHeader").textContent = `Total: ৳${fmtInt(totalUtilities)}`;
-      document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => `<tr><td><strong>${ut.title}</strong></td><td class="mono">৳${fmtInt(ut.amount)}</td><td class="mono">৳${fmtNum(ut.amount / memberIds.length)}</td><td>${isManager ? `<button class="btn btn-primary btn-sm" onclick="deleteUtility('${ut.id}')">Remove</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No other expenses.</td></tr>`;
+      document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => `<tr><td><strong>${ut.title}</strong></td><td class="mono">৳${fmtInt(ut.amount)}</td><td class="mono">৳${fmtNum(ut.amount / memberIds.length)}</td><td style="display:flex;gap:6px;">${isManager ? `<button class="btn btn-peach btn-sm" onclick="openEditUtility('${ut.id}')">✏️</button><button class="btn btn-primary btn-sm" onclick="deleteUtility('${ut.id}')">🗑️</button>` : "View"}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No other expenses.</td></tr>`;
 
       const opts = memberIds.map((id) => `<option value="${id}">${names[id] || "Member"}</option>`).join("");
-      ["depMemberSelect","bazMemberSelect","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
+      ["depMemberSelect","bazMemberSelect","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember","editLvMember"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
       document.getElementById("ownerManagerSelect").value = mess.managerId;
       document.getElementById("leaveMemberSelect").value = uid;
       document.getElementById("ownerLimitText").textContent = `${memberIds.length} of ${mess.maxMembers} seats filled`;
@@ -1327,8 +1442,10 @@
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
-      submitLeave, cancelLeave, addPayment, openEditPayment, saveEditedPayment, deletePayment,
-      addBazar, openEditBazar, saveEditedBazar, deleteBazar, closeModal, addUtility, deleteUtility, resetMonthCycle,
+      submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
+      addPayment, openEditPayment, saveEditedPayment, deletePayment,
+      addBazar, openEditBazar, saveEditedBazar, deleteBazar,
+      closeModal, addUtility, openEditUtility, saveEditedUtility, deleteUtility, resetMonthCycle,
       removeMember, adjustCapacity, transferManager, regenerateCode
     });
   </script>
