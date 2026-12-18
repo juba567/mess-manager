@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AlloyMess — Mess &amp; Personal Wallet Manager</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#007979" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -288,7 +290,7 @@
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       body { background: #fff !important; }
-      .bubble-stage, .sidebar, .top-strip, .bento-top-grid, .mobile-dock, .mobile-more-sheet,
+      .bubble-stage, .sidebar, .top-strip, .bento-top-grid, .mobile-dock, .mobile-more-sheet, #pwaInstallBanner,
       #tab-ledger, #tab-cash, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop { display: none !important; }
       .main-area { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
@@ -856,6 +858,18 @@
         <div class="field"><label>Total Amount (৳)</label><input type="number" id="editUtAmount" min="1" required /></div>
         <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editUtilityModal')">Cancel</button><button type="submit" class="btn btn-primary btn-full">Save</button></div>
       </form>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL POPUP BANNER -->
+  <div id="pwaInstallBanner" style="display:none; position:fixed; bottom:84px; left:12px; right:12px; z-index:1200; background:var(--card-strong); border:1px solid var(--border-soft); border-radius:18px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.45); align-items:center; justify-content:space-between; gap:10px;">
+    <div style="font-size:0.84rem;">
+      <strong>📲 Install AlloyMess App</strong>
+      <div id="pwaInstallDesc" style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">হোমস্ক্রিনে অ্যাড করে অ্যাপের মতো ব্যবহার করুন</div>
+    </div>
+    <div style="display:flex; gap:6px; flex-shrink:0;">
+      <button id="btnPwaInstall" class="btn btn-peach btn-sm">Install</button>
+      <button onclick="document.getElementById('pwaInstallBanner').style.display='none'" class="btn btn-ghost btn-sm">✕</button>
     </div>
   </div>
 
@@ -1544,6 +1558,39 @@
       addUtility, addUtilityFromModal, openEditUtility, saveEditedUtility, deleteUtility, resetMonthCycle,
       removeMember, adjustCapacity, transferManager, regenerateCode
     });
+  </script>
+
+  <!-- PWA SERVICE WORKER & INSTALL PROMPT -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const pwaBanner = document.getElementById("pwaInstallBanner");
+    const pwaInstallBtn = document.getElementById("btnPwaInstall");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) pwaBanner.style.display = "flex";
+    });
+
+    pwaInstallBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      pwaBanner.style.display = "none";
+    });
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIos && !isStandalone) {
+      document.getElementById("pwaInstallDesc").textContent = "নিচের Share (⬆️) আইকনে ট্যাপ করে 'Add to Home Screen' দিন";
+      pwaInstallBtn.style.display = "none";
+      pwaBanner.style.display = "flex";
+    }
   </script>
 </body>
 </html>
