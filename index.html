@@ -1,4 +1,69 @@
-width: 0; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AlloyMess — Mess &amp; Personal Wallet Manager</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="rsz_1icon.png" />
+  <meta name="theme-color" content="#007979" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #38240D; --rose: #C05800; --coral: #713600; --sand: #FDFBD4; --blush: #f4eab6;
+      --bg-stage: linear-gradient(155deg, #FDFBD4 0%, #f6efc0 55%, #efe5ae 100%);
+      --b1-bg: radial-gradient(circle, rgba(192,88,0,0.28), rgba(113,54,0,0.06));
+      --b2-bg: radial-gradient(circle, rgba(113,54,0,0.24), rgba(253,251,212,0.1));
+      --b3-bg: radial-gradient(circle, rgba(56,36,13,0.14), transparent);
+      --b4-bg: radial-gradient(circle, rgba(192,88,0,0.22), transparent);
+      --b5-bg: radial-gradient(circle, rgba(113,54,0,0.18), transparent);
+      --card-surface: rgba(253, 251, 212, 0.86); --card-strong: #f7f2c2; --input-bg: rgba(255, 253, 232, 0.9);
+      --border-soft: rgba(56, 36, 13, 0.18); --row-hover: rgba(192, 88, 0, 0.1);
+      --text-main: #38240D; --text-muted: #713600; --text-light: #FDFBD4;
+      --hero-bg: linear-gradient(135deg, #38240D 0%, #713600 52%, #C05800 100%);
+      --sidebar-bg: #38240D; --sidebar-text: rgba(253,251,212,0.78); --sidebar-active: linear-gradient(135deg, #713600, #C05800);
+      --dock-bg: rgba(56, 36, 13, 0.96);
+      --btn-pri: linear-gradient(135deg, #38240D, #713600); --btn-sec: linear-gradient(135deg, #713600, #C05800);
+      --pos-col: #2d6a4f; --neg-col: #b91c1c;
+      --shadow-soft: 0 12px 32px -8px rgba(56, 36, 13, 0.16);
+      --shadow-hero: 0 20px 44px -12px rgba(56, 36, 13, 0.42);
+      --sidebar-w: 256px;
+    }
+
+    body[data-theme="dark"] {
+      --wine: #00ffff; --rose: #00b8b8; --coral: #007979; --sand: #000000; --blush: #013737;
+      --bg-stage: linear-gradient(155deg, #000000 0%, #012b2b 55%, #001414 100%);
+      --b1-bg: radial-gradient(circle, rgba(0,255,255,0.22), rgba(0,121,121,0.05));
+      --b2-bg: radial-gradient(circle, rgba(0,184,184,0.24), rgba(1,55,55,0.06));
+      --b3-bg: radial-gradient(circle, rgba(0,121,121,0.28), transparent);
+      --b4-bg: radial-gradient(circle, rgba(0,255,255,0.16), transparent);
+      --b5-bg: radial-gradient(circle, rgba(0,184,184,0.2), transparent);
+      --card-surface: rgba(1, 40, 40, 0.82); --card-strong: #022f30; --input-bg: rgba(0, 18, 18, 0.88);
+      --border-soft: rgba(0, 255, 255, 0.18); --row-hover: rgba(0, 184, 184, 0.14);
+      --text-main: #e6ffff; --text-muted: #7dd3d3; --text-light: #001c1c;
+      --hero-bg: linear-gradient(135deg, #000000 0%, #013737 42%, #007979 80%, #00b8b8 100%);
+      --sidebar-bg: #000a0a; --sidebar-text: rgba(125,211,211,0.82); --sidebar-active: linear-gradient(135deg, #007979, #00b8b8);
+      --dock-bg: rgba(0, 14, 14, 0.96);
+      --btn-pri: linear-gradient(135deg, #007979, #00b8b8); --btn-sec: linear-gradient(135deg, #00b8b8, #00ffff);
+      --pos-col: #00ffff; --neg-col: #ff6b81;
+      --shadow-soft: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+      --shadow-hero: 0 20px 44px -12px rgba(0, 255, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--text-main); min-height: 100vh; position: relative; transition: background 0.35s, color 0.35s; }
+
+    .bubble-stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg-stage); transition: background 0.4s; }
+    .big-bubble { position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72; animation: floatBubble linear infinite alternate; will-change: transform; }
+    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: var(--b1-bg); animation-duration: 16s; }
+    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: var(--b2-bg); animation-duration: 20s; animation-delay: -5s; }
+    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: var(--b3-bg); animation-duration: 14s; animation-delay: -3s; }
+    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: var(--b4-bg); animation-duration: 18s; animation-delay: -8s; }
+    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: var(--b5-bg); animation-duration: 12s; animation-delay: -2s; }
+    @keyframes floatBubble { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(38px,-42px) scale(1.1); } 100% { transform: translate(-28px,34px) scale(0.95); } }
+
+    .bento-card { background: var(--card-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 24px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft); transition: transform 0.2s, box-shadow 0.2s, background 0.35s; min-width: 0; }
     .bento-card:hover { transform: translateY(-2px); }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
