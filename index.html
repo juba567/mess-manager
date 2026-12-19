@@ -331,6 +331,9 @@
         <div id="nameField" class="field hidden"><label>Full Name</label><input type="text" id="authName" placeholder="e.g., Ahamed Jubayer" /></div>
         <div class="field"><label>Email Address</label><input type="email" id="authEmail" required placeholder="member@mess.com" /></div>
         <div class="field"><label>Password (min 6 chars)</label><input type="password" id="authPass" minlength="6" required placeholder="••••••••" /></div>
+        <div id="forgotPassWrap" style="text-align:right; margin:-6px 0 14px;">
+          <button type="button" onclick="handleForgotPassword()" style="background:none; border:none; color:var(--rose); font-family:inherit; font-size:0.82rem; font-weight:700; cursor:pointer; padding:2px 4px;">Forgot Password?</button>
+        </div>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
       </form>
     </div>
@@ -892,7 +895,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, updateDoc, collection, query, where, getDocs, onSnapshot, runTransaction, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1129,6 +1132,7 @@
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("nameField").classList.toggle("hidden", mode === "login");
+      document.getElementById("forgotPassWrap").classList.toggle("hidden", mode !== "login");
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
       document.getElementById("btnModeLogin").className = mode === "login" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
       document.getElementById("btnModeReg").className = mode === "register" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
@@ -1145,6 +1149,20 @@
           await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email, messId: null, personalCash: [] });
         } else { await signInWithEmailAndPassword(auth, email, pass); }
       } catch (err) { showToast(err.message.replace("Firebase:", "").trim()); } finally { btn.disabled = false; }
+    }
+    async function handleForgotPassword() {
+      const emailInput = document.getElementById("authEmail");
+      const email = emailInput.value.trim();
+      if (!email) {
+        emailInput.focus();
+        return showToast("আগে আপনার ইমেইল অ্যাড্রেস লিখুন।");
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে! (Spam ফোল্ডারও চেক করুন)");
+      } catch (err) {
+        showToast(err.message.replace("Firebase:", "").trim());
+      }
     }
     async function logout() { await signOut(auth); showToast("Logged out."); }
 
@@ -1564,7 +1582,7 @@
 
     Object.assign(window, {
       toggleThemeMode, switchLedgerSubTab, openModal, closeModal,
-      setAuthMode, handleAuth, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
+      setAuthMode, handleAuth, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
