@@ -158,7 +158,7 @@
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .cap-stepper { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); margin-bottom: 14px; }
 
-    /* Personal Cash Manager + Haolat (Borrowed/Lent) */
+    /* Personal Cash Manager + Haolat (Borrowed/Lent) + Letter Report */
     .cash-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .cash-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; margin-top: 16px; }
     .cash-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: var(--input-bg); padding: 5px; border-radius: 14px; border: 1px solid var(--border-soft); }
@@ -175,6 +175,17 @@
     .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
     .cat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: var(--input-bg); overflow: hidden; }
     .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
+
+    .cash-rep-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; margin-bottom: 16px; }
+    .letter-meta-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: #4d4f45; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #aba69d; }
+    .letter-salutation { font-size: 0.82rem; line-height: 1.55; color: #3c3e35; margin-bottom: 16px; }
+    .letter-summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 18px; }
+    .letter-sum-box { border: 1px solid #aba69d; padding: 8px 10px; background: #efe4dc; text-align: center; }
+    .letter-sum-box .ls-lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: #6b685f; font-weight: 700; }
+    .letter-sum-box .ls-val { font-size: 0.92rem; font-weight: 800; color: #232620; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+    .letter-sum-box.ls-net { background: #323728; border-color: #323728; }
+    .letter-sum-box.ls-net .ls-lbl { color: #d6a468; }
+    .letter-sum-box.ls-net .ls-val { color: #f4efe8; }
 
     .cal-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
     .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
@@ -255,6 +266,8 @@
       .mini-kpi-sub { font-size: 0.7rem; }
       .cash-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .cash-kpi-grid .mini-kpi:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+      .letter-summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .letter-summary-grid .ls-net { grid-column: 1 / -1; }
       .panel { padding: 16px 14px; border-radius: 20px; }
       .panel-title { font-size: 1rem; margin-bottom: 12px; }
       .pl-box { padding: 16px; }
@@ -292,11 +305,20 @@
     @media print {
       body { background: #fff !important; }
       .bubble-stage, .sidebar, .top-strip, .bento-top-grid, .mobile-dock, .mobile-more-sheet, #pwaInstallBanner,
-      #tab-ledger, #tab-cash, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
-      #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop { display: none !important; }
+      #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
+      #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
+      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
       .main-area { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
-      #tab-report { display: block !important; }
       .report-sheet { max-width: 100% !important; }
+
+      /* Default print = Mess Report */
+      body:not(.printing-cash-report) #tab-cash { display: none !important; }
+      body:not(.printing-cash-report) #tab-report { display: block !important; }
+
+      /* Cash Letter Print */
+      body.printing-cash-report #tab-report { display: none !important; }
+      body.printing-cash-report #tab-cash,
+      body.printing-cash-report #cash-sub-report { display: block !important; }
     }
   </style>
 </head>
@@ -493,68 +515,166 @@
         </div>
       </section>
 
-      <!-- TAB 2: MY CASH -->
+      <!-- TAB 2: MY CASH (WALLET + LETTER REPORT & CSV) -->
       <section id="tab-cash" class="hidden">
-        <div class="cash-kpi-grid">
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--neg-col);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">📥 Borrowed (নিসি)</div><div id="cashKpiBor" class="mini-kpi-val mono" style="color:#f59e0b;">৳0</div><div id="cashKpiBorSub" class="mini-kpi-sub">You owe</div></div>
-          <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">📤 Lent (দিসি)</div><div id="cashKpiLen" class="mini-kpi-val mono" style="color:#8b5cf6;">৳0</div><div id="cashKpiLenSub" class="mini-kpi-sub">You will get</div></div>
-          <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private cash in hand</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
+        <div id="cashSubNavBar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div class="sub-tab-bar">
+            <button id="btnCashSubWallet" class="sub-tab-btn active" onclick="switchCashSubTab('wallet')">💳 Wallet</button>
+            <button id="btnCashSubReport" class="sub-tab-btn" onclick="switchCashSubTab('report')">📄 Letter Report &amp; CSV</button>
+          </div>
+          <span class="pill">🔒 Private Personal Wallet</span>
         </div>
 
-        <div class="cash-grid">
-          <div class="bento-card panel">
-            <div class="panel-title"><span>💳 Log Personal Cash</span><span class="pill">🔒 Private</span></div>
-            <div class="cash-type-switch">
-              <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
-              <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
-              <button type="button" id="btnCashTypeBor" class="cash-type-btn" onclick="setCashEntryType('borrowed')">📥 Borrowed (নিসি)</button>
-              <button type="button" id="btnCashTypeLen" class="cash-type-btn" onclick="setCashEntryType('lent')">📤 Lent (দিসি)</button>
-            </div>
-            <form onsubmit="addPersonalCashEntry(event)">
-              <div id="cashCatField" class="field"><label>Category</label><select id="cashCategory"></select></div>
-              <div id="cashPersonField" class="field hidden"><label id="cashPersonLabel">Person Name</label><input type="text" id="cashPerson" placeholder="e.g., Rahim / Friend" /></div>
-              <div class="field"><label>Amount (৳)</label><input type="number" id="cashAmount" min="1" step="any" required placeholder="e.g., 500" /></div>
-              <div class="field"><label>Date</label><input type="date" id="cashDate" required /></div>
-              <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Optional note" /></div>
-              <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income</button>
-            </form>
+        <!-- SUB-TAB A: WALLET -->
+        <div id="cash-sub-wallet">
+          <div class="cash-kpi-grid">
+            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
+            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--neg-col);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
+            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">📥 Borrowed (নিসি)</div><div id="cashKpiBor" class="mini-kpi-val mono" style="color:#f59e0b;">৳0</div><div id="cashKpiBorSub" class="mini-kpi-sub">You owe</div></div>
+            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">📤 Lent (দিসি)</div><div id="cashKpiLen" class="mini-kpi-val mono" style="color:#8b5cf6;">৳0</div><div id="cashKpiLenSub" class="mini-kpi-sub">You will get</div></div>
+            <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub">🔒 Private cash in hand</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
           </div>
 
-          <div class="bento-card panel">
-            <div class="panel-title"><span>📈 Cash Flow Graph</span><span id="cashSavingsRatePill" class="pill pill-code mono">0% Saved</span></div>
-            <div class="donut-wrap">
-              <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#007979 0deg 360deg);">
-                <div class="donut-hole"><span style="font-size:0.64rem; color:var(--text-muted); font-weight:700;">SPENT</span><span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800;">0%</span></div>
+          <div class="cash-grid">
+            <div class="bento-card panel">
+              <div class="panel-title"><span>💳 Log Personal Cash</span><span class="pill">🔒 Private</span></div>
+              <div class="cash-type-switch">
+                <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
+                <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
+                <button type="button" id="btnCashTypeBor" class="cash-type-btn" onclick="setCashEntryType('borrowed')">📥 Borrowed (নিসি)</button>
+                <button type="button" id="btnCashTypeLen" class="cash-type-btn" onclick="setCashEntryType('lent')">📤 Lent (দিসি)</button>
               </div>
-              <div style="display:flex; flex-direction:column; gap:8px; min-width:165px; flex:1; max-width:230px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#00b8b8;">●</span> Income</span><strong id="legendIncVal" class="mono" style="color:var(--pos-col);">৳0</strong></div>
-                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#C05800;">●</span> Expense</span><strong id="legendExpVal" class="mono" style="color:var(--neg-col);">৳0</strong></div>
-                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#f59e0b;">●</span> Borrowed (নিসি)</span><strong id="legendBorVal" class="mono" style="color:#f59e0b;">৳0</strong></div>
-                <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#8b5cf6;">●</span> Lent (দিসি)</span><strong id="legendLenVal" class="mono" style="color:#8b5cf6;">৳0</strong></div>
-                <div style="border-top:1px solid var(--border-soft); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Wallet Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
+              <form onsubmit="addPersonalCashEntry(event)">
+                <div id="cashCatField" class="field"><label>Category</label><select id="cashCategory"></select></div>
+                <div id="cashPersonField" class="field hidden"><label id="cashPersonLabel">Person Name</label><input type="text" id="cashPerson" placeholder="e.g., Rahim / Friend" /></div>
+                <div class="field"><label>Amount (৳)</label><input type="number" id="cashAmount" min="1" step="any" required placeholder="e.g., 500" /></div>
+                <div class="field"><label>Date</label><input type="date" id="cashDate" required /></div>
+                <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Optional note" /></div>
+                <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income</button>
+              </form>
+            </div>
+
+            <div class="bento-card panel">
+              <div class="panel-title"><span>📈 Cash Flow Graph</span><span id="cashSavingsRatePill" class="pill pill-code mono">0% Saved</span></div>
+              <div class="donut-wrap">
+                <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(#007979 0deg 360deg);">
+                  <div class="donut-hole"><span style="font-size:0.64rem; color:var(--text-muted); font-weight:700;">SPENT</span><span id="cashSpentPctText" class="mono" style="font-size:1.05rem; font-weight:800;">0%</span></div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:165px; flex:1; max-width:230px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#00b8b8;">●</span> Income</span><strong id="legendIncVal" class="mono" style="color:var(--pos-col);">৳0</strong></div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#C05800;">●</span> Expense</span><strong id="legendExpVal" class="mono" style="color:var(--neg-col);">৳0</strong></div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#f59e0b;">●</span> Borrowed (নিসি)</span><strong id="legendBorVal" class="mono" style="color:#f59e0b;">৳0</strong></div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span><span style="color:#8b5cf6;">●</span> Lent (দিসি)</span><strong id="legendLenVal" class="mono" style="color:#8b5cf6;">৳0</strong></div>
+                  <div style="border-top:1px solid var(--border-soft); padding-top:8px; display:flex; justify-content:space-between; font-size:0.85rem;"><span>Wallet Cash</span><strong id="legendNetVal" class="mono">৳0</strong></div>
+                </div>
+              </div>
+              <div style="margin-top:16px; border-top:1px solid var(--border-soft); padding-top:14px;">
+                <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:10px;">Expense by Category</div>
+                <div id="cashCategoryBars"></div>
               </div>
             </div>
-            <div style="margin-top:16px; border-top:1px solid var(--border-soft); padding-top:14px;">
-              <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:10px;">Expense by Category</div>
-              <div id="cashCategoryBars"></div>
+          </div>
+
+          <div class="bento-card panel" style="margin-top:16px;">
+            <div class="panel-title">
+              <span>🧾 Personal History</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
+                <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
+                <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
+                <button class="mini-chip" id="filterCashBor" onclick="setCashFilter('borrowed')">Borrowed</button>
+                <button class="mini-chip" id="filterCashLen" onclick="setCashFilter('lent')">Lent</button>
+                <button class="mini-chip" id="btnCashSort" onclick="toggleCashSort()" title="Sort by Date">↓ Newest</button>
+              </div>
             </div>
+            <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Type</th><th>Category / Person</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="cashHistoryBody"></tbody></table></div>
           </div>
         </div>
 
-        <div class="bento-card panel" style="margin-top:16px;">
-          <div class="panel-title">
-            <span>🧾 Personal History</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
-              <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
-              <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
-              <button class="mini-chip" id="filterCashBor" onclick="setCashFilter('borrowed')">Borrowed</button>
-              <button class="mini-chip" id="filterCashLen" onclick="setCashFilter('lent')">Lent</button>
+        <!-- SUB-TAB B: LETTER-TYPE CASH STATEMENT & CSV EXPORT -->
+        <div id="cash-sub-report" class="hidden">
+          <div id="cashRepControlsCard" class="bento-card panel" style="margin-bottom:16px;">
+            <div class="panel-title">
+              <span>🎛️ Statement &amp; CSV Controls</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="resetCashReportFilters()">↺ All Time</button>
+                <button type="button" class="btn btn-peach btn-sm" onclick="exportMyCashCSV()">📥 Download CSV</button>
+                <button type="button" class="btn btn-emerald btn-sm" onclick="printMyCashLetter()">🖨️ Print / Save PDF</button>
+              </div>
+            </div>
+            <div class="cash-rep-controls">
+              <div class="field" style="margin-bottom:0;"><label>From Date</label><input type="date" id="cashRepStart" onchange="renderCashLetterReport()" /></div>
+              <div class="field" style="margin-bottom:0;"><label>To Date</label><input type="date" id="cashRepEnd" onchange="renderCashLetterReport()" /></div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Transaction Type</label>
+                <select id="cashRepType" onchange="renderCashLetterReport()">
+                  <option value="all">All Transactions</option>
+                  <option value="income">Income Only</option>
+                  <option value="expense">Expense Only</option>
+                  <option value="borrowed">Borrowed (নিসি) Only</option>
+                  <option value="lent">Lent (দিসি) Only</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="table-wrap"><table class="app-table"><thead><tr><th>Date</th><th>Type</th><th>Category / Person</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="cashHistoryBody"></tbody></table></div>
+
+          <!-- LETTER-TYPE PRINTABLE SHEET -->
+          <div id="cashReportSheet" class="report-sheet">
+            <div class="report-inner-frame">
+              <div>
+                <div class="report-header">
+                  <div class="report-title">PERSONAL CASH STATEMENT <span class="gold-dot">•</span> <span id="cashLetterYear">2026</span></div>
+                  <div class="report-divider"></div>
+                  <div id="cashLetterSub" class="report-subtitle">PRIVATE WALLET LEDGER</div>
+                </div>
+
+                <div class="letter-meta-grid">
+                  <div>
+                    <div><strong>Account Holder:</strong> <span id="cashLetterHolder">Member</span></div>
+                    <div><strong>Email:</strong> <span id="cashLetterEmail">—</span></div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div><strong>Statement Period:</strong> <span id="cashLetterPeriod">All Time</span></div>
+                    <div><strong>Filter:</strong> <span id="cashLetterFilterLabel">All Transactions</span></div>
+                    <div><strong>Date Issued:</strong> <span id="cashLetterIssued">—</span></div>
+                  </div>
+                </div>
+
+                <div class="letter-salutation">
+                  Dear <strong id="cashLetterDear">Member</strong>,<br>
+                  Please find below your personal financial summary and itemized transaction statement for the selected period. All figures are denominated in Bangladeshi Taka (BDT ৳).
+                </div>
+
+                <div class="letter-summary-grid">
+                  <div class="letter-sum-box"><div class="ls-lbl">Income</div><div id="clSumInc" class="ls-val">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl">Expense</div><div id="clSumExp" class="ls-val">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl">Borrowed</div><div id="clSumBor" class="ls-val">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl">Lent</div><div id="clSumLen" class="ls-val">৳0</div></div>
+                  <div class="letter-sum-box ls-net"><div class="ls-lbl">Net Cash</div><div id="clSumNet" class="ls-val">৳0</div></div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="rep-table">
+                    <thead>
+                      <tr>
+                        <th>DATE</th>
+                        <th style="text-align:left;">TYPE</th>
+                        <th style="text-align:left;">CATEGORY / PERSON</th>
+                        <th style="text-align:left;">NOTE</th>
+                        <th style="text-align:right;">AMOUNT (৳)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cashLetterTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="rep-footer">
+                <span id="cashLetterFooterLeft">Personal Wallet</span>
+                <span>Private &amp; Confidential Statement</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -935,6 +1055,14 @@
       document.getElementById("btnLedgerFull").classList.toggle("active", sub === "full");
     }
 
+    function switchCashSubTab(sub) {
+      document.getElementById("cash-sub-wallet").classList.toggle("hidden", sub !== "wallet");
+      document.getElementById("cash-sub-report").classList.toggle("hidden", sub !== "report");
+      document.getElementById("btnCashSubWallet").classList.toggle("active", sub === "wallet");
+      document.getElementById("btnCashSubReport").classList.toggle("active", sub === "report");
+      if (sub === "report") renderCashLetterReport();
+    }
+
     const bootGuard = setTimeout(() => {
       if (!document.getElementById("loadingView").classList.contains("hidden")) {
         document.getElementById("loadingView").classList.add("hidden");
@@ -981,8 +1109,8 @@
     }
     function copyTgCommand() { navigator.clipboard?.writeText(document.getElementById("tgCommandPreview").value); showToast("Copied! Paste this in @DhakaBasaBot"); }
 
-    /* PERSONAL CASH + HAOLAT (BORROWED / LENT) */
-    let cashEntryType = "income", cashHistoryFilter = "all";
+    /* PERSONAL CASH + HAOLAT (BORROWED / LENT) + LETTER REPORT & CSV */
+    let cashEntryType = "income", cashHistoryFilter = "all", cashHistorySort = "desc";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"];
     const EXPENSE_CATS = ["Food & Snacks", "Transport / Rickshaw", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
     const CAT_COLORS = { "Food & Snacks": "#C05800", "Transport / Rickshaw": "#713600", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
@@ -1020,6 +1148,13 @@
       renderPersonalCash();
     }
 
+    function toggleCashSort() {
+      cashHistorySort = cashHistorySort === "desc" ? "asc" : "desc";
+      const btn = document.getElementById("btnCashSort");
+      if (btn) btn.textContent = cashHistorySort === "desc" ? "↓ Newest" : "↑ Oldest";
+      renderPersonalCash();
+    }
+
     async function addPersonalCashEntry(e) {
       e.preventDefault();
       const isLoan = cashEntryType === "borrowed" || cashEntryType === "lent";
@@ -1040,6 +1175,101 @@
       if (!confirm("Delete this record?")) return;
       await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: (currentUserProfile.personalCash || []).filter((x) => x.id !== id) });
     }
+
+    function getFilteredCashReportEntries() {
+      const all = (currentUserProfile && currentUserProfile.personalCash) || [];
+      const start = document.getElementById("cashRepStart").value;
+      const end = document.getElementById("cashRepEnd").value;
+      const type = document.getElementById("cashRepType").value;
+      return all.filter((x) => {
+        if (type !== "all" && x.type !== type) return false;
+        if (start && x.date < start) return false;
+        if (end && x.date > end) return false;
+        return true;
+      }).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+
+    function resetCashReportFilters() {
+      document.getElementById("cashRepStart").value = "";
+      document.getElementById("cashRepEnd").value = "";
+      document.getElementById("cashRepType").value = "all";
+      renderCashLetterReport();
+    }
+
+    function renderCashLetterReport() {
+      if (!currentUserProfile) return;
+      const t = getTodayInfo();
+      const list = getFilteredCashReportEntries();
+      const start = document.getElementById("cashRepStart").value;
+      const end = document.getElementById("cashRepEnd").value;
+      const typeVal = document.getElementById("cashRepType").value;
+      const typeLabels = { all: "All Transactions", income: "Income Only", expense: "Expense Only", borrowed: "Borrowed (নিসি)", lent: "Lent (দিসি)" };
+
+      const inc = list.filter((x) => x.type === "income").reduce((s, x) => s + Number(x.amount || 0), 0);
+      const exp = list.filter((x) => x.type === "expense").reduce((s, x) => s + Number(x.amount || 0), 0);
+      const bor = list.filter((x) => x.type === "borrowed").reduce((s, x) => s + Number(x.amount || 0), 0);
+      const len = list.filter((x) => x.type === "lent").reduce((s, x) => s + Number(x.amount || 0), 0);
+      const net = (inc + bor) - (exp + len);
+
+      document.getElementById("cashLetterYear").textContent = t.year;
+      document.getElementById("cashLetterHolder").textContent = currentUserProfile.name || "Member";
+      document.getElementById("cashLetterDear").textContent = currentUserProfile.name || "Member";
+      document.getElementById("cashLetterEmail").textContent = currentUserProfile.email || "—";
+      document.getElementById("cashLetterPeriod").textContent = start && end ? `${start} to ${end}` : start ? `From ${start}` : end ? `Up to ${end}` : "All Time";
+      document.getElementById("cashLetterFilterLabel").textContent = typeLabels[typeVal] || "All";
+      document.getElementById("cashLetterIssued").textContent = `${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
+      document.getElementById("cashLetterFooterLeft").textContent = `${currentUserProfile.name || "Member"} · generated ${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
+
+      document.getElementById("clSumInc").textContent = `৳${fmtInt(inc)}`;
+      document.getElementById("clSumExp").textContent = `৳${fmtInt(exp)}`;
+      document.getElementById("clSumBor").textContent = `৳${fmtInt(bor)}`;
+      document.getElementById("clSumLen").textContent = `৳${fmtInt(len)}`;
+      document.getElementById("clSumNet").textContent = `${net >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(net))}`;
+
+      const tMap = { income: ["Income", "+"], expense: ["Expense", "−"], borrowed: ["Borrowed", "+"], lent: ["Lent", "−"] };
+      const body = document.getElementById("cashLetterTableBody");
+      body.innerHTML = list.length ? list.map((item) => {
+        const [lbl, sign] = tMap[item.type] || ["Expense", "−"];
+        return `<tr>
+          <td style="text-align:left;">${item.date}</td>
+          <td style="text-align:left;"><b>${lbl}</b></td>
+          <td style="text-align:left;">${item.category}</td>
+          <td style="text-align:left;">${item.note || "—"}</td>
+          <td style="text-align:right;"><b>${sign}${fmtInt(item.amount)}</b></td>
+        </tr>`;
+      }).join("") + `<tr class="rep-total-row"><td colspan="4" style="text-align:left;">Net Balance (${list.length} entries)</td><td style="text-align:right;">${net >= 0 ? "" : "−"}৳${fmtInt(Math.abs(net))}</td></tr>`
+      : `<tr><td colspan="5" style="text-align:center; padding:18px; color:#6b6a64;">No transactions match the selected filter.</td></tr>`;
+    }
+
+    function exportMyCashCSV() {
+      const list = getFilteredCashReportEntries();
+      if (!list.length) return showToast("No records to export.");
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["Date", "Type", "Category / Person", "Note", "Signed Amount (BDT)"]];
+      list.forEach((x) => {
+        const sign = (x.type === "income" || x.type === "borrowed") ? 1 : -1;
+        rows.push([x.date, x.type.toUpperCase(), x.category, x.note || "", sign * Number(x.amount || 0)]);
+      });
+      const csv = "\uFEFF" + rows.map((r) => r.map(esc).join(",")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `MyCash_${getTodayInfo().key}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("CSV downloaded!");
+    }
+
+    function printMyCashLetter() {
+      renderCashLetterReport();
+      document.body.classList.add("printing-cash-report");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-cash-report"), 500);
+    }
+    window.addEventListener("afterprint", () => document.body.classList.remove("printing-cash-report"));
 
     function renderPersonalCash() {
       if (!currentUserProfile) return;
@@ -1095,7 +1325,12 @@
         return `<div class="cat-bar-row"><div class="cat-bar-head"><span><strong>${cat}</strong> (${pct}%)</span><span class="mono" style="color:${color};font-weight:700;">৳${fmtInt(val)}</span></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
       }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records yet.</p>`;
 
-      const filtered = entries.filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter);
+      const filtered = entries
+        .filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter)
+        .sort((a, b) => cashHistorySort === "desc"
+          ? (b.date || "").localeCompare(a.date || "")
+          : (a.date || "").localeCompare(b.date || ""));
+
       const typeMeta = {
         income:   { label: "Income",      sign: "+", cls: "bal-pos" },
         expense:  { label: "Expense",     sign: "−", cls: "bal-neg" },
@@ -1106,6 +1341,8 @@
         const tm = typeMeta[item.type] || typeMeta.expense;
         return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill">${tm.label}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${tm.cls}">${tm.sign}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
       }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:22px;">No entries yet.</td></tr>`;
+
+      renderCashLetterReport();
     }
 
     onAuthStateChanged(auth, async (user) => {
@@ -1581,10 +1818,11 @@
     }
 
     Object.assign(window, {
-      toggleThemeMode, switchLedgerSubTab, openModal, closeModal,
+      toggleThemeMode, switchLedgerSubTab, switchCashSubTab, openModal, closeModal,
       setAuthMode, handleAuth, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
       openTelegramModal, copyTgCommand,
-      setCashEntryType, setCashFilter, addPersonalCashEntry, deletePersonalCashEntry,
+      setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry,
+      renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
       addPayment, addPaymentFromModal, openEditPayment, saveEditedPayment, deletePayment,
