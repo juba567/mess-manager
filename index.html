@@ -103,7 +103,7 @@
     .side-item:hover { background: rgba(255,255,255,0.08); }
     .side-item.active { background: var(--sidebar-active); color: #fff; }
     .side-tg-box { margin-top: 16px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
-    .main-area { flex: 1; min-width: 0; width: 100%; margin-left: var(--sidebar-w); padding: 24px 28px 90px; max-width: 1260px; }
+    .main-area { flex: 1; min-width: 0; width: calc(100% - var(--sidebar-w)); margin-left: var(--sidebar-w); padding: 24px 28px 90px; max-width: none; }
 
     .top-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .top-brand-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
@@ -186,6 +186,7 @@
     .letter-sum-box.ls-net { background: #323728; border-color: #323728; }
     .letter-sum-box.ls-net .ls-lbl { color: #d6a468; }
     .letter-sum-box.ls-net .ls-val { color: #f4efe8; }
+    .letter-sec-title { font-family: 'Cinzel', Georgia, serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.1em; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid #d6a468; text-transform: uppercase; }
 
     .cal-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
     .cal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
@@ -244,7 +245,7 @@
 
     @media (max-width: 960px) {
       .sidebar { display: none; }
-      .main-area { margin-left: 0; padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
+      .main-area { width: 100%; margin-left: 0; padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
       .bento-top-grid, .cal-layout, .cash-grid, .personal-ledger-grid { grid-template-columns: 1fr; gap: 12px; }
       .bento-card:hover { transform: none; }
       .top-strip { gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px; background: var(--card-surface); border: 1px solid var(--border-soft); backdrop-filter: blur(14px); }
@@ -308,14 +309,12 @@
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
       #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
-      .main-area { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .main-area { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .report-sheet { max-width: 100% !important; }
 
-      /* Default print = Mess Report */
       body:not(.printing-cash-report) #tab-cash { display: none !important; }
       body:not(.printing-cash-report) #tab-report { display: block !important; }
 
-      /* Cash Letter Print */
       body.printing-cash-report #tab-report { display: none !important; }
       body.printing-cash-report #tab-cash,
       body.printing-cash-report #cash-sub-report { display: block !important; }
@@ -618,7 +617,7 @@
             </div>
           </div>
 
-          <!-- LETTER-TYPE PRINTABLE SHEET -->
+          <!-- LETTER-TYPE PRINTABLE SHEET (4 SEPARATE SUMMARY TABLES) -->
           <div id="cashReportSheet" class="report-sheet">
             <div class="report-inner-frame">
               <div>
@@ -642,31 +641,18 @@
 
                 <div class="letter-salutation">
                   Dear <strong id="cashLetterDear">Member</strong>,<br>
-                  Please find below your personal financial summary and itemized transaction statement for the selected period. All figures are denominated in Bangladeshi Taka (BDT ৳).
+                  Please find below your categorized personal financial summary for the selected period. All figures are denominated in Bangladeshi Taka (BDT ৳).
                 </div>
 
                 <div class="letter-summary-grid">
-                  <div class="letter-sum-box"><div class="ls-lbl">Income</div><div id="clSumInc" class="ls-val">৳0</div></div>
-                  <div class="letter-sum-box"><div class="ls-lbl">Expense</div><div id="clSumExp" class="ls-val">৳0</div></div>
-                  <div class="letter-sum-box"><div class="ls-lbl">Borrowed</div><div id="clSumBor" class="ls-val">৳0</div></div>
-                  <div class="letter-sum-box"><div class="ls-lbl">Lent</div><div id="clSumLen" class="ls-val">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl" style="color:#1e7145;">Income</div><div id="clSumInc" class="ls-val" style="color:#1e7145;">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl" style="color:#b52b2b;">Expense</div><div id="clSumExp" class="ls-val" style="color:#b52b2b;">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl" style="color:#b45309;">Borrowed</div><div id="clSumBor" class="ls-val" style="color:#b45309;">৳0</div></div>
+                  <div class="letter-sum-box"><div class="ls-lbl" style="color:#6d28d9;">Lent</div><div id="clSumLen" class="ls-val" style="color:#6d28d9;">৳0</div></div>
                   <div class="letter-sum-box ls-net"><div class="ls-lbl">Net Cash</div><div id="clSumNet" class="ls-val">৳0</div></div>
                 </div>
 
-                <div class="table-wrap">
-                  <table class="rep-table">
-                    <thead>
-                      <tr>
-                        <th>DATE</th>
-                        <th style="text-align:left;">TYPE</th>
-                        <th style="text-align:left;">CATEGORY / PERSON</th>
-                        <th style="text-align:left;">NOTE</th>
-                        <th style="text-align:right;">AMOUNT (৳)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="cashLetterTableBody"></tbody>
-                  </table>
-                </div>
+                <div id="cashLetterTablesContainer"></div>
               </div>
 
               <div class="rep-footer">
@@ -1112,8 +1098,8 @@
     /* PERSONAL CASH + HAOLAT (BORROWED / LENT) + LETTER REPORT & CSV */
     let cashEntryType = "income", cashHistoryFilter = "all", cashHistorySort = "desc";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"];
-    const EXPENSE_CATS = ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping", "Bills & Study", "Other Cost"];
-    const CAT_COLORS = { "Food & Snacks": "#C05800", "Transport": "#713600", "Mobile & Internet": "#007979", "Shopping": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
+    const EXPENSE_CATS = ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
+    const CAT_COLORS = { "Food & Snacks": "#C05800", "Transport": "#713600", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
 
     function setCashEntryType(type) {
       cashEntryType = type;
@@ -1205,10 +1191,15 @@
       const typeVal = document.getElementById("cashRepType").value;
       const typeLabels = { all: "All Transactions", income: "Income Only", expense: "Expense Only", borrowed: "Borrowed (নিসি)", lent: "Lent (দিসি)" };
 
-      const inc = list.filter((x) => x.type === "income").reduce((s, x) => s + Number(x.amount || 0), 0);
-      const exp = list.filter((x) => x.type === "expense").reduce((s, x) => s + Number(x.amount || 0), 0);
-      const bor = list.filter((x) => x.type === "borrowed").reduce((s, x) => s + Number(x.amount || 0), 0);
-      const len = list.filter((x) => x.type === "lent").reduce((s, x) => s + Number(x.amount || 0), 0);
+      const incList = list.filter((x) => x.type === "income");
+      const expList = list.filter((x) => x.type === "expense");
+      const borList = list.filter((x) => x.type === "borrowed");
+      const lenList = list.filter((x) => x.type === "lent");
+
+      const inc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const exp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const bor = borList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const len = lenList.reduce((s, x) => s + Number(x.amount || 0), 0);
       const net = (inc + bor) - (exp + len);
 
       document.getElementById("cashLetterYear").textContent = t.year;
@@ -1226,19 +1217,51 @@
       document.getElementById("clSumLen").textContent = `৳${fmtInt(len)}`;
       document.getElementById("clSumNet").textContent = `${net >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(net))}`;
 
-      const tMap = { income: ["Income", "+"], expense: ["Expense", "−"], borrowed: ["Borrowed", "+"], lent: ["Lent", "−"] };
-      const body = document.getElementById("cashLetterTableBody");
-      body.innerHTML = list.length ? list.map((item) => {
-        const [lbl, sign] = tMap[item.type] || ["Expense", "−"];
-        return `<tr>
-          <td style="text-align:left;">${item.date}</td>
-          <td style="text-align:left;"><b>${lbl}</b></td>
-          <td style="text-align:left;">${item.category}</td>
-          <td style="text-align:left;">${item.note || "—"}</td>
-          <td style="text-align:right;"><b>${sign}${fmtInt(item.amount)}</b></td>
-        </tr>`;
-      }).join("") + `<tr class="rep-total-row"><td colspan="4" style="text-align:left;">Net Balance (${list.length} entries)</td><td style="text-align:right;">${net >= 0 ? "" : "−"}৳${fmtInt(Math.abs(net))}</td></tr>`
-      : `<tr><td colspan="5" style="text-align:center; padding:18px; color:#6b6a64;">No transactions match the selected filter.</td></tr>`;
+      const sections = [
+        { key: "income",   title: "Income Summary",   colHeader: "CATEGORY",      color: "#1e7145", sign: "+", items: incList, total: inc },
+        { key: "expense",  title: "Expense Summary",  colHeader: "CATEGORY",      color: "#b52b2b", sign: "−", items: expList, total: exp },
+        { key: "borrowed", title: "Borrowed Summary", colHeader: "BORROWED FROM", color: "#b45309", sign: "+", items: borList, total: bor },
+        { key: "lent",     title: "Lent Summary",     colHeader: "LENT TO",       color: "#6d28d9", sign: "−", items: lenList, total: len }
+      ];
+
+      const container = document.getElementById("cashLetterTablesContainer");
+      const activeSections = sections.filter((sec) => {
+        if (typeVal !== "all") return typeVal === sec.key;
+        if ((sec.key === "borrowed" || sec.key === "lent") && sec.items.length === 0) return false;
+        return true;
+      });
+
+      container.innerHTML = activeSections.map((sec) => {
+        const rowsHtml = sec.items.length
+          ? sec.items.map((item) => `
+              <tr>
+                <td style="text-align:left;">${item.date}</td>
+                <td style="text-align:left;">${item.category}</td>
+                <td style="text-align:left;">${item.note || "—"}</td>
+                <td style="text-align:right; color:${sec.color};"><b>${sec.sign}${fmtInt(item.amount)}</b></td>
+              </tr>`).join("") +
+            `<tr class="rep-total-row">
+              <td colspan="3" style="text-align:left;">Total ${sec.title} (${sec.items.length} entries)</td>
+              <td style="text-align:right; color:${sec.color};">${sec.sign}৳${fmtInt(sec.total)}</td>
+            </tr>`
+          : `<tr><td colspan="4" style="text-align:center; padding:12px; color:#6b6a64;">No ${sec.key} records in this period.</td></tr>`;
+
+        return `
+          <div class="letter-sec-title" style="color:${sec.color};">${sec.title}</div>
+          <div class="table-wrap">
+            <table class="rep-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">DATE</th>
+                  <th style="text-align:left; width:28%;">${sec.colHeader}</th>
+                  <th style="text-align:left;">NOTE</th>
+                  <th style="text-align:right; width:20%;">AMOUNT (৳)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      }).join("");
     }
 
     function exportMyCashCSV() {
