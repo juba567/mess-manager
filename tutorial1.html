@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DhakaBasaBot — Personal Wallet Tutorial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #007979;
+      --bright: #00b8b8;
+      --cyan: #00ffff;
+      --tg-bg: #071414;
+      --tg-header: #022424;
+      --msg-in: #0a2d2d;
+      --msg-out: #005f5f;
+      --text: #e6ffff;
+      --muted: #7dd3d3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--tg-bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 100%;
+      height: 100%;
+      max-width: 420px;
+      background: var(--tg-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .step-banner {
+      background: linear-gradient(90deg, #007979, #00b8b8);
+      color: #001818;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: 0.3s;
+      flex-shrink: 0;
+    }
+
+    .tg-header {
+      background: var(--tg-header);
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+    .bot-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #001a1a;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bot-name { font-weight: 800; font-size: 0.95rem; color: #fff; }
+    .bot-status { font-size: 0.72rem; color: var(--cyan); }
+
+    .chat-body {
+      flex: 1;
+      padding: 14px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+      background-image: radial-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .chat-body::-webkit-scrollbar { width: 4px; }
+    .chat-body::-webkit-scrollbar-thumb { background: rgba(0, 255, 255, 0.2); border-radius: 99px; }
+
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      white-space: pre-line;
+      position: relative;
+      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      word-wrap: break-word;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--msg-out);
+      border-bottom-right-radius: 4px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.81rem;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--msg-in);
+      border: 1px solid rgba(0, 255, 255, 0.14);
+      border-bottom-left-radius: 4px;
+      color: var(--text);
+    }
+    .msg-bot strong { color: var(--cyan); }
+    .msg-time {
+      display: block;
+      text-align: right;
+      font-size: 0.65rem;
+      color: rgba(230, 255, 255, 0.55);
+      margin-top: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .inline-kb {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .ik-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: rgba(0, 255, 255, 0.11);
+      border: 1px solid rgba(0, 255, 255, 0.24);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .ik-btn.full { grid-column: 1 / -1; }
+    .ik-btn.clicked {
+      background: #00b8b8;
+      color: #001a1a;
+      transform: scale(0.94);
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.6);
+    }
+
+    .pdf-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      margin-bottom: 8px;
+    }
+    .pdf-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #b52b2b, #e11d48);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pdf-name { font-weight: 800; font-size: 0.79rem; color: #fff; }
+    .pdf-meta { font-size: 0.69rem; color: var(--muted); }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px 2px;
+    }
+    .typing-dots span {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+      animation: bounce 1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+    .tg-input-bar {
+      background: var(--tg-header);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid rgba(0, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+    .tg-input-box {
+      flex: 1;
+      background: #041919;
+      border: 1px solid rgba(0, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.81rem;
+      color: var(--cyan);
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: var(--cyan);
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .send-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #001a1a;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+    .send-circle.pulse { transform: scale(0.86); }
+  </style>
+</head>
+<body>
+
+  <div class="phone">
+    <div id="stepBanner" class="step-banner">💰 Personal Wallet — Bot Tutorial</div>
+
+    <div class="tg-header">
+      <div class="bot-avatar">A</div>
+      <div>
+        <div class="bot-name">DhakaBasaBot</div>
+        <div id="botStatus" class="bot-status">bot • online</div>
+      </div>
+    </div>
+
+    <div id="chatBody" class="chat-body"></div>
+
+    <div class="tg-input-bar">
+      <div class="tg-input-box">
+        <span id="inputText" style="color:var(--muted);">Message...</span>
+      </div>
+      <div id="sendBtn" class="send-circle">➤</div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        step: "Step 1: Income যোগ করা",
+        userCmd: "income 5000",
+        promptHeader: "🟢 Income: ৳5000\n\nWhich category?",
+        buttons: ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"],
+        pickIndex: 0,
+        editedHeader: "🟢 Income: ৳5000\n📂 Category: Home / Family",
+        userComment: "Abba pathaise",
+        finalBot: "🟢 Income Added (My Wallet)\n💰 Amount: ৳5000\n📂 Category: Home / Family\n📝 Note: Abba pathaise\n\n👛 Wallet Balance: <strong>৳5000</strong>",
+        time: "10:01 PM"
+      },
+      {
+        step: "Step 2: Expense যোগ করা",
+        userCmd: "exp 150",
+        promptHeader: "🔴 Expense: ৳150\n\nWhich category?",
+        buttons: ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"],
+        pickIndex: 1,
+        editedHeader: "🔴 Expense: ৳150\n📂 Category: Transport",
+        userComment: ".",
+        finalBot: "🔴 Expense Added (My Wallet)\n💰 Amount: ৳150\n📂 Category: Transport\n📝 Note: —\n\n👛 Wallet Balance: <strong>৳4850</strong>",
+        time: "10:03 PM"
+      },
+      {
+        step: "Step 3: Borrowed (নিসি) যোগ করা",
+        userCmd: "borrow 500 karim",
+        directPrompt: "📥 Borrowed: ৳500\n👤 From: karim\n\nOptional comment? (if no, leave a dot .)",
+        userComment: "Urgent",
+        finalBot: "📥 Borrowed Added (নিসি) (My Wallet)\n💰 Amount: ৳500\n👤 From: karim\n📝 Note: Urgent\n\n👛 Wallet Balance: <strong>৳5350</strong>",
+        time: "10:05 PM"
+      },
+      {
+        step: "Step 4: Lent (দিসি) যোগ করা",
+        userCmd: "lent 300 rahim",
+        directPrompt: "📤 Lent: ৳300\n👤 To: rahim\n\nOptional comment? (if no, leave a dot .)",
+        userComment: ".",
+        finalBot: "📤 Lent Added (দিসি) (My Wallet)\n💰 Amount: ৳300\n👤 To: rahim\n📝 Note: —\n\n👛 Wallet Balance: <strong>৳5050</strong>",
+        time: "10:07 PM"
+      },
+      {
+        step: "Step 5: মাসিক PDF রিপোর্ট ডাউনলোড",
+        userCmd: "wallet",
+        pdfDoc: {
+          name: "Wallet_Statement_2026-12.pdf",
+          meta: "PDF • 1st Dec to Today",
+          caption: "📄 Personal Wallet Statement\n📅 Period: 2026-12-01 to 2026-12-19\n🟢 Income: ৳5,000 | 🔴 Expense: ৳150\n👛 Net Balance: <strong>৳5,050</strong>"
+        },
+        time: "10:10 PM"
+      }
+    ];
+
+    const chatBody = document.getElementById("chatBody");
+    const stepBanner = document.getElementById("stepBanner");
+    const inputText = document.getElementById("inputText");
+    const sendBtn = document.getElementById("sendBtn");
+    const botStatus = document.getElementById("botStatus");
+
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const scrollBottom = () => { chatBody.scrollTop = chatBody.scrollHeight; };
+
+    async function typeInInput(text) {
+      inputText.style.color = "#00ffff";
+      inputText.innerHTML = `<span class="cursor"></span>`;
+      for (let i = 1; i <= text.length; i++) {
+        inputText.innerHTML = text.slice(0, i) + `<span class="cursor"></span>`;
+        await wait(55);
+      }
+      await wait(320);
+      sendBtn.classList.add("pulse");
+      await wait(150);
+      sendBtn.classList.remove("pulse");
+      inputText.style.color = "var(--muted)";
+      inputText.textContent = "Message...";
+    }
+
+    function addBubble(html, type, time) {
+      const div = document.createElement("div");
+      div.className = `msg ${type === "user" ? "msg-user" : "msg-bot"}`;
+      div.innerHTML = `${html}<span class="msg-time">${time}</span>`;
+      chatBody.appendChild(div);
+      scrollBottom();
+      return div;
+    }
+
+    async function showBotTyping(ms = 750) {
+      botStatus.textContent = "typing...";
+      const tip = document.createElement("div");
+      tip.className = "msg msg-bot";
+      tip.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+      chatBody.appendChild(tip);
+      scrollBottom();
+      await wait(ms);
+      tip.remove();
+      botStatus.textContent = "bot • online";
+    }
+
+    async function startDemo() {
+      while (true) {
+        chatBody.innerHTML = "";
+        for (const sc of SCENES) {
+          stepBanner.textContent = sc.step;
+          await wait(600);
+
+          // 1. User sends command
+          await typeInInput(sc.userCmd);
+          addBubble(sc.userCmd, "user", sc.time);
+
+          // 2. Bot responds
+          if (sc.buttons) {
+            await showBotTyping(700);
+            const kbHtml = sc.buttons
+              .map((b, i) => `<div class="ik-btn" data-idx="${i}">${b}</div>`)
+              .join("") + `<div class="ik-btn full">❌ Cancel</div>`;
+            const card = addBubble(`${sc.promptHeader}<div class="inline-kb">${kbHtml}</div>`, "bot", sc.time);
+
+            await wait(950);
+            const targetBtn = card.querySelector(`[data-idx="${sc.pickIndex}"]`);
+            if (targetBtn) targetBtn.classList.add("clicked");
+            await wait(420);
+            card.innerHTML = `${sc.editedHeader}<span class="msg-time">${sc.time}</span>`;
+
+            await wait(450);
+            addBubble("Optional comment? (if no, leave a dot .)", "bot", sc.time);
+            await wait(700);
+
+            await typeInInput(sc.userComment);
+            addBubble(sc.userComment, "user", sc.time);
+            await showBotTyping(750);
+            addBubble(sc.finalBot, "bot", sc.time);
+          } else if (sc.directPrompt) {
+            await showBotTyping(700);
+            addBubble(sc.directPrompt, "bot", sc.time);
+            await wait(750);
+
+            await typeInInput(sc.userComment);
+            addBubble(sc.userComment, "user", sc.time);
+            await showBotTyping(750);
+            addBubble(sc.finalBot, "bot", sc.time);
+          } else if (sc.pdfDoc) {
+            await showBotTyping(950);
+            const pdfHtml =
+              `<div class="pdf-card">` +
+                `<div class="pdf-icon">PDF</div>` +
+                `<div><div class="pdf-name">${sc.pdfDoc.name}</div><div class="pdf-meta">${sc.pdfDoc.meta}</div></div>` +
+              `</div>` +
+              sc.pdfDoc.caption;
+            addBubble(pdfHtml, "bot", sc.time);
+          }
+
+          await wait(1600);
+        }
+        stepBanner.textContent = "✅ Personal Wallet Bot — Ready to Use!";
+        await wait(3000);
+      }
+    }
+
+    window.addEventListener("load", () => setTimeout(startDemo, 400));
+  </script>
+</body>
+</html>
