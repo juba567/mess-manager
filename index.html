@@ -1,69 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AlloyMess — Mess &amp; Personal Wallet Manager</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="rsz_1icon.png" />
-  <meta name="theme-color" content="#007979" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --wine: #38240D; --rose: #C05800; --coral: #713600; --sand: #FDFBD4; --blush: #f4eab6;
-      --bg-stage: linear-gradient(155deg, #FDFBD4 0%, #f6efc0 55%, #efe5ae 100%);
-      --b1-bg: radial-gradient(circle, rgba(192,88,0,0.28), rgba(113,54,0,0.06));
-      --b2-bg: radial-gradient(circle, rgba(113,54,0,0.24), rgba(253,251,212,0.1));
-      --b3-bg: radial-gradient(circle, rgba(56,36,13,0.14), transparent);
-      --b4-bg: radial-gradient(circle, rgba(192,88,0,0.22), transparent);
-      --b5-bg: radial-gradient(circle, rgba(113,54,0,0.18), transparent);
-      --card-surface: rgba(253, 251, 212, 0.86); --card-strong: #f7f2c2; --input-bg: rgba(255, 253, 232, 0.9);
-      --border-soft: rgba(56, 36, 13, 0.18); --row-hover: rgba(192, 88, 0, 0.1);
-      --text-main: #38240D; --text-muted: #713600; --text-light: #FDFBD4;
-      --hero-bg: linear-gradient(135deg, #38240D 0%, #713600 52%, #C05800 100%);
-      --sidebar-bg: #38240D; --sidebar-text: rgba(253,251,212,0.78); --sidebar-active: linear-gradient(135deg, #713600, #C05800);
-      --dock-bg: rgba(56, 36, 13, 0.96);
-      --btn-pri: linear-gradient(135deg, #38240D, #713600); --btn-sec: linear-gradient(135deg, #713600, #C05800);
-      --pos-col: #2d6a4f; --neg-col: #b91c1c;
-      --shadow-soft: 0 12px 32px -8px rgba(56, 36, 13, 0.16);
-      --shadow-hero: 0 20px 44px -12px rgba(56, 36, 13, 0.42);
-      --sidebar-w: 256px;
-    }
-
-    body[data-theme="dark"] {
-      --wine: #00ffff; --rose: #00b8b8; --coral: #007979; --sand: #000000; --blush: #013737;
-      --bg-stage: linear-gradient(155deg, #000000 0%, #012b2b 55%, #001414 100%);
-      --b1-bg: radial-gradient(circle, rgba(0,255,255,0.22), rgba(0,121,121,0.05));
-      --b2-bg: radial-gradient(circle, rgba(0,184,184,0.24), rgba(1,55,55,0.06));
-      --b3-bg: radial-gradient(circle, rgba(0,121,121,0.28), transparent);
-      --b4-bg: radial-gradient(circle, rgba(0,255,255,0.16), transparent);
-      --b5-bg: radial-gradient(circle, rgba(0,184,184,0.2), transparent);
-      --card-surface: rgba(1, 40, 40, 0.82); --card-strong: #022f30; --input-bg: rgba(0, 18, 18, 0.88);
-      --border-soft: rgba(0, 255, 255, 0.18); --row-hover: rgba(0, 184, 184, 0.14);
-      --text-main: #e6ffff; --text-muted: #7dd3d3; --text-light: #001c1c;
-      --hero-bg: linear-gradient(135deg, #000000 0%, #013737 42%, #007979 80%, #00b8b8 100%);
-      --sidebar-bg: #000a0a; --sidebar-text: rgba(125,211,211,0.82); --sidebar-active: linear-gradient(135deg, #007979, #00b8b8);
-      --dock-bg: rgba(0, 14, 14, 0.96);
-      --btn-pri: linear-gradient(135deg, #007979, #00b8b8); --btn-sec: linear-gradient(135deg, #00b8b8, #00ffff);
-      --pos-col: #00ffff; --neg-col: #ff6b81;
-      --shadow-soft: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
-      --shadow-hero: 0 20px 44px -12px rgba(0, 255, 255, 0.18);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--text-main); min-height: 100vh; position: relative; transition: background 0.35s, color 0.35s; }
-
-    .bubble-stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg-stage); transition: background 0.4s; }
-    .big-bubble { position: absolute; border-radius: 50%; filter: blur(44px); opacity: 0.72; animation: floatBubble linear infinite alternate; will-change: transform; }
-    .b1 { width: 480px; height: 480px; top: -120px; left: -100px; background: var(--b1-bg); animation-duration: 16s; }
-    .b2 { width: 540px; height: 540px; bottom: -160px; right: -120px; background: var(--b2-bg); animation-duration: 20s; animation-delay: -5s; }
-    .b3 { width: 350px; height: 350px; top: 36%; left: 52%; background: var(--b3-bg); animation-duration: 14s; animation-delay: -3s; }
-    .b4 { width: 320px; height: 320px; bottom: 16%; left: 10%; background: var(--b4-bg); animation-duration: 18s; animation-delay: -8s; }
-    .b5 { width: 240px; height: 240px; top: 12%; right: 14%; background: var(--b5-bg); animation-duration: 12s; animation-delay: -2s; }
-    @keyframes floatBubble { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(38px,-42px) scale(1.1); } 100% { transform: translate(-28px,34px) scale(0.95); } }
-
-    .bento-card { background: var(--card-surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 24px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft); transition: transform 0.2s, box-shadow 0.2s, background 0.35s; min-width: 0; }
+width: 0; }
     .bento-card:hover { transform: translateY(-2px); }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
@@ -155,6 +90,8 @@
     table.app-table tr:hover td { background: var(--row-hover); }
     .bal-pos { color: var(--pos-col); font-weight: 800; }
     .bal-neg { color: var(--neg-col); font-weight: 800; }
+    .settled-row { opacity: 0.62; }
+    .settled-strike { text-decoration: line-through; }
     .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .cap-stepper { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--input-bg); border: 1px solid var(--border-soft); margin-bottom: 14px; }
 
@@ -740,8 +677,8 @@
           <div class="bento-card panel"><h3 class="panel-title">⚡ Other Cost</h3><form onsubmit="addUtility(event)"><div class="field"><label>Title</label><input type="text" id="utilTitle" required placeholder="Wi-Fi / Gas / Maid" /></div><div class="field"><label>Total (৳)</label><input type="number" id="utilAmount" min="1" required /></div><button type="submit" class="btn btn-primary btn-full">Split Equally</button></form></div>
         </div>
         <div class="bento-card panel" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <div><h3>🔄 Start New Monthly Cycle</h3><p style="font-size:0.84rem; color:var(--text-muted);">Resets payments, bazar, leaves, and meal overrides.</p></div>
-          <button class="btn btn-primary btn-sm" onclick="resetMonthCycle()">Close &amp; Reset Month</button>
+          <div><h3>📦 Archive &amp; Start New Monthly Cycle</h3><p style="font-size:0.84rem; color:var(--text-muted);">Saves this month's full report to Archive, then resets payments, bazar, leaves &amp; meals.</p></div>
+          <button class="btn btn-primary btn-sm" onclick="resetMonthCycle()">📦 Archive &amp; Reset Month</button>
         </div>
       </section>
 
@@ -784,10 +721,17 @@
       <!-- TAB 9: REPORT -->
       <section id="tab-report" class="hidden">
         <div class="bento-card panel report-toolbar">
-          <div><h3 style="font-size:1.05rem;">📄 Monthly Mess Report</h3><p style="font-size:0.78rem; color:var(--text-muted);">Printable A4 settlement sheet</p></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀ Prev</button>
-            <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">Next ▶</button>
+          <div>
+            <h3 style="font-size:1.05rem;">📄 Monthly Mess Report</h3>
+            <p id="repModeHint" style="font-size:0.78rem; color:var(--text-muted);">Printable A4 settlement sheet</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="repArchiveSelect" style="width:auto; padding:7px 12px; font-size:0.8rem;" onchange="onArchiveSelectChange(this.value)">
+              <option value="live">🟢 Live Current Cycle</option>
+            </select>
+            <button id="btnRepPrev" class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)">◀ Prev</button>
+            <button id="btnRepNext" class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">Next ▶</button>
+            <button id="btnDeleteArchive" class="btn btn-danger btn-sm hidden" onclick="deleteSelectedArchive()">🗑️ Delete Archive</button>
             <button class="btn btn-emerald btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
           </div>
         </div>
@@ -1000,6 +944,33 @@
     </div>
   </div>
 
+  <div id="editCashModal" class="modal-backdrop hidden" onclick="closeModal('editCashModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title">✏️ Edit Cash Transaction</h3>
+      <form onsubmit="saveEditedPersonalCash(event)">
+        <input type="hidden" id="editCashId" />
+        <div class="field">
+          <label>Type</label>
+          <select id="editCashType" onchange="onEditCashTypeChange()">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="borrowed">Borrowed (নিসি)</option>
+            <option value="lent">Lent (দিসি)</option>
+          </select>
+        </div>
+        <div id="editCashCatField" class="field"><label>Category</label><select id="editCashCategory"></select></div>
+        <div id="editCashPersonField" class="field hidden"><label id="editCashPersonLabel">Person Name</label><input type="text" id="editCashPerson" placeholder="e.g., Rahim" /></div>
+        <div class="field"><label>Amount (৳)</label><input type="number" id="editCashAmount" min="1" step="any" required /></div>
+        <div class="field"><label>Date</label><input type="date" id="editCashDate" required /></div>
+        <div class="field"><label>Note</label><input type="text" id="editCashNote" placeholder="Optional note" /></div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editCashModal')">Cancel</button>
+          <button type="submit" class="btn btn-emerald btn-full">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- PWA INSTALL POPUP BANNER -->
   <div id="pwaInstallBanner" style="display:none; position:fixed; bottom:84px; left:12px; right:12px; z-index:1200; background:var(--card-strong); border:1px solid var(--border-soft); border-radius:18px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.45); align-items:center; justify-content:space-between; gap:10px;">
     <div style="font-size:0.84rem;">
@@ -1176,6 +1147,62 @@
       await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: (currentUserProfile.personalCash || []).filter((x) => x.id !== id) });
     }
 
+    async function toggleCashSettled(id) {
+      const updated = (currentUserProfile.personalCash || []).map((x) =>
+        x.id !== id ? x : { ...x, settled: !x.settled }
+      );
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
+      showToast("Status updated!");
+    }
+
+    function onEditCashTypeChange(selectedCat = "") {
+      const type = document.getElementById("editCashType").value;
+      const isLoan = type === "borrowed" || type === "lent";
+      document.getElementById("editCashCatField").classList.toggle("hidden", isLoan);
+      document.getElementById("editCashPersonField").classList.toggle("hidden", !isLoan);
+      document.getElementById("editCashPerson").required = isLoan;
+      document.getElementById("editCashPersonLabel").textContent = type === "borrowed" ? "Borrowed From (কার কাছ থেকে নিসেন)" : "Lent To (কাকে দিসেন)";
+      if (!isLoan) {
+        const cats = type === "income" ? INCOME_CATS : EXPENSE_CATS;
+        const sel = document.getElementById("editCashCategory");
+        sel.innerHTML = cats.map((c) => `<option value="${c}">${c}</option>`).join("");
+        if (selectedCat && cats.includes(selectedCat)) sel.value = selectedCat;
+      }
+    }
+
+    function openEditPersonalCash(id) {
+      const item = (currentUserProfile.personalCash || []).find((x) => x.id === id);
+      if (!item) return;
+      document.getElementById("editCashId").value = item.id;
+      document.getElementById("editCashType").value = item.type || "expense";
+      onEditCashTypeChange(item.category);
+      if (item.type === "borrowed" || item.type === "lent") {
+        document.getElementById("editCashPerson").value = item.category || "";
+      }
+      document.getElementById("editCashAmount").value = item.amount;
+      document.getElementById("editCashDate").value = item.date || getTodayInfo().key;
+      document.getElementById("editCashNote").value = item.note || "";
+      openModal("editCashModal");
+    }
+
+    async function saveEditedPersonalCash(e) {
+      e.preventDefault();
+      const id = document.getElementById("editCashId").value;
+      const type = document.getElementById("editCashType").value;
+      const isLoan = type === "borrowed" || type === "lent";
+      const category = isLoan ? document.getElementById("editCashPerson").value.trim() : document.getElementById("editCashCategory").value;
+      const amount = parseFloat(document.getElementById("editCashAmount").value);
+      const date = document.getElementById("editCashDate").value;
+      const note = document.getElementById("editCashNote").value.trim();
+
+      const updated = (currentUserProfile.personalCash || []).map((x) =>
+        x.id !== id ? x : { ...x, type, category, amount, date, note, settled: isLoan ? !!x.settled : false }
+      );
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
+      closeModal("editCashModal");
+      showToast("Transaction updated!");
+    }
+
     function getFilteredCashReportEntries() {
       const all = (currentUserProfile && currentUserProfile.personalCash) || [];
       const start = document.getElementById("cashRepStart").value;
@@ -1212,8 +1239,8 @@
 
       const inc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
       const exp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const bor = borList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const len = lenList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const bor = borList.filter((x) => !x.settled).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const len = lenList.filter((x) => !x.settled).reduce((s, x) => s + Number(x.amount || 0), 0);
       const net = (inc + bor) - (exp + len);
 
       document.getElementById("cashLetterYear").textContent = t.year;
@@ -1248,9 +1275,9 @@
       container.innerHTML = activeSections.map((sec) => {
         const rowsHtml = sec.items.length
           ? sec.items.map((item) => `
-              <tr>
+              <tr style="${item.settled ? "opacity:0.55; text-decoration:line-through;" : ""}">
                 <td style="text-align:left;">${item.date}</td>
-                <td style="text-align:left;">${item.category}</td>
+                <td style="text-align:left;">${item.category}${item.settled ? " (Settled)" : ""}</td>
                 <td style="text-align:left;">${item.note || "—"}</td>
                 <td style="text-align:right; color:${sec.color};"><b>${sec.sign}${fmtInt(item.amount)}</b></td>
               </tr>`).join("") +
@@ -1316,10 +1343,12 @@
       const borList = entries.filter((x) => x.type === "borrowed");
       const lenList = entries.filter((x) => x.type === "lent");
 
+      const activeBorList = borList.filter((x) => !x.settled);
+      const activeLenList = lenList.filter((x) => !x.settled);
       const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
       const totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalBor = borList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalLen = lenList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalBor = activeBorList.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalLen = activeLenList.reduce((s, x) => s + Number(x.amount || 0), 0);
       const netBal = (totalInc + totalBor) - (totalExp + totalLen);
 
       document.getElementById("cashKpiInc").textContent = `৳${fmtInt(totalInc)}`;
@@ -1327,9 +1356,9 @@
       document.getElementById("cashKpiExp").textContent = `৳${fmtInt(totalExp)}`;
       document.getElementById("cashKpiExpSub").textContent = `${expList.length} entries`;
       document.getElementById("cashKpiBor").textContent = `৳${fmtInt(totalBor)}`;
-      document.getElementById("cashKpiBorSub").textContent = `${borList.length} entries (owe)`;
+      document.getElementById("cashKpiBorSub").textContent = `${activeBorList.length} active (owe)`;
       document.getElementById("cashKpiLen").textContent = `৳${fmtInt(totalLen)}`;
-      document.getElementById("cashKpiLenSub").textContent = `${lenList.length} entries (get)`;
+      document.getElementById("cashKpiLenSub").textContent = `${activeLenList.length} active (get)`;
       document.getElementById("cashKpiBal").textContent = `${netBal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(netBal))}`;
       document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "var(--pos-col)" : "var(--neg-col)";
 
@@ -1376,7 +1405,22 @@
       };
       document.getElementById("cashHistoryBody").innerHTML = filtered.length ? filtered.map((item) => {
         const tm = typeMeta[item.type] || typeMeta.expense;
-        return `<tr><td class="mono" style="color:var(--text-muted);">${item.date}</td><td><span class="pill">${tm.label}</span></td><td><strong>${item.category}</strong></td><td style="color:var(--text-muted);">${item.note || "—"}</td><td class="mono ${tm.cls}">${tm.sign}৳${fmtInt(item.amount)}</td><td><button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')">🗑️</button></td></tr>`;
+        const isLoan = item.type === "borrowed" || item.type === "lent";
+        const settleBtn = isLoan
+          ? `<button class="btn ${item.settled ? "btn-ghost" : "btn-emerald"} btn-sm" onclick="toggleCashSettled('${item.id}')" title="${item.settled ? "Mark Active" : "Mark Settled"}">${item.settled ? "↺ Undo" : "✓ Settled"}</button>`
+          : "";
+        return `<tr class="${item.settled ? "settled-row" : ""}">
+          <td class="mono" style="color:var(--text-muted);">${item.date}</td>
+          <td><span class="pill">${tm.label}</span>${item.settled ? ' <span class="pill" style="color:var(--pos-col);">✓ Settled</span>' : ""}</td>
+          <td class="${item.settled ? "settled-strike" : ""}"><strong>${item.category}</strong></td>
+          <td style="color:var(--text-muted);">${item.note || "—"}</td>
+          <td class="mono ${tm.cls} ${item.settled ? "settled-strike" : ""}">${tm.sign}৳${fmtInt(item.amount)}</td>
+          <td style="display:flex; gap:6px; align-items:center;">
+            ${settleBtn}
+            <button class="btn btn-peach btn-sm" onclick="openEditPersonalCash('${item.id}')" title="Edit">✏️</button>
+            <button class="btn btn-primary btn-sm" onclick="deletePersonalCashEntry('${item.id}')" title="Delete">🗑️</button>
+          </td>
+        </tr>`;
       }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:22px;">No entries yet.</td></tr>`;
 
       renderCashLetterReport();
@@ -1630,11 +1674,69 @@
     }
     async function deleteUtility(id) { await updateDoc(doc(db, "messes", currentMessId), { utilities: (currentMess.utilities || []).filter((u) => u.id !== id) }); }
 
+    let selectedArchiveId = "live";
+
+    function onArchiveSelectChange(val) {
+      selectedArchiveId = val || "live";
+      renderApp();
+    }
+
+    async function deleteSelectedArchive() {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      if (selectedArchiveId === "live") return;
+      if (!confirm("Delete this archived monthly report permanently?")) return;
+      const updated = (currentMess.archives || []).filter((a) => a.id !== selectedArchiveId);
+      selectedArchiveId = "live";
+      await updateDoc(doc(db, "messes", currentMessId), { archives: updated });
+      showToast("Archive deleted.");
+    }
+
     async function resetMonthCycle() {
-      if (!confirm("Reset all monthly data?")) return;
-      const emptyMeals = {}; (currentMess.memberIds || []).forEach((id) => { emptyMeals[id] = {}; });
-      await updateDoc(doc(db, "messes", currentMessId), { mealLogs: emptyMeals, bazarLogs: [], paymentLogs: [], leaves: [], utilities: [] });
-      showToast("Cycle reset!"); switchTab("ledger");
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const defaultLabel = `${MONTH_NAMES[calMonth]} ${calYear}`;
+      const label = prompt("Enter Archive Month Name (e.g., December 2026):", defaultLabel);
+      if (label === null) return;
+      if (!confirm(`Archive "${label.trim() || defaultLabel}" and reset current month data?`)) return;
+
+      const t = getTodayInfo();
+      const mess = currentMess, names = mess.memberNames || {}, memberIds = mess.memberIds || [];
+      const bazarLogs = mess.bazarLogs || [], paymentLogs = mess.paymentLogs || [], utilities = mess.utilities || [];
+      const totalBazar = bazarLogs.reduce((s, b) => s + Number(b.cost || 0), 0);
+      const totalCollected = paymentLogs.reduce((s, p) => s + Number(p.amount || 0), 0);
+      const totalUtilities = utilities.reduce((s, u) => s + Number(u.amount || 0), 0);
+      const totalOverallCost = totalBazar + totalUtilities;
+      const utilShare = memberIds.length > 0 ? totalUtilities / memberIds.length : 0;
+
+      let sumLunch = 0, sumDinner = 0, sumGuest = 0, sumMeals = 0;
+      const rawStats = memberIds.map((id) => {
+        const mb = getMemberMealBreakdown(mess, id), paid = getMemberTotalPaid(mess, id);
+        sumLunch += mb.lunch; sumDinner += mb.dinner; sumGuest += mb.guest; sumMeals += mb.total;
+        return { id, name: names[id] || "Member", ...mb, paid };
+      });
+      const mealRate = sumMeals > 0 ? totalBazar / sumMeals : 0;
+      const memberSnapshot = rawStats.map((ms) => {
+        const mealCost = ms.total * mealRate, otherCost = utilShare, totalCost = mealCost + otherCost, diff = ms.paid - totalCost;
+        return { name: ms.name, lunch: ms.lunch, dinner: ms.dinner, guest: ms.guest, total: ms.total, mealCost, otherCost, totalCost, paid: ms.paid, diff };
+      });
+
+      const archiveEntry = {
+        id: genId("arc"),
+        label: (label.trim() || defaultLabel),
+        archivedAt: `${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`,
+        memberCount: memberIds.length,
+        mealRate, totalBazar, totalUtilities, totalOverallCost, totalCollected,
+        sumLunch, sumDinner, sumGuest, sumMeals,
+        members: memberSnapshot
+      };
+
+      const emptyMeals = {};
+      memberIds.forEach((id) => { emptyMeals[id] = {}; });
+      await updateDoc(doc(db, "messes", currentMessId), {
+        archives: [archiveEntry, ...(mess.archives || [])],
+        mealLogs: emptyMeals, bazarLogs: [], paymentLogs: [], leaves: [], utilities: []
+      });
+      showToast(`Archived "${archiveEntry.label}" & started new cycle!`);
+      switchTab("ledger");
     }
 
     async function removeMember(targetUid) {
@@ -1809,15 +1911,48 @@
         rtb.innerHTML += `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td><b>${ms.total}</b></td><td>${fmtNum(mealCost)}</td><td>${otherCost > 0 ? fmtNum(otherCost) : "0"}</td><td><b>${fmtNum(totalCost)}</b></td><td>${fmtInt(ms.paid)}</td><td><b>${absBal > 0.005 ? fmtNum(absBal) : "0"}</b></td><td>${badge}</td></tr>`;
       });
 
-      rtb.innerHTML += `<tr class="rep-total-row"><td>Total</td><td>${sumLunch}</td><td>${sumDinner}</td><td>${sumGuest}</td><td>${sumMeals}</td><td>${fmtInt(totalBazar)}</td><td>${fmtInt(totalUtilities)}</td><td>${fmtInt(totalOverallCost)}</td><td>${fmtInt(totalCollected)}</td><td></td><td></td></tr>`;
-      document.getElementById("repMonthYear").textContent = `${MONTH_NAMES[calMonth].toUpperCase()} ${calYear}`;
-      document.getElementById("repSubtitle").textContent = `${mess.name.toUpperCase()} · CODE ${mess.code} · ${memberIds.length} MEMBERS`;
-      document.getElementById("repSumMealRate").textContent = mealRate.toFixed(2);
-      document.getElementById("repSumBazar").textContent = fmtInt(totalBazar);
-      document.getElementById("repSumOther").textContent = fmtInt(totalUtilities);
-      document.getElementById("repSumTotalCost").textContent = fmtInt(totalOverallCost);
-      document.getElementById("repSumCollected").textContent = fmtInt(totalCollected);
-      document.getElementById("repFooterLeft").textContent = `${mess.name} · generated ${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
+      const archives = mess.archives || [];
+      const arcSel = document.getElementById("repArchiveSelect");
+      if (selectedArchiveId !== "live" && !archives.some((a) => a.id === selectedArchiveId)) selectedArchiveId = "live";
+      arcSel.innerHTML = `<option value="live">🟢 Live Current Cycle</option>` +
+        archives.map((a) => `<option value="${a.id}">📦 ${a.label}</option>`).join("");
+      arcSel.value = selectedArchiveId;
+
+      const isViewingArchive = selectedArchiveId !== "live";
+      document.getElementById("btnRepPrev").classList.toggle("hidden", isViewingArchive);
+      document.getElementById("btnRepNext").classList.toggle("hidden", isViewingArchive);
+      document.getElementById("btnDeleteArchive").classList.toggle("hidden", !isViewingArchive || !isManager);
+
+      if (isViewingArchive) {
+        const arc = archives.find((a) => a.id === selectedArchiveId);
+        document.getElementById("repModeHint").textContent = `Archived snapshot · saved ${arc.archivedAt}`;
+        rtb.innerHTML = (arc.members || []).map((ms) => {
+          const absBal = Math.abs(ms.diff);
+          let badge = '<span class="rep-badge rep-badge-z">–</span>';
+          if (ms.diff > 0.005) badge = '<span class="rep-badge rep-badge-r">R</span>';
+          else if (ms.diff < -0.005) badge = '<span class="rep-badge rep-badge-p">P</span>';
+          return `<tr><td>${ms.name}</td><td>${ms.lunch}</td><td>${ms.dinner}</td><td>${ms.guest}</td><td><b>${ms.total}</b></td><td>${fmtNum(ms.mealCost)}</td><td>${ms.otherCost > 0 ? fmtNum(ms.otherCost) : "0"}</td><td><b>${fmtNum(ms.totalCost)}</b></td><td>${fmtInt(ms.paid)}</td><td><b>${absBal > 0.005 ? fmtNum(absBal) : "0"}</b></td><td>${badge}</td></tr>`;
+        }).join("") + `<tr class="rep-total-row"><td>Total</td><td>${arc.sumLunch}</td><td>${arc.sumDinner}</td><td>${arc.sumGuest}</td><td>${arc.sumMeals}</td><td>${fmtInt(arc.totalBazar)}</td><td>${fmtInt(arc.totalUtilities)}</td><td>${fmtInt(arc.totalOverallCost)}</td><td>${fmtInt(arc.totalCollected)}</td><td></td><td></td></tr>`;
+        document.getElementById("repMonthYear").textContent = `${String(arc.label || "").toUpperCase()} (ARCHIVED)`;
+        document.getElementById("repSubtitle").textContent = `${mess.name.toUpperCase()} · CODE ${mess.code} · ${arc.memberCount} MEMBERS`;
+        document.getElementById("repSumMealRate").textContent = Number(arc.mealRate || 0).toFixed(2);
+        document.getElementById("repSumBazar").textContent = fmtInt(arc.totalBazar);
+        document.getElementById("repSumOther").textContent = fmtInt(arc.totalUtilities);
+        document.getElementById("repSumTotalCost").textContent = fmtInt(arc.totalOverallCost);
+        document.getElementById("repSumCollected").textContent = fmtInt(arc.totalCollected);
+        document.getElementById("repFooterLeft").textContent = `${mess.name} · archived ${arc.archivedAt}`;
+      } else {
+        document.getElementById("repModeHint").textContent = "Printable A4 settlement sheet";
+        rtb.innerHTML += `<tr class="rep-total-row"><td>Total</td><td>${sumLunch}</td><td>${sumDinner}</td><td>${sumGuest}</td><td>${sumMeals}</td><td>${fmtInt(totalBazar)}</td><td>${fmtInt(totalUtilities)}</td><td>${fmtInt(totalOverallCost)}</td><td>${fmtInt(totalCollected)}</td><td></td><td></td></tr>`;
+        document.getElementById("repMonthYear").textContent = `${MONTH_NAMES[calMonth].toUpperCase()} ${calYear}`;
+        document.getElementById("repSubtitle").textContent = `${mess.name.toUpperCase()} · CODE ${mess.code} · ${memberIds.length} MEMBERS`;
+        document.getElementById("repSumMealRate").textContent = mealRate.toFixed(2);
+        document.getElementById("repSumBazar").textContent = fmtInt(totalBazar);
+        document.getElementById("repSumOther").textContent = fmtInt(totalUtilities);
+        document.getElementById("repSumTotalCost").textContent = fmtInt(totalOverallCost);
+        document.getElementById("repSumCollected").textContent = fmtInt(totalCollected);
+        document.getElementById("repFooterLeft").textContent = `${mess.name} · generated ${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
+      }
 
       renderPersonalCash();
       renderCalendarSection(uid, mess, memberIds, isManager);
@@ -1858,7 +1993,7 @@
       toggleThemeMode, switchLedgerSubTab, switchCashSubTab, openModal, closeModal,
       setAuthMode, handleAuth, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
       openTelegramModal, copyTgCommand,
-      setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry,
+      setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, onArchiveSelectChange, deleteSelectedArchive,
       renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
