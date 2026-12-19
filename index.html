@@ -406,7 +406,7 @@
           <button class="side-item active" data-tab="ledger" onclick="switchTab('ledger')">📊 Ledger</button>
           <button class="side-item" data-tab="cash" onclick="switchTab('cash')">💰 My Cash Wallet</button>
           <button class="side-item" data-tab="calendar" onclick="switchTab('calendar')">🍽️ Meal Calendar</button>
-          <button class="side-item" data-tab="leave" onclick="switchTab('leave')">✈️ Leave</button>
+          <button class="side-item" data-tab="leave" onclick="switchTab('leave')">🏃 Leave</button>
           <button id="sideBtnManager" class="side-item" data-tab="manager" onclick="switchTab('manager')">🛠️ Manager Desk</button>
           <button class="side-item" data-tab="bazar" onclick="switchTab('bazar')">🛒 Bazar Log</button>
           <button class="side-item" data-tab="payments" onclick="switchTab('payments')">💵 Payments Log</button>
@@ -727,7 +727,7 @@
       <section id="tab-leave" class="hidden">
         <div class="cal-layout">
           <div class="bento-card panel">
-            <h3 class="panel-title">✈️ Schedule Leave</h3>
+            <h3 class="panel-title">🏃 Schedule Leave</h3>
             <form onsubmit="submitLeave(event)">
               <div id="leaveMemberField" class="field hidden"><label>Member</label><select id="leaveMemberSelect"></select></div>
               <div class="field"><label>From</label><input type="date" id="leaveStart" required /></div>
@@ -856,7 +856,7 @@
       <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico">📊</span><span>Ledger</span></button>
       <button class="dock-btn" data-tab="cash" onclick="switchTab('cash')"><span class="dock-ico">💰</span><span>My Cash</span></button>
       <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="dock-ico">🍽️</span><span>Meals</span></button>
-      <button class="dock-btn" data-tab="leave" onclick="switchTab('leave')"><span class="dock-ico">✈️</span><span>Leave</span></button>
+      <button class="dock-btn" data-tab="leave" onclick="switchTab('leave')"><span class="dock-ico">🏃</span><span>Leave</span></button>
       <button id="dockBtnMore" class="dock-btn" onclick="toggleMobileMore()"><span class="dock-ico">☰</span><span>More</span></button>
     </nav>
 
@@ -1667,7 +1667,7 @@
       for (let d = 1; d <= dim; d++) {
         const key = formatDateKey(calYear, calMonth, d), rec = getDayRecord(mess, selectedCalMemberId, key), sum = getDayMealSum(rec), onLv = isDateOnLeave(mess, selectedCalMemberId, key);
         const bc = sum > 2 ? "badge-guest" : sum === 2 ? "badge-high" : sum === 1 ? "badge-mid" : "badge-zero";
-        grid.innerHTML += `<div class="cal-day ${key === selectedDateStr ? "selected" : ""} ${d > maxC ? "future-day" : ""} ${key === t.key ? "today-ring" : ""} ${onLv ? "leave-day" : ""}" onclick="selectCalDate('${key}')"><span class="cal-day-num">${d}${onLv ? "✈️" : ""}</span><span class="cal-meal-badge ${bc}">${sum}</span></div>`;
+        grid.innerHTML += `<div class="cal-day ${key === selectedDateStr ? "selected" : ""} ${d > maxC ? "future-day" : ""} ${key === t.key ? "today-ring" : ""} ${onLv ? "leave-day" : ""}" onclick="selectCalDate('${key}')"><span class="cal-day-num">${d}${onLv ? "🏃" : ""}</span><span class="cal-meal-badge ${bc}">${sum}</span></div>`;
       }
 
       const dayRec = getDayRecord(mess, selectedCalMemberId, selectedDateStr), dayTotal = getDayMealSum(dayRec);
