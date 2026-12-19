@@ -521,7 +521,10 @@
             <button id="btnCashSubWallet" class="sub-tab-btn active" onclick="switchCashSubTab('wallet')">💳 Wallet</button>
             <button id="btnCashSubReport" class="sub-tab-btn" onclick="switchCashSubTab('report')">📄 Letter Report &amp; CSV</button>
           </div>
-          <span class="pill">🔒 Private Personal Wallet</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-peach btn-sm" onclick="openModal('walletTutorialModal')">🎬 Wallet Bot Tutorial</button>
+            <span class="pill">🔒 Private Personal Wallet</span>
+          </div>
         </div>
 
         <!-- SUB-TAB A: WALLET -->
@@ -931,6 +934,17 @@
     </div>
   </div>
 
+  <div id="walletTutorialModal" class="modal-backdrop hidden" onclick="closeModal('walletTutorialModal')">
+    <div class="bento-card modal-box" style="max-width:430px; padding:14px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:0.95rem;">🎬 Wallet Bot Tutorial</strong>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('walletTutorialModal')">✕</button>
+      </div>
+      <iframe src="tutorial1.html" style="width:100%; height:72vh; border:none; border-radius:18px; background:#000;"></iframe>
+    </div>
+  </div>
+
   <!-- EDIT MODALS -->
   <div id="editBazarModal" class="modal-backdrop hidden" onclick="closeModal('editBazarModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
@@ -1098,8 +1112,8 @@
     /* PERSONAL CASH + HAOLAT (BORROWED / LENT) + LETTER REPORT & CSV */
     let cashEntryType = "income", cashHistoryFilter = "all", cashHistorySort = "desc";
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"];
-    const EXPENSE_CATS = ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping ", "Bills & Study", "Other Cost"];
-    const CAT_COLORS = { "Food & Snacks": "#C05800", "Transport": "#713600", "Mobile & Internet": "#007979", "Shopping ": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
+    const EXPENSE_CATS = ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
+    const CAT_COLORS = { "Food & Snacks": "#C05800", "Transport": "#713600", "Mobile & Internet": "#007979", "Shopping & Clothes": "#9d4edd", "Bills & Study": "#b91c1c", "Other Cost": "#38240D" };
 
     function setCashEntryType(type) {
       cashEntryType = type;
