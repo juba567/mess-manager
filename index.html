@@ -407,7 +407,7 @@
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       body { background: #fff !important; }
-      .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #quickAddSheet, #pwaInstallBanner,
+      .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
       #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
@@ -738,6 +738,218 @@
     .provider-row {
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
       margin-bottom: 14px;
+    }
+
+
+    /* ====== INBUILT FLOATING BAZAR CALCULATOR ====== */
+    .toast { z-index: 1250; }
+    .cost-calc-wrap { position: relative; display: flex; align-items: center; }
+    .cost-calc-wrap input[type="number"] {
+      padding-right: 48px;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .cost-calc-wrap input[type="number"]::-webkit-outer-spin-button,
+    .cost-calc-wrap input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .cost-calc-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 34px; border-radius: 10px;
+      border: 1px solid rgba(192, 88, 0, 0.28);
+      background: rgba(192, 88, 0, 0.12);
+      color: var(--rose);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; transition: background 0.16s, transform 0.14s, color 0.16s;
+      touch-action: manipulation;
+    }
+    .cost-calc-btn:hover { background: var(--rose); color: #FDFBD4; }
+    .cost-calc-btn:active { transform: translateY(-50%) scale(0.93); }
+    .cost-calc-btn .ico { width: 18px; height: 18px; }
+    body[data-theme="dark"] .cost-calc-btn {
+      border-color: rgba(217, 119, 6, 0.38);
+      background: rgba(217, 119, 6, 0.16);
+      color: #F59E0B;
+    }
+    body[data-theme="dark"] .cost-calc-btn:hover {
+      background: #D97706;
+      color: #1C1006;
+    }
+    @keyframes calcInputFlash {
+      0%   { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.55); border-color: var(--pos-col); }
+      55%  { box-shadow: 0 0 0 5px rgba(45, 106, 79, 0.18); border-color: var(--pos-col); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0); }
+    }
+    .calc-input-flash { animation: calcInputFlash 0.9s ease; }
+
+    /* Floating Backdrop & Card (sits above modals z-index: 1000) */
+    .bcalc-backdrop {
+      position: fixed; inset: 0; z-index: 1110;
+      background: rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    body[data-theme="dark"] .bcalc-backdrop { background: rgba(0, 0, 0, 0.42); }
+    @media (min-width: 961px) {
+      .bcalc-backdrop { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+
+    .bcalc-panel {
+      position: fixed; z-index: 1120;
+      width: 312px; max-width: calc(100vw - 24px);
+      border-radius: 22px; padding: 14px 13px 14px;
+      background: var(--card-strong);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 22px 48px -10px rgba(56, 36, 13, 0.42), 0 4px 14px rgba(0, 0, 0, 0.14);
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+      animation: bcalcPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body[data-theme="dark"] .bcalc-panel {
+      background: rgba(29, 21, 15, 0.96);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow: 0 24px 54px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 235, 214, 0.06);
+    }
+    @keyframes bcalcPop {
+      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .bcalc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 4px 2px 9px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: grab; touch-action: none;
+    }
+    .bcalc-head:active { cursor: grabbing; }
+    .bcalc-title-wrap { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 800; color: var(--text-main); }
+    .bcalc-title-wrap .ico { color: var(--rose); width: 16px; height: 16px; }
+    .bcalc-grip {
+      width: 34px; height: 4px; border-radius: 99px;
+      background: var(--border-soft); position: absolute;
+      top: 6px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .bcalc-close {
+      width: 28px; height: 28px; border-radius: 9px;
+      border: 1px solid var(--border-soft); background: var(--input-bg);
+      color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .bcalc-close:hover { background: var(--neg-col); color: #fff; border-color: transparent; }
+    .bcalc-close .ico { width: 15px; height: 15px; }
+
+    .bcalc-screen {
+      background: var(--input-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 9px 12px 10px;
+      margin-bottom: 10px;
+      text-align: right;
+      min-height: 70px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
+    }
+    .bcalc-expr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--text-muted);
+      min-height: 1.15em;
+      overflow-x: auto; white-space: nowrap;
+      scrollbar-width: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .bcalc-expr::-webkit-scrollbar { display: none; }
+    .bcalc-result {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.58rem; font-weight: 800; line-height: 1.15;
+      color: var(--text-main);
+      overflow-x: auto; white-space: nowrap;
+      scrollbar-width: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .bcalc-result::-webkit-scrollbar { display: none; }
+    .bcalc-result.is-error { color: var(--neg-col); font-size: 0.96rem; }
+
+    .bcalc-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 7px; margin-bottom: 9px;
+    }
+    .bcalc-key {
+      height: 44px; border-radius: 13px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.04rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; touch-action: manipulation;
+      transition: transform 0.1s, background 0.14s, filter 0.14s;
+    }
+    .bcalc-key:hover { background: var(--row-hover); }
+    .bcalc-key:active { transform: scale(0.93); }
+    .bcalc-key-fn {
+      background: rgba(56, 36, 13, 0.08);
+      color: var(--coral);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 800;
+    }
+    body[data-theme="dark"] .bcalc-key-fn {
+      background: rgba(245, 235, 214, 0.07);
+      color: #D6C2AA;
+    }
+    .bcalc-key-clr { color: var(--neg-col); }
+    .bcalc-key-op {
+      background: rgba(192, 88, 0, 0.14);
+      color: var(--rose);
+      border-color: rgba(192, 88, 0, 0.24);
+      font-size: 1.18rem;
+    }
+    body[data-theme="dark"] .bcalc-key-op {
+      background: rgba(217, 119, 6, 0.18);
+      color: #F59E0B;
+      border-color: rgba(217, 119, 6, 0.30);
+    }
+    .bcalc-key-eq {
+      background: var(--btn-pri);
+      color: #FDFBD4;
+      border-color: transparent;
+      font-size: 1.18rem;
+    }
+    body[data-theme="dark"] .bcalc-key-eq { color: #FFFDF7; }
+
+    .bcalc-entry-btn {
+      width: 100%; height: 46px; border-radius: 14px;
+      border: none;
+      background: var(--btn-sec);
+      color: #FDFBD4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 8px 18px -6px rgba(192, 88, 0, 0.45);
+      transition: transform 0.12s, filter 0.14s;
+      font-variant-numeric: tabular-nums;
+    }
+    body[data-theme="dark"] .bcalc-entry-btn {
+      color: #1C1006;
+      box-shadow: 0 10px 22px -6px rgba(217, 119, 6, 0.40);
+    }
+    .bcalc-entry-btn:hover { filter: brightness(1.06); }
+    .bcalc-entry-btn:active { transform: scale(0.97); }
+
+    @media (max-width: 960px) {
+      .bcalc-panel {
+        width: min(336px, calc(100vw - 20px));
+        padding: 15px 13px calc(14px + env(safe-area-inset-bottom, 0px));
+        border-radius: 24px;
+      }
+      .bcalc-key { height: 48px; font-size: 1.1rem; }
+      .bcalc-entry-btn { height: 48px; font-size: 0.98rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bcalc-panel, .calc-input-flash { animation: none !important; }
     }
 
   </style>
@@ -1243,7 +1455,7 @@
           <div id="mgrEntriesWrap">
           <div class="forms-grid">
             <div class="bento-card panel"><h3 class="panel-title" style="color:var(--pos-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Record Payment</h3><form onsubmit="addPayment(event)"><div class="field"><label>Member</label><select id="depMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="depDate" required /></div><div class="field"><label>Amount (৳)</label><input type="number" id="depAmount" min="1" required /></div><div class="field"><label>Note</label><input type="text" id="depNote" placeholder="bKash / Cash" /></div><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></form></div>
-            <div class="bento-card panel"><h3 class="panel-title" style="color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Log Bazar</h3><form onsubmit="addBazar(event)"><div class="field"><label>Shopper</label><select id="bazMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="bazDate" required /></div><div class="field"><label>Items</label><input type="text" id="bazItems" required placeholder="Chicken, Rice, Oil" /></div><div class="field"><label>Cost (৳)</label><input type="number" id="bazCost" min="1" required /></div><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></form></div>
+            <div class="bento-card panel"><h3 class="panel-title" style="color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Log Bazar</h3><form onsubmit="addBazar(event)"><div class="field"><label>Shopper</label><select id="bazMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="bazDate" required /></div><div class="field"><label>Items</label><input type="text" id="bazItems" required placeholder="Chicken, Rice, Oil" /></div><div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="bazCost" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 450" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('bazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></form></div>
             <div class="bento-card panel"><h3 class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Other Cost</h3><form onsubmit="addUtility(event)"><div class="field"><label>Title</label><input type="text" id="utilTitle" required placeholder="Wi-Fi / Gas / Maid" /></div><div class="field"><label>Total (৳)</label><input type="number" id="utilAmount" min="1" required /></div><button type="submit" class="btn btn-primary btn-full">Split Equally</button></form></div>
           </div>
           <div class="bento-card panel" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1594,7 +1806,7 @@
         <div class="field"><label>Shopper</label><select id="mBazMember" required></select></div>
         <div class="field"><label>Date</label><input type="date" id="mBazDate" required /></div>
         <div class="field"><label>Items</label><input type="text" id="mBazItems" required placeholder="Chicken, Rice, Oil" /></div>
-        <div class="field"><label>Cost (৳)</label><input type="number" id="mBazCost" min="1" required /></div>
+        <div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="mBazCost" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 450" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('mBazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
         <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></div>
       </form>
     </div>
@@ -1669,7 +1881,7 @@
         <div class="field"><label>Date</label><input type="date" id="editBazDate" required /></div>
         <div class="field"><label>Shopper</label><select id="editBazBuyer" required></select></div>
         <div class="field"><label>Items</label><input type="text" id="editBazItems" required /></div>
-        <div class="field"><label>Cost</label><input type="number" id="editBazCost" min="1" required /></div>
+        <div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="editBazCost" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('editBazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
         <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('editBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save</button></div>
       </form>
     </div>
@@ -1858,6 +2070,51 @@
     </div>
   </div>
 
+
+  <!-- FLOATING INBUILT BAZAR CALCULATOR -->
+  <div id="bazarCalcBackdrop" class="bcalc-backdrop hidden" onclick="closeBazarCalc()"></div>
+  <div id="bazarCalcPanel" class="bcalc-panel hidden" role="dialog" aria-label="Bazar Calculator" aria-modal="true">
+    <div id="bazarCalcHandle" class="bcalc-head" title="Drag to move">
+      <span class="bcalc-grip" aria-hidden="true"></span>
+      <span class="bcalc-title-wrap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><span>Bazar Calculator</span></span>
+      <button type="button" class="bcalc-close" aria-label="Close calculator" onclick="closeBazarCalc()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="bcalc-screen">
+      <div id="bcalcExpr" class="bcalc-expr"></div>
+      <div id="bcalcResult" class="bcalc-result">৳0</div>
+    </div>
+    <div class="bcalc-grid">
+      <button type="button" class="bcalc-key bcalc-key-fn bcalc-key-clr" onclick="bcalcKey('C')">C</button>
+      <button type="button" class="bcalc-key bcalc-key-fn" aria-label="Backspace" onclick="bcalcKey('BS')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><line x1="18" x2="12" y1="9" y2="15"/><line x1="12" x2="18" y1="9" y2="15"/></svg></button>
+      <button type="button" class="bcalc-key bcalc-key-fn" onclick="bcalcKey('%')">%</button>
+      <button type="button" class="bcalc-key bcalc-key-op" onclick="bcalcKey('/')">÷</button>
+
+      <button type="button" class="bcalc-key" onclick="bcalcKey('7')">7</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('8')">8</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('9')">9</button>
+      <button type="button" class="bcalc-key bcalc-key-op" onclick="bcalcKey('*')">×</button>
+
+      <button type="button" class="bcalc-key" onclick="bcalcKey('4')">4</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('5')">5</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('6')">6</button>
+      <button type="button" class="bcalc-key bcalc-key-op" onclick="bcalcKey('-')">−</button>
+
+      <button type="button" class="bcalc-key" onclick="bcalcKey('1')">1</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('2')">2</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('3')">3</button>
+      <button type="button" class="bcalc-key bcalc-key-op" onclick="bcalcKey('+')">+</button>
+
+      <button type="button" class="bcalc-key" onclick="bcalcKey('00')">00</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('0')">0</button>
+      <button type="button" class="bcalc-key" onclick="bcalcKey('.')">.</button>
+      <button type="button" class="bcalc-key bcalc-key-eq" onclick="bcalcKey('=')">=</button>
+    </div>
+    <button type="button" id="bcalcEntryBtn" class="bcalc-entry-btn" onclick="applyBazarCalcEntry()">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="bcalcEntryLabel">Entry</span>
+    </button>
+  </div>
+
   <!-- PWA INSTALL POPUP BANNER -->
   <div id="pwaInstallBanner" style="display:none; position:fixed; bottom:84px; left:12px; right:12px; z-index:1200; background:var(--card-strong); border:1px solid var(--border-soft); border-radius:18px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.45); align-items:center; justify-content:space-between; gap:10px;">
     <div style="font-size:0.84rem;">
@@ -1954,7 +2211,8 @@
       creditCard: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
       shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
       eyeOff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
-      keyRound: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>'
+      keyRound: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+      calculator: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>'
     };
     function ico(name, cls = "ico") {
       return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG_PATHS[name] || ""}</svg>`;
@@ -4673,7 +4931,398 @@
       document.getElementById("ownerCodeText").textContent = mess.code;
     }
 
+
+    /* ============================================================
+       INBUILT FLOATING BAZAR CALCULATOR (SAFE PARSER + DRAG)
+       ============================================================ */
+    let _bcalcTargetId = null;
+    let _bcalcExpr = "";
+    let _bcalcPrevExpr = "";
+    let _bcalcJustEvaled = false;
+    let _bcalcLastError = "";
+    let _bcalcDrag = null;
+
+    function _bcalcRound(n) {
+      return Math.round((n + Number.EPSILON) * 100) / 100;
+    }
+
+    function _bcalcFormatNum(n) {
+      if (!Number.isFinite(n)) return "0";
+      const r = _bcalcRound(n);
+      if (Math.abs(r) < 1e-9) return "0";
+      return r.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function _bcalcPrettyExpr(expr) {
+      return String(expr || "")
+        .replace(/\*/g, " × ")
+        .replace(/\//g, " ÷ ")
+        .replace(/\+/g, " + ")
+        .replace(/-/g, " − ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // Safe tokenizer + shunting-yard evaluator (no eval / Function)
+    // Supports +, -, *, /, unary minus, decimals, and pocket-calc % (e.g., 200+10% = 220, 200*10% = 20, 50% = 0.5)
+    function _bcalcEvaluate(rawExpr) {
+      let s = String(rawExpr || "").trim();
+      if (!s) return { ok: true, value: 0, empty: true };
+      // Strip trailing binary operators so live preview stays valid while typing (e.g. "120+")
+      while (s.length && /[+\-*/.]$/.test(s)) s = s.slice(0, -1);
+      if (!s) return { ok: true, value: 0, empty: true };
+
+      const tokens = [];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if (ch === " ") { i++; continue; }
+        if ((ch >= "0" && ch <= "9") || ch === ".") {
+          let numStr = "";
+          let dots = 0;
+          while (i < s.length && ((s[i] >= "0" && s[i] <= "9") || s[i] === ".")) {
+            if (s[i] === ".") dots++;
+            if (dots > 1) return { ok: false, error: "Invalid number" };
+            numStr += s[i++];
+          }
+          const num = parseFloat(numStr);
+          if (!Number.isFinite(num)) return { ok: false, error: "Invalid number" };
+          let hasPct = false;
+          if (i < s.length && s[i] === "%") { hasPct = true; i++; }
+          tokens.push({ type: "num", val: num, pct: hasPct });
+        } else if (ch === "+" || ch === "-" || ch === "*" || ch === "/") {
+          if (ch === "-" && tokens.length === 0) {
+            tokens.push({ type: "num", val: 0, pct: false });
+          }
+          tokens.push({ type: "op", val: ch });
+          i++;
+        } else if (ch === "%") {
+          if (tokens.length && tokens[tokens.length - 1].type === "num" && !tokens[tokens.length - 1].pct) {
+            tokens[tokens.length - 1].pct = true;
+          }
+          i++;
+        } else {
+          return { ok: false, error: "Invalid input" };
+        }
+      }
+
+      if (!tokens.length || tokens[0].type !== "num") return { ok: true, value: 0, empty: true };
+      if (tokens[tokens.length - 1].type === "op") tokens.pop();
+
+      const resolved = [];
+      for (let k = 0; k < tokens.length; k++) {
+        const tok = tokens[k];
+        if (tok.type === "num" && tok.pct) {
+          if (resolved.length >= 2 && (resolved[resolved.length - 1].val === "+" || resolved[resolved.length - 1].val === "-")) {
+            const prefixVal = _evalSimpleTokens(resolved.slice(0, resolved.length - 1));
+            if (!prefixVal.ok) return prefixVal;
+            resolved.push({ type: "num", val: prefixVal.value * (tok.val / 100) });
+          } else {
+            resolved.push({ type: "num", val: tok.val / 100 });
+          }
+        } else {
+          resolved.push(tok.type === "num" ? { type: "num", val: tok.val } : tok);
+        }
+      }
+      return _evalSimpleTokens(resolved);
+    }
+
+    function _evalSimpleTokens(toks) {
+      if (!toks.length) return { ok: true, value: 0 };
+      const vals = [];
+      const ops = [];
+      const prec = (o) => (o === "*" || o === "/" ? 2 : 1);
+      function applyTop() {
+        const op = ops.pop();
+        const b = vals.pop();
+        const a = vals.pop();
+        if (a === undefined || b === undefined) return false;
+        if (op === "+") vals.push(a + b);
+        else if (op === "-") vals.push(a - b);
+        else if (op === "*") vals.push(a * b);
+        else if (op === "/") {
+          if (Math.abs(b) < 1e-12) return "DIV0";
+          vals.push(a / b);
+        }
+        return true;
+      }
+      for (let i = 0; i < toks.length; i++) {
+        const t = toks[i];
+        if (t.type === "num") {
+          vals.push(t.val);
+        } else if (t.type === "op") {
+          while (ops.length && prec(ops[ops.length - 1]) >= prec(t.val)) {
+            const r = applyTop();
+            if (r === "DIV0") return { ok: false, error: "Can't divide by 0" };
+            if (!r) return { ok: false, error: "Invalid expression" };
+          }
+          ops.push(t.val);
+        }
+      }
+      while (ops.length) {
+        const r = applyTop();
+        if (r === "DIV0") return { ok: false, error: "Can't divide by 0" };
+        if (!r) return { ok: false, error: "Invalid expression" };
+      }
+      const out = vals[0];
+      if (!Number.isFinite(out)) return { ok: false, error: "Overflow" };
+      return { ok: true, value: out };
+    }
+
+    function _bcalcRender() {
+      const exprEl = document.getElementById("bcalcExpr");
+      const resEl = document.getElementById("bcalcResult");
+      const lblEl = document.getElementById("bcalcEntryLabel");
+      if (!exprEl || !resEl || !lblEl) return;
+
+      exprEl.textContent = _bcalcJustEvaled && _bcalcPrevExpr
+        ? `${_bcalcPrettyExpr(_bcalcPrevExpr)} =`
+        : _bcalcPrettyExpr(_bcalcExpr);
+      exprEl.scrollLeft = exprEl.scrollWidth;
+
+      if (_bcalcLastError) {
+        resEl.textContent = _bcalcLastError;
+        resEl.classList.add("is-error");
+        lblEl.textContent = "Entry";
+        return;
+      }
+
+      const ev = _bcalcEvaluate(_bcalcExpr);
+      if (!ev.ok) {
+        resEl.textContent = ev.error || "Error";
+        resEl.classList.add("is-error");
+        lblEl.textContent = "Entry";
+      } else {
+        const valStr = _bcalcFormatNum(ev.value);
+        resEl.textContent = `৳${valStr}`;
+        resEl.classList.remove("is-error");
+        lblEl.textContent = ev.empty ? "Entry" : `Entry ৳${valStr}`;
+      }
+      resEl.scrollLeft = resEl.scrollWidth;
+    }
+
+    function _bcalcPositionPanel(anchorBtn) {
+      const panel = document.getElementById("bazarCalcPanel");
+      if (!panel) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pw = panel.offsetWidth || Math.min(312, vw - 24);
+      const ph = panel.offsetHeight || 420;
+
+      if (vw <= 960) {
+        // Mobile: centered floating card in comfortable thumb zone
+        const left = Math.max(10, Math.round((vw - pw) / 2));
+        const top = Math.max(16, Math.min(vh - ph - 18, Math.round((vh - ph) * 0.56)));
+        panel.style.left = `${left}px`;
+        panel.style.top = `${top}px`;
+      } else {
+        // Desktop: float smartly next to the clicked calculator button, clamped to viewport
+        let left = Math.round((vw - pw) / 2);
+        let top = Math.round((vh - ph) / 2);
+        if (anchorBtn && anchorBtn.getBoundingClientRect) {
+          const rect = anchorBtn.getBoundingClientRect();
+          left = Math.round(rect.right + 12);
+          if (left + pw > vw - 14) left = Math.round(rect.left - pw - 12);
+          if (left < 14) left = Math.max(14, Math.min(vw - pw - 14, Math.round(rect.right - pw)));
+          top = Math.round(rect.top - 40);
+          if (top + ph > vh - 16) top = vh - ph - 16;
+          if (top < 16) top = 16;
+        }
+        panel.style.left = `${left}px`;
+        panel.style.top = `${top}px`;
+      }
+    }
+
+    function openBazarCalc(targetInputId, anchorBtn) {
+      _bcalcTargetId = targetInputId;
+      _bcalcLastError = "";
+      _bcalcPrevExpr = "";
+      _bcalcJustEvaled = false;
+      const target = document.getElementById(targetInputId);
+      const existing = target ? parseFloat(target.value) : NaN;
+      _bcalcExpr = Number.isFinite(existing) && existing > 0 ? String(_bcalcRound(existing)) : "";
+      const panel = document.getElementById("bazarCalcPanel");
+      const bd = document.getElementById("bazarCalcBackdrop");
+      if (!panel || !bd) return;
+      bd.classList.remove("hidden");
+      panel.classList.remove("hidden");
+      _bcalcRender();
+      _bcalcPositionPanel(anchorBtn);
+      requestAnimationFrame(() => _bcalcPositionPanel(anchorBtn));
+    }
+
+    function closeBazarCalc() {
+      const panel = document.getElementById("bazarCalcPanel");
+      const bd = document.getElementById("bazarCalcBackdrop");
+      if (panel) panel.classList.add("hidden");
+      if (bd) bd.classList.add("hidden");
+      _bcalcLastError = "";
+      _bcalcDrag = null;
+    }
+
+    function bcalcKey(k) {
+      _bcalcLastError = "";
+      if (k === "C") {
+        _bcalcExpr = "";
+        _bcalcPrevExpr = "";
+        _bcalcJustEvaled = false;
+        _bcalcRender();
+        return;
+      }
+      if (k === "BS") {
+        _bcalcJustEvaled = false;
+        _bcalcPrevExpr = "";
+        _bcalcExpr = _bcalcExpr.slice(0, -1);
+        _bcalcRender();
+        return;
+      }
+      if (k === "=") {
+        if (!_bcalcExpr) return;
+        const ev = _bcalcEvaluate(_bcalcExpr);
+        if (!ev.ok) {
+          _bcalcLastError = ev.error || "Invalid";
+          _bcalcJustEvaled = false;
+        } else {
+          _bcalcPrevExpr = _bcalcExpr;
+          _bcalcExpr = String(_bcalcRound(ev.value));
+          _bcalcJustEvaled = true;
+        }
+        _bcalcRender();
+        return;
+      }
+      if (k === "%") {
+        if (!_bcalcExpr) return;
+        _bcalcJustEvaled = false;
+        _bcalcPrevExpr = "";
+        const last = _bcalcExpr[_bcalcExpr.length - 1];
+        if ((last >= "0" && last <= "9") || last === ".") {
+          _bcalcExpr += "%";
+          _bcalcRender();
+        }
+        return;
+      }
+      if (k === "+" || k === "-" || k === "*" || k === "/") {
+        _bcalcJustEvaled = false;
+        _bcalcPrevExpr = "";
+        if (!_bcalcExpr) {
+          if (k === "-") _bcalcExpr = "-";
+          _bcalcRender();
+          return;
+        }
+        const last = _bcalcExpr[_bcalcExpr.length - 1];
+        if (last === "+" || last === "-" || last === "*" || last === "/") {
+          _bcalcExpr = _bcalcExpr.slice(0, -1) + k;
+        } else {
+          _bcalcExpr += k;
+        }
+        _bcalcRender();
+        return;
+      }
+      if (_bcalcJustEvaled) {
+        _bcalcExpr = "";
+        _bcalcPrevExpr = "";
+        _bcalcJustEvaled = false;
+      }
+      if (k === ".") {
+        const parts = _bcalcExpr.split(/[+\-*/]/);
+        const curSeg = parts[parts.length - 1] || "";
+        if (curSeg.includes("%") || curSeg.includes(".")) return;
+        _bcalcExpr += curSeg === "" ? "0." : ".";
+        _bcalcRender();
+        return;
+      }
+      const parts = _bcalcExpr.split(/[+\-*/]/);
+      const curSeg = parts[parts.length - 1] || "";
+      if (curSeg.includes("%") || _bcalcExpr.length >= 48) return;
+      if (k === "00" && curSeg === "") {
+        _bcalcExpr += "0";
+      } else if (curSeg === "0" && k !== "00" && k !== "0") {
+        _bcalcExpr = _bcalcExpr.slice(0, -1) + k;
+      } else if (curSeg === "0" && (k === "0" || k === "00")) {
+        return;
+      } else {
+        _bcalcExpr += k;
+      }
+      _bcalcRender();
+    }
+
+    function applyBazarCalcEntry() {
+      const ev = _bcalcEvaluate(_bcalcExpr);
+      if (!ev.ok) {
+        _bcalcLastError = ev.error || "Invalid expression";
+        _bcalcRender();
+        return showToast(_bcalcLastError, "error");
+      }
+      const rounded = _bcalcRound(ev.value);
+      if (!Number.isFinite(rounded) || rounded <= 0) {
+        return showToast("Amount must be greater than ৳0.", "warn");
+      }
+      const target = _bcalcTargetId ? document.getElementById(_bcalcTargetId) : null;
+      if (target) {
+        target.value = String(rounded);
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        target.classList.remove("calc-input-flash");
+        void target.offsetWidth;
+        target.classList.add("calc-input-flash");
+        setTimeout(() => target.classList.remove("calc-input-flash"), 950);
+      }
+      const enteredTargetId = _bcalcTargetId;
+      closeBazarCalc();
+      showToast(`Entered ৳${_bcalcFormatNum(rounded)} into Cost`, "success");
+      const itemMap = { bazCost: "bazItems", mBazCost: "mBazItems", editBazCost: "editBazItems" };
+      const itemsEl = itemMap[enteredTargetId] ? document.getElementById(itemMap[enteredTargetId]) : null;
+      if (itemsEl && !itemsEl.value.trim()) {
+        setTimeout(() => itemsEl.focus(), 60);
+      }
+    }
+
+    // Smooth dragging via Pointer Events (touch & mouse)
+    (function initBazarCalcDrag() {
+      const handle = document.getElementById("bazarCalcHandle");
+      const panel = document.getElementById("bazarCalcPanel");
+      if (!handle || !panel) return;
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".bcalc-close")) return;
+        const rect = panel.getBoundingClientRect();
+        _bcalcDrag = { startX: e.clientX, startY: e.clientY, origL: rect.left, origT: rect.top };
+        try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      handle.addEventListener("pointermove", (e) => {
+        if (!_bcalcDrag) return;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const pw = panel.offsetWidth;
+        const ph = panel.offsetHeight;
+        const nl = Math.max(8, Math.min(vw - pw - 8, _bcalcDrag.origL + (e.clientX - _bcalcDrag.startX)));
+        const nt = Math.max(8, Math.min(vh - ph - 8, _bcalcDrag.origT + (e.clientY - _bcalcDrag.startY)));
+        panel.style.left = `${Math.round(nl)}px`;
+        panel.style.top = `${Math.round(nt)}px`;
+      });
+      const endDrag = () => { _bcalcDrag = null; };
+      handle.addEventListener("pointerup", endDrag);
+      handle.addEventListener("pointercancel", endDrag);
+    })();
+
     window.addEventListener("keydown", (e) => {
+      const bcalcPanel = document.getElementById("bazarCalcPanel");
+      const bcalcOpen = !!(bcalcPanel && !bcalcPanel.classList.contains("hidden"));
+      if (bcalcOpen) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeBazarCalc();
+          return;
+        }
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        if (!inField) {
+          if (/^[0-9]$/.test(e.key)) { e.preventDefault(); bcalcKey(e.key); return; }
+          if (e.key === "." || e.key === "+" || e.key === "-" || e.key === "*" || e.key === "/" || e.key === "%") { e.preventDefault(); bcalcKey(e.key); return; }
+          if (e.key === "Backspace") { e.preventDefault(); bcalcKey("BS"); return; }
+          if (e.key === "c" || e.key === "C" || e.key === "Delete") { e.preventDefault(); bcalcKey("C"); return; }
+          if (e.key === "=") { e.preventDefault(); bcalcKey("="); return; }
+          if (e.key === "Enter") { e.preventDefault(); applyBazarCalcEntry(); return; }
+        }
+      }
       if (e.key === "Escape") {
         const dlg = document.getElementById("uiDialogModal");
         if (dlg && !dlg.classList.contains("hidden")) { resolveUiDialog(false); return; }
@@ -4703,7 +5352,7 @@
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
       addPayment, addPaymentFromModal, openEditPayment, saveEditedPayment, deletePayment,
-      addBazar, addBazarFromModal, openEditBazar, saveEditedBazar, deleteBazar,
+      addBazar, addBazarFromModal, openEditBazar, saveEditedBazar, deleteBazar, openBazarCalc, closeBazarCalc, bcalcKey, applyBazarCalcEntry,
       addUtility, addUtilityFromModal, openEditUtility, saveEditedUtility, deleteUtility, resetMonthCycle,
       removeMember, adjustCapacity, transferManager, regenerateCode
     });
