@@ -407,7 +407,7 @@
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       body { background: #fff !important; }
-      .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #pwaInstallBanner,
+      .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
       #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
@@ -952,6 +952,115 @@
       .bcalc-panel, .calc-input-flash { animation: none !important; }
     }
 
+
+    /* ====== HOME TAB & COLLAPSIBLE TOP OVERVIEW ====== */
+    .top-ov-toggle-bar {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px 9px 15px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: var(--card-surface);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      color: var(--text-main);
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; text-align: left;
+      transition: border-color 0.18s, background 0.2s, box-shadow 0.2s;
+      touch-action: manipulation;
+    }
+    .top-ov-toggle-bar:hover { border-color: var(--rose); }
+    .top-ov-toggle-bar:active { transform: scale(0.992); }
+    .top-ov-toggle-bar:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    body[data-theme="dark"] .top-ov-toggle-bar {
+      background: rgba(26, 19, 14, 0.90);
+      border-color: rgba(245, 235, 214, 0.12);
+    }
+    body[data-theme="dark"] .top-ov-toggle-bar:hover {
+      border-color: rgba(217, 119, 6, 0.45);
+    }
+    .ov-tb-left {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-width: 0; flex-wrap: wrap;
+    }
+    .ov-tb-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--pos-col); flex-shrink: 0;
+    }
+    .ov-tb-dot.is-archive { background: #f59e0b; }
+    .ov-tb-dot.is-future { background: #8b5cf6; }
+    .ov-tb-month { font-weight: 800; color: var(--text-main); white-space: nowrap; }
+    .ov-tb-sep { color: var(--text-muted); opacity: 0.6; }
+    .ov-tb-rate {
+      color: var(--rose); font-weight: 800; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .ov-tb-pill {
+      font-size: 0.66rem; padding: 2px 8px;
+    }
+    .ov-tb-right {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: var(--text-muted); font-size: 0.78rem; font-weight: 700;
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .ov-arrow-pill {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(192, 88, 0, 0.12);
+      border: 1px solid rgba(192, 88, 0, 0.24);
+      color: var(--rose);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s, color 0.18s;
+    }
+    body[data-theme="dark"] .ov-arrow-pill {
+      background: rgba(217, 119, 6, 0.16);
+      border-color: rgba(217, 119, 6, 0.34);
+      color: #F59E0B;
+    }
+    .top-ov-toggle-bar:hover .ov-arrow-pill {
+      background: var(--rose); color: #FDFBD4;
+    }
+    body[data-theme="dark"] .top-ov-toggle-bar:hover .ov-arrow-pill {
+      background: #D97706; color: #1C1006;
+    }
+    .ov-arrow-pill .ico {
+      width: 17px; height: 17px;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .top-ov-toggle-bar.is-open .ov-arrow-pill .ico {
+      transform: rotate(180deg);
+    }
+
+    .top-ov-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .top-ov-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .top-ov-inner {
+      min-height: 0;
+      overflow: hidden;
+      margin: 0 -14px;
+      padding: 0 14px;
+    }
+    .top-ov-wrap.is-open .top-ov-inner {
+      padding-top: 2px;
+    }
+    @media (max-width: 960px) {
+      .top-ov-toggle-bar { padding: 8px 10px 8px 12px; margin-bottom: 12px; border-radius: 15px; font-size: 0.78rem; }
+      .ov-lbl-extra { display: none; }
+      .ov-arrow-pill { width: 26px; height: 26px; }
+      .top-ov-inner { margin: 0 -6px; padding: 0 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .top-ov-wrap, .ov-arrow-pill .ico { transition: none !important; }
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -1067,7 +1176,7 @@
           </div>
         </div>
         <nav class="side-nav">
-          <button class="side-item active" data-tab="ledger" onclick="switchTab('ledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Ledger</span></button>
+          <button class="side-item active" data-tab="ledger" onclick="switchTab('ledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
           <button class="side-item" data-tab="cash" onclick="switchTab('cash')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>My Cash Wallet</span></button>
           <button class="side-item" data-tab="calendar" onclick="switchTab('calendar')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Meal Calendar</span></button>
           <button class="side-item" data-tab="leave" onclick="switchTab('leave')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg><span>Leave</span><span id="sideLeaveBadge" class="nav-badge hidden">0</span></button>
@@ -1106,7 +1215,25 @@
         </div>
       </header>
 
-      <!-- GLOBAL MONTH SWITCHER (HIDDEN IN MY CASH TAB & PRINT) -->
+      <!-- COLLAPSIBLE TOP OVERVIEW TOGGLE (SHOWN ON NON-HOME TABS) -->
+      <button type="button" id="topOverviewToggleBar" class="top-ov-toggle-bar hidden" aria-expanded="false" aria-controls="topOverviewWrap" aria-label="Show overview section" onclick="toggleTopOverview()">
+        <span class="ov-tb-left">
+          <span id="ovMiniDot" class="ov-tb-dot" aria-hidden="true"></span>
+          <span id="ovMiniMonth" class="ov-tb-month">December 2026</span>
+          <span class="ov-tb-sep" aria-hidden="true">•</span>
+          <span id="ovMiniRate" class="ov-tb-rate mono">৳0.00/meal</span>
+          <span id="ovMiniStatus" class="pill ov-tb-pill hidden"></span>
+        </span>
+        <span class="ov-tb-right">
+          <span id="ovToggleText">Show<span class="ov-lbl-extra"> overview</span></span>
+          <span class="ov-arrow-pill" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </span>
+      </button>
+
+      <!-- COLLAPSIBLE OVERVIEW WRAPPER (MONTH BAR + HERO BENTO + MINI CHARTS) -->
+      <div id="topOverviewWrap" class="top-ov-wrap is-open" aria-hidden="false">
+        <div class="top-ov-inner">
+      <!-- GLOBAL MONTH SWITCHER -->
       <section id="globalMonthBar" class="bento-card global-month-bar">
         <div class="gmb-left">
           <button type="button" class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)" title="Previous Month" aria-label="Previous Month"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -1120,7 +1247,7 @@
         </div>
       </section>
 
-      <!-- MESS TOP BENTO (HIDDEN AUTOMATICALLY IN MY CASH TAB) -->
+      <!-- MESS TOP BENTO -->
       <section id="messTopBento" class="bento-top-grid">
         <div class="wallet-hero">
           <div>
@@ -1166,8 +1293,10 @@
           <div id="rateChartWrap" class="mini-svg-wrap"></div>
         </div>
       </section>
+        </div>
+      </div>
 
-      <!-- TAB 1: LEDGER -->
+      <!-- TAB 1: HOME (formerly Ledger) -->
       <section id="tab-ledger" class="bento-card panel">
         <div class="panel-title">
           <div class="sub-tab-bar">
@@ -1768,7 +1897,7 @@
 
     <!-- MOBILE FLOATING DOCK -->
     <nav class="mobile-dock">
-      <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span>Ledger</span></button>
+      <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Home</span></button>
       <button class="dock-btn" data-tab="cash" onclick="switchTab('cash')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>My Cash</span></button>
       <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>Meals</span></button>
       <button class="dock-btn" data-tab="leave" onclick="switchTab('leave')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg></span><span>Leave</span></button>
@@ -2212,7 +2341,9 @@
       shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
       eyeOff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
       keyRound: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
-      calculator: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>'
+      calculator: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+      home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+      chevDown: '<path d="m6 9 6 6 6-6"/>'
     };
     function ico(name, cls = "ico") {
       return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG_PATHS[name] || ""}</svg>`;
@@ -4526,11 +4657,45 @@
     function copyInviteCode() { const c = document.getElementById("dashCodeBadge").textContent; navigator.clipboard?.writeText(c); showToast(`Copied: ${c}`); }
     function toggleMobileMore(forceState) { const s = document.getElementById("mobileMoreSheet"); s.classList.toggle("hidden", typeof forceState === "boolean" ? !forceState : undefined); }
 
+    let activeMainTab = "ledger";
+    let topOverviewExpanded = false;
+
+    function syncTopOverviewVisibility() {
+      const isHome = activeMainTab === "ledger";
+      const bar = document.getElementById("topOverviewToggleBar");
+      const wrap = document.getElementById("topOverviewWrap");
+      const txt = document.getElementById("ovToggleText");
+      const shouldShow = isHome || topOverviewExpanded;
+
+      if (bar) {
+        bar.classList.toggle("hidden", isHome);
+        bar.classList.toggle("is-open", topOverviewExpanded);
+        bar.setAttribute("aria-expanded", topOverviewExpanded ? "true" : "false");
+        bar.setAttribute("aria-label", topOverviewExpanded ? "Hide overview section" : "Show overview section");
+      }
+      if (txt) {
+        txt.innerHTML = topOverviewExpanded
+          ? 'Hide<span class="ov-lbl-extra"> overview</span>'
+          : 'Show<span class="ov-lbl-extra"> overview</span>';
+      }
+      if (wrap) {
+        wrap.classList.toggle("is-open", shouldShow);
+        wrap.setAttribute("aria-hidden", shouldShow ? "false" : "true");
+        wrap.inert = !shouldShow;
+      }
+    }
+
+    function toggleTopOverview() {
+      if (activeMainTab === "ledger") return;
+      topOverviewExpanded = !topOverviewExpanded;
+      syncTopOverviewVisibility();
+    }
+
     function switchTab(tabName) {
       toggleMobileMore(false);
-      document.getElementById("messTopBento").classList.toggle("hidden", tabName === "cash");
-      document.getElementById("globalMonthBar").classList.toggle("hidden", tabName === "cash");
-      document.getElementById("messChartsStrip").classList.toggle("hidden", tabName === "cash");
+      activeMainTab = tabName;
+      topOverviewExpanded = false;
+      syncTopOverviewVisibility();
       ["ledger","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
         const sec = document.getElementById(`tab-${t}`);
         sec.classList.toggle("hidden", t !== tabName);
@@ -4796,6 +4961,32 @@
       document.getElementById("kpiPayCount").textContent = `${paymentLogs.length} entries`;
       setAnimatedValue("kpiCashHand", cashInHand, (v) => `${v >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(v))}`);
       setAnimatedValue("kpiUtilityShare", utilShare, (v) => `৳${fmtNum(v, 0)}`);
+      const ovMonthEl = document.getElementById("ovMiniMonth");
+      const ovRateEl = document.getElementById("ovMiniRate");
+      const ovDotEl = document.getElementById("ovMiniDot");
+      const ovStatusEl = document.getElementById("ovMiniStatus");
+      if (ovMonthEl) ovMonthEl.textContent = ctx.label;
+      if (ovRateEl) ovRateEl.textContent = `৳${mealRate.toFixed(2)}/meal`;
+      if (ovDotEl) {
+        ovDotEl.className = "ov-tb-dot" + (ctx.mode === "archive" || ctx.mode === "archive-empty" ? " is-archive" : ctx.mode === "future" ? " is-future" : "");
+      }
+      if (ovStatusEl) {
+        if (ctx.mode === "archive") {
+          ovStatusEl.textContent = "ARCHIVE";
+          ovStatusEl.className = "pill ov-tb-pill gmb-archive";
+        } else if (ctx.mode === "future") {
+          ovStatusEl.textContent = "UPCOMING";
+          ovStatusEl.className = "pill ov-tb-pill gmb-future";
+        } else if (ctx.mode === "archive-empty") {
+          ovStatusEl.textContent = "EMPTY";
+          ovStatusEl.className = "pill ov-tb-pill";
+        } else {
+          ovStatusEl.textContent = "";
+          ovStatusEl.className = "pill ov-tb-pill hidden";
+        }
+      }
+      syncTopOverviewVisibility();
+
       const burnPct = totalCollected > 0 ? Math.min(100, (totalBazar / totalCollected) * 100) : (totalBazar > 0 ? 100 : 0);
       document.getElementById("burnLabel").textContent = `${burnPct.toFixed(1)}%`;
       const barFill = document.getElementById("burnBarFill");
@@ -5345,7 +5536,7 @@
       onTgModeChange, onTgSettingChange, onTgBcInput, insertTgPlaceholder, setTgPreviewMode, renderTgPreview,
       saveTgSettings, resetTgSettingsDefault, setTgTargetMode, toggleTgMemberCheck, selectAllTgMembers,
       applyTgPreset, sendTgBroadcast, deleteTgBroadcast, clearFinishedTgBroadcasts,
-      setAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
+      setAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleTopOverview, toggleMobileMore,
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
