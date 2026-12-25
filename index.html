@@ -690,6 +690,56 @@
       .kpi-progress-fill { transition: none !important; }
     }
 
+
+    /* ====== AUTH: GOOGLE SIGN-IN, PW TOGGLE & SECURITY MODAL ====== */
+    .auth-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 16px 0 14px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border-soft);
+    }
+    .btn-google {
+      width: 100%; background: #ffffff; color: #1f241f;
+      border: 1.5px solid rgba(56, 36, 13, 0.22);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-weight: 700;
+    }
+    .btn-google:hover { background: #f8f6f2; }
+    body[data-theme="dark"] .btn-google {
+      background: #241A13; color: #F5EBD6;
+      border-color: rgba(245, 235, 214, 0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    body[data-theme="dark"] .btn-google:hover {
+      background: #2e2219; border-color: rgba(217, 119, 6, 0.48);
+    }
+    .g-logo { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 46px; }
+    .pw-toggle-btn {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 10px;
+      border: none; background: transparent; color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; transition: background 0.16s, color 0.16s;
+    }
+    .pw-toggle-btn:hover { background: var(--row-hover); color: var(--text-main); }
+    .pw-toggle-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+    .pw-toggle-btn .ico { width: 18px; height: 18px; }
+
+    .auth-note-box {
+      padding: 10px 12px; border-radius: 12px; font-size: 0.8rem; line-height: 1.45;
+      background: rgba(217, 119, 6, 0.10); border: 1px solid rgba(217, 119, 6, 0.30);
+      color: var(--text-main); margin-bottom: 14px;
+    }
+    .provider-row {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-bottom: 14px;
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -738,14 +788,25 @@
         <button id="btnModeReg" class="btn btn-ghost btn-full" onclick="setAuthMode('register')">Open Account</button>
       </div>
       <form id="authForm" onsubmit="handleAuth(event)">
-        <div id="nameField" class="field hidden"><label>Full Name</label><input type="text" id="authName" placeholder="e.g., Ahamed Jubayer" /></div>
-        <div class="field"><label>Email Address</label><input type="email" id="authEmail" required placeholder="member@mess.com" /></div>
-        <div class="field"><label>Password (min 6 chars)</label><input type="password" id="authPass" minlength="6" required placeholder="••••••••" /></div>
+        <div id="nameField" class="field hidden"><label>Full Name</label><input type="text" id="authName" autocomplete="name" placeholder="e.g., Ahamed Jubayer" /></div>
+        <div class="field"><label>Email Address</label><input type="email" id="authEmail" autocomplete="email" required placeholder="member@mess.com" /></div>
+        <div class="field">
+          <label>Password (min 6 chars)</label>
+          <div class="pw-wrap">
+            <input type="password" id="authPass" autocomplete="current-password" minlength="6" required placeholder="••••••••" />
+            <button type="button" class="pw-toggle-btn" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility('authPass', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
         <div id="forgotPassWrap" style="text-align:right; margin:-6px 0 14px;">
           <button type="button" onclick="handleForgotPassword()" style="background:none; border:none; color:var(--rose); font-family:inherit; font-size:0.82rem; font-weight:700; cursor:pointer; padding:2px 4px;">Forgot Password?</button>
         </div>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
       </form>
+      <div class="auth-divider"><span>OR</span></div>
+      <button type="button" id="btnGoogleSignIn" class="btn btn-google" onclick="handleGoogleSignIn()">
+        <svg class="g-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        <span>Continue with Google</span>
+      </button>
     </div>
   </section>
 
@@ -757,7 +818,10 @@
           <h2 style="font-size:1.75rem; font-weight:800;">Welcome, <span id="hubUserName"></span></h2>
           <p style="color:var(--text-muted); font-size:0.9rem;">Create a new mess workspace or join with a group code.</p>
         </div>
-        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openChangePasswordModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Password</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        </div>
       </div>
       <div class="hub-grid">
         <div class="bento-card panel">
@@ -810,7 +874,8 @@
           <p style="font-size:0.72rem; color:var(--sidebar-text); margin-bottom:10px;">Log meals, cash &amp; get 12:01 AM alerts.</p>
           <button class="btn btn-peach btn-sm btn-full" onclick="openTelegramModal()">Connect Telegram Bot</button>
         </div>
-        <button class="btn btn-telegram btn-sm btn-full" style="margin-top:10px;" onclick="logout()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Logout</button>
+        <button type="button" class="btn btn-telegram btn-sm btn-full" style="margin-top:10px;" onclick="openChangePasswordModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Change Password</button>
+        <button class="btn btn-telegram btn-sm btn-full" style="margin-top:8px;" onclick="logout()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Logout</button>
       </div>
     </aside>
 
@@ -1514,6 +1579,7 @@
           <button class="btn btn-ghost btn-sm" onclick="switchTab('utilities')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Other Cost</button>
           <button class="btn btn-peach btn-sm" onclick="switchTab('report')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Report</button>
           <button id="mobBtnOwner" class="btn btn-ghost btn-sm" onclick="switchTab('owner')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg> Owner Panel</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleMobileMore(false); openChangePasswordModal();"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Password</button>
           <button class="btn btn-ghost btn-sm" onclick="logout()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Logout</button>
         </div>
       </div>
@@ -1746,6 +1812,52 @@
     </div>
   </div>
 
+
+  <!-- CHANGE / SET PASSWORD MODAL -->
+  <div id="changePasswordModal" class="modal-backdrop hidden" onclick="closeChangePasswordModal()">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="cpModalTitle" class="panel-title inline-ico" style="margin-bottom:0;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Change Password</h3>
+        <button type="button" class="btn btn-ghost btn-sm" aria-label="Close" onclick="closeChangePasswordModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div id="cpProviderRow" class="provider-row"></div>
+      <div id="cpGoogleOnlyNotice" class="auth-note-box hidden">
+        You signed in with <strong>Google</strong> and haven't set a password yet. Create one below so you can sign in with either Google or Email &amp; Password.
+      </div>
+      <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+        <div id="cpCurrentWrap" class="field">
+          <label>Current Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="cpCurrentPass" autocomplete="current-password" placeholder="Enter current password" />
+            <button type="button" class="pw-toggle-btn" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility('cpCurrentPass', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="field">
+          <label>New Password (min 6 chars)</label>
+          <div class="pw-wrap">
+            <input type="password" id="cpNewPass" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters" />
+            <button type="button" class="pw-toggle-btn" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility('cpNewPass', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Confirm New Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="cpConfirmPass" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" />
+            <button type="button" class="pw-toggle-btn" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility('cpConfirmPass', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div id="cpForgotWrap" style="text-align:right; margin:-6px 0 14px;">
+          <button type="button" onclick="sendResetEmailForCurrentUser()" style="background:none; border:none; color:var(--rose); font-family:inherit; font-size:0.8rem; font-weight:700; cursor:pointer; padding:2px 4px;">Forgot current password? Send reset link</button>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-ghost btn-full" onclick="closeChangePasswordModal()">Cancel</button>
+          <button type="submit" id="cpSubmitBtn" class="btn btn-emerald btn-full">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- PWA INSTALL POPUP BANNER -->
   <div id="pwaInstallBanner" style="display:none; position:fixed; bottom:84px; left:12px; right:12px; z-index:1200; background:var(--card-strong); border:1px solid var(--border-soft); border-radius:18px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.45); align-items:center; justify-content:space-between; gap:10px;">
     <div style="font-size:0.84rem;">
@@ -1761,7 +1873,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, reauthenticateWithPopup, EmailAuthProvider, reauthenticateWithCredential, updatePassword, linkWithCredential, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, updateDoc, collection, query, where, getDocs, onSnapshot, runTransaction, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1840,7 +1952,9 @@
       megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
       settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
       creditCard: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
-      shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
+      shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+      eyeOff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+      keyRound: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>'
     };
     function ico(name, cls = "ico") {
       return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG_PATHS[name] || ""}</svg>`;
@@ -3526,6 +3640,203 @@
       });
     });
 
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    // Capture errors/results if a mobile browser fell back to redirect sign-in
+    getRedirectResult(auth).then((res) => {
+      if (res && res.user) showToast(`Signed in as ${res.user.displayName || res.user.email}!`, "success");
+    }).catch((err) => {
+      showToast(friendlyAuthError(err), "error");
+    });
+
+    function friendlyAuthError(err) {
+      const code = (err && err.code) || "";
+      switch (code) {
+        case "auth/popup-blocked":
+          return "Popup blocked by browser. Redirecting to Google Sign-In...";
+        case "auth/popup-closed-by-user":
+        case "auth/cancelled-popup-request":
+          return "Google Sign-In canceled.";
+        case "auth/unauthorized-domain":
+          return "This domain is not authorized yet in Firebase Console -> Authentication -> Settings -> Authorized domains.";
+        case "auth/operation-not-allowed":
+          return "Google Sign-In is disabled. Enable it in Firebase Console -> Authentication -> Sign-in method.";
+        case "auth/account-exists-with-different-credential":
+          return "This email already uses another sign-in method (e.g., Email/Password). Sign in with that method first.";
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "Current password is incorrect.";
+        case "auth/weak-password":
+          return "Password is too weak. Use at least 6 characters.";
+        case "auth/too-many-requests":
+          return "Too many attempts. Please wait a few minutes and try again.";
+        case "auth/requires-recent-login":
+          return "For security, please sign in again and retry.";
+        default:
+          return String((err && err.message) || "Authentication failed.").replace("Firebase:", "").trim();
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      if (btnEl) {
+        btnEl.innerHTML = show ? ico("eyeOff") : ico("eye");
+        btnEl.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        btnEl.setAttribute("aria-pressed", show ? "true" : "false");
+      }
+    }
+
+    function resetPasswordField(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.value = "";
+      inp.type = "password";
+      const wrap = inp.closest(".pw-wrap");
+      const btn = wrap ? wrap.querySelector(".pw-toggle-btn") : null;
+      if (btn) {
+        btn.innerHTML = ico("eye");
+        btn.setAttribute("aria-label", "Show password");
+        btn.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      const btn = document.getElementById("btnGoogleSignIn");
+      if (btn) btn.disabled = true;
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        if (res && res.user) {
+          showToast(`Welcome, ${res.user.displayName || res.user.email}!`, "success");
+        }
+      } catch (err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+          showToast("Popup blocked — redirecting to Google...", "info");
+          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { showToast(friendlyAuthError(e2), "error"); }
+        } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+          showToast("Google Sign-In canceled.", "warn");
+        } else {
+          showToast(friendlyAuthError(err), "error");
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function getUserAuthProviders(user) {
+      if (!user || !Array.isArray(user.providerData)) return { hasPassword: false, hasGoogle: false };
+      return {
+        hasPassword: user.providerData.some((p) => p && p.providerId === "password"),
+        hasGoogle: user.providerData.some((p) => p && p.providerId === "google.com")
+      };
+    }
+
+    function openChangePasswordModal() {
+      if (!currentAuthUser) return showToast("Please sign in first.", "warn");
+      const { hasPassword, hasGoogle } = getUserAuthProviders(currentAuthUser);
+      ["cpCurrentPass", "cpNewPass", "cpConfirmPass"].forEach(resetPasswordField);
+
+      const title = document.getElementById("cpModalTitle");
+      const notice = document.getElementById("cpGoogleOnlyNotice");
+      const curWrap = document.getElementById("cpCurrentWrap");
+      const curInp = document.getElementById("cpCurrentPass");
+      const forgotWrap = document.getElementById("cpForgotWrap");
+      const subBtn = document.getElementById("cpSubmitBtn");
+      const provRow = document.getElementById("cpProviderRow");
+
+      const badges = [];
+      if (hasGoogle) badges.push(`<span class="pill inline-ico">${ico("checkCircle")} Google Linked</span>`);
+      if (hasPassword) badges.push(`<span class="pill inline-ico">${ico("lock")} Email/Password</span>`);
+      if (provRow) {
+        provRow.innerHTML = `<span style="font-size:0.74rem; color:var(--text-muted); font-weight:700; margin-right:2px;">Sign-in:</span>` + badges.join("");
+      }
+
+      if (hasPassword) {
+        title.innerHTML = `${ico("keyRound")} Change Password`;
+        notice.classList.add("hidden");
+        curWrap.classList.remove("hidden");
+        curInp.required = true;
+        forgotWrap.classList.remove("hidden");
+        subBtn.textContent = "Update Password";
+      } else {
+        title.innerHTML = `${ico("keyRound")} Set Account Password`;
+        notice.classList.remove("hidden");
+        curWrap.classList.add("hidden");
+        curInp.required = false;
+        forgotWrap.classList.add("hidden");
+        subBtn.textContent = "Set Password";
+      }
+      openModal("changePasswordModal");
+      setTimeout(() => {
+        const focusEl = hasPassword ? curInp : document.getElementById("cpNewPass");
+        if (focusEl) focusEl.focus();
+      }, 60);
+    }
+
+    function closeChangePasswordModal() {
+      ["cpCurrentPass", "cpNewPass", "cpConfirmPass"].forEach(resetPasswordField);
+      closeModal("changePasswordModal");
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const user = currentAuthUser;
+      if (!user) return showToast("Please sign in again.", "warn");
+      const { hasPassword } = getUserAuthProviders(user);
+      const curPass = document.getElementById("cpCurrentPass").value;
+      const newPass = document.getElementById("cpNewPass").value;
+      const confirmPass = document.getElementById("cpConfirmPass").value;
+
+      if (newPass.length < 6) return showToast("New password must be at least 6 characters.", "warn");
+      if (newPass !== confirmPass) return showToast("New password and confirmation do not match.", "error");
+      if (hasPassword && !curPass) return showToast("Enter your current password.", "warn");
+      if (hasPassword && curPass === newPass) return showToast("New password must be different from your current password.", "warn");
+
+      const btn = document.getElementById("cpSubmitBtn");
+      btn.disabled = true;
+      try {
+        if (hasPassword) {
+          const cred = EmailAuthProvider.credential(user.email, curPass);
+          await reauthenticateWithCredential(user, cred);
+          await updatePassword(user, newPass);
+          closeChangePasswordModal();
+          showToast("Password updated successfully!", "success");
+        } else {
+          const emailCred = EmailAuthProvider.credential(user.email, newPass);
+          try {
+            await linkWithCredential(user, emailCred);
+          } catch (linkErr) {
+            if (linkErr && linkErr.code === "auth/requires-recent-login") {
+              await reauthenticateWithPopup(user, googleProvider);
+              await linkWithCredential(user, emailCred);
+            } else {
+              throw linkErr;
+            }
+          }
+          closeChangePasswordModal();
+          showToast("Password set! You can now sign in with Google or Email/Password.", "success");
+        }
+      } catch (err) {
+        showToast(friendlyAuthError(err), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function sendResetEmailForCurrentUser() {
+      if (!currentAuthUser || !currentAuthUser.email) return showToast("No email found on this account.", "warn");
+      try {
+        await sendPasswordResetEmail(auth, currentAuthUser.email);
+        showToast(`Reset link sent to ${currentAuthUser.email}! Check Spam too.`, "success");
+      } catch (err) {
+        showToast(friendlyAuthError(err), "error");
+      }
+    }
+
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("nameField").classList.toggle("hidden", mode === "login");
@@ -3533,6 +3844,8 @@
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
       document.getElementById("btnModeLogin").className = mode === "login" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
       document.getElementById("btnModeReg").className = mode === "register" ? "btn btn-primary btn-full" : "btn btn-ghost btn-full";
+      const ap = document.getElementById("authPass");
+      if (ap) ap.setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
     }
     async function handleAuth(e) {
       e.preventDefault();
@@ -3545,7 +3858,7 @@
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
           await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email, messId: null, personalCash: [] });
         } else { await signInWithEmailAndPassword(auth, email, pass); }
-      } catch (err) { showToast(err.message.replace("Firebase:", "").trim()); } finally { btn.disabled = false; }
+      } catch (err) { showToast(friendlyAuthError(err), "error"); } finally { btn.disabled = false; }
     }
     async function handleForgotPassword() {
       const emailInput = document.getElementById("authEmail");
@@ -3558,7 +3871,7 @@
         await sendPasswordResetEmail(auth, email);
         showToast("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে! (Spam ফোল্ডারও চেক করুন)");
       } catch (err) {
-        showToast(err.message.replace("Firebase:", "").trim());
+        showToast(friendlyAuthError(err), "error");
       }
     }
     async function logout() { await signOut(auth); showToast("Logged out."); }
@@ -4365,7 +4678,7 @@
         const dlg = document.getElementById("uiDialogModal");
         if (dlg && !dlg.classList.contains("hidden")) { resolveUiDialog(false); return; }
         const openModals = Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)"));
-        if (openModals.length) { openModals[openModals.length - 1].classList.add("hidden"); return; }
+        if (openModals.length) { const top = openModals[openModals.length - 1]; if (top.id === "changePasswordModal") closeChangePasswordModal(); else top.classList.add("hidden"); return; }
         const ms = document.getElementById("mobileMoreSheet");
         if (ms && !ms.classList.contains("hidden")) toggleMobileMore(false);
       }
@@ -4383,7 +4696,7 @@
       onTgModeChange, onTgSettingChange, onTgBcInput, insertTgPlaceholder, setTgPreviewMode, renderTgPreview,
       saveTgSettings, resetTgSettingsDefault, setTgTargetMode, toggleTgMemberCheck, selectAllTgMembers,
       applyTgPreset, sendTgBroadcast, deleteTgBroadcast, clearFinishedTgBroadcasts,
-      setAuthMode, handleAuth, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
+      setAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleMobileMore,
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
