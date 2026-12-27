@@ -353,7 +353,8 @@
       .gmb-title { min-width: 110px; font-size: 0.88rem; }
       .gmb-select { flex: 1; min-width: 0; }
       .bento-card:hover { transform: none; }
-      .top-strip { gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px; background: var(--card-surface); border: 1px solid var(--border-soft); backdrop-filter: blur(14px); }
+      .top-strip { flex-wrap: nowrap; align-items: center; gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: 18px; background: var(--card-surface); border: 1px solid var(--border-soft); backdrop-filter: blur(14px); }
+      .top-brand-left { flex: 1; }
       .mob-only-logo { display: flex; width: 32px; height: 32px; font-size: 0.95rem; border-radius: 10px; }
       #dashMessName { font-size: 1.05rem !important; }
       #currentUserTag { display: none; }
@@ -410,9 +411,9 @@
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       body { background: #fff !important; }
-      .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #btnSideCollapse, #btnSideExpand, #sideRailTooltip, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #pwaInstallBanner,
+      .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #btnSideCollapse, #btnSideExpand, #sideRailTooltip, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #notifBackdrop, #notifPopover, #topNotifBtn, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
-      #tab-utilities, #tab-notifications, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
+      #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
       #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
       .main-area { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .report-sheet { max-width: 100% !important; }
@@ -522,7 +523,7 @@
     }
 
     /* Interactive Mini Charts Strip */
-    .charts-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .charts-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; margin-bottom: 0; }
     .chart-card { padding: 18px 20px; }
     .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .chart-title { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; font-weight: 800; color: var(--text-main); }
@@ -534,7 +535,7 @@
     .chart-pt { cursor: pointer; transition: r 0.16s; }
     .chart-axis-note { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
     .chart-empty { height: 132px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-muted); border: 1px dashed var(--border-soft); border-radius: 14px; background: var(--input-bg); }
-    @media (max-width: 960px) { .charts-strip { grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; } }
+    @media (max-width: 960px) { .charts-strip { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; margin-bottom: 0; } }
 
     /* Instant Search Bar */
     .search-bar-wrap { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
@@ -2105,6 +2106,642 @@
       gap: 4px;
     }
 
+
+    /* ====== MEMBER DASHBOARD (ROLE-SPECIFIC HERO + 2 STACKED KPI CARDS) ====== */
+    .member-top-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+    .member-top-grid > * { min-width: 0; }
+
+    .mem-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 24px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--hero-bg);
+      color: #FDFBD4;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-hero);
+    }
+    .mem-hero-card::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      top: -110px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(253, 251, 212, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+    body[data-theme="dark"] .mem-hero-card {
+      background:
+        radial-gradient(circle at 86% 16%, rgba(217, 119, 6, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 46%),
+        linear-gradient(145deg, #1A130F 0%, #221710 56%, #130D09 100%);
+      border-color: rgba(245, 235, 214, 0.13);
+      color: #F5EBD6;
+    }
+    body[data-theme="dark"] .mem-hero-card::after {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 70%);
+    }
+
+    .mem-hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mem-hero-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(253, 251, 212, 0.84);
+      letter-spacing: -0.01em;
+    }
+    body[data-theme="dark"] .mem-hero-label {
+      color: rgba(245, 235, 214, 0.72);
+    }
+    .mem-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mem-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .mem-status-pill.is-pos {
+      background: rgba(52, 211, 153, 0.22);
+      color: #A7F3D0;
+      border: 1px solid rgba(110, 231, 183, 0.36);
+    }
+    .mem-status-pill.is-neg {
+      background: rgba(251, 113, 133, 0.24);
+      color: #FECDD3;
+      border: 1px solid rgba(251, 113, 133, 0.42);
+    }
+    .mem-status-pill.is-settled {
+      background: rgba(253, 251, 212, 0.16);
+      color: #FDFBD4;
+      border: 1px solid rgba(253, 251, 212, 0.26);
+    }
+    body[data-theme="dark"] .mem-status-pill.is-pos {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+    body[data-theme="dark"] .mem-status-pill.is-neg {
+      background: rgba(244, 63, 94, 0.16);
+      color: #FB7185;
+      border-color: rgba(251, 113, 133, 0.28);
+    }
+    body[data-theme="dark"] .mem-status-pill.is-settled {
+      background: rgba(245, 235, 214, 0.08);
+      color: #D6C2AA;
+      border-color: rgba(245, 235, 214, 0.16);
+    }
+
+    .mem-hero-amount {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.15rem, 3.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-top: 6px;
+      color: #FDFBD4;
+    }
+    .mem-hero-amount.is-pos { color: #6EE7B7; }
+    .mem-hero-amount.is-neg { color: #FCA5A5; }
+    body[data-theme="dark"] .mem-hero-amount { color: #F5EBD6; }
+    body[data-theme="dark"] .mem-hero-amount.is-pos { color: #34D399; }
+    body[data-theme="dark"] .mem-hero-amount.is-neg { color: #FB7185; }
+
+    .mem-sub-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .mem-sub-card {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(255, 253, 232, 0.12);
+      border: 1px solid rgba(253, 251, 212, 0.20);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    body[data-theme="dark"] .mem-sub-card {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(245, 235, 214, 0.10);
+    }
+    .mem-sub-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(253, 251, 212, 0.78);
+      margin-bottom: 5px;
+    }
+    body[data-theme="dark"] .mem-sub-lbl {
+      color: rgba(245, 235, 214, 0.56);
+    }
+    .mem-sub-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #FDFBD4;
+      letter-spacing: -0.02em;
+    }
+    body[data-theme="dark"] .mem-sub-val {
+      color: #FAF4EC;
+    }
+
+    .mem-hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .mem-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .mem-act-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .mem-act-btn:active { transform: scale(0.97); }
+    .mem-act-btn .ico { width: 16px; height: 16px; }
+    .mem-act-btn.is-primary {
+      border: none;
+      background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
+      color: #1C1006;
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.52);
+    }
+    body[data-theme="dark"] .mem-act-btn.is-primary {
+      background: linear-gradient(90deg, #B45309 0%, #D97706 52%, #F59E0B 100%);
+      color: #FFFDF7;
+    }
+    .mem-act-btn.is-ghost {
+      background: rgba(0, 0, 0, 0.24);
+      color: #FDFBD4;
+      border: 1px solid rgba(253, 251, 212, 0.28);
+    }
+    body[data-theme="dark"] .mem-act-btn.is-ghost {
+      background: rgba(255, 255, 255, 0.055);
+      color: #F5EBD6;
+      border-color: rgba(245, 235, 214, 0.15);
+    }
+    .mem-act-btn.is-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+
+    .mem-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mem-side-card {
+      flex: 1;
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    body[data-theme="dark"] .mem-side-card {
+      background:
+        radial-gradient(circle at 92% 16%, rgba(217, 119, 6, 0.11), transparent 55%),
+        rgba(24, 17, 13, 0.90);
+      border-color: rgba(245, 235, 214, 0.12);
+    }
+    body[data-theme="dark"] .mem-side-card.is-collected-card {
+      background:
+        radial-gradient(circle at 92% 16%, rgba(16, 185, 129, 0.10), transparent 55%),
+        rgba(24, 17, 13, 0.90);
+    }
+    .mem-side-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .mem-side-val {
+      font-size: clamp(1.65rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-top: 10px;
+      line-height: 1.1;
+    }
+    .mem-side-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .mem-side-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mem-side-ico .ico { width: 22px; height: 22px; stroke-width: 2; }
+    .mem-side-ico.is-rate {
+      background: linear-gradient(135deg, #B45309 0%, #D97706 55%, #F59E0B 100%);
+      color: #FFFDF7;
+      box-shadow: 0 8px 22px -4px rgba(217, 119, 6, 0.50);
+    }
+    .mem-side-ico.is-collected {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -4px rgba(16, 185, 129, 0.45);
+    }
+    .mem-side-ico.is-fund {
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -4px rgba(14, 165, 233, 0.45);
+    }
+    body[data-theme="dark"] .mem-side-card.is-fund-card {
+      background:
+        radial-gradient(circle at 92% 16%, rgba(14, 165, 233, 0.12), transparent 55%),
+        rgba(24, 17, 13, 0.90);
+    }
+    .mem-bottom-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      flex: 1;
+    }
+    .mem-bottom-pair .mem-side-card {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 16px 16px 15px;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mem-side-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mem-bottom-pair .mem-side-lbl {
+      font-size: 0.69rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .mem-bottom-pair .mem-side-val {
+      font-size: clamp(1.26rem, 1.85vw, 1.6rem);
+      margin-top: 0;
+      word-break: break-word;
+    }
+    .mem-bottom-pair .mem-side-sub {
+      font-size: 0.72rem;
+      margin-top: 4px;
+    }
+    .mem-bottom-pair .mem-side-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+    .mem-bottom-pair .mem-side-ico .ico {
+      width: 17px;
+      height: 17px;
+    }
+    .mem-side-val.is-pos { color: var(--pos-col); }
+    .mem-side-val.is-neg { color: var(--neg-col); }
+
+    @media (max-width: 960px) {
+      .member-top-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .mem-hero-card {
+        padding: 20px 18px 18px;
+        border-radius: 22px;
+        gap: 15px;
+      }
+      .mem-sub-grid { gap: 8px; }
+      .mem-sub-card { padding: 11px 10px; border-radius: 13px; }
+      .mem-sub-lbl { font-size: 0.62rem; letter-spacing: 0.04em; }
+      .mem-sub-val { font-size: 1.05rem; }
+      .mem-hero-actions { gap: 7px; }
+      .mem-act-btn {
+        height: 38px;
+        padding: 0 13px;
+        font-size: 0.79rem;
+        flex: 1 1 auto;
+      }
+      .mem-right-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .mem-bottom-pair {
+        gap: 10px;
+      }
+      .mem-side-card {
+        padding: 15px 14px;
+        border-radius: 18px;
+        gap: 8px;
+      }
+      .mem-bottom-pair .mem-side-card {
+        padding: 14px 13px;
+        gap: 8px;
+      }
+      .mem-side-val { font-size: 1.38rem; margin-top: 7px; }
+      .mem-bottom-pair .mem-side-val { font-size: 1.24rem; margin-top: 0; }
+      .mem-side-sub { font-size: 0.71rem; }
+      .mem-side-ico { width: 36px; height: 36px; border-radius: 11px; }
+      .mem-bottom-pair .mem-side-ico { width: 30px; height: 30px; border-radius: 9px; }
+      .mem-side-ico .ico { width: 18px; height: 18px; }
+      .mem-bottom-pair .mem-side-ico .ico { width: 15px; height: 15px; }
+    }
+    @media (max-width: 360px) {
+      .mem-bottom-pair { grid-template-columns: 1fr; }
+    }
+
+
+    /* ====== TOP BAR NOTIFICATION BELL & POPOVER PANEL ====== */
+    .top-notif-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      touch-action: manipulation;
+    }
+    .top-notif-btn .ico { width: 19px; height: 19px; stroke-width: 1.95; }
+    .top-notif-btn:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      transform: translateY(-1px);
+    }
+    .top-notif-btn:active { transform: scale(0.94); }
+    .top-notif-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .top-notif-btn.is-open {
+      background: var(--btn-pri);
+      border-color: transparent;
+      color: #FDFBD4;
+      box-shadow: 0 8px 20px -6px rgba(192, 88, 0, 0.45);
+    }
+    .top-notif-btn.has-unread:not(.is-open) {
+      border-color: rgba(217, 119, 6, 0.52);
+      color: var(--rose);
+    }
+    body[data-theme="dark"] .top-notif-btn {
+      background: rgba(26, 19, 14, 0.92);
+      border-color: rgba(245, 235, 214, 0.13);
+      color: #F5EBD6;
+    }
+    body[data-theme="dark"] .top-notif-btn:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #F59E0B;
+    }
+    body[data-theme="dark"] .top-notif-btn.has-unread:not(.is-open) {
+      border-color: rgba(245, 158, 11, 0.52);
+      color: #F59E0B;
+    }
+    body[data-theme="dark"] .top-notif-btn.is-open {
+      background: linear-gradient(135deg, #B45309, #D97706);
+      color: #FFFDF7;
+      box-shadow: 0 8px 22px -4px rgba(217, 119, 6, 0.55);
+    }
+
+    .top-notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #D97706;
+      color: #FFFDF7;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--sand);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+      pointer-events: none;
+    }
+    body[data-theme="dark"] .top-notif-badge {
+      background: #F59E0B;
+      color: #1C1006;
+      border-color: #0E0A07;
+    }
+
+    .notif-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1060;
+      background: transparent;
+    }
+    @media (max-width: 960px) {
+      .notif-backdrop {
+        background: rgba(0, 0, 0, 0.34);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+      }
+      body[data-theme="dark"] .notif-backdrop {
+        background: rgba(0, 0, 0, 0.50);
+      }
+    }
+
+    .notif-popover {
+      position: fixed;
+      z-index: 1070;
+      width: min(420px, calc(100vw - 24px));
+      max-height: min(76vh, 590px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card-strong);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 24px 54px -12px rgba(56, 36, 13, 0.38), 0 4px 16px rgba(0, 0, 0, 0.14);
+      animation: notifPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top right;
+    }
+    body[data-theme="dark"] .notif-popover {
+      background: rgba(24, 17, 13, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: rgba(245, 158, 11, 0.24);
+      box-shadow: 0 26px 60px -12px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(245, 235, 214, 0.06);
+    }
+    @keyframes notifPopIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .notif-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 14px 11px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+    .notif-pop-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 0;
+    }
+    .notif-pop-title .ico { color: var(--rose); width: 17px; height: 17px; }
+    .notif-pop-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .notif-pop-iconbtn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .notif-pop-iconbtn .ico { width: 15px; height: 15px; }
+    .notif-pop-iconbtn:hover { background: var(--row-hover); color: var(--text-main); border-color: var(--rose); }
+    .notif-pop-iconbtn.is-close:hover { background: var(--neg-col); color: #fff; border-color: transparent; }
+
+    .notif-pop-filters {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      background: rgba(56, 36, 13, 0.03);
+    }
+    body[data-theme="dark"] .notif-pop-filters {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .notif-pop-filters .mini-chip {
+      padding: 5px 10px;
+      font-size: 0.72rem;
+    }
+
+    .notif-pop-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px 13px 14px;
+    }
+    .notif-popover .notif-pending-box {
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .notif-popover .pending-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      gap: 8px;
+    }
+    .notif-popover .pending-card-title { font-size: 0.83rem; }
+    .notif-popover .pending-card-sub { font-size: 0.73rem; }
+    .notif-popover .notif-list { gap: 8px; }
+    .notif-popover .notif-item {
+      padding: 10px 11px;
+      border-radius: 13px;
+      gap: 10px;
+    }
+    .notif-popover .notif-ico-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+    .notif-popover .notif-title { font-size: 0.84rem; }
+    .notif-popover .notif-detail { font-size: 0.77rem; }
+    .notif-popover .empty-state { padding: 26px 12px; }
+
+    @media (max-width: 960px) {
+      .top-notif-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+      .notif-popover {
+        width: auto;
+        border-radius: 20px;
+        transform-origin: top center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .notif-popover { animation: none !important; }
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -2310,7 +2947,7 @@
         </div>
         <nav class="side-nav">
           <button class="side-item active" data-tab="ledger" data-tip="Home" aria-label="Home" onclick="switchTab('ledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
-          <button id="sideBtnNotifications" class="side-item" data-tab="notifications" data-tip="Notifications" aria-label="Notifications" onclick="switchTab('notifications')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Notifications</span><span id="sideNotifBadge" class="nav-badge hidden">0</span></button>
+          <button id="sideBtnFullLedger" class="side-item hidden" data-tab="fullledger" data-tip="Ledger" aria-label="Ledger" onclick="switchTab('fullledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg><span>Ledger</span></button>
           <button class="side-item" data-tab="cash" data-tip="My Cash Wallet" aria-label="My Cash Wallet" onclick="switchTab('cash')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>My Cash Wallet</span></button>
           <button class="side-item" data-tab="calendar" data-tip="Meal Calendar" aria-label="Meal Calendar" onclick="switchTab('calendar')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Meal Calendar</span></button>
           <button class="side-item" data-tab="leave" data-tip="Leave" aria-label="Leave" onclick="switchTab('leave')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg><span>Leave</span><span id="sideLeaveBadge" class="nav-badge hidden">0</span></button>
@@ -2349,6 +2986,10 @@
         </div>
         <div class="top-brand-right">
           <span id="currentUserTag" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);"></span>
+          <button type="button" id="topNotifBtn" class="top-notif-btn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPopover" title="Notifications" onclick="toggleNotifPopover()">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="topNotifBadge" class="top-notif-badge hidden">0</span>
+          </button>
         </div>
       </header>
 
@@ -2367,7 +3008,7 @@
         </span>
       </button>
 
-      <!-- COLLAPSIBLE OVERVIEW WRAPPER (MONTH BAR + HERO BENTO + MINI CHARTS) -->
+      <!-- COLLAPSIBLE OVERVIEW WRAPPER (MONTH BAR + ROLE-BASED HERO BENTO) -->
       <div id="topOverviewWrap" class="top-ov-wrap is-open" aria-hidden="false">
         <div class="top-ov-inner">
       <!-- GLOBAL MONTH SWITCHER -->
@@ -2413,21 +3054,94 @@
         </div>
       </section>
 
-      <!-- INTERACTIVE MINI CHARTS STRIP -->
-      <section id="messChartsStrip" class="charts-strip">
-        <div class="bento-card chart-card">
-          <div class="chart-head">
-            <span class="chart-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Daily Bazar Spend</span>
-            <span id="bazarChartReadout" class="chart-readout">Tap or hover a bar</span>
+      <!-- MEMBER TOP BENTO (SHOWN FOR REGULAR MEMBERS) -->
+      <section id="memberTopBento" class="member-top-grid hidden">
+        <div class="mem-hero-card">
+          <div>
+            <div class="mem-hero-top">
+              <div id="memHeroLabel" class="mem-hero-label">Your balance · December 2026</div>
+              <span id="memHeroStatusPill" class="mem-status-pill is-settled">
+                <span class="mem-status-dot" aria-hidden="true"></span>
+                <span id="memHeroStatusText">Settled</span>
+              </span>
+            </div>
+            <div id="memHeroBalance" class="mem-hero-amount mono">৳0</div>
           </div>
-          <div id="bazarChartWrap" class="mini-svg-wrap"></div>
+
+          <div class="mem-sub-grid">
+            <div class="mem-sub-card">
+              <div class="mem-sub-lbl">Your meals</div>
+              <div id="memMiniMeals" class="mem-sub-val mono">0</div>
+            </div>
+            <div class="mem-sub-card">
+              <div class="mem-sub-lbl">Your cost</div>
+              <div id="memMiniCost" class="mem-sub-val mono">৳0</div>
+            </div>
+            <div class="mem-sub-card">
+              <div class="mem-sub-lbl">You paid</div>
+              <div id="memMiniPaid" class="mem-sub-val mono">৳0</div>
+            </div>
+          </div>
+
+          <div class="mem-hero-actions">
+            <button type="button" id="memBtnReqBazar" class="mem-act-btn is-primary" onclick="openModal('addBazarModal')">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span>Request Bazar</span>
+            </button>
+            <button type="button" id="memBtnReqPay" class="mem-act-btn is-ghost" onclick="openModal('addPaymentModal')">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span>Request Payment</span>
+            </button>
+            <button type="button" class="mem-act-btn is-ghost" onclick="switchTab('calendar')">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              <span>Meals</span>
+            </button>
+            <button type="button" class="mem-act-btn is-ghost" onclick="openTelegramModal()">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+              <span>Telegram</span>
+            </button>
+          </div>
         </div>
-        <div class="bento-card chart-card">
-          <div class="chart-head">
-            <span class="chart-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Meal Rate Trend</span>
-            <span id="rateChartReadout" class="chart-readout">Tap or hover a point</span>
+
+        <div class="mem-right-stack">
+          <div class="bento-card mem-side-card">
+            <div>
+              <div class="mem-side-lbl">Meal Rate</div>
+              <div id="memMealRateVal" class="mem-side-val mono">৳0.00</div>
+              <div id="memTotalMealsSub" class="mem-side-sub">0 meals total</div>
+            </div>
+            <div class="mem-side-ico is-rate" aria-hidden="true">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
+            </div>
           </div>
-          <div id="rateChartWrap" class="mini-svg-wrap"></div>
+
+          <div class="mem-bottom-pair">
+            <div class="bento-card mem-side-card is-collected-card">
+              <div class="mem-side-head">
+                <div class="mem-side-lbl">Collected</div>
+                <div class="mem-side-ico is-collected" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+                </div>
+              </div>
+              <div>
+                <div id="memCollectedVal" class="mem-side-val mono">৳0</div>
+                <div id="memTotalCostSub" class="mem-side-sub">of ৳0 cost</div>
+              </div>
+            </div>
+
+            <div class="bento-card mem-side-card is-fund-card">
+              <div class="mem-side-head">
+                <div class="mem-side-lbl">Fund Left</div>
+                <div class="mem-side-ico is-fund" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                </div>
+              </div>
+              <div>
+                <div id="memFundLeftVal" class="mem-side-val mono">৳0</div>
+                <div id="memFundLeftSub" class="mem-side-sub">in mess fund</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
         </div>
@@ -2436,10 +3150,11 @@
       <!-- TAB 1: HOME (formerly Ledger) -->
       <section id="tab-ledger" class="bento-card panel">
         <div class="panel-title">
-          <div class="sub-tab-bar">
+          <div id="ledgerSubTabBar" class="sub-tab-bar">
             <button id="btnLedgerPersonal" class="sub-tab-btn active inline-ico" onclick="switchLedgerSubTab('personal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Personal</button>
             <button id="btnLedgerFull" class="sub-tab-btn inline-ico" onclick="switchLedgerSubTab('full')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg> Full</button>
           </div>
+          <span id="fullLedgerTitle" class="inline-ico hidden"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg> Full Mess Ledger</span>
           <span id="personalStatusPill" class="pill mono">Settled</span>
         </div>
 
@@ -3020,36 +3735,6 @@
         </div></div>
       </section>
 
-      <!-- TAB: NOTIFICATIONS & ACTIVITY -->
-      <section id="tab-notifications" class="bento-card panel hidden">
-        <div class="panel-title">
-          <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Notifications &amp; Activity</span>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="notifUnreadPill" class="pill mono">0 Unread</span>
-            <button type="button" class="btn btn-peach btn-sm" onclick="markAllNotificationsRead()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Mark all read</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="clearMyNotifications()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Clear</button>
-          </div>
-        </div>
-
-        <div id="notifPendingSection" class="notif-pending-box hidden">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <strong id="notifPendingHeading" class="inline-ico" style="font-size:0.9rem; color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending Approvals</strong>
-            <span id="notifPendingBadge" class="pill mono">0 pending</span>
-          </div>
-          <div id="notifPendingList" class="pending-card-list"></div>
-        </div>
-
-        <div class="notif-toolbar">
-          <div class="notif-filters">
-            <button type="button" id="notifFiltAll" class="mini-chip on" onclick="setNotifFilter('all')">All</button>
-            <button type="button" id="notifFiltUnread" class="mini-chip" onclick="setNotifFilter('unread')">Unread</button>
-            <button type="button" id="notifFiltDecided" class="mini-chip" onclick="setNotifFilter('decision')">Approve / Decline</button>
-            <button type="button" id="notifFiltActivity" class="mini-chip" onclick="setNotifFilter('activity')">Recent Activity</button>
-          </div>
-        </div>
-
-        <div id="notifFeedList" class="notif-list"></div>
-      </section>
 
       <!-- TAB 10: OWNER / ADMIN PANEL -->
       <section id="tab-owner" class="hidden">
@@ -3080,6 +3765,25 @@
           </div>
         </div>
       </section>
+
+      <!-- INTERACTIVE MINI CHARTS STRIP -->
+      <section id="messChartsStrip" class="charts-strip">
+        <div class="bento-card chart-card">
+          <div class="chart-head">
+            <span class="chart-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Daily Bazar Spend</span>
+            <span id="bazarChartReadout" class="chart-readout">Tap or hover a bar</span>
+          </div>
+          <div id="bazarChartWrap" class="mini-svg-wrap"></div>
+        </div>
+        <div class="bento-card chart-card">
+          <div class="chart-head">
+            <span class="chart-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Meal Rate Trend</span>
+            <span id="rateChartReadout" class="chart-readout">Tap or hover a point</span>
+          </div>
+          <div id="rateChartWrap" class="mini-svg-wrap"></div>
+        </div>
+      </section>
+
     </main>
 
     <!-- MOBILE QUICK-ADD FAB -->
@@ -3110,7 +3814,7 @@
           </button>
         </div>
         <div class="more-grid">
-          <button type="button" id="mobBtnNotifications" class="btn btn-primary btn-sm" style="grid-column:1 / -1;" onclick="switchTab('notifications')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Notifications <span id="mobNotifBadge" class="nav-badge nav-badge-inline hidden">0</span></button>
+          <button type="button" id="mobBtnFullLedger" class="btn btn-peach btn-sm hidden" style="grid-column:1 / -1;" onclick="switchTab('fullledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg> Full Ledger</button>
           <button id="mobBtnManager" class="btn btn-peach btn-sm" onclick="switchTab('manager')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> Manager <span id="mobMgrBadge" class="nav-badge nav-badge-inline hidden">0</span></button>
           <button class="btn btn-primary btn-sm" onclick="openTelegramModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Telegram Bot</button>
           <button class="btn btn-peach btn-sm" onclick="toggleMobileMore(false); openModal('tutorialModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Bot Tutorial</button>
@@ -3426,6 +4130,48 @@
     </div>
   </div>
 
+
+  <!-- TOP BAR NOTIFICATION POPOVER PANEL -->
+  <div id="notifBackdrop" class="notif-backdrop hidden" onclick="toggleNotifPopover(false)"></div>
+  <div id="notifPopover" class="notif-popover hidden" role="dialog" aria-label="Notifications" aria-modal="false">
+    <div class="notif-pop-head">
+      <div class="notif-pop-title">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span>Notifications</span>
+        <span id="notifUnreadPill" class="pill mono" style="font-size:0.68rem; padding:3px 8px;">0 Unread</span>
+      </div>
+      <div class="notif-pop-actions">
+        <button type="button" class="notif-pop-iconbtn" title="Mark all read" aria-label="Mark all read" onclick="markAllNotificationsRead()">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <button type="button" class="notif-pop-iconbtn" title="Clear notifications" aria-label="Clear notifications" onclick="clearMyNotifications()">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        </button>
+        <button type="button" class="notif-pop-iconbtn is-close" title="Close" aria-label="Close notifications" onclick="toggleNotifPopover(false)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="notif-pop-filters">
+      <button type="button" id="notifFiltAll" class="mini-chip on" onclick="setNotifFilter('all')">All</button>
+      <button type="button" id="notifFiltUnread" class="mini-chip" onclick="setNotifFilter('unread')">Unread</button>
+      <button type="button" id="notifFiltDecided" class="mini-chip" onclick="setNotifFilter('decision')">Approve / Decline</button>
+      <button type="button" id="notifFiltActivity" class="mini-chip" onclick="setNotifFilter('activity')">Activity</button>
+    </div>
+
+    <div class="notif-pop-body">
+      <div id="notifPendingSection" class="notif-pending-box hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <strong id="notifPendingHeading" class="inline-ico" style="font-size:0.84rem; color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending Approvals</strong>
+          <span id="notifPendingBadge" class="pill mono" style="font-size:0.68rem;">0 pending</span>
+        </div>
+        <div id="notifPendingList" class="pending-card-list"></div>
+      </div>
+
+      <div id="notifFeedList" class="notif-list"></div>
+    </div>
+  </div>
 
   <!-- FLOATING INBUILT BAZAR CALCULATOR -->
   <div id="bazarCalcBackdrop" class="bcalc-backdrop hidden" onclick="closeBazarCalc()"></div>
@@ -3912,6 +4658,7 @@
     }
 
     let activeLedgerSubTab = "personal";
+    let _ledgerDefaultRoleKey = null;
     function switchLedgerSubTab(sub) {
       activeLedgerSubTab = sub;
       document.getElementById("ledger-sub-personal").classList.toggle("hidden", sub !== "personal");
@@ -4117,6 +4864,49 @@
 
       return unreadFeed + (isManager ? pending.length : 0);
     }
+
+
+    let _notifPopoverOpen = false;
+    function positionNotifPopover() {
+      const btn = document.getElementById("topNotifBtn");
+      const pop = document.getElementById("notifPopover");
+      if (!btn || !pop || !_notifPopoverOpen) return;
+      const rect = btn.getBoundingClientRect();
+      const top = Math.max(12, Math.round(rect.bottom + 10));
+      if (window.innerWidth <= 960) {
+        const clampedTop = Math.min(top, 150);
+        pop.style.top = `${clampedTop}px`;
+        pop.style.left = "10px";
+        pop.style.right = "10px";
+        pop.style.maxHeight = `${Math.max(240, window.innerHeight - clampedTop - 94)}px`;
+      } else {
+        const right = Math.max(12, Math.round(window.innerWidth - rect.right));
+        pop.style.top = `${top}px`;
+        pop.style.left = "auto";
+        pop.style.right = `${right}px`;
+        pop.style.maxHeight = `${Math.max(280, Math.min(590, window.innerHeight - top - 16))}px`;
+      }
+    }
+
+    function toggleNotifPopover(forceState) {
+      const pop = document.getElementById("notifPopover");
+      const bd = document.getElementById("notifBackdrop");
+      const btn = document.getElementById("topNotifBtn");
+      if (!pop || !bd || !btn) return;
+      const next = typeof forceState === "boolean" ? forceState : !_notifPopoverOpen;
+      _notifPopoverOpen = next;
+      pop.classList.toggle("hidden", !next);
+      bd.classList.toggle("hidden", !next);
+      btn.classList.toggle("is-open", next);
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      if (next) {
+        toggleMobileMore(false);
+        renderNotificationsSection();
+        positionNotifPopover();
+      }
+    }
+    window.addEventListener("resize", () => { if (_notifPopoverOpen) positionNotifPopover(); });
+    window.addEventListener("scroll", () => { if (_notifPopoverOpen) positionNotifPopover(); }, { passive: true });
 
     function setNotifFilter(f) {
       notifFilter = f;
@@ -6068,14 +6858,14 @@
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
       selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
@@ -6974,6 +7764,7 @@
       const isCash = activeMainTab === "cash";
       const bar = document.getElementById("topOverviewToggleBar");
       const wrap = document.getElementById("topOverviewWrap");
+      const charts = document.getElementById("messChartsStrip");
       const txt = document.getElementById("ovToggleText");
       const shouldShow = isHome || (!isCash && topOverviewExpanded);
 
@@ -6996,6 +7787,9 @@
         wrap.setAttribute("aria-hidden", shouldShow ? "false" : "true");
         wrap.inert = !shouldShow;
       }
+      if (charts) {
+        charts.classList.toggle("hidden", !shouldShow);
+      }
 
       // Keep top strip strictly free of mess/meal badges while inside the private Wallet tab
       const nameEl = document.getElementById("dashMessName");
@@ -7016,21 +7810,64 @@
       syncTopOverviewVisibility();
     }
 
+    function syncLedgerTabDisplay(isManager, shouldAnimate = false) {
+      const ledgerSec = document.getElementById("tab-ledger");
+      const subBar = document.getElementById("ledgerSubTabBar");
+      const fullTitle = document.getElementById("fullLedgerTitle");
+      const personalBox = document.getElementById("ledger-sub-personal");
+      const fullBox = document.getElementById("ledger-sub-full");
+      const btnPers = document.getElementById("btnLedgerPersonal");
+      const btnFull = document.getElementById("btnLedgerFull");
+      if (!ledgerSec) return;
+
+      const isDedicatedFull = activeMainTab === "fullledger";
+      const showLedger = (isManager && activeMainTab === "ledger") || (!isManager && isDedicatedFull);
+
+      ledgerSec.classList.toggle("hidden", !showLedger);
+      if (subBar) subBar.classList.toggle("hidden", isDedicatedFull);
+      if (fullTitle) fullTitle.classList.toggle("hidden", !isDedicatedFull);
+
+      if (isDedicatedFull && !isManager) {
+        if (personalBox) personalBox.classList.add("hidden");
+        if (fullBox) fullBox.classList.remove("hidden");
+      } else if (isManager) {
+        if (personalBox) personalBox.classList.toggle("hidden", activeLedgerSubTab !== "personal");
+        if (fullBox) fullBox.classList.toggle("hidden", activeLedgerSubTab !== "full");
+        if (btnPers) btnPers.classList.toggle("active", activeLedgerSubTab === "personal");
+        if (btnFull) btnFull.classList.toggle("active", activeLedgerSubTab === "full");
+      }
+
+      if (showLedger && shouldAnimate) {
+        animateTabEnter(ledgerSec);
+      }
+    }
+
     function switchTab(tabName) {
+      if (tabName === "notifications") {
+        toggleNotifPopover(true);
+        return;
+      }
       toggleMobileMore(false);
-      activeMainTab = tabName;
+      toggleNotifPopover(false);
+      const isMgr = !!(currentMess && currentAuthUser && currentAuthUser.uid === currentMess.managerId);
+      activeMainTab = (isMgr && tabName === "fullledger") ? "ledger" : tabName;
       topOverviewExpanded = false;
       syncTopOverviewVisibility();
-      ["ledger","notifications","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
+      ["cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
         const sec = document.getElementById(`tab-${t}`);
-        sec.classList.toggle("hidden", t !== tabName);
-        if (t === tabName) animateTabEnter(sec);
+        if (!sec) return;
+        sec.classList.toggle("hidden", t !== activeMainTab);
+        if (t === activeMainTab) animateTabEnter(sec);
       });
-      document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      syncLedgerTabDisplay(isMgr, activeMainTab === "ledger" || activeMainTab === "fullledger");
+      if (activeMainTab === "ledger") {
+        animateTabEnter(document.getElementById("messChartsStrip"));
+      }
+      document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeMainTab));
       const primary = ["ledger", "cash", "calendar", "leave"];
-      document.querySelectorAll(".dock-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".dock-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeMainTab));
       const moreBtn = document.getElementById("dockBtnMore");
-      if (moreBtn) moreBtn.classList.toggle("active", !primary.includes(tabName));
+      if (moreBtn) moreBtn.classList.toggle("active", !primary.includes(activeMainTab));
       if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -7238,12 +8075,48 @@
       monthSel.innerHTML = optHtml;
       monthSel.value = ctx.mode === "live" ? "live" : ctx.viewKey;
 
+      // Role-specific Top Dashboard (Manager vs Member)
+      const mgrHeroEl = document.getElementById("messTopBento");
+      const memHeroEl = document.getElementById("memberTopBento");
+      if (mgrHeroEl) mgrHeroEl.classList.toggle("hidden", !isManager);
+      if (memHeroEl) memHeroEl.classList.toggle("hidden", isManager);
+
+      const memReqBazBtn = document.getElementById("memBtnReqBazar");
+      const memReqPayBtn = document.getElementById("memBtnReqPay");
+      if (memReqBazBtn) memReqBazBtn.classList.toggle("hidden", isRO);
+      if (memReqPayBtn) memReqPayBtn.classList.toggle("hidden", isRO);
+
+      // Default Ledger sub-tab once per user/role: Members see Full table right away (personal summary is in top hero)
+      const roleKey = `${uid}_${isManager ? "mgr" : "mem"}`;
+      if (_ledgerDefaultRoleKey !== roleKey) {
+        _ledgerDefaultRoleKey = roleKey;
+        const defaultSub = isManager ? "personal" : "full";
+        activeLedgerSubTab = defaultSub;
+        document.getElementById("ledger-sub-personal").classList.toggle("hidden", defaultSub !== "personal");
+        document.getElementById("ledger-sub-full").classList.toggle("hidden", defaultSub !== "full");
+        document.getElementById("btnLedgerPersonal").classList.toggle("active", defaultSub === "personal");
+        document.getElementById("btnLedgerFull").classList.toggle("active", defaultSub === "full");
+      }
+
       // Role & Read-Only visibility toggles
       ["sideBtnManager","mobBtnManager","qaManagerBtn"].forEach((id) => {
         const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !isManager);
       });
+      ["sideBtnFullLedger","mobBtnFullLedger"].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.classList.toggle("hidden", isManager);
+      });
       document.getElementById("sideBtnOwner").classList.toggle("hidden", !isAdmin);
       document.getElementById("mobBtnOwner").classList.toggle("hidden", !isAdmin);
+
+      // If role changed from Member -> Manager while viewing dedicated Full Ledger tab, land cleanly on Home
+      if (isManager && activeMainTab === "fullledger") {
+        activeMainTab = "ledger";
+        document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === "ledger"));
+        document.querySelectorAll(".dock-btn[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === "ledger"));
+        const moreBtn = document.getElementById("dockBtnMore");
+        if (moreBtn) moreBtn.classList.remove("active");
+      }
+      syncLedgerTabDisplay(isManager, false);
 
       const bzBtn = document.getElementById("btnQuickAddBazar");
       if (bzBtn) {
@@ -7297,6 +8170,31 @@
       document.getElementById("kpiPayCount").textContent = `${paymentLogs.length} entries`;
       setAnimatedValue("kpiCashHand", cashInHand, (v) => `${v >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(v))}`);
       setAnimatedValue("kpiUtilityShare", utilShare, (v) => `৳${fmtNum(v, 0)}`);
+
+      // Member Dashboard side KPI cards
+      const memLblEl = document.getElementById("memHeroLabel");
+      if (memLblEl) memLblEl.textContent = `Your balance · ${ctx.label}`;
+      setAnimatedValue("memMealRateVal", mealRate, (v) => `৳${v.toFixed(2)}`);
+      const memMealsSubEl = document.getElementById("memTotalMealsSub");
+      if (memMealsSubEl) memMealsSubEl.textContent = `${sumMeals} meals total`;
+      setAnimatedValue("memCollectedVal", totalCollected, (v) => `৳${fmtInt(v)}`);
+      const memCostSubEl = document.getElementById("memTotalCostSub");
+      if (memCostSubEl) memCostSubEl.textContent = `of ৳${fmtInt(totalOverallCost)} cost`;
+      const memFundEl = document.getElementById("memFundLeftVal");
+      if (memFundEl) {
+        setAnimatedValue("memFundLeftVal", cashInHand, (v) => {
+          const av = Math.abs(v);
+          return av < 0.5 ? "৳0" : `${v < 0 ? "−" : ""}৳${fmtInt(av)}`;
+        });
+        memFundEl.className = "mem-side-val mono " + (cashInHand > 0.005 ? "is-pos" : cashInHand < -0.005 ? "is-neg" : "");
+      }
+      const memFundSubEl = document.getElementById("memFundLeftSub");
+      if (memFundSubEl) {
+        memFundSubEl.textContent =
+          cashInHand > 0.005 ? "in mess fund" :
+          cashInHand < -0.005 ? "deficit to cover" :
+          (totalCollected === 0 && totalOverallCost === 0 ? "no deposits yet" : "fully utilized");
+      }
       const ovMonthEl = document.getElementById("ovMiniMonth");
       const ovRateEl = document.getElementById("ovMiniRate");
       const ovDotEl = document.getElementById("ovMiniDot");
@@ -7335,13 +8233,17 @@
       const pendingBcCount = (Array.isArray(mess.tgBroadcasts) ? mess.tgBroadcasts : []).filter((b) => b && b.status === "pending").length;
       const unreadNotifCount = computeUnreadNotifCount(mess, uid, isManager);
       const leaveBadgeCount = (mess.leaves || []).length;
+      const topNotifBtnEl = document.getElementById("topNotifBtn");
+      if (topNotifBtnEl) {
+        topNotifBtnEl.classList.toggle("has-unread", unreadNotifCount > 0);
+        topNotifBtnEl.setAttribute("aria-label", unreadNotifCount > 0 ? `Notifications (${unreadNotifCount} unread)` : "Notifications");
+      }
       [
-        ["sideNotifBadge", unreadNotifCount],
-        ["mobNotifBadge", unreadNotifCount],
+        ["topNotifBadge", unreadNotifCount],
         ["sideMgrBadge", isManager ? pendingBcCount : 0],
         ["subTgBadge", isManager ? pendingBcCount : 0],
         ["mobMgrBadge", isManager ? pendingBcCount : 0],
-        ["dockMoreBadge", unreadNotifCount + (isManager ? pendingBcCount : 0)],
+        ["dockMoreBadge", isManager ? pendingBcCount : 0],
         ["sideLeaveBadge", leaveBadgeCount]
       ].forEach(([bId, cnt]) => {
         const el = document.getElementById(bId);
@@ -7377,6 +8279,35 @@
           const sp = document.getElementById("personalStatusPill");
           sp.textContent = ms.diff > 0.005 ? `Receivable: ৳${fmtNum(absBal)}` : ms.diff < -0.005 ? `Payable: ৳${fmtNum(absBal)}` : "Settled";
           sp.style.color = ms.diff > 0.005 ? "var(--pos-col)" : ms.diff < -0.005 ? "var(--neg-col)" : "var(--text-muted)";
+
+          // Member Hero personal balance & 3 compact cards (number & pill kept strictly consistent)
+          const memBalEl = document.getElementById("memHeroBalance");
+          if (memBalEl) {
+            setAnimatedValue("memHeroBalance", ms.diff, (v) => {
+              const av = Math.abs(v);
+              if (av < 0.005) return "৳0";
+              if (av < 1) return `${v < 0 ? "−" : ""}৳${av.toFixed(2)}`;
+              return `${v < 0 ? "−" : ""}৳${fmtInt(av)}`;
+            });
+            memBalEl.className = "mem-hero-amount mono " + (ms.diff > 0.005 ? "is-pos" : ms.diff < -0.005 ? "is-neg" : "is-settled");
+          }
+          const memPill = document.getElementById("memHeroStatusPill");
+          const memPillTxt = document.getElementById("memHeroStatusText");
+          if (memPill && memPillTxt) {
+            if (ms.diff > 0.005) {
+              memPill.className = "mem-status-pill is-pos";
+              memPillTxt.textContent = "You'll receive";
+            } else if (ms.diff < -0.005) {
+              memPill.className = "mem-status-pill is-neg";
+              memPillTxt.textContent = "You owe";
+            } else {
+              memPill.className = "mem-status-pill is-settled";
+              memPillTxt.textContent = "Settled";
+            }
+          }
+          setAnimatedValue("memMiniMeals", ms.total, (v) => `${Math.round(v)}`);
+          setAnimatedValue("memMiniCost", ms.totalCost, (v) => `৳${fmtInt(v)}`);
+          setAnimatedValue("memMiniPaid", ms.paid, (v) => `৳${fmtInt(v)}`);
         }
 
         lb.innerHTML += `<tr><td class="mc-title"><span class="av-cell">${avatarHtml(ms.name)}<strong>${escText(ms.name)}</strong> ${ms.id === uid ? '<span style="color:var(--rose);font-size:0.74rem;">(You)</span>' : ""}</span></td><td data-label="Role"><span class="pill">${roleTag}</span></td><td class="mono" data-label="Lunch">${ms.lunch}</td><td class="mono" data-label="Dinner">${ms.dinner}</td><td class="mono" data-label="Guest">${ms.guest}</td><td class="mono" data-label="Total Meal"><strong>${ms.total}</strong></td><td class="mono" data-label="Total Cost">৳${fmtNum(ms.totalCost)}</td><td class="mono" data-label="Paid">৳${fmtInt(ms.paid)}</td><td class="mono ${ms.diff >= 0 ? "bal-pos" : "bal-neg"}" data-label="Balance">৳${fmtNum(absBal)}</td><td data-label="Status">${statusTxt}</td></tr>`;
@@ -7398,6 +8329,21 @@
         const sp = document.getElementById("personalStatusPill");
         sp.textContent = ctx.mode === "archive-empty" ? "No Record" : "Not in Month";
         sp.style.color = "var(--text-muted)";
+
+        const memBalEl = document.getElementById("memHeroBalance");
+        if (memBalEl) {
+          setAnimatedValue("memHeroBalance", 0, () => "৳0");
+          memBalEl.className = "mem-hero-amount mono is-settled";
+        }
+        const memPill = document.getElementById("memHeroStatusPill");
+        const memPillTxt = document.getElementById("memHeroStatusText");
+        if (memPill && memPillTxt) {
+          memPill.className = "mem-status-pill is-settled";
+          memPillTxt.textContent = ctx.mode === "archive-empty" ? "No record" : "Not in month";
+        }
+        setAnimatedValue("memMiniMeals", 0, () => "0");
+        setAnimatedValue("memMiniCost", 0, () => "৳0");
+        setAnimatedValue("memMiniPaid", 0, () => "৳0");
       }
 
       if (vs.members.length === 0) {
@@ -7892,6 +8838,7 @@
         if (dlg && !dlg.classList.contains("hidden")) { resolveUiDialog(false); return; }
         const openModals = Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)"));
         if (openModals.length) { const top = openModals[openModals.length - 1]; if (top.id === "changePasswordModal") closeChangePasswordModal(); else top.classList.add("hidden"); return; }
+        if (_notifPopoverOpen) { toggleNotifPopover(false); return; }
         const ms = document.getElementById("mobileMoreSheet");
         if (ms && !ms.classList.contains("hidden")) toggleMobileMore(false);
       }
@@ -7906,7 +8853,7 @@
 
     Object.assign(window, {
       toggleThemeMode, switchLedgerSubTab, switchCashSubTab, switchManagerSubTab, openModal, closeModal,
-      setNotifFilter, markSingleNotificationRead, markAllNotificationsRead, clearMyNotifications,
+      toggleNotifPopover, setNotifFilter, markSingleNotificationRead, markAllNotificationsRead, clearMyNotifications,
       approvePendingRequest, declinePendingRequest, cancelPendingRequest,
       setBazarFormMode, openScheduledBazarModal, processDueScheduledBazar, openRescheduleBazar, saveRescheduledBazar, cancelScheduledBazar,
       onTgModeChange, onTgSettingChange, onTgBcInput, insertTgPlaceholder, setTgPreviewMode, renderTgPreview,
