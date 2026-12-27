@@ -412,7 +412,7 @@
       body { background: #fff !important; }
       .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #btnSideCollapse, #btnSideExpand, #sideRailTooltip, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
-      #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
+      #tab-utilities, #tab-notifications, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
       #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
       .main-area { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .report-sheet { max-width: 100% !important; }
@@ -1756,6 +1756,355 @@
       .mw-feat-grid { grid-template-columns: 1fr; }
     }
 
+
+    /* ====== SLIDE DARK / LIGHT THEME TOGGLE (SIDE PANEL + MOBILE) ====== */
+    .side-theme-switch {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      width: 100%;
+      height: 40px;
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid rgba(253, 251, 212, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background 0.22s ease, border-color 0.22s ease;
+      font-family: inherit;
+    }
+    .side-theme-switch:hover {
+      border-color: rgba(245, 158, 11, 0.48);
+    }
+    .side-theme-switch:focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+    .sts-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #D97706, #F59E0B);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      transform: translateX(0);
+      transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.24s ease;
+      z-index: 0;
+    }
+    body[data-theme="dark"] .side-theme-switch {
+      background: rgba(245, 235, 214, 0.06);
+      border-color: rgba(245, 235, 214, 0.14);
+    }
+    body[data-theme="dark"] .sts-thumb {
+      transform: translateX(100%);
+      background: linear-gradient(135deg, #7C3A08, #D97706);
+    }
+    .sts-opt {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: rgba(253, 251, 212, 0.62);
+      transition: color 0.22s ease;
+    }
+    .sts-opt .ico { width: 15px; height: 15px; }
+    body[data-theme="light"] .sts-light,
+    body[data-theme="dark"] .sts-dark {
+      color: #FFFDF7;
+    }
+    .sts-mini-ico {
+      display: none;
+      position: relative;
+      z-index: 1;
+      color: #FDFBD4;
+    }
+    .sts-mini-ico .ico { width: 19px; height: 19px; }
+
+    /* Mobile More Sheet Light/Dark row */
+    .mob-theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+    .mob-theme-row .side-theme-switch {
+      width: 144px;
+      height: 36px;
+      flex-shrink: 0;
+      background: rgba(56, 36, 13, 0.10);
+      border-color: var(--border-soft);
+    }
+    .mob-theme-row .sts-opt {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+    body[data-theme="light"] .mob-theme-row .sts-light,
+    body[data-theme="dark"] .mob-theme-row .sts-dark {
+      color: #FFFDF7;
+    }
+    body[data-theme="dark"] .mob-theme-row .side-theme-switch {
+      background: rgba(245, 235, 214, 0.06);
+      border-color: rgba(245, 235, 214, 0.16);
+    }
+
+    @media (min-width: 961px) {
+      .workspace.sidebar-collapsed .side-theme-switch {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+      }
+      .workspace.sidebar-collapsed .side-theme-switch .sts-thumb,
+      .workspace.sidebar-collapsed .side-theme-switch .sts-opt {
+        display: none;
+      }
+      .workspace.sidebar-collapsed .side-theme-switch .sts-mini-ico {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* ====== BELL / NOTIFICATIONS & PENDING APPROVALS ====== */
+    .notif-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .notif-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .notif-pending-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(217, 119, 6, 0.08);
+      border: 1.5px solid rgba(217, 119, 6, 0.30);
+      margin-bottom: 18px;
+    }
+    body[data-theme="dark"] .notif-pending-box {
+      background: rgba(217, 119, 6, 0.10);
+      border-color: rgba(245, 158, 11, 0.30);
+    }
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notif-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .notif-item:hover {
+      border-color: rgba(217, 119, 6, 0.40);
+      transform: translateY(-1px);
+    }
+    .notif-item.is-unread {
+      border-color: rgba(217, 119, 6, 0.55);
+      background: rgba(217, 119, 6, 0.09);
+    }
+    body[data-theme="dark"] .notif-item.is-unread {
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(245, 158, 11, 0.48);
+    }
+    .notif-ico-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--card-strong);
+      color: var(--rose);
+      border: 1px solid var(--border-soft);
+    }
+    .notif-ico-wrap.kind-approved { background: rgba(45, 106, 79, 0.18); color: var(--pos-col); border-color: rgba(45, 106, 79, 0.35); }
+    .notif-ico-wrap.kind-declined { background: rgba(185, 28, 28, 0.16); color: var(--neg-col); border-color: rgba(185, 28, 28, 0.35); }
+    .notif-ico-wrap.kind-request  { background: rgba(217, 119, 6, 0.20); color: #b45309; border-color: rgba(217, 119, 6, 0.40); }
+    body[data-theme="dark"] .notif-ico-wrap.kind-request { color: #fbbf24; }
+    .notif-ico-wrap.kind-sched    { background: rgba(109, 40, 217, 0.16); color: #6d28d9; border-color: rgba(109, 40, 217, 0.35); }
+    body[data-theme="dark"] .notif-ico-wrap.kind-sched { color: #c084fc; }
+    .notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .notif-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .notif-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .notif-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+    .notif-detail {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.44;
+      margin-top: 3px;
+      word-wrap: break-word;
+    }
+    .notif-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+    .notif-unread-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D97706;
+      flex-shrink: 0;
+      margin-top: 6px;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
+
+    /* Pending inline cards in Bazar/Payments/Notifications */
+    .pending-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pending-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+    }
+    .pending-card-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pending-card-text {
+      min-width: 0;
+    }
+    .pending-card-title {
+      font-size: 0.89rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .pending-card-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-wrap: break-word;
+    }
+    .pending-amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    /* ====== SCHEDULED BAZAR TOGGLE & QUEUE ====== */
+    .sched-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+    .sched-mode-btn {
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.18s;
+    }
+    .sched-mode-btn.active {
+      background: var(--btn-pri);
+      color: #FDFBD4;
+    }
+    body[data-theme="dark"] .sched-mode-btn.active {
+      color: #FFFDF7;
+    }
+    .sched-queue-box {
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(109, 40, 217, 0.08);
+      border: 1.5px solid rgba(109, 40, 217, 0.28);
+      margin-bottom: 16px;
+    }
+    body[data-theme="dark"] .sched-queue-box {
+      background: rgba(139, 92, 246, 0.10);
+      border-color: rgba(192, 132, 252, 0.30);
+    }
+    .req-info-banner {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(217, 119, 6, 0.10);
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      line-height: 1.42;
+      margin-bottom: 12px;
+    }
+    .btn-notif-badge-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -1961,6 +2310,7 @@
         </div>
         <nav class="side-nav">
           <button class="side-item active" data-tab="ledger" data-tip="Home" aria-label="Home" onclick="switchTab('ledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
+          <button id="sideBtnNotifications" class="side-item" data-tab="notifications" data-tip="Notifications" aria-label="Notifications" onclick="switchTab('notifications')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Notifications</span><span id="sideNotifBadge" class="nav-badge hidden">0</span></button>
           <button class="side-item" data-tab="cash" data-tip="My Cash Wallet" aria-label="My Cash Wallet" onclick="switchTab('cash')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>My Cash Wallet</span></button>
           <button class="side-item" data-tab="calendar" data-tip="Meal Calendar" aria-label="Meal Calendar" onclick="switchTab('calendar')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Meal Calendar</span></button>
           <button class="side-item" data-tab="leave" data-tip="Leave" aria-label="Leave" onclick="switchTab('leave')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg><span>Leave</span><span id="sideLeaveBadge" class="nav-badge hidden">0</span></button>
@@ -1974,11 +2324,12 @@
         </nav>
       </div>
       <div class="side-bottom">
-        <div class="side-tg-box">
-          <div class="inline-ico side-tg-head" style="font-size:0.8rem; font-weight:800; color:#FDFBD4; margin-bottom:4px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Telegram Bot Sync</div>
-          <p class="side-tg-desc" style="font-size:0.72rem; color:var(--sidebar-text); margin-bottom:10px;">Log meals, cash &amp; get 12:01 AM alerts.</p>
-          <button type="button" class="btn btn-peach btn-sm btn-full side-tg-btn" data-tip="Connect Telegram Bot" aria-label="Connect Telegram Bot" onclick="openTelegramModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Connect Telegram Bot</span></button>
-        </div>
+        <button type="button" id="sideThemeSwitch" class="side-theme-switch" role="switch" aria-checked="false" aria-label="Toggle Dark or Light Mode" data-tip="Switch Dark / Light" onclick="toggleThemeMode()">
+          <span class="sts-thumb" aria-hidden="true"></span>
+          <span class="sts-opt sts-light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span></span>
+          <span class="sts-opt sts-dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span></span>
+          <span id="sideThemeMiniIco" class="sts-mini-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
         <button type="button" class="btn btn-telegram btn-sm btn-full side-util-btn" data-tip="Change Password" aria-label="Change Password" style="margin-top:10px;" onclick="openChangePasswordModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><span>Change Password</span></button>
         <button type="button" class="btn btn-telegram btn-sm btn-full side-util-btn" data-tip="Logout" aria-label="Logout" style="margin-top:8px;" onclick="logout()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Logout</span></button>
       </div>
@@ -1998,7 +2349,6 @@
         </div>
         <div class="top-brand-right">
           <span id="currentUserTag" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);"></span>
-          <button id="themeToggleBtn" class="mode-toggle-btn" title="Switch Theme" aria-label="Switch Theme" onclick="toggleThemeMode()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
         </div>
       </header>
 
@@ -2371,7 +2721,7 @@
           <div id="mgrEntriesWrap">
           <div class="forms-grid">
             <div class="bento-card panel"><h3 class="panel-title" style="color:var(--pos-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Record Payment</h3><form onsubmit="addPayment(event)"><div class="field"><label>Member</label><select id="depMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="depDate" required /></div><div class="field"><label>Amount (৳)</label><div class="cost-calc-wrap"><input type="number" id="depAmount" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('depAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div><div class="field"><label>Note</label><input type="text" id="depNote" placeholder="bKash / Cash" /></div><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></form></div>
-            <div class="bento-card panel"><h3 class="panel-title" style="color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Log Bazar</h3><form onsubmit="addBazar(event)"><div class="field"><label>Shopper</label><select id="bazMemberSelect" required></select></div><div class="field"><label>Date</label><input type="date" id="bazDate" required /></div><div class="field"><label>Items</label><input type="text" id="bazItems" required placeholder="Chicken, Rice, Oil" /></div><div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="bazCost" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 450" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('bazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></form></div>
+            <div class="bento-card panel"><h3 class="panel-title" style="color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Log Bazar</h3><div class="sched-mode-bar"><button type="button" id="bazModeNow" class="sched-mode-btn active" onclick="setBazarFormMode('desk','now')">Add Now</button><button type="button" id="bazModeSched" class="sched-mode-btn" onclick="setBazarFormMode('desk','schedule')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Scheduled Add</button></div><form onsubmit="addBazar(event)"><div class="field"><label>Shopper</label><select id="bazMemberSelect" required></select></div><div class="field"><label>Bazar Date</label><input type="date" id="bazDate" required /></div><div class="field"><label>Items</label><input type="text" id="bazItems" required placeholder="Chicken, Rice, Oil" /></div><div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="bazCost" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 450" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('bazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div><div id="bazSchedField" class="field hidden"><label>Publish At (Scheduled Time)</label><input type="datetime-local" id="bazSchedTime" /></div><button type="submit" id="bazSubmitBtn" class="btn btn-peach btn-full">Save Bazar</button></form></div>
             <div class="bento-card panel"><h3 class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Other Cost</h3><form onsubmit="addUtility(event)"><div class="field"><label>Title</label><input type="text" id="utilTitle" required placeholder="Wi-Fi / Gas / Maid" /></div><div class="field"><label>Total (৳)</label><div class="cost-calc-wrap"><input type="number" id="utilAmount" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('utilAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div><button type="submit" class="btn btn-primary btn-full">Split Equally</button></form></div>
           </div>
           <div class="bento-card panel" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -2578,10 +2928,25 @@
       <section id="tab-bazar" class="bento-card panel hidden">
         <div class="panel-title">
           <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Bazar History</span>
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="bazarTotalHeader" class="mono" style="color:var(--rose); font-size:0.9rem;"></span>
-            <button id="btnQuickAddBazar" class="btn btn-peach btn-sm hidden" onclick="openModal('addBazarModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add Bazar</button>
+            <button type="button" id="btnQuickSchedBazar" class="btn btn-violet btn-sm hidden" onclick="openScheduledBazarModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Scheduled Add</button>
+            <button type="button" id="btnQuickAddBazar" class="btn btn-peach btn-sm hidden" onclick="openModal('addBazarModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add Bazar</button>
           </div>
+        </div>
+        <div id="bazarScheduledWrap" class="sched-queue-box hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong class="inline-ico" style="font-size:0.88rem; color:#6d28d9;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Scheduled Bazar Queue (Manager Only)</strong>
+            <span id="bazarSchedCountPill" class="pill mono">0 scheduled</span>
+          </div>
+          <div id="bazarScheduledList" class="pending-card-list"></div>
+        </div>
+        <div id="bazarPendingWrap" class="notif-pending-box hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong class="inline-ico" style="font-size:0.88rem; color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending Bazar Requests</strong>
+            <span id="bazarPendingCountPill" class="pill mono">0 pending</span>
+          </div>
+          <div id="bazarPendingList" class="pending-card-list"></div>
         </div>
         <div class="search-bar-wrap">
           <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2595,10 +2960,17 @@
       <section id="tab-payments" class="bento-card panel hidden">
         <div class="panel-title">
           <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Payments History</span>
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="paymentsTotalHeader" class="mono" style="color:var(--pos-col); font-size:0.9rem;"></span>
-            <button id="btnQuickAddPayment" class="btn btn-emerald btn-sm hidden" onclick="openModal('addPaymentModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add Payment</button>
+            <button type="button" id="btnQuickAddPayment" class="btn btn-emerald btn-sm hidden" onclick="openModal('addPaymentModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add Payment</button>
           </div>
+        </div>
+        <div id="paymentPendingWrap" class="notif-pending-box hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong class="inline-ico" style="font-size:0.88rem; color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending Payment Requests</strong>
+            <span id="paymentPendingCountPill" class="pill mono">0 pending</span>
+          </div>
+          <div id="paymentPendingList" class="pending-card-list"></div>
         </div>
         <div class="search-bar-wrap">
           <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2646,6 +3018,37 @@
           </div>
           <div class="rep-footer"><span id="repFooterLeft">Mess</span><span>Auto-generated report</span></div>
         </div></div>
+      </section>
+
+      <!-- TAB: NOTIFICATIONS & ACTIVITY -->
+      <section id="tab-notifications" class="bento-card panel hidden">
+        <div class="panel-title">
+          <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Notifications &amp; Activity</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="notifUnreadPill" class="pill mono">0 Unread</span>
+            <button type="button" class="btn btn-peach btn-sm" onclick="markAllNotificationsRead()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Mark all read</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="clearMyNotifications()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Clear</button>
+          </div>
+        </div>
+
+        <div id="notifPendingSection" class="notif-pending-box hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong id="notifPendingHeading" class="inline-ico" style="font-size:0.9rem; color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending Approvals</strong>
+            <span id="notifPendingBadge" class="pill mono">0 pending</span>
+          </div>
+          <div id="notifPendingList" class="pending-card-list"></div>
+        </div>
+
+        <div class="notif-toolbar">
+          <div class="notif-filters">
+            <button type="button" id="notifFiltAll" class="mini-chip on" onclick="setNotifFilter('all')">All</button>
+            <button type="button" id="notifFiltUnread" class="mini-chip" onclick="setNotifFilter('unread')">Unread</button>
+            <button type="button" id="notifFiltDecided" class="mini-chip" onclick="setNotifFilter('decision')">Approve / Decline</button>
+            <button type="button" id="notifFiltActivity" class="mini-chip" onclick="setNotifFilter('activity')">Recent Activity</button>
+          </div>
+        </div>
+
+        <div id="notifFeedList" class="notif-list"></div>
       </section>
 
       <!-- TAB 10: OWNER / ADMIN PANEL -->
@@ -2698,7 +3101,16 @@
           <strong id="mobUserLabel" style="font-size:0.88rem;">Menu</strong>
           <button class="btn btn-ghost btn-sm" onclick="toggleMobileMore(false)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
+        <div class="mob-theme-row">
+          <span class="inline-ico" style="font-size:0.84rem; font-weight:700; color:var(--text-main);">Theme</span>
+          <button type="button" id="mobThemeSwitch" class="side-theme-switch" role="switch" aria-checked="false" aria-label="Toggle Dark or Light Mode" onclick="toggleThemeMode()">
+            <span class="sts-thumb" aria-hidden="true"></span>
+            <span class="sts-opt sts-light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span></span>
+            <span class="sts-opt sts-dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span></span>
+          </button>
+        </div>
         <div class="more-grid">
+          <button type="button" id="mobBtnNotifications" class="btn btn-primary btn-sm" style="grid-column:1 / -1;" onclick="switchTab('notifications')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Notifications <span id="mobNotifBadge" class="nav-badge nav-badge-inline hidden">0</span></button>
           <button id="mobBtnManager" class="btn btn-peach btn-sm" onclick="switchTab('manager')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> Manager <span id="mobMgrBadge" class="nav-badge nav-badge-inline hidden">0</span></button>
           <button class="btn btn-primary btn-sm" onclick="openTelegramModal()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Telegram Bot</button>
           <button class="btn btn-peach btn-sm" onclick="toggleMobileMore(false); openModal('tutorialModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Bot Tutorial</button>
@@ -2717,26 +3129,33 @@
   <!-- FLOATING ADD MODALS FOR MANAGER -->
   <div id="addBazarModal" class="modal-backdrop hidden" onclick="closeModal('addBazarModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div><h3 class="panel-title" style="color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Add Bazar Entry</h3>
+      <div class="sheet-handle"></div><h3 id="mBazModalTitle" class="panel-title" style="color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Add Bazar Entry</h3>
+      <div id="mBazReqNotice" class="req-info-banner hidden">Your bazar entry will be sent to the Manager for approval before being added to the main Bazar Log.</div>
+      <div id="mBazSchedModeWrap" class="sched-mode-bar hidden">
+        <button type="button" id="mBazModeNow" class="sched-mode-btn active" onclick="setBazarFormMode('modal','now')">Add Now</button>
+        <button type="button" id="mBazModeSched" class="sched-mode-btn" onclick="setBazarFormMode('modal','schedule')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Scheduled Add</button>
+      </div>
       <form onsubmit="addBazarFromModal(event)">
         <div class="field"><label>Shopper</label><select id="mBazMember" required></select></div>
-        <div class="field"><label>Date</label><input type="date" id="mBazDate" required /></div>
+        <div class="field"><label>Bazar Date</label><input type="date" id="mBazDate" required /></div>
         <div class="field"><label>Items</label><input type="text" id="mBazItems" required placeholder="Chicken, Rice, Oil" /></div>
         <div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="mBazCost" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 450" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('mBazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
-        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addBazarModal')">Cancel</button><button type="submit" class="btn btn-peach btn-full">Save Bazar</button></div>
+        <div id="mBazSchedField" class="field hidden"><label>Publish At (Scheduled Time)</label><input type="datetime-local" id="mBazSchedTime" /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addBazarModal')">Cancel</button><button type="submit" id="mBazSubmitBtn" class="btn btn-peach btn-full">Save Bazar</button></div>
       </form>
     </div>
   </div>
 
   <div id="addPaymentModal" class="modal-backdrop hidden" onclick="closeModal('addPaymentModal')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div><h3 class="panel-title" style="color:var(--pos-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Add Payment</h3>
+      <div class="sheet-handle"></div><h3 id="mPayModalTitle" class="panel-title" style="color:var(--pos-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Add Payment</h3>
+      <div id="mPayReqNotice" class="req-info-banner hidden">Your payment entry will be sent to the Manager for approval before updating your paid balance.</div>
       <form onsubmit="addPaymentFromModal(event)">
         <div class="field"><label>Member</label><select id="mPayMember" required></select></div>
         <div class="field"><label>Date</label><input type="date" id="mPayDate" required /></div>
         <div class="field"><label>Amount (৳)</label><div class="cost-calc-wrap"><input type="number" id="mPayAmount" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('mPayAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
         <div class="field"><label>Note</label><input type="text" id="mPayNote" placeholder="bKash / Cash" /></div>
-        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addPaymentModal')">Cancel</button><button type="submit" class="btn btn-emerald btn-full">Save Payment</button></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('addPaymentModal')">Cancel</button><button type="submit" id="mPaySubmitBtn" class="btn btn-emerald btn-full">Save Payment</button></div>
       </form>
     </div>
   </div>
@@ -2844,6 +3263,23 @@
   </div>
 
 
+
+  <!-- RESCHEDULE BAZAR MODAL -->
+  <div id="reschedBazarModal" class="modal-backdrop hidden" onclick="closeModal('reschedBazarModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div><h3 class="panel-title inline-ico" style="color:#6d28d9;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Edit Scheduled Bazar</h3>
+      <form onsubmit="saveRescheduledBazar(event)">
+        <input type="hidden" id="reschedBazId" />
+        <div class="field"><label>Shopper</label><select id="reschedBazBuyer" required></select></div>
+        <div class="field"><label>Bazar Date</label><input type="date" id="reschedBazDate" required /></div>
+        <div class="field"><label>Items</label><input type="text" id="reschedBazItems" required /></div>
+        <div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="reschedBazCost" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('reschedBazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
+        <div class="field"><label>Publish At (Scheduled Time)</label><input type="datetime-local" id="reschedBazTime" required /></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('reschedBazarModal')">Cancel</button><button type="submit" class="btn btn-violet btn-full">Save Schedule</button></div>
+      </form>
+    </div>
+  </div>
+
   <!-- QUICK-ADD ACTION SHEET -->
   <div id="quickAddSheet" class="modal-backdrop hidden" onclick="closeModal('quickAddSheet')">
     <div class="bento-card modal-box" onclick="event.stopPropagation()">
@@ -2872,17 +3308,21 @@
         </button>
       </div>
       <div id="qaSheetMessWrap" class="hidden" style="margin-top:14px;">
-        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">Mess Manager</div>
+        <div id="qaSheetMessHeading" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">Mess Entries</div>
         <div class="qa-sheet-grid">
           <button type="button" class="qa-sheet-item" onclick="closeModal('quickAddSheet'); openModal('addBazarModal');">
             <span class="qa-sheet-ico" style="background:rgba(217,119,6,0.2); color:var(--rose);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
-            <span>Add Bazar</span>
+            <span id="qaBazarLbl">Add Bazar</span>
           </button>
           <button type="button" class="qa-sheet-item" onclick="closeModal('quickAddSheet'); openModal('addPaymentModal');">
             <span class="qa-sheet-ico" style="background:rgba(45,106,79,0.2); color:var(--pos-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
-            <span>Add Payment</span>
+            <span id="qaPayLbl">Add Payment</span>
           </button>
-          <button type="button" class="qa-sheet-item" style="grid-column:1 / -1;" onclick="closeModal('quickAddSheet'); openModal('addUtilityModal');">
+          <button type="button" id="qaSchedBazarBtn" class="qa-sheet-item hidden" onclick="closeModal('quickAddSheet'); openScheduledBazarModal();">
+            <span class="qa-sheet-ico" style="background:rgba(109,40,217,0.18); color:#8b5cf6;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span>Schedule Bazar</span>
+          </button>
+          <button type="button" id="qaUtilityBtn" class="qa-sheet-item hidden" onclick="closeModal('quickAddSheet'); openModal('addUtilityModal');">
             <span class="qa-sheet-ico" style="background:rgba(124,58,237,0.18); color:var(--coral);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
             <span>Add Other Cost</span>
           </button>
@@ -3130,7 +3570,9 @@
       keyRound: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
       calculator: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
       home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-      chevDown: '<path d="m6 9 6 6 6-6"/>'
+      chevDown: '<path d="m6 9 6 6 6-6"/>',
+      bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+      xCircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'
     };
     function ico(name, cls = "ico") {
       return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG_PATHS[name] || ""}</svg>`;
@@ -3291,7 +3733,17 @@
       const isRO = isViewingArchivedReadOnly();
       const isCash = activeMainTab === "cash";
       const wrap = document.getElementById("qaSheetMessWrap");
-      if (wrap) wrap.classList.toggle("hidden", !isMgr || isRO || isCash);
+      if (wrap) wrap.classList.toggle("hidden", !currentMess || isRO || isCash);
+      const hdr = document.getElementById("qaSheetMessHeading");
+      if (hdr) hdr.textContent = isMgr ? "Mess Manager" : "Mess Request (Approval)";
+      const bzLbl = document.getElementById("qaBazarLbl");
+      if (bzLbl) bzLbl.textContent = isMgr ? "Add Bazar" : "Request Bazar";
+      const pyLbl = document.getElementById("qaPayLbl");
+      if (pyLbl) pyLbl.textContent = isMgr ? "Add Payment" : "Request Payment";
+      const schBtn = document.getElementById("qaSchedBazarBtn");
+      if (schBtn) schBtn.classList.toggle("hidden", !isMgr);
+      const utBtn = document.getElementById("qaUtilityBtn");
+      if (utBtn) utBtn.classList.toggle("hidden", !isMgr);
       openModal("quickAddSheet");
     }
 
@@ -3425,12 +3877,21 @@
 
     let currentTheme = localStorage.getItem("alloy_ui_theme_v2") || "light";
     function applyTheme() {
+      const isDark = currentTheme === "dark";
       document.documentElement.setAttribute("data-theme", currentTheme);
       document.body.setAttribute("data-theme", currentTheme);
-      const btn = document.getElementById("themeToggleBtn");
-      if (btn) btn.innerHTML = currentTheme === "dark" ? ico("sun") : ico("moon");
+      ["sideThemeSwitch", "mobThemeSwitch"].forEach((id) => {
+        const sw = document.getElementById(id);
+        if (!sw) return;
+        sw.setAttribute("aria-checked", isDark ? "true" : "false");
+        if (id === "sideThemeSwitch") {
+          sw.setAttribute("data-tip", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+        }
+      });
+      const miniIco = document.getElementById("sideThemeMiniIco");
+      if (miniIco) miniIco.innerHTML = isDark ? ico("moon") : ico("sun");
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", currentTheme === "dark" ? "#0E0A07" : "#38240D");
+      if (meta) meta.setAttribute("content", isDark ? "#0E0A07" : "#38240D");
     }
     function toggleThemeMode() {
       currentTheme = currentTheme === "dark" ? "light" : "dark";
@@ -3507,6 +3968,14 @@
         }
         renderApp();
       }
+      if (currentMess && currentMessId && currentAuthUser) {
+        if (currentAuthUser.uid === currentMess.managerId) {
+          processDueScheduledBazar();
+        }
+        if (activeMainTab === "bazar" && (currentMess.scheduledBazar || []).length > 0) {
+          renderScheduledBazarSection();
+        }
+      }
     }, 10000);
 
     const parseLocalDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -3515,8 +3984,810 @@
     const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
     const genId = (p) => p + "_" + Math.random().toString(36).slice(2, 9);
     function genCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
-    const openModal = (id) => document.getElementById(id).classList.remove("hidden");
+    const openModal = (id) => {
+      if (id === "addBazarModal") syncAddBazarModalUI();
+      else if (id === "addPaymentModal") syncAddPaymentModalUI();
+      document.getElementById(id).classList.remove("hidden");
+    };
     const closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+    /* ============================================================
+       NOTIFICATIONS, MEMBER APPROVAL QUEUE & SCHEDULED BAZAR ENGINE
+       ============================================================ */
+    let notifFilter = "all";
+    let bazarDeskMode = "now";   // "now" | "schedule"
+    let bazarModalMode = "now";  // "now" | "schedule"
+    let _schedBazarInFlight = false;
+
+    function formatShortDateTime(ms) {
+      if (!ms) return "—";
+      const d = new Date(Number(ms));
+      if (isNaN(d.getTime())) return "—";
+      let hr = d.getHours();
+      const mn = String(d.getMinutes()).padStart(2, "0");
+      const ap = hr >= 12 ? "PM" : "AM";
+      hr = hr % 12 || 12;
+      return `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]} ${d.getFullYear()}, ${hr}:${mn} ${ap}`;
+    }
+
+    function formatRelativeTime(ms) {
+      if (!ms) return "";
+      const diff = Date.now() - Number(ms);
+      if (diff < 0) return formatShortDateTime(ms);
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return "Just now";
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      if (days < 7) return `${days}d ago`;
+      const d = new Date(Number(ms));
+      return `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]}`;
+    }
+
+    function formatCountdownUntil(ms) {
+      const diff = Number(ms) - Date.now();
+      if (diff <= 0) return "Posting now…";
+      const mins = Math.ceil(diff / 60000);
+      if (mins < 60) return `in ${mins}m`;
+      const hrs = Math.floor(mins / 60);
+      const remM = mins % 60;
+      if (hrs < 24) return `in ${hrs}h ${remM}m`;
+      const days = Math.floor(hrs / 24);
+      return `in ${days}d ${hrs % 24}h`;
+    }
+
+    function toDatetimeLocalValue(ms) {
+      const d = new Date(ms);
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function getDefaultScheduleValue() {
+      const d = new Date(Date.now() + 60 * 60 * 1000);
+      const rem = d.getMinutes() % 5;
+      if (rem !== 0) d.setMinutes(d.getMinutes() + (5 - rem));
+      d.setSeconds(0, 0);
+      return toDatetimeLocalValue(d.getTime());
+    }
+
+    function makeNotifEntry({ kind = "activity", audience = "all", title = "", detail = "", targetUid = "", reqId = "", refType = "" }) {
+      const now = Date.now();
+      return {
+        id: genId("nt"),
+        kind,
+        audience,
+        title,
+        detail,
+        actorUid: currentAuthUser ? currentAuthUser.uid : "",
+        actorName: (currentUserProfile && currentUserProfile.name) || "Member",
+        targetUid: targetUid || "",
+        reqId: reqId || "",
+        refType: refType || "",
+        createdAt: now,
+        createdLabel: formatShortDateTime(now)
+      };
+    }
+
+    function buildNextNotifications(existingList, newEntry) {
+      const list = Array.isArray(existingList) ? existingList : [];
+      return [newEntry, ...list].slice(0, 60);
+    }
+
+    async function pushMessNotification(entryObj) {
+      if (!currentMessId || !currentMess) return;
+      try {
+        const entry = makeNotifEntry(entryObj);
+        const next = buildNextNotifications(currentMess.notifications, entry);
+        await updateDoc(doc(db, "messes", currentMessId), { notifications: next });
+      } catch (err) {
+        console.warn("Notification push failed:", err);
+      }
+    }
+
+    function getVisibleNotifications(mess, uid, isManager) {
+      if (!mess || !currentUserProfile) return [];
+      const clearedTs = Number(currentUserProfile.notifClearedTs || 0);
+      const list = Array.isArray(mess.notifications) ? mess.notifications : [];
+      return list.filter((n) => {
+        if (!n || Number(n.createdAt || 0) <= clearedTs) return false;
+        if (n.audience === "manager") return isManager;
+        return true;
+      }).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+    }
+
+    function isNotifUnread(n) {
+      if (!n || !currentUserProfile) return false;
+      const readTs = Number(currentUserProfile.notifReadTs || 0);
+      const readIds = Array.isArray(currentUserProfile.notifReadIds) ? currentUserProfile.notifReadIds : [];
+      return Number(n.createdAt || 0) > readTs && !readIds.includes(n.id);
+    }
+
+    function computeUnreadNotifCount(mess, uid, isManager) {
+      const visible = getVisibleNotifications(mess, uid, isManager);
+      const pending = (Array.isArray(mess.pendingRequests) ? mess.pendingRequests : []).filter((r) => r && r.status === "pending");
+      const activePendingIds = new Set(pending.map((r) => r.id));
+
+      // Avoid double-counting a still-pending request (counted once as an actionable approval for Manager)
+      const unreadFeed = visible.filter((n) => {
+        if (!isNotifUnread(n)) return false;
+        if (isManager && n.kind === "request_submitted" && n.reqId && activePendingIds.has(n.reqId)) return false;
+        return true;
+      }).length;
+
+      return unreadFeed + (isManager ? pending.length : 0);
+    }
+
+    function setNotifFilter(f) {
+      notifFilter = f;
+      const map = { all: "notifFiltAll", unread: "notifFiltUnread", decision: "notifFiltDecided", activity: "notifFiltActivity" };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("on", k === f);
+      });
+      renderNotificationsSection();
+    }
+
+    async function markSingleNotificationRead(notifId) {
+      if (!currentAuthUser || !currentUserProfile || !notifId) return;
+      const readIds = Array.isArray(currentUserProfile.notifReadIds) ? currentUserProfile.notifReadIds : [];
+      if (readIds.includes(notifId)) return;
+      const nextIds = [notifId, ...readIds].slice(0, 80);
+      try {
+        await updateDoc(doc(db, "users", currentAuthUser.uid), { notifReadIds: nextIds });
+      } catch (_) {}
+    }
+
+    async function markAllNotificationsRead() {
+      if (!currentAuthUser) return;
+      try {
+        await updateDoc(doc(db, "users", currentAuthUser.uid), {
+          notifReadTs: Date.now(),
+          notifReadIds: []
+        });
+        showToast("All notifications marked as read!", "success");
+      } catch (err) {
+        showToast("Failed: " + err.message, "error");
+      }
+    }
+
+    async function clearMyNotifications() {
+      if (!currentAuthUser) return;
+      const ok = await uiConfirm({
+        title: "Clear Notification Feed?",
+        message: "Clear notifications from your view? Other members keep their history, and pending approvals remain visible.",
+        confirmText: "Clear My View",
+        danger: true
+      });
+      if (!ok) return;
+      try {
+        const now = Date.now();
+        await updateDoc(doc(db, "users", currentAuthUser.uid), {
+          notifClearedTs: now,
+          notifReadTs: now,
+          notifReadIds: []
+        });
+        showToast("Notification view cleared!", "success");
+      } catch (err) {
+        showToast("Failed: " + err.message, "error");
+      }
+    }
+
+    function setBazarFormMode(ctxName, mode) {
+      const isSched = mode === "schedule";
+      if (ctxName === "desk") {
+        bazarDeskMode = mode;
+        const btnNow = document.getElementById("bazModeNow");
+        const btnSch = document.getElementById("bazModeSched");
+        const fld = document.getElementById("bazSchedField");
+        const inp = document.getElementById("bazSchedTime");
+        const sub = document.getElementById("bazSubmitBtn");
+        if (btnNow) btnNow.classList.toggle("active", !isSched);
+        if (btnSch) btnSch.classList.toggle("active", isSched);
+        if (fld) fld.classList.toggle("hidden", !isSched);
+        if (inp) {
+          inp.required = isSched;
+          if (isSched && !inp.value) inp.value = getDefaultScheduleValue();
+        }
+        if (sub) {
+          sub.textContent = isSched ? "Schedule Bazar" : "Save Bazar";
+          sub.className = isSched ? "btn btn-violet btn-full" : "btn btn-peach btn-full";
+        }
+      } else {
+        bazarModalMode = mode;
+        const btnNow = document.getElementById("mBazModeNow");
+        const btnSch = document.getElementById("mBazModeSched");
+        const fld = document.getElementById("mBazSchedField");
+        const inp = document.getElementById("mBazSchedTime");
+        const sub = document.getElementById("mBazSubmitBtn");
+        if (btnNow) btnNow.classList.toggle("active", !isSched);
+        if (btnSch) btnSch.classList.toggle("active", isSched);
+        if (fld) fld.classList.toggle("hidden", !isSched);
+        if (inp) {
+          inp.required = isSched;
+          if (isSched && !inp.value) inp.value = getDefaultScheduleValue();
+        }
+        if (sub) {
+          sub.textContent = isSched ? "Schedule Bazar" : "Save Bazar";
+          sub.className = isSched ? "btn btn-violet btn-full" : "btn btn-peach btn-full";
+        }
+      }
+    }
+
+    function openScheduledBazarModal() {
+      if (!currentMess || !currentAuthUser || currentAuthUser.uid !== currentMess.managerId) {
+        return showToast("Manager only.", "warn");
+      }
+      openModal("addBazarModal");
+      setBazarFormMode("modal", "schedule");
+      const inp = document.getElementById("mBazSchedTime");
+      if (inp) inp.value = getDefaultScheduleValue();
+    }
+
+    function syncAddBazarModalUI() {
+      if (!currentMess || !currentAuthUser) return;
+      const uid = currentAuthUser.uid;
+      const isMgr = uid === currentMess.managerId;
+      const title = document.getElementById("mBazModalTitle");
+      const notice = document.getElementById("mBazReqNotice");
+      const modeWrap = document.getElementById("mBazSchedModeWrap");
+      const sel = document.getElementById("mBazMember");
+      const sub = document.getElementById("mBazSubmitBtn");
+      const dt = document.getElementById("mBazDate");
+      if (dt && !dt.value) dt.value = getTodayInfo().key;
+
+      if (title) {
+        title.innerHTML = `${ico("cart")} ${isMgr ? "Add Bazar Entry" : "Request Bazar Entry"}`;
+      }
+      if (notice) notice.classList.toggle("hidden", isMgr);
+      if (modeWrap) modeWrap.classList.toggle("hidden", !isMgr);
+      if (sel) {
+        sel.disabled = !isMgr;
+        if (!isMgr) sel.value = uid;
+      }
+      if (isMgr) {
+        setBazarFormMode("modal", "now");
+      } else {
+        bazarModalMode = "now";
+        const fld = document.getElementById("mBazSchedField");
+        const inp = document.getElementById("mBazSchedTime");
+        if (fld) fld.classList.add("hidden");
+        if (inp) inp.required = false;
+        if (sub) {
+          sub.textContent = "Submit for Approval";
+          sub.className = "btn btn-peach btn-full";
+        }
+      }
+    }
+
+    function syncAddPaymentModalUI() {
+      if (!currentMess || !currentAuthUser) return;
+      const uid = currentAuthUser.uid;
+      const isMgr = uid === currentMess.managerId;
+      const title = document.getElementById("mPayModalTitle");
+      const notice = document.getElementById("mPayReqNotice");
+      const sel = document.getElementById("mPayMember");
+      const sub = document.getElementById("mPaySubmitBtn");
+      const dt = document.getElementById("mPayDate");
+      if (dt && !dt.value) dt.value = getTodayInfo().key;
+
+      if (title) {
+        title.innerHTML = `${ico("banknote")} ${isMgr ? "Add Payment" : "Request Payment"}`;
+      }
+      if (notice) notice.classList.toggle("hidden", isMgr);
+      if (sel) {
+        sel.disabled = !isMgr;
+        if (!isMgr) sel.value = uid;
+      }
+      if (sub) sub.textContent = isMgr ? "Save Payment" : "Submit for Approval";
+    }
+
+    async function submitPendingRequest(reqData) {
+      if (!currentMess || !currentMessId || !currentAuthUser) return;
+      const uid = currentAuthUser.uid;
+      const now = Date.now();
+      const reqId = genId("pr");
+      const reqObj = {
+        id: reqId,
+        type: reqData.type,
+        status: "pending",
+        requesterUid: uid,
+        requesterName: (currentUserProfile && currentUserProfile.name) || "Member",
+        targetUid: uid,
+        date: reqData.date || getTodayInfo().key,
+        amount: reqData.type === "payment" ? Number(reqData.amount) : 0,
+        cost: reqData.type === "bazar" ? Number(reqData.cost) : 0,
+        items: reqData.type === "bazar" ? reqData.items : "",
+        note: reqData.type === "payment" ? reqData.note : "",
+        createdAt: now,
+        createdLabel: formatShortDateTime(now)
+      };
+      const notifTitle = reqData.type === "bazar"
+        ? `New Bazar Request · ৳${fmtInt(reqData.cost)}`
+        : `New Payment Request · ৳${fmtInt(reqData.amount)}`;
+      const notifDetail = reqData.type === "bazar"
+        ? `${reqObj.requesterName} submitted "${reqData.items}" (${reqObj.date}) for approval.`
+        : `${reqObj.requesterName} submitted payment "${reqData.note || "Deposit"}" (${reqObj.date}) for approval.`;
+
+      const notif = makeNotifEntry({
+        kind: "request_submitted",
+        audience: "manager",
+        title: notifTitle,
+        detail: notifDetail,
+        reqId: reqId,
+        refType: reqData.type
+      });
+
+      const nextPending = [reqObj, ...(Array.isArray(currentMess.pendingRequests) ? currentMess.pendingRequests : [])];
+      const nextNotifs = buildNextNotifications(currentMess.notifications, notif);
+      await updateDoc(doc(db, "messes", currentMessId), {
+        pendingRequests: nextPending,
+        notifications: nextNotifs
+      });
+      showToast(`${reqData.type === "bazar" ? "Bazar" : "Payment"} sent for Manager approval!`, "success");
+    }
+
+    async function approvePendingRequest(reqId) {
+      if (!currentMess || !currentMessId || currentAuthUser.uid !== currentMess.managerId) {
+        return showToast("Manager only.", "warn");
+      }
+      const messRef = doc(db, "messes", currentMessId);
+      const managerName = (currentUserProfile && currentUserProfile.name) || "Manager";
+      try {
+        let outcome = null;
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(messRef);
+          if (!snap.exists()) return;
+          const fresh = snap.data();
+          const pending = Array.isArray(fresh.pendingRequests) ? fresh.pendingRequests : [];
+          const req = pending.find((r) => r && r.id === reqId && r.status === "pending");
+          if (!req) return;
+
+          const remainingPending = pending.filter((r) => r && r.id !== reqId);
+          const updates = { pendingRequests: remainingPending };
+          let nTitle = "", nDetail = "";
+
+          if (req.type === "bazar") {
+            const logs = Array.isArray(fresh.bazarLogs) ? fresh.bazarLogs : [];
+            const newId = "bz_" + req.id;
+            if (!logs.some((b) => b && b.id === newId)) {
+              updates.bazarLogs = [{
+                id: newId,
+                date: req.date,
+                buyerId: req.targetUid || req.requesterUid,
+                items: req.items,
+                cost: Number(req.cost || 0),
+                approvedBy: currentAuthUser.uid
+              }, ...logs];
+            }
+            nTitle = `Bazar Approved · ৳${fmtInt(req.cost)}`;
+            nDetail = `${managerName} approved ${req.requesterName}'s bazar "${req.items}" (${req.date}).`;
+          } else {
+            const logs = Array.isArray(fresh.paymentLogs) ? fresh.paymentLogs : [];
+            const newId = "py_" + req.id;
+            if (!logs.some((p) => p && p.id === newId)) {
+              updates.paymentLogs = [{
+                id: newId,
+                date: req.date,
+                memberId: req.targetUid || req.requesterUid,
+                amount: Number(req.amount || 0),
+                note: req.note || "Deposit",
+                approvedBy: currentAuthUser.uid
+              }, ...logs];
+            }
+            nTitle = `Payment Approved · ৳${fmtInt(req.amount)}`;
+            nDetail = `${managerName} approved ${req.requesterName}'s payment "${req.note || "Deposit"}" (${req.date}).`;
+          }
+
+          updates.notifications = buildNextNotifications(fresh.notifications, makeNotifEntry({
+            kind: "approved",
+            audience: "all",
+            title: nTitle,
+            detail: nDetail,
+            targetUid: req.requesterUid,
+            reqId: req.id,
+            refType: req.type
+          }));
+          tx.update(messRef, updates);
+          outcome = req;
+        });
+        if (outcome) showToast(`Approved ${outcome.requesterName}'s ${outcome.type}!`, "success");
+        else showToast("Request already processed.", "warn");
+      } catch (err) {
+        showToast("Approve failed: " + err.message, "error");
+      }
+    }
+
+    async function declinePendingRequest(reqId) {
+      if (!currentMess || !currentMessId || currentAuthUser.uid !== currentMess.managerId) {
+        return showToast("Manager only.", "warn");
+      }
+      const reqPreview = (Array.isArray(currentMess.pendingRequests) ? currentMess.pendingRequests : []).find((r) => r && r.id === reqId);
+      if (!reqPreview) return showToast("Request not found.", "warn");
+
+      const reason = await uiPrompt({
+        title: `Decline ${reqPreview.type === "bazar" ? "Bazar" : "Payment"}?`,
+        message: `Decline ${reqPreview.requesterName}'s ${reqPreview.type} (৳${fmtInt(reqPreview.type === "bazar" ? reqPreview.cost : reqPreview.amount)})? Optional reason:`,
+        defaultValue: "",
+        placeholder: "e.g., Wrong amount / duplicate entry",
+        confirmText: "Decline"
+      });
+      if (reason === null) return;
+
+      const messRef = doc(db, "messes", currentMessId);
+      const managerName = (currentUserProfile && currentUserProfile.name) || "Manager";
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(messRef);
+          if (!snap.exists()) return;
+          const fresh = snap.data();
+          const pending = Array.isArray(fresh.pendingRequests) ? fresh.pendingRequests : [];
+          const req = pending.find((r) => r && r.id === reqId && r.status === "pending");
+          if (!req) return;
+
+          const reasonSuffix = reason.trim() ? ` Reason: ${reason.trim()}` : "";
+          const amt = req.type === "bazar" ? req.cost : req.amount;
+          const desc = req.type === "bazar" ? `"${req.items}"` : `"${req.note || "Deposit"}"`;
+
+          tx.update(messRef, {
+            pendingRequests: pending.filter((r) => r && r.id !== reqId),
+            notifications: buildNextNotifications(fresh.notifications, makeNotifEntry({
+              kind: "declined",
+              audience: "all",
+              title: `${req.type === "bazar" ? "Bazar" : "Payment"} Declined · ৳${fmtInt(amt)}`,
+              detail: `${managerName} declined ${req.requesterName}'s ${desc} (${req.date}).${reasonSuffix}`,
+              targetUid: req.requesterUid,
+              reqId: req.id,
+              refType: req.type
+            }))
+          });
+        });
+        showToast("Request declined.", "info");
+      } catch (err) {
+        showToast("Decline failed: " + err.message, "error");
+      }
+    }
+
+    async function cancelPendingRequest(reqId) {
+      if (!currentMess || !currentMessId || !currentAuthUser) return;
+      const list = Array.isArray(currentMess.pendingRequests) ? currentMess.pendingRequests : [];
+      const req = list.find((r) => r && r.id === reqId);
+      if (!req) return;
+      const isMgr = currentAuthUser.uid === currentMess.managerId;
+      if (!isMgr && req.requesterUid !== currentAuthUser.uid) return showToast("Permission denied.", "warn");
+      const ok = await uiConfirm({
+        title: "Cancel Request?",
+        message: `Withdraw this pending ${req.type} request (৳${fmtInt(req.type === "bazar" ? req.cost : req.amount)})?`,
+        confirmText: "Withdraw",
+        danger: true
+      });
+      if (!ok) return;
+      await updateDoc(doc(db, "messes", currentMessId), {
+        pendingRequests: list.filter((r) => r && r.id !== reqId)
+      });
+      showToast("Pending request canceled.", "info");
+    }
+
+    async function scheduleBazarRecord(buyerId, date, items, cost, schedInputVal) {
+      if (!currentMess || !currentMessId || currentAuthUser.uid !== currentMess.managerId) {
+        return showToast("Manager only.", "warn");
+      }
+      if (!schedInputVal) return showToast("Pick a scheduled date and time.", "warn");
+      const schedMs = new Date(schedInputVal).getTime();
+      if (!Number.isFinite(schedMs)) return showToast("Invalid schedule date/time.", "error");
+      if (schedMs <= Date.now()) return showToast("Scheduled time must be in the future.", "warn");
+
+      const buyerName = (currentMess.memberNames && currentMess.memberNames[buyerId]) || "Member";
+      const schedLabel = formatShortDateTime(schedMs);
+      const entry = {
+        id: genId("sbz"),
+        buyerId,
+        date,
+        items,
+        cost: Number(cost),
+        scheduledFor: schedMs,
+        scheduledLabel,
+        createdBy: currentAuthUser.uid,
+        createdByName: (currentUserProfile && currentUserProfile.name) || "Manager",
+        createdAt: Date.now()
+      };
+      const existing = Array.isArray(currentMess.scheduledBazar) ? currentMess.scheduledBazar : [];
+      const nextSched = [...existing, entry].sort((a, b) => Number(a.scheduledFor || 0) - Number(b.scheduledFor || 0));
+      const notif = makeNotifEntry({
+        kind: "scheduled",
+        audience: "all",
+        title: `Bazar Scheduled · ৳${fmtInt(cost)}`,
+        detail: `"${items}" (${buyerName}) scheduled to post at ${schedLabel}.`,
+        refType: "bazar"
+      });
+      await updateDoc(doc(db, "messes", currentMessId), {
+        scheduledBazar: nextSched,
+        notifications: buildNextNotifications(currentMess.notifications, notif)
+      });
+      showToast(`Scheduled for ${schedLabel}!`, "success");
+    }
+
+    async function processDueScheduledBazar(forceId = null) {
+      if (!currentMess || !currentMessId || !currentAuthUser || currentAuthUser.uid !== currentMess.managerId) return;
+      const list = Array.isArray(currentMess.scheduledBazar) ? currentMess.scheduledBazar : [];
+      if (!list.length) return;
+      const now = Date.now();
+      const hasDue = forceId ? list.some((x) => x && x.id === forceId) : list.some((x) => x && Number(x.scheduledFor || 0) <= now);
+      if (!hasDue || _schedBazarInFlight) return;
+
+      _schedBazarInFlight = true;
+      const messRef = doc(db, "messes", currentMessId);
+      try {
+        let postedCount = 0;
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(messRef);
+          if (!snap.exists()) return;
+          const fresh = snap.data();
+          const curSched = Array.isArray(fresh.scheduledBazar) ? fresh.scheduledBazar : [];
+          const curNow = Date.now();
+          const due = curSched.filter((x) => x && (forceId ? x.id === forceId : Number(x.scheduledFor || 0) <= curNow));
+          if (!due.length) return;
+
+          const dueIds = new Set(due.map((x) => x.id));
+          const remaining = curSched.filter((x) => x && !dueIds.has(x.id));
+          const nextLogs = [...(Array.isArray(fresh.bazarLogs) ? fresh.bazarLogs : [])];
+          let nextNotifs = Array.isArray(fresh.notifications) ? [...fresh.notifications] : [];
+          const names = fresh.memberNames || {};
+
+          due.forEach((sb) => {
+            const bzId = "bz_" + sb.id;
+            if (!nextLogs.some((b) => b && b.id === bzId)) {
+              nextLogs.unshift({
+                id: bzId,
+                date: sb.date,
+                buyerId: sb.buyerId,
+                items: sb.items,
+                cost: Number(sb.cost || 0),
+                scheduledPosted: true
+              });
+              postedCount++;
+              const buyerName = names[sb.buyerId] || "Member";
+              nextNotifs = buildNextNotifications(nextNotifs, {
+                id: genId("nt"),
+                kind: "scheduled_posted",
+                audience: "all",
+                title: `Scheduled Bazar Added · ৳${fmtInt(sb.cost)}`,
+                detail: `"${sb.items}" (${buyerName}, ${sb.date}) was ${forceId ? "posted manually" : "auto-posted on schedule"}.`,
+                actorUid: currentAuthUser.uid,
+                actorName: forceId ? ((currentUserProfile && currentUserProfile.name) || "Manager") : "Scheduler",
+                targetUid: "",
+                reqId: "",
+                refType: "bazar",
+                createdAt: Date.now(),
+                createdLabel: formatShortDateTime(Date.now())
+              });
+            }
+          });
+
+          nextLogs.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          tx.update(messRef, {
+            scheduledBazar: remaining,
+            bazarLogs: nextLogs,
+            notifications: nextNotifs
+          });
+        });
+        if (postedCount > 0) {
+          showToast(forceId ? "Scheduled bazar posted now!" : `${postedCount} scheduled bazar added automatically!`, "success");
+        }
+      } catch (err) {
+        console.warn("processDueScheduledBazar:", err);
+      } finally {
+        _schedBazarInFlight = false;
+      }
+    }
+
+    function openRescheduleBazar(id) {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.", "warn");
+      const sb = (Array.isArray(currentMess.scheduledBazar) ? currentMess.scheduledBazar : []).find((x) => x && x.id === id);
+      if (!sb) return;
+      document.getElementById("reschedBazId").value = sb.id;
+      document.getElementById("reschedBazBuyer").value = sb.buyerId;
+      document.getElementById("reschedBazDate").value = sb.date;
+      document.getElementById("reschedBazItems").value = sb.items;
+      document.getElementById("reschedBazCost").value = sb.cost;
+      document.getElementById("reschedBazTime").value = toDatetimeLocalValue(sb.scheduledFor || Date.now() + 3600000);
+      openModal("reschedBazarModal");
+    }
+
+    async function saveRescheduledBazar(e) {
+      e.preventDefault();
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.", "warn");
+      const id = document.getElementById("reschedBazId").value;
+      const buyerId = document.getElementById("reschedBazBuyer").value;
+      const date = document.getElementById("reschedBazDate").value;
+      const items = document.getElementById("reschedBazItems").value.trim();
+      const cost = parseFloat(document.getElementById("reschedBazCost").value);
+      const tVal = document.getElementById("reschedBazTime").value;
+      const schedMs = new Date(tVal).getTime();
+      if (!Number.isFinite(schedMs) || schedMs <= Date.now()) {
+        return showToast("Scheduled time must be in the future.", "warn");
+      }
+      const existing = Array.isArray(currentMess.scheduledBazar) ? currentMess.scheduledBazar : [];
+      const updated = existing.map((x) => x.id !== id ? x : {
+        ...x, buyerId, date, items, cost, scheduledFor: schedMs, scheduledLabel: formatShortDateTime(schedMs)
+      }).sort((a, b) => Number(a.scheduledFor || 0) - Number(b.scheduledFor || 0));
+      await updateDoc(doc(db, "messes", currentMessId), { scheduledBazar: updated });
+      closeModal("reschedBazarModal");
+      showToast("Scheduled bazar updated!", "success");
+    }
+
+    async function cancelScheduledBazar(id) {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.", "warn");
+      const list = Array.isArray(currentMess.scheduledBazar) ? currentMess.scheduledBazar : [];
+      const sb = list.find((x) => x && x.id === id);
+      if (!sb) return;
+      const ok = await uiConfirm({
+        title: "Cancel Scheduled Bazar?",
+        message: `Remove "${sb.items}" (৳${fmtInt(sb.cost)}) scheduled for ${sb.scheduledLabel}?`,
+        confirmText: "Cancel Schedule",
+        danger: true
+      });
+      if (!ok) return;
+      await updateDoc(doc(db, "messes", currentMessId), {
+        scheduledBazar: list.filter((x) => x && x.id !== id),
+        notifications: buildNextNotifications(currentMess.notifications, makeNotifEntry({
+          kind: "scheduled_canceled",
+          audience: "manager",
+          title: `Scheduled Bazar Canceled · ৳${fmtInt(sb.cost)}`,
+          detail: `Canceled scheduled bazar "${sb.items}" (${sb.date}).`,
+          refType: "bazar"
+        }))
+      });
+      showToast("Scheduled bazar canceled.", "info");
+    }
+
+    function renderPendingCardHtml(req, isManager, showCancelForRequester = true) {
+      const uid = currentAuthUser ? currentAuthUser.uid : "";
+      const isBazar = req.type === "bazar";
+      const amt = isBazar ? req.cost : req.amount;
+      const amtColor = isBazar ? "var(--rose)" : "var(--pos-col)";
+      const desc = isBazar ? `${escText(req.items)}` : `${escText(req.note || "Deposit")}`;
+      const typePill = isBazar
+        ? `<span class="pill inline-ico" style="color:var(--rose);">${ico("cart")} Bazar</span>`
+        : `<span class="pill inline-ico" style="color:var(--pos-col);">${ico("banknote")} Payment</span>`;
+
+      let actions = `<span class="pill" style="font-size:0.72rem;">Awaiting Manager</span>`;
+      if (isManager) {
+        actions = `<div class="act-group">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="approvePendingRequest('${escText(req.id)}')">${ico("check")} Approve</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="declinePendingRequest('${escText(req.id)}')">${ico("x")} Decline</button>
+        </div>`;
+      } else if (showCancelForRequester && req.requesterUid === uid) {
+        actions = `<div class="act-group"><span class="pill" style="font-size:0.72rem;">Pending</span><button type="button" class="btn btn-ghost btn-sm" onclick="cancelPendingRequest('${escText(req.id)}')">Cancel</button></div>`;
+      }
+
+      return `<div class="pending-card">
+        <div class="pending-card-info">
+          ${avatarHtml(req.requesterName)}
+          <div class="pending-card-text">
+            <div class="pending-card-title">${escText(req.requesterName)} ${typePill}</div>
+            <div class="pending-card-sub">${desc} · ${escText(req.date)} · ${escText(formatRelativeTime(req.createdAt))}</div>
+          </div>
+        </div>
+        <span class="pending-amt" style="color:${amtColor};">৳${fmtInt(amt)}</span>
+        ${actions}
+      </div>`;
+    }
+
+    function renderScheduledBazarSection() {
+      const wrap = document.getElementById("bazarScheduledWrap");
+      const listEl = document.getElementById("bazarScheduledList");
+      const pill = document.getElementById("bazarSchedCountPill");
+      if (!wrap || !listEl || !currentMess || !currentAuthUser) return;
+      const isMgr = currentAuthUser.uid === currentMess.managerId;
+      const list = Array.isArray(currentMess.scheduledBazar) ? currentMess.scheduledBazar : [];
+      wrap.classList.toggle("hidden", !isMgr || list.length === 0);
+      if (!isMgr || !list.length) return;
+      if (pill) pill.textContent = `${list.length} scheduled`;
+      const names = currentMess.memberNames || {};
+      listEl.innerHTML = list.map((sb) => {
+        const buyer = names[sb.buyerId] || "Member";
+        return `<div class="pending-card">
+          <div class="pending-card-info">
+            ${avatarHtml(buyer)}
+            <div class="pending-card-text">
+              <div class="pending-card-title">${escText(sb.items)} <span class="pill mono" style="color:#6d28d9;font-size:0.7rem;">${escText(formatCountdownUntil(sb.scheduledFor))}</span></div>
+              <div class="pending-card-sub">${escText(buyer)} · Bazar date: ${escText(sb.date)} · Posts: ${escText(sb.scheduledLabel || formatShortDateTime(sb.scheduledFor))}</div>
+            </div>
+          </div>
+          <span class="pending-amt" style="color:var(--rose);">৳${fmtInt(sb.cost)}</span>
+          <div class="act-group">
+            <button type="button" class="btn btn-emerald btn-sm" onclick="processDueScheduledBazar('${escText(sb.id)}')">${ico("check")} Post Now</button>
+            <button type="button" class="btn btn-peach btn-sm" aria-label="Edit schedule" onclick="openRescheduleBazar('${escText(sb.id)}')">${ico("edit")}</button>
+            <button type="button" class="btn btn-danger btn-sm" aria-label="Cancel schedule" onclick="cancelScheduledBazar('${escText(sb.id)}')">${ico("trash")}</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderNotificationsSection() {
+      if (!currentMess || !currentAuthUser || !currentUserProfile) return;
+      const uid = currentAuthUser.uid;
+      const isMgr = uid === currentMess.managerId;
+      const pendingAll = (Array.isArray(currentMess.pendingRequests) ? currentMess.pendingRequests : []).filter((r) => r && r.status === "pending");
+      const visiblePending = isMgr ? pendingAll : pendingAll.filter((r) => r.requesterUid === uid);
+
+      const pSec = document.getElementById("notifPendingSection");
+      const pHead = document.getElementById("notifPendingHeading");
+      const pBadge = document.getElementById("notifPendingBadge");
+      const pList = document.getElementById("notifPendingList");
+      if (pSec && pList) {
+        pSec.classList.toggle("hidden", visiblePending.length === 0);
+        if (pHead) pHead.innerHTML = `${ico("clock")} ${isMgr ? "Pending Approvals (Action Needed)" : "Your Pending Requests"}`;
+        if (pBadge) pBadge.textContent = `${visiblePending.length} pending`;
+        pList.innerHTML = visiblePending.map((r) => renderPendingCardHtml(r, isMgr, true)).join("");
+      }
+
+      const unreadCount = computeUnreadNotifCount(currentMess, uid, isMgr);
+      const uPill = document.getElementById("notifUnreadPill");
+      if (uPill) {
+        uPill.textContent = `${unreadCount} Unread`;
+        uPill.style.color = unreadCount > 0 ? "var(--rose)" : "var(--text-muted)";
+      }
+
+      const visible = getVisibleNotifications(currentMess, uid, isMgr);
+      const filtered = visible.filter((n) => {
+        if (notifFilter === "unread") return isNotifUnread(n);
+        if (notifFilter === "decision") return n.kind === "approved" || n.kind === "declined" || n.kind === "request_submitted";
+        if (notifFilter === "activity") return n.kind !== "approved" && n.kind !== "declined" && n.kind !== "request_submitted";
+        return true;
+      });
+
+      const feed = document.getElementById("notifFeedList");
+      if (!feed) return;
+      if (!filtered.length) {
+        feed.innerHTML = emptyStateHtml({
+          icon: "bell",
+          title: notifFilter === "unread" ? "You're all caught up!" : "No notifications yet",
+          subtitle: notifFilter === "unread"
+            ? "No unread approvals or mess activities."
+            : "Approvals, declines, scheduled bazars, and mess activities will appear here."
+        });
+        return;
+      }
+
+      feed.innerHTML = filtered.map((n) => {
+        const unread = isNotifUnread(n);
+        let iconName = "info", kindCls = "";
+        if (n.kind === "approved") { iconName = "checkCircle"; kindCls = "kind-approved"; }
+        else if (n.kind === "declined") { iconName = "xCircle"; kindCls = "kind-declined"; }
+        else if (n.kind === "request_submitted") { iconName = "clock"; kindCls = "kind-request"; }
+        else if (n.kind === "scheduled" || n.kind === "scheduled_posted" || n.kind === "scheduled_canceled") { iconName = "calendar"; kindCls = "kind-sched"; }
+        else if (n.refType === "bazar") { iconName = "cart"; }
+        else if (n.refType === "payment") { iconName = "banknote"; }
+        else if (n.refType === "utility") { iconName = "zap"; }
+        else if (n.refType === "leave") { iconName = "calendarOff"; }
+        else if (n.refType === "member") { iconName = "users"; }
+
+        const forYouTag = n.targetUid === uid ? `<span class="pill" style="font-size:0.68rem; color:var(--rose);">For You</span>` : "";
+        const typeTag = n.kind === "approved"
+          ? `<span class="pill" style="font-size:0.68rem; color:var(--pos-col);">Approved</span>`
+          : n.kind === "declined"
+            ? `<span class="pill" style="font-size:0.68rem; color:var(--neg-col);">Declined</span>`
+            : n.kind === "request_submitted"
+              ? `<span class="pill" style="font-size:0.68rem; color:#b45309;">Request</span>`
+              : (n.kind === "scheduled" || n.kind === "scheduled_posted" ? `<span class="pill" style="font-size:0.68rem; color:#6d28d9;">Scheduled</span>` : "");
+
+        return `<div class="notif-item ${unread ? "is-unread" : ""}" onclick="markSingleNotificationRead('${escText(n.id)}')">
+          <div class="notif-ico-wrap ${kindCls}">${ico(iconName)}</div>
+          <div class="notif-body">
+            <div class="notif-title-row">
+              <span class="notif-title">${escText(n.title)}</span>
+              <span class="notif-time">${escText(formatRelativeTime(n.createdAt))}</span>
+            </div>
+            <div class="notif-detail">${escText(n.detail)}</div>
+            ${(forYouTag || typeTag) ? `<div class="notif-meta">${typeTag}${forYouTag}</div>` : ""}
+          </div>
+          ${unread ? `<span class="notif-unread-dot" aria-label="Unread"></span>` : ""}
+        </div>`;
+      }).join("");
+    }
+
 
     function openTelegramModal() {
       toggleMobileMore(false);
@@ -4823,6 +6094,7 @@
             }
             currentMess = mData;
             ensureMessMonthCurrent(messId, currentMess);
+            if (user.uid === currentMess.managerId) processDueScheduledBazar();
             renderApp();
           });
         } else { document.getElementById("loadingView").classList.add("hidden"); renderApp(); }
@@ -5109,7 +6381,18 @@
           const fresh = await tx.get(messRef); const d = fresh.data(), ids = d.memberIds || [];
           if (ids.includes(uid)) return;
           if (ids.length >= d.maxMembers) throw new Error(`Mess is full (${ids.length}/${d.maxMembers}).`);
-          tx.update(messRef, { memberIds: [...ids, uid], [`memberNames.${uid}`]: currentUserProfile.name, [`mealLogs.${uid}`]: prevOffMeals });
+          tx.update(messRef, {
+            memberIds: [...ids, uid],
+            [`memberNames.${uid}`]: currentUserProfile.name,
+            [`mealLogs.${uid}`]: prevOffMeals,
+            notifications: buildNextNotifications(d.notifications, makeNotifEntry({
+              kind: "activity",
+              audience: "all",
+              title: "New Member Joined",
+              detail: `${currentUserProfile.name || "Member"} joined ${d.name || "the mess"}.`,
+              refType: "member"
+            }))
+          });
         });
         await updateDoc(doc(db, "users", uid), { messId: messDoc.id });
         showToast(`Joined ${messDoc.data().name}! Previous meals set to OFF.`);
@@ -5165,6 +6448,14 @@
       const range = getDateRangeArray(start, end), updates = {};
       range.forEach((dt) => { updates[`mealLogs.${tUid}.${dt}`] = { l: 0, d: 0, g: 0 }; });
       updates.leaves = [{ id: genId("lv"), memberId: tUid, start, end, note }, ...(currentMess.leaves || [])];
+      const lvName = (currentMess.memberNames && currentMess.memberNames[tUid]) || "Member";
+      updates.notifications = buildNextNotifications(currentMess.notifications, makeNotifEntry({
+        kind: "activity",
+        audience: "all",
+        title: "Leave Applied",
+        detail: `${lvName} is on leave from ${start} to ${end} (${range.length}d).`,
+        refType: "leave"
+      }));
       await updateDoc(doc(db, "messes", currentMessId), updates);
       document.getElementById("leaveNote").value = ""; showToast(`Leave saved (${range.length}d OFF)`);
     }
@@ -5222,7 +6513,19 @@
     }
 
     async function savePaymentRecord(memberId, date, amount, note) {
-      await updateDoc(doc(db, "messes", currentMessId), { paymentLogs: [{ id: genId("py"), date, memberId, amount, note }, ...(currentMess.paymentLogs || [])] });
+      const mName = (currentMess.memberNames && currentMess.memberNames[memberId]) || "Member";
+      const notif = makeNotifEntry({
+        kind: "activity",
+        audience: "all",
+        title: `Payment Added · ৳${fmtInt(amount)}`,
+        detail: `${mName} · "${note || "Deposit"}" (${date}) added by ${(currentUserProfile && currentUserProfile.name) || "Manager"}.`,
+        targetUid: memberId,
+        refType: "payment"
+      });
+      await updateDoc(doc(db, "messes", currentMessId), {
+        paymentLogs: [{ id: genId("py"), date, memberId, amount, note }, ...(currentMess.paymentLogs || [])],
+        notifications: buildNextNotifications(currentMess.notifications, notif)
+      });
       showToast(`Recorded ৳${amount}`);
     }
     async function addPayment(e) {
@@ -5231,8 +6534,16 @@
       document.getElementById("depAmount").value = ""; document.getElementById("depNote").value = "";
     }
     async function addPaymentFromModal(e) {
-      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
-      await savePaymentRecord(document.getElementById("mPayMember").value, document.getElementById("mPayDate").value || getTodayInfo().key, parseFloat(document.getElementById("mPayAmount").value), document.getElementById("mPayNote").value.trim() || "Deposit");
+      e.preventDefault();
+      if (isViewingArchivedReadOnly()) return showToast("Past month is read-only.", "warn");
+      const date = document.getElementById("mPayDate").value || getTodayInfo().key;
+      const amount = parseFloat(document.getElementById("mPayAmount").value);
+      const note = document.getElementById("mPayNote").value.trim() || "Deposit";
+      if (currentAuthUser.uid === currentMess.managerId) {
+        await savePaymentRecord(document.getElementById("mPayMember").value, date, amount, note);
+      } else {
+        await submitPendingRequest({ type: "payment", date, amount, note });
+      }
       document.getElementById("mPayAmount").value = ""; document.getElementById("mPayNote").value = ""; closeModal("addPaymentModal");
     }
     function openEditPayment(id) {
@@ -5276,17 +6587,56 @@
     }
 
     async function saveBazarRecord(buyerId, date, items, cost) {
-      await updateDoc(doc(db, "messes", currentMessId), { bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])] });
+      const bName = (currentMess.memberNames && currentMess.memberNames[buyerId]) || "Member";
+      const notif = makeNotifEntry({
+        kind: "activity",
+        audience: "all",
+        title: `Bazar Logged · ৳${fmtInt(cost)}`,
+        detail: `${bName} · "${items}" (${date}) added by ${(currentUserProfile && currentUserProfile.name) || "Manager"}.`,
+        targetUid: buyerId,
+        refType: "bazar"
+      });
+      await updateDoc(doc(db, "messes", currentMessId), {
+        bazarLogs: [{ id: genId("bz"), date, buyerId, items, cost }, ...(currentMess.bazarLogs || [])],
+        notifications: buildNextNotifications(currentMess.notifications, notif)
+      });
       showToast(`Logged ৳${cost}`);
     }
     async function addBazar(e) {
-      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
-      await saveBazarRecord(document.getElementById("bazMemberSelect").value, document.getElementById("bazDate").value || getTodayInfo().key, document.getElementById("bazItems").value.trim(), parseFloat(document.getElementById("bazCost").value));
+      e.preventDefault();
+      if (currentAuthUser.uid !== currentMess.managerId) return;
+      const buyerId = document.getElementById("bazMemberSelect").value;
+      const date = document.getElementById("bazDate").value || getTodayInfo().key;
+      const items = document.getElementById("bazItems").value.trim();
+      const cost = parseFloat(document.getElementById("bazCost").value);
+      if (bazarDeskMode === "schedule") {
+        const schedVal = document.getElementById("bazSchedTime").value;
+        await scheduleBazarRecord(buyerId, date, items, cost, schedVal);
+        document.getElementById("bazSchedTime").value = getDefaultScheduleValue();
+        setBazarFormMode("desk", "now");
+      } else {
+        await saveBazarRecord(buyerId, date, items, cost);
+      }
       document.getElementById("bazItems").value = ""; document.getElementById("bazCost").value = "";
     }
     async function addBazarFromModal(e) {
-      e.preventDefault(); if (currentAuthUser.uid !== currentMess.managerId) return;
-      await saveBazarRecord(document.getElementById("mBazMember").value, document.getElementById("mBazDate").value || getTodayInfo().key, document.getElementById("mBazItems").value.trim(), parseFloat(document.getElementById("mBazCost").value));
+      e.preventDefault();
+      if (isViewingArchivedReadOnly()) return showToast("Past month is read-only.", "warn");
+      const date = document.getElementById("mBazDate").value || getTodayInfo().key;
+      const items = document.getElementById("mBazItems").value.trim();
+      const cost = parseFloat(document.getElementById("mBazCost").value);
+      if (currentAuthUser.uid === currentMess.managerId) {
+        const buyerId = document.getElementById("mBazMember").value;
+        if (bazarModalMode === "schedule") {
+          const schedVal = document.getElementById("mBazSchedTime").value;
+          await scheduleBazarRecord(buyerId, date, items, cost, schedVal);
+          document.getElementById("mBazSchedTime").value = getDefaultScheduleValue();
+        } else {
+          await saveBazarRecord(buyerId, date, items, cost);
+        }
+      } else {
+        await submitPendingRequest({ type: "bazar", date, items, cost });
+      }
       document.getElementById("mBazItems").value = ""; document.getElementById("mBazCost").value = ""; closeModal("addBazarModal");
     }
     function openEditBazar(id) {
@@ -5330,7 +6680,16 @@
     }
 
     async function saveUtilityRecord(title, amount) {
-      await updateDoc(doc(db, "messes", currentMessId), { utilities: [...(currentMess.utilities || []), { id: genId("ut"), title, amount, month: currentMess.activeMonth || getTodayMonthKey() }] });
+      await updateDoc(doc(db, "messes", currentMessId), {
+        utilities: [...(currentMess.utilities || []), { id: genId("ut"), title, amount, month: currentMess.activeMonth || getTodayMonthKey() }],
+        notifications: buildNextNotifications(currentMess.notifications, makeNotifEntry({
+          kind: "activity",
+          audience: "all",
+          title: `Other Cost Added · ৳${fmtInt(amount)}`,
+          detail: `"${title}" added and split equally among members.`,
+          refType: "utility"
+        }))
+      });
       showToast("Other cost added!");
     }
     async function addUtility(e) {
@@ -5435,7 +6794,14 @@
         bazarLogs: [],
         paymentLogs: [],
         leaves: [],
-        utilities: []
+        utilities: [],
+        notifications: buildNextNotifications(mess.notifications, makeNotifEntry({
+          kind: "activity",
+          audience: "all",
+          title: "Month Closed & Reset",
+          detail: `Archived "${archives[arcKey].label}" and started a fresh cycle.`,
+          refType: "activity"
+        }))
       });
       showToast(`Saved "${archives[arcKey].label}" & started fresh!`);
       switchTab("ledger");
@@ -5459,7 +6825,14 @@
         [`memberNames.${targetUid}`]: deleteField(),
         [`mealLogs.${targetUid}`]: deleteField(),
         leaves: (currentMess.leaves || []).filter((lv) => lv.memberId !== targetUid),
-        tgPendingUnlinks: nextUnlinks
+        tgPendingUnlinks: nextUnlinks,
+        notifications: buildNextNotifications(currentMess.notifications, makeNotifEntry({
+          kind: "activity",
+          audience: "all",
+          title: "Member Removed",
+          detail: `${mName} was removed from the mess.`,
+          refType: "member"
+        }))
       };
 
       // Strip removed member from any still-pending manual broadcasts
@@ -5492,9 +6865,19 @@
     async function transferManager(e) {
       e.preventDefault(); const uid = currentAuthUser.uid;
       if (uid !== currentMess.ownerId && uid !== currentMess.managerId) return showToast("Permission denied.");
+      const newMgrId = document.getElementById("ownerManagerSelect").value;
+      const newMgrName = (currentMess.memberNames && currentMess.memberNames[newMgrId]) || "Member";
       await updateDoc(doc(db, "messes", currentMessId), {
-        managerId: document.getElementById("ownerManagerSelect").value,
-        adminTgChatId: deleteField()
+        managerId: newMgrId,
+        adminTgChatId: deleteField(),
+        notifications: buildNextNotifications(currentMess.notifications, makeNotifEntry({
+          kind: "activity",
+          audience: "all",
+          title: "Manager Updated",
+          detail: `${newMgrName} is now the active Mess Manager.`,
+          targetUid: newMgrId,
+          refType: "member"
+        }))
       });
       showToast("New Manager assigned!"); switchTab("ledger");
     }
@@ -5638,7 +7021,7 @@
       activeMainTab = tabName;
       topOverviewExpanded = false;
       syncTopOverviewVisibility();
-      ["ledger","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
+      ["ledger","notifications","cash","calendar","leave","manager","bazar","payments","utilities","report","owner"].forEach((t) => {
         const sec = document.getElementById(`tab-${t}`);
         sec.classList.toggle("hidden", t !== tabName);
         if (t === tabName) animateTabEnter(sec);
@@ -5753,7 +7136,7 @@
         </tr>`;
       }).join("") : `<tr class="mc-empty-row"><td colspan="5">${emptyStateHtml(q
         ? { icon: "search", title: "No matching bazar", subtitle: `Nothing matched "${q}".`, ctaLabel: "Clear Search", ctaAction: "clearSearch('bazarSearchInput', renderBazarTable)" }
-        : { icon: "cart", title: `No bazar entries in ${c.label}`, subtitle: c.isRO ? "No bazar was archived for this month." : "Start tracking daily mess shopping costs.", ctaLabel: (!c.isRO && c.isManager) ? "Log First Bazar" : "", ctaAction: "openModal('addBazarModal')" }
+        : { icon: "cart", title: `No bazar entries in ${c.label}`, subtitle: c.isRO ? "No bazar was archived for this month." : "Start tracking daily mess shopping costs.", ctaLabel: !c.isRO ? (c.isManager ? "Log First Bazar" : "Request Bazar") : "", ctaAction: "openModal('addBazarModal')" }
       )}</td></tr>`;
     }
 
@@ -5789,7 +7172,7 @@
         </tr>`;
       }).join("") : `<tr class="mc-empty-row"><td colspan="5">${emptyStateHtml(q
         ? { icon: "search", title: "No matching payments", subtitle: `Nothing matched "${q}".`, ctaLabel: "Clear Search", ctaAction: "clearSearch('paymentsSearchInput', renderPaymentsTable)" }
-        : { icon: "banknote", title: `No payments in ${c.label}`, subtitle: c.isRO ? "No payments were archived for this month." : "Record member deposits to track balances.", ctaLabel: (!c.isRO && c.isManager) ? "Add First Payment" : "", ctaAction: "openModal('addPaymentModal')" }
+        : { icon: "banknote", title: `No payments in ${c.label}`, subtitle: c.isRO ? "No payments were archived for this month." : "Record member deposits to track balances.", ctaLabel: !c.isRO ? (c.isManager ? "Add First Payment" : "Request Payment") : "", ctaAction: "openModal('addPaymentModal')" }
       )}</td></tr>`;
     }
 
@@ -5862,9 +7245,20 @@
       document.getElementById("sideBtnOwner").classList.toggle("hidden", !isAdmin);
       document.getElementById("mobBtnOwner").classList.toggle("hidden", !isAdmin);
 
-      ["btnQuickAddBazar","btnQuickAddPayment","btnQuickAddUtility"].forEach((id) => {
-        const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !isManager || isRO);
-      });
+      const bzBtn = document.getElementById("btnQuickAddBazar");
+      if (bzBtn) {
+        bzBtn.classList.toggle("hidden", isRO);
+        bzBtn.innerHTML = `${ico("plus")} ${isManager ? "Add Bazar" : "Request Bazar"}`;
+      }
+      const pyBtn = document.getElementById("btnQuickAddPayment");
+      if (pyBtn) {
+        pyBtn.classList.toggle("hidden", isRO);
+        pyBtn.innerHTML = `${ico("plus")} ${isManager ? "Add Payment" : "Request Payment"}`;
+      }
+      const schQuickBtn = document.getElementById("btnQuickSchedBazar");
+      if (schQuickBtn) schQuickBtn.classList.toggle("hidden", !isManager || isRO);
+      const utQuickBtn = document.getElementById("btnQuickAddUtility");
+      if (utQuickBtn) utQuickBtn.classList.toggle("hidden", !isManager || isRO);
       document.getElementById("leaveMemberField").classList.toggle("hidden", !isManager || isRO);
       document.getElementById("leaveReadOnlyBanner").classList.toggle("hidden", !isRO);
       document.getElementById("leaveForm").classList.toggle("hidden", isRO);
@@ -5939,12 +7333,15 @@
       }
 
       const pendingBcCount = (Array.isArray(mess.tgBroadcasts) ? mess.tgBroadcasts : []).filter((b) => b && b.status === "pending").length;
+      const unreadNotifCount = computeUnreadNotifCount(mess, uid, isManager);
       const leaveBadgeCount = (mess.leaves || []).length;
       [
+        ["sideNotifBadge", unreadNotifCount],
+        ["mobNotifBadge", unreadNotifCount],
         ["sideMgrBadge", isManager ? pendingBcCount : 0],
         ["subTgBadge", isManager ? pendingBcCount : 0],
         ["mobMgrBadge", isManager ? pendingBcCount : 0],
-        ["dockMoreBadge", isManager ? pendingBcCount : 0],
+        ["dockMoreBadge", unreadNotifCount + (isManager ? pendingBcCount : 0)],
         ["sideLeaveBadge", leaveBadgeCount]
       ].forEach(([bId, cnt]) => {
         const el = document.getElementById(bId);
@@ -6047,6 +7444,29 @@
       _lastCtxForTables = { bazarLogs, paymentLogs, names, isManager, isRO, label: ctx.label, totalBazar, totalCollected };
       renderBazarTable();
       renderPaymentsTable();
+      renderScheduledBazarSection();
+      renderNotificationsSection();
+
+      // Pending inline request boxes inside Bazar & Payments tabs
+      const allPendingReqs = (Array.isArray(mess.pendingRequests) ? mess.pendingRequests : []).filter((r) => r && r.status === "pending");
+      const visBazPend = allPendingReqs.filter((r) => r.type === "bazar" && (isManager || r.requesterUid === uid));
+      const bzPWrap = document.getElementById("bazarPendingWrap");
+      if (bzPWrap) {
+        bzPWrap.classList.toggle("hidden", isRO || visBazPend.length === 0);
+        const bzPPill = document.getElementById("bazarPendingCountPill");
+        if (bzPPill) bzPPill.textContent = `${visBazPend.length} pending`;
+        const bzPList = document.getElementById("bazarPendingList");
+        if (bzPList) bzPList.innerHTML = visBazPend.map((r) => renderPendingCardHtml(r, isManager, true)).join("");
+      }
+      const visPayPend = allPendingReqs.filter((r) => r.type === "payment" && (isManager || r.requesterUid === uid));
+      const pyPWrap = document.getElementById("paymentPendingWrap");
+      if (pyPWrap) {
+        pyPWrap.classList.toggle("hidden", isRO || visPayPend.length === 0);
+        const pyPPill = document.getElementById("paymentPendingCountPill");
+        if (pyPPill) pyPPill.textContent = `${visPayPend.length} pending`;
+        const pyPList = document.getElementById("paymentPendingList");
+        if (pyPList) pyPList.innerHTML = visPayPend.map((r) => renderPendingCardHtml(r, isManager, true)).join("");
+      }
 
       document.getElementById("utilTotalHeader").textContent = `Total: ৳${fmtInt(totalUtilities)}`;
       document.getElementById("utilitiesBody").innerHTML = utilities.length ? utilities.map((ut) => {
@@ -6057,7 +7477,7 @@
 
       // Form dropdowns always use LIVE current member roster
       const opts = liveMemberIds.map((id) => `<option value="${escText(id)}">${escText(liveNames[id] || "Member")}</option>`).join("");
-      ["depMemberSelect","bazMemberSelect","mPayMember","mBazMember","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember","editLvMember"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
+      ["depMemberSelect","bazMemberSelect","mPayMember","mBazMember","ownerManagerSelect","leaveMemberSelect","editBazBuyer","editPayMember","editLvMember","reschedBazBuyer"].forEach((s) => { const el = document.getElementById(s); if (el) el.innerHTML = opts; });
       document.getElementById("ownerManagerSelect").value = mess.managerId;
       document.getElementById("leaveMemberSelect").value = uid;
       document.getElementById("ownerLimitText").textContent = `${liveMemberIds.length} of ${mess.maxMembers} seats filled`;
@@ -6486,6 +7906,9 @@
 
     Object.assign(window, {
       toggleThemeMode, switchLedgerSubTab, switchCashSubTab, switchManagerSubTab, openModal, closeModal,
+      setNotifFilter, markSingleNotificationRead, markAllNotificationsRead, clearMyNotifications,
+      approvePendingRequest, declinePendingRequest, cancelPendingRequest,
+      setBazarFormMode, openScheduledBazarModal, processDueScheduledBazar, openRescheduleBazar, saveRescheduledBazar, cancelScheduledBazar,
       onTgModeChange, onTgSettingChange, onTgBcInput, insertTgPlaceholder, setTgPreviewMode, renderTgPreview,
       saveTgSettings, resetTgSettingsDefault, setTgTargetMode, toggleTgMemberCheck, selectAllTgMembers,
       applyTgPreset, sendTgBroadcast, deleteTgBroadcast, clearFinishedTgBroadcasts,
