@@ -2742,6 +2742,260 @@
       .notif-popover { animation: none !important; }
     }
 
+
+    /* ====== MEMBER QUICK MEAL FLOAT MODAL ====== */
+    .qm-modal-box {
+      max-width: 420px;
+      padding: 20px 22px 22px;
+      border-radius: 26px;
+    }
+    .qm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .qm-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .qm-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .qm-title .ico { color: var(--rose); width: 19px; height: 19px; }
+    .qm-total-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .qm-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .qm-close-btn:hover { background: var(--neg-col); color: #fff; border-color: transparent; }
+    .qm-close-btn .ico { width: 16px; height: 16px; }
+
+    .qm-quick-dates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+    .qm-day-chip {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .qm-day-chip:hover { color: var(--text-main); }
+    .qm-day-chip.active {
+      background: var(--btn-pri);
+      color: #FDFBD4;
+    }
+    body[data-theme="dark"] .qm-day-chip.active { color: #FFFDF7; }
+
+    .qm-date-row {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .qm-date-step {
+      width: 40px;
+      height: 44px;
+      padding: 0;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+      touch-action: manipulation;
+    }
+    .qm-date-step:hover { border-color: var(--rose); background: var(--row-hover); }
+    .qm-date-step .ico { width: 18px; height: 18px; }
+    .qm-date-input {
+      height: 44px;
+      padding: 8px 12px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .qm-date-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      min-height: 22px;
+    }
+    .qm-date-pretty { font-weight: 700; color: var(--text-main); }
+    .qm-state-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+    }
+    .qm-state-pill.is-leave {
+      color: var(--rose);
+      border-color: rgba(192, 88, 0, 0.45);
+      background: rgba(192, 88, 0, 0.12);
+    }
+    .qm-state-pill.is-future {
+      color: #6d28d9;
+      border-color: rgba(109, 40, 217, 0.35);
+      background: rgba(109, 40, 217, 0.10);
+    }
+    body[data-theme="dark"] .qm-state-pill.is-leave { color: #FBBF24; border-color: rgba(245, 158, 11, 0.4); background: rgba(217, 119, 6, 0.14); }
+    body[data-theme="dark"] .qm-state-pill.is-future { color: #D8B4FE; border-color: rgba(192, 132, 252, 0.35); background: rgba(139, 92, 246, 0.14); }
+
+    .qm-hint-banner {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .qm-hint-banner.is-ro {
+      background: rgba(185, 28, 28, 0.10);
+      border: 1px dashed rgba(185, 28, 28, 0.45);
+      color: var(--text-main);
+    }
+    .qm-hint-banner.is-leave {
+      background: rgba(217, 119, 6, 0.10);
+      border: 1px dashed rgba(217, 119, 6, 0.48);
+      color: var(--text-main);
+    }
+
+    .qm-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 4px 0 12px;
+    }
+    .qm-toggle-btn {
+      padding: 15px 10px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      touch-action: manipulation;
+    }
+    .qm-toggle-btn:hover { border-color: var(--rose); }
+    .qm-toggle-btn:active { transform: scale(0.96); }
+    .qm-toggle-btn.on {
+      background: var(--btn-pri);
+      border-color: transparent;
+      color: #FDFBD4;
+      box-shadow: 0 8px 18px -6px rgba(56, 36, 13, 0.42);
+    }
+    body[data-theme="dark"] .qm-toggle-btn.on {
+      color: #FFFDF7;
+      box-shadow: 0 10px 22px -6px rgba(217, 119, 6, 0.45);
+    }
+    .qm-slot-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0.88;
+    }
+
+    .qm-presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .qm-midnight-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 13px;
+    }
+    .qm-footer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .qm-step-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 960px) {
+      .qm-modal-box {
+        max-width: 100%;
+        border-radius: 24px 24px 0 0;
+        padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+      }
+      .qm-toggle-btn { padding: 14px 8px; }
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -3092,7 +3346,7 @@
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
               <span>Request Payment</span>
             </button>
-            <button type="button" class="mem-act-btn is-ghost" onclick="switchTab('calendar')">
+            <button type="button" id="memBtnQuickMeals" class="mem-act-btn is-ghost" onclick="openQuickMealModal()">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
               <span>Meals</span>
             </button>
@@ -4131,6 +4385,103 @@
   </div>
 
 
+  <!-- MEMBER QUICK MEAL FLOAT MODAL -->
+  <div id="quickMealModal" class="modal-backdrop hidden" onclick="closeModal('quickMealModal')">
+    <div class="bento-card modal-box qm-modal-box" role="dialog" aria-label="Quick Meal Control" aria-modal="true" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="qm-head">
+        <div class="qm-head-left">
+          <h3 class="qm-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span>Quick Meals</span>
+          </h3>
+          <span id="qmDayTotalPill" class="qm-total-pill badge-high">2 Meals</span>
+        </div>
+        <button type="button" class="qm-close-btn" aria-label="Close quick meals" onclick="closeModal('quickMealModal')">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="qm-quick-dates" role="group" aria-label="Quick date selection">
+        <button type="button" id="qmChipToday" class="qm-day-chip active" onclick="qmSetQuickDateOffset(0)">Today</button>
+        <button type="button" id="qmChipTomorrow" class="qm-day-chip" onclick="qmSetQuickDateOffset(1)">Tomorrow</button>
+        <button type="button" id="qmChipDayAfter" class="qm-day-chip" onclick="qmSetQuickDateOffset(2)">Day After</button>
+      </div>
+
+      <div class="qm-date-row">
+        <button type="button" class="qm-date-step" aria-label="Previous day" onclick="qmStepDate(-1)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <input type="date" id="qmDate" class="qm-date-input" aria-label="Select meal date" onchange="qmOnDateChange(this.value)" />
+        <button type="button" class="qm-date-step" aria-label="Next day" onclick="qmStepDate(1)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="qm-date-meta">
+        <span id="qmDatePretty" class="qm-date-pretty">Monday, 28 Dec 2026</span>
+        <span id="qmDateStatePill" class="qm-state-pill hidden">On Leave</span>
+      </div>
+
+      <div id="qmReadOnlyNote" class="qm-hint-banner is-ro hidden">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+        Past month archive (Read-Only). Pick today or a future date to edit meals.
+      </div>
+      <div id="qmLeaveNote" class="qm-hint-banner is-leave hidden">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        Leave is active on this date (defaults to OFF). Toggling below overrides just this day.
+      </div>
+
+      <div id="qmControlsWrap">
+        <div class="qm-toggle-grid">
+          <button type="button" id="qmToggleL" class="qm-toggle-btn on" aria-pressed="true" onclick="qmToggleMealSlot('l')">
+            <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Lunch</span>
+            <span id="qmStatusL" class="qm-slot-status">ON (+1)</span>
+          </button>
+          <button type="button" id="qmToggleD" class="qm-toggle-btn on" aria-pressed="true" onclick="qmToggleMealSlot('d')">
+            <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dinner</span>
+            <span id="qmStatusD" class="qm-slot-status">ON (+1)</span>
+          </button>
+        </div>
+
+        <div class="guest-stepper" style="margin-bottom:12px;">
+          <div>
+            <strong class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Guest Meal</strong>
+            <div style="font-size:0.74rem; color:var(--text-muted);">Extra +1 meal per guest</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button type="button" id="qmGuestMinus" class="btn btn-primary btn-sm qm-step-btn" aria-label="Remove guest meal" onclick="qmAdjustGuest(-1)">−</button>
+            <span id="qmGuestCount" class="mono" style="font-weight:800; min-width:18px; text-align:center;">0</span>
+            <button type="button" id="qmGuestPlus" class="btn btn-emerald btn-sm qm-step-btn" aria-label="Add guest meal" onclick="qmAdjustGuest(1)">+</button>
+          </div>
+        </div>
+
+        <div class="qm-presets">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="qmSetPreset(1, 1)">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Both ON
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="qmSetPreset(0, 0)">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Day OFF
+          </button>
+        </div>
+      </div>
+
+      <div class="qm-midnight-line">
+        <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Auto +2 at 12:00 AM</span>
+        <span id="qmMidnightHint" class="mono" style="font-weight:700;">--h --m</span>
+      </div>
+
+      <div class="qm-footer-row">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="qmOpenFullCalendar()">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Full Calendar
+        </button>
+        <button type="button" class="btn btn-peach btn-sm" onclick="closeModal('quickMealModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOP BAR NOTIFICATION POPOVER PANEL -->
   <div id="notifBackdrop" class="notif-backdrop hidden" onclick="toggleNotifPopover(false)"></div>
   <div id="notifPopover" class="notif-popover hidden" role="dialog" aria-label="Notifications" aria-modal="false">
@@ -4697,6 +5048,8 @@
       const diff = Math.max(0, nxt - n), h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000);
       const el = document.getElementById("midnightCountdown");
       if (el) el.textContent = `Next 12:00 AM in ${h}h ${m}m`;
+      const qmEl = document.getElementById("qmMidnightHint");
+      if (qmEl) qmEl.textContent = `in ${h}h ${m}m`;
     }
     setInterval(() => {
       updateMidnightCountdown();
@@ -6858,14 +7211,14 @@
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
       selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
@@ -7228,6 +7581,254 @@
       const updates = {}; (currentMess.memberIds || []).forEach((mid) => { updates[`mealLogs.${mid}.${selectedDateStr}`] = { ...getDayRecord(currentMess, mid, selectedDateStr), l: 1, d: 1 }; });
       await updateDoc(doc(db, "messes", currentMessId), updates); showToast("Reset all ON!");
     }
+
+    /* ====== MEMBER QUICK MEAL FLOAT ====== */
+    let _qmDateStr = null;
+    const QM_DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    function addDaysToDateKey(ds, delta) {
+      const d = parseLocalDate(ds);
+      d.setDate(d.getDate() + delta);
+      return formatDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function formatQmDateLabel(ds) {
+      const d = parseLocalDate(ds);
+      const t = getTodayInfo().key;
+      const tom = addDaysToDateKey(t, 1);
+      const dAfter = addDaysToDateKey(t, 2);
+      const yest = addDaysToDateKey(t, -1);
+      const base = `${QM_DAY_NAMES[d.getDay()]}, ${d.getDate()} ${SHORT_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      if (ds === t) return `${base} · Today`;
+      if (ds === tom) return `${base} · Tomorrow`;
+      if (ds === dAfter) return `${base} · Day After`;
+      if (ds === yest) return `${base} · Yesterday`;
+      return base;
+    }
+
+    function formatQmShortDate(ds) {
+      const d = parseLocalDate(ds);
+      return `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]}`;
+    }
+
+    function getQmDayState(mess, uid, ds) {
+      const t = getTodayInfo();
+      const liveMk = (mess && mess.activeMonth) || t.key.slice(0, 7);
+      const mk = ds.slice(0, 7);
+      if (mk < liveMk) {
+        const arc = (mess && mess.monthlyArchives && mess.monthlyArchives[mk]) || null;
+        if (!arc) {
+          return { rec: { l: 0, d: 0, g: 0 }, isReadOnly: true, hasArchive: false, onLeave: false, isFuture: false };
+        }
+        const logs = (arc.mealLogs && arc.mealLogs[uid]) || {};
+        const onLeave = (arc.leaves || []).some((lv) => lv.memberId === uid && ds >= lv.start && ds <= lv.end);
+        const rec = logs[ds] ? { l: logs[ds].l ? 1 : 0, d: logs[ds].d ? 1 : 0, g: Math.max(0, Number(logs[ds].g || 0)) } : (onLeave ? { l: 0, d: 0, g: 0 } : { l: 1, d: 1, g: 0 });
+        return { rec, isReadOnly: true, hasArchive: true, onLeave, isFuture: false };
+      }
+      const logs = (mess && mess.mealLogs && mess.mealLogs[uid]) || {};
+      const onLeave = isDateOnLeave(mess, uid, ds);
+      const raw = logs[ds];
+      const rec = raw ? { l: raw.l ? 1 : 0, d: raw.d ? 1 : 0, g: Math.max(0, Number(raw.g || 0)) } : (onLeave ? { l: 0, d: 0, g: 0 } : { l: 1, d: 1, g: 0 });
+      return { rec, isReadOnly: false, hasArchive: true, onLeave, isFuture: ds > t.key };
+    }
+
+    function isQuickMealModalOpen() {
+      const el = document.getElementById("quickMealModal");
+      return !!(el && !el.classList.contains("hidden"));
+    }
+
+    function openQuickMealModal(initialDate = null) {
+      if (!currentMess || !currentAuthUser) return;
+      const t = getTodayInfo();
+      _qmDateStr = (initialDate && /^\d{4}-\d{2}-\d{2}$/.test(initialDate)) ? initialDate : t.key;
+      const inp = document.getElementById("qmDate");
+      if (inp) inp.value = _qmDateStr;
+      renderQuickMealModal();
+      openModal("quickMealModal");
+    }
+
+    function renderQuickMealModal() {
+      if (!currentMess || !currentAuthUser) return;
+      const t = getTodayInfo();
+      if (!_qmDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(_qmDateStr)) _qmDateStr = t.key;
+
+      const uid = currentAuthUser.uid;
+      const ds = _qmDateStr;
+      const state = getQmDayState(currentMess, uid, ds);
+      const rec = state.rec;
+      const total = getDayMealSum(rec);
+
+      const dateInp = document.getElementById("qmDate");
+      if (dateInp && dateInp.value !== ds) dateInp.value = ds;
+
+      const chipToday = document.getElementById("qmChipToday");
+      const chipTom = document.getElementById("qmChipTomorrow");
+      const chipAfter = document.getElementById("qmChipDayAfter");
+      if (chipToday) chipToday.classList.toggle("active", ds === t.key);
+      if (chipTom) chipTom.classList.toggle("active", ds === addDaysToDateKey(t.key, 1));
+      if (chipAfter) chipAfter.classList.toggle("active", ds === addDaysToDateKey(t.key, 2));
+
+      const prettyEl = document.getElementById("qmDatePretty");
+      if (prettyEl) prettyEl.textContent = formatQmDateLabel(ds);
+
+      const stPill = document.getElementById("qmDateStatePill");
+      if (stPill) {
+        if (state.isReadOnly) {
+          stPill.textContent = state.hasArchive ? "Archived" : "No Record";
+          stPill.className = "qm-state-pill";
+        } else if (state.onLeave) {
+          stPill.textContent = "On Leave";
+          stPill.className = "qm-state-pill is-leave";
+        } else if (state.isFuture) {
+          stPill.textContent = "Upcoming";
+          stPill.className = "qm-state-pill is-future";
+        } else {
+          stPill.textContent = "";
+          stPill.className = "qm-state-pill hidden";
+        }
+      }
+
+      const totPill = document.getElementById("qmDayTotalPill");
+      if (totPill) {
+        const bc = total > 2 ? "badge-guest" : total === 2 ? "badge-high" : total === 1 ? "badge-mid" : "badge-zero";
+        totPill.className = `qm-total-pill ${bc}`;
+        totPill.textContent = (!state.hasArchive && state.isReadOnly) ? "—" : `${total} Meal${total === 1 ? "" : "s"}`;
+      }
+
+      const roNote = document.getElementById("qmReadOnlyNote");
+      if (roNote) roNote.classList.toggle("hidden", !state.isReadOnly);
+
+      const lvNote = document.getElementById("qmLeaveNote");
+      if (lvNote) lvNote.classList.toggle("hidden", state.isReadOnly || !state.onLeave);
+
+      const wrap = document.getElementById("qmControlsWrap");
+      if (wrap) wrap.classList.toggle("cal-locked", state.isReadOnly);
+
+      [["l", "L"], ["d", "D"]].forEach(([slot, suf]) => {
+        const btn = document.getElementById(`qmToggle${suf}`);
+        const lbl = document.getElementById(`qmStatus${suf}`);
+        const on = !!rec[slot];
+        if (btn) {
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.disabled = state.isReadOnly;
+        }
+        if (lbl) lbl.textContent = on ? "ON (+1)" : "OFF";
+      });
+
+      const gCnt = document.getElementById("qmGuestCount");
+      if (gCnt) gCnt.textContent = String(rec.g || 0);
+      const gMinus = document.getElementById("qmGuestMinus");
+      const gPlus = document.getElementById("qmGuestPlus");
+      if (gMinus) gMinus.disabled = state.isReadOnly || (rec.g || 0) <= 0;
+      if (gPlus) gPlus.disabled = state.isReadOnly;
+
+      const qmHint = document.getElementById("qmMidnightHint");
+      if (qmHint) {
+        const n = new Date(), nxt = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 0);
+        const diff = Math.max(0, nxt - n), h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000);
+        qmHint.textContent = `in ${h}h ${m}m`;
+      }
+    }
+
+    function qmSetQuickDateOffset(offsetDays) {
+      const t = getTodayInfo();
+      _qmDateStr = addDaysToDateKey(t.key, offsetDays);
+      renderQuickMealModal();
+    }
+
+    function qmStepDate(deltaDays) {
+      if (!_qmDateStr) _qmDateStr = getTodayInfo().key;
+      _qmDateStr = addDaysToDateKey(_qmDateStr, deltaDays);
+      renderQuickMealModal();
+    }
+
+    function qmOnDateChange(val) {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        const inp = document.getElementById("qmDate");
+        if (inp && _qmDateStr) inp.value = _qmDateStr;
+        return;
+      }
+      _qmDateStr = val;
+      renderQuickMealModal();
+    }
+
+    async function qmPersistMealRecord(nextRec, toastMsg) {
+      if (!currentMess || !currentMessId || !currentAuthUser) return;
+      const uid = currentAuthUser.uid;
+      const ds = _qmDateStr || getTodayInfo().key;
+      const state = getQmDayState(currentMess, uid, ds);
+      if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
+
+      // Optimistic local update for snappy rapid taps (e.g., Guest + / +)
+      if (!currentMess.mealLogs) currentMess.mealLogs = {};
+      if (!currentMess.mealLogs[uid]) currentMess.mealLogs[uid] = {};
+      const hadPrev = Object.prototype.hasOwnProperty.call(currentMess.mealLogs[uid], ds);
+      const prevVal = hadPrev ? currentMess.mealLogs[uid][ds] : undefined;
+      currentMess.mealLogs[uid][ds] = nextRec;
+      renderQuickMealModal();
+
+      try {
+        await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${uid}.${ds}`]: nextRec });
+        if (toastMsg) showToast(toastMsg, "success");
+      } catch (err) {
+        if (hadPrev) currentMess.mealLogs[uid][ds] = prevVal;
+        else delete currentMess.mealLogs[uid][ds];
+        renderQuickMealModal();
+        showToast("Failed to save meal: " + err.message, "error");
+      }
+    }
+
+    async function qmToggleMealSlot(slot) {
+      if (!currentMess || !currentAuthUser) return;
+      const ds = _qmDateStr || getTodayInfo().key;
+      const state = getQmDayState(currentMess, currentAuthUser.uid, ds);
+      if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
+      const nextVal = state.rec[slot] ? 0 : 1;
+      const nextRec = { ...state.rec, [slot]: nextVal };
+      const slotName = slot === "l" ? "Lunch" : "Dinner";
+      await qmPersistMealRecord(nextRec, `${slotName} ${nextVal ? "ON" : "OFF"} · ${formatQmShortDate(ds)}`);
+    }
+
+    async function qmAdjustGuest(delta) {
+      if (!currentMess || !currentAuthUser) return;
+      const ds = _qmDateStr || getTodayInfo().key;
+      const state = getQmDayState(currentMess, currentAuthUser.uid, ds);
+      if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
+      const nextG = Math.max(0, (state.rec.g || 0) + delta);
+      if (nextG === (state.rec.g || 0)) return;
+      const nextRec = { ...state.rec, g: nextG };
+      await qmPersistMealRecord(nextRec, `Guest meal: ${nextG} · ${formatQmShortDate(ds)}`);
+    }
+
+    async function qmSetPreset(l, d) {
+      if (!currentMess || !currentAuthUser) return;
+      const ds = _qmDateStr || getTodayInfo().key;
+      const state = getQmDayState(currentMess, currentAuthUser.uid, ds);
+      if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
+      const nextRec = { ...state.rec, l, d };
+      if (l === 0 && d === 0) nextRec.g = 0;
+      const msg = (l === 0 && d === 0)
+        ? `Day OFF (0 meals) · ${formatQmShortDate(ds)}`
+        : `Both ON · ${getDayMealSum(nextRec)} meals (${formatQmShortDate(ds)})`;
+      await qmPersistMealRecord(nextRec, msg);
+    }
+
+    function qmOpenFullCalendar() {
+      const ds = _qmDateStr || getTodayInfo().key;
+      const d = parseLocalDate(ds);
+      const t = getTodayInfo();
+      const liveMk = (currentMess && currentMess.activeMonth) || t.key.slice(0, 7);
+      const mk = ds.slice(0, 7);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      selectedDateStr = ds;
+      selectedManualArchiveKey = (mk < liveMk && currentMess && currentMess.monthlyArchives && currentMess.monthlyArchives[mk]) ? mk : null;
+      closeModal("quickMealModal");
+      switchTab("calendar");
+      renderApp();
+    }
+
 
     async function submitLeave(e) {
       e.preventDefault();
@@ -8368,6 +8969,7 @@
       renderMessMiniCharts(ctx);
       renderPersonalCash();
       renderCalendarSection(uid, ctx, isManager);
+      if (isQuickMealModalOpen()) renderQuickMealModal();
       if (isManager) renderTelegramControl();
 
       document.getElementById("ownerMemberCountPill").textContent = `${liveMemberIds.length} / ${mess.maxMembers} Members`;
@@ -8864,6 +9466,7 @@
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
+      openQuickMealModal, qmSetQuickDateOffset, qmStepDate, qmOnDateChange, qmToggleMealSlot, qmAdjustGuest, qmSetPreset, qmOpenFullCalendar,
       submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
       addPayment, addPaymentFromModal, openEditPayment, saveEditedPayment, deletePayment,
       addBazar, addBazarFromModal, openEditBazar, saveEditedBazar, deleteBazar, openBazarCalc, closeBazarCalc, bcalcKey, applyBazarCalcEntry,
