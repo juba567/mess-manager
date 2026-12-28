@@ -2996,6 +2996,220 @@
       .qm-toggle-btn { padding: 14px 8px; }
     }
 
+
+    /* ====== MANAGER QUICK MEAL MEMBER PICKER & ON/OFF + +/- ROWS ====== */
+    .qm-member-wrap {
+      margin-bottom: 12px;
+    }
+    .qm-member-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .qm-member-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      opacity: 0.85;
+    }
+    .qm-member-row {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px;
+      gap: 8px;
+      align-items: center;
+    }
+    .qm-member-select {
+      height: 44px;
+      padding: 8px 12px !important;
+      font-size: 0.9rem !important;
+      font-weight: 700;
+      border-radius: 13px !important;
+      text-overflow: ellipsis;
+    }
+    .qm-member-step:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .qm-mgr-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 4px 0 12px;
+    }
+    .qm-row-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border-soft);
+      transition: border-color 0.16s ease;
+    }
+    .qm-row-card:hover {
+      border-color: rgba(192, 88, 0, 0.4);
+    }
+    body[data-theme="dark"] .qm-row-card:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .qm-row-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .qm-row-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qm-row-ico .ico { width: 18px; height: 18px; }
+    .qm-row-ico.is-lunch {
+      background: rgba(217, 119, 6, 0.16);
+      color: #b45309;
+    }
+    .qm-row-ico.is-dinner {
+      background: rgba(79, 70, 229, 0.14);
+      color: #4338ca;
+    }
+    .qm-row-ico.is-guest {
+      background: rgba(109, 40, 217, 0.14);
+      color: #6d28d9;
+    }
+    body[data-theme="dark"] .qm-row-ico.is-lunch {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+    body[data-theme="dark"] .qm-row-ico.is-dinner {
+      background: rgba(129, 140, 248, 0.18);
+      color: #a5b4fc;
+    }
+    body[data-theme="dark"] .qm-row-ico.is-guest {
+      background: rgba(192, 132, 252, 0.18);
+      color: #d8b4fe;
+    }
+    .qm-row-text {
+      min-width: 0;
+    }
+    .qm-row-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+    .qm-row-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qm-seg {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+    body[data-theme="dark"] .qm-seg {
+      background: rgba(12, 8, 6, 0.85);
+      border-color: rgba(245, 235, 214, 0.12);
+    }
+    .qm-seg-btn {
+      min-width: 52px;
+      height: 34px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      touch-action: manipulation;
+    }
+    .qm-seg-btn:hover:not(:disabled):not(.active) {
+      color: var(--text-main);
+      background: var(--row-hover);
+    }
+    .qm-seg-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+    .qm-seg-btn.is-on.active {
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -3px rgba(45, 106, 79, 0.55);
+    }
+    body[data-theme="dark"] .qm-seg-btn.is-on.active {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #052e16;
+      box-shadow: 0 4px 14px -3px rgba(34, 197, 94, 0.45);
+    }
+    .qm-seg-btn.is-off.active {
+      background: linear-gradient(135deg, #b91c1c, #e11d48);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -3px rgba(185, 28, 28, 0.5);
+    }
+    body[data-theme="dark"] .qm-seg-btn.is-off.active {
+      background: linear-gradient(135deg, #be123c, #f43f5e);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -3px rgba(244, 63, 94, 0.42);
+    }
+    .qm-seg-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .qm-guest-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .qm-guest-ctrl .qm-step-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      font-size: 1.08rem;
+      line-height: 1;
+    }
+    .qm-mgr-guest-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 400px) {
+      .qm-row-card { padding: 10px; gap: 8px; }
+      .qm-row-ico { width: 32px; height: 32px; border-radius: 10px; }
+      .qm-seg-btn { min-width: 46px; padding: 0 8px; height: 32px; font-size: 0.72rem; }
+      .qm-guest-ctrl .qm-step-btn { width: 34px; height: 34px; }
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -3293,7 +3507,7 @@
           </div>
           <div class="quick-actions">
             <button class="qa-btn" onclick="switchTab('cash')"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>My Cash</span></button>
-            <button class="qa-btn" onclick="switchTab('calendar')"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>Meals</span></button>
+            <button id="mgrBtnQuickMeals" class="qa-btn" onclick="openQuickMealModal()"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>Meals</span></button>
             <button class="qa-btn" onclick="openTelegramModal()"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><span>Telegram</span></button>
             <button class="qa-btn" onclick="switchTab('report')"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Report</span></button>
             <button id="qaManagerBtn" class="qa-btn hidden" onclick="switchTab('manager')"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg></span><span>Manage</span></button>
@@ -4423,6 +4637,22 @@
         <span id="qmDateStatePill" class="qm-state-pill hidden">On Leave</span>
       </div>
 
+      <div id="qmMemberWrap" class="qm-member-wrap hidden">
+        <div class="qm-member-label">
+          <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Select Member</span>
+          <span id="qmMemberCount" class="qm-member-count"></span>
+        </div>
+        <div class="qm-member-row">
+          <button type="button" id="qmMemPrev" class="qm-date-step qm-member-step" aria-label="Previous member" onclick="qmStepMember(-1)">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <select id="qmMemberSelect" class="qm-member-select" aria-label="Select member" onchange="qmOnMemberChange(this.value)"></select>
+          <button type="button" id="qmMemNext" class="qm-date-step qm-member-step" aria-label="Next member" onclick="qmStepMember(1)">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
       <div id="qmReadOnlyNote" class="qm-hint-banner is-ro hidden">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
         Past month archive (Read-Only). Pick today or a future date to edit meals.
@@ -4433,28 +4663,77 @@
       </div>
 
       <div id="qmControlsWrap">
-        <div class="qm-toggle-grid">
-          <button type="button" id="qmToggleL" class="qm-toggle-btn on" aria-pressed="true" onclick="qmToggleMealSlot('l')">
-            <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <span>Lunch</span>
-            <span id="qmStatusL" class="qm-slot-status">ON (+1)</span>
-          </button>
-          <button type="button" id="qmToggleD" class="qm-toggle-btn on" aria-pressed="true" onclick="qmToggleMealSlot('d')">
-            <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <span>Dinner</span>
-            <span id="qmStatusD" class="qm-slot-status">ON (+1)</span>
-          </button>
+        <!-- MEMBER VIEW: BIG CARDS + GUEST STEPPER -->
+        <div id="qmMemberViewWrap">
+          <div class="qm-toggle-grid">
+            <button type="button" id="qmToggleL" class="qm-toggle-btn on" aria-pressed="true" onclick="qmToggleMealSlot('l')">
+              <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              <span>Lunch</span>
+              <span id="qmStatusL" class="qm-slot-status">ON (+1)</span>
+            </button>
+            <button type="button" id="qmToggleD" class="qm-toggle-btn on" aria-pressed="true" onclick="qmToggleMealSlot('d')">
+              <svg class="ico ico-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span>Dinner</span>
+              <span id="qmStatusD" class="qm-slot-status">ON (+1)</span>
+            </button>
+          </div>
+
+          <div class="guest-stepper" style="margin-bottom:12px;">
+            <div>
+              <strong class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Guest Meal</strong>
+              <div style="font-size:0.74rem; color:var(--text-muted);">Extra +1 meal per guest</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button type="button" id="qmGuestMinus" class="btn btn-primary btn-sm qm-step-btn" aria-label="Remove guest meal" onclick="qmAdjustGuest(-1)">−</button>
+              <span id="qmGuestCount" class="mono" style="font-weight:800; min-width:18px; text-align:center;">0</span>
+              <button type="button" id="qmGuestPlus" class="btn btn-emerald btn-sm qm-step-btn" aria-label="Add guest meal" onclick="qmAdjustGuest(1)">+</button>
+            </div>
+          </div>
         </div>
 
-        <div class="guest-stepper" style="margin-bottom:12px;">
-          <div>
-            <strong class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Guest Meal</strong>
-            <div style="font-size:0.74rem; color:var(--text-muted);">Extra +1 meal per guest</div>
+        <!-- MANAGER VIEW: COMPACT ROWS (LUNCH ON/OFF, DINNER ON/OFF, GUEST +/-) -->
+        <div id="qmMgrRowsWrap" class="qm-mgr-rows hidden">
+          <div class="qm-row-card">
+            <div class="qm-row-info">
+              <span class="qm-row-ico is-lunch" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+              <div class="qm-row-text">
+                <div class="qm-row-title">Lunch</div>
+                <div id="qmMgrSubL" class="qm-row-sub">ON (+1 meal)</div>
+              </div>
+            </div>
+            <div class="qm-seg" role="group" aria-label="Lunch ON or OFF">
+              <button type="button" id="qmMgrLOn" class="qm-seg-btn is-on active" aria-pressed="true" onclick="qmSetMealSlot('l', 1)">ON</button>
+              <button type="button" id="qmMgrLOff" class="qm-seg-btn is-off" aria-pressed="false" onclick="qmSetMealSlot('l', 0)">OFF</button>
+            </div>
           </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button type="button" id="qmGuestMinus" class="btn btn-primary btn-sm qm-step-btn" aria-label="Remove guest meal" onclick="qmAdjustGuest(-1)">−</button>
-            <span id="qmGuestCount" class="mono" style="font-weight:800; min-width:18px; text-align:center;">0</span>
-            <button type="button" id="qmGuestPlus" class="btn btn-emerald btn-sm qm-step-btn" aria-label="Add guest meal" onclick="qmAdjustGuest(1)">+</button>
+
+          <div class="qm-row-card">
+            <div class="qm-row-info">
+              <span class="qm-row-ico is-dinner" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+              <div class="qm-row-text">
+                <div class="qm-row-title">Dinner</div>
+                <div id="qmMgrSubD" class="qm-row-sub">ON (+1 meal)</div>
+              </div>
+            </div>
+            <div class="qm-seg" role="group" aria-label="Dinner ON or OFF">
+              <button type="button" id="qmMgrDOn" class="qm-seg-btn is-on active" aria-pressed="true" onclick="qmSetMealSlot('d', 1)">ON</button>
+              <button type="button" id="qmMgrDOff" class="qm-seg-btn is-off" aria-pressed="false" onclick="qmSetMealSlot('d', 0)">OFF</button>
+            </div>
+          </div>
+
+          <div class="qm-row-card">
+            <div class="qm-row-info">
+              <span class="qm-row-ico is-guest" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <div class="qm-row-text">
+                <div class="qm-row-title">Guest</div>
+                <div class="qm-row-sub">Extra +1 per guest</div>
+              </div>
+            </div>
+            <div class="qm-guest-ctrl">
+              <button type="button" id="qmMgrGuestMinus" class="btn btn-primary btn-sm qm-step-btn" aria-label="Decrease guest meal" onclick="qmAdjustGuest(-1)">−</button>
+              <span id="qmMgrGuestCount" class="mono qm-mgr-guest-val">0</span>
+              <button type="button" id="qmMgrGuestPlus" class="btn btn-emerald btn-sm qm-step-btn" aria-label="Increase guest meal" onclick="qmAdjustGuest(1)">+</button>
+            </div>
           </div>
         </div>
 
@@ -7211,14 +7490,14 @@
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
       selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
@@ -7582,8 +7861,9 @@
       await updateDoc(doc(db, "messes", currentMessId), updates); showToast("Reset all ON!");
     }
 
-    /* ====== MEMBER QUICK MEAL FLOAT ====== */
+    /* ====== QUICK MEAL FLOAT (MEMBER + MANAGER) ====== */
     let _qmDateStr = null;
+    let _qmTargetUid = null;
     const QM_DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
     function addDaysToDateKey(ds, delta) {
@@ -7611,7 +7891,39 @@
       return `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]}`;
     }
 
-    function getQmDayState(mess, uid, ds) {
+    function getQmMemberList(mess, ds) {
+      const t = getTodayInfo();
+      const liveMk = (mess && mess.activeMonth) || t.key.slice(0, 7);
+      const mk = (ds || t.key).slice(0, 7);
+      if (mk < liveMk) {
+        const arc = (mess && mess.monthlyArchives && mess.monthlyArchives[mk]) || null;
+        if (!arc) return { ids: [], names: {}, isReadOnly: true, hasArchive: false };
+        return {
+          ids: Array.isArray(arc.memberIds) ? arc.memberIds : [],
+          names: arc.memberNames || {},
+          isReadOnly: true,
+          hasArchive: true
+        };
+      }
+      return {
+        ids: Array.isArray(mess && mess.memberIds) ? mess.memberIds : [],
+        names: (mess && mess.memberNames) || {},
+        isReadOnly: false,
+        hasArchive: true
+      };
+    }
+
+    function getQmTargetUid(mess, ds) {
+      if (!mess || !currentAuthUser) return "";
+      const uid = currentAuthUser.uid;
+      if (uid !== mess.managerId) return uid;
+      const list = getQmMemberList(mess, ds);
+      if (_qmTargetUid && list.ids.includes(_qmTargetUid)) return _qmTargetUid;
+      if (list.ids.includes(uid)) return uid;
+      return list.ids[0] || uid;
+    }
+
+    function getQmDayState(mess, targetUid, ds) {
       const t = getTodayInfo();
       const liveMk = (mess && mess.activeMonth) || t.key.slice(0, 7);
       const mk = ds.slice(0, 7);
@@ -7620,13 +7932,13 @@
         if (!arc) {
           return { rec: { l: 0, d: 0, g: 0 }, isReadOnly: true, hasArchive: false, onLeave: false, isFuture: false };
         }
-        const logs = (arc.mealLogs && arc.mealLogs[uid]) || {};
-        const onLeave = (arc.leaves || []).some((lv) => lv.memberId === uid && ds >= lv.start && ds <= lv.end);
+        const logs = (arc.mealLogs && arc.mealLogs[targetUid]) || {};
+        const onLeave = (arc.leaves || []).some((lv) => lv.memberId === targetUid && ds >= lv.start && ds <= lv.end);
         const rec = logs[ds] ? { l: logs[ds].l ? 1 : 0, d: logs[ds].d ? 1 : 0, g: Math.max(0, Number(logs[ds].g || 0)) } : (onLeave ? { l: 0, d: 0, g: 0 } : { l: 1, d: 1, g: 0 });
         return { rec, isReadOnly: true, hasArchive: true, onLeave, isFuture: false };
       }
-      const logs = (mess && mess.mealLogs && mess.mealLogs[uid]) || {};
-      const onLeave = isDateOnLeave(mess, uid, ds);
+      const logs = (mess && mess.mealLogs && mess.mealLogs[targetUid]) || {};
+      const onLeave = isDateOnLeave(mess, targetUid, ds);
       const raw = logs[ds];
       const rec = raw ? { l: raw.l ? 1 : 0, d: raw.d ? 1 : 0, g: Math.max(0, Number(raw.g || 0)) } : (onLeave ? { l: 0, d: 0, g: 0 } : { l: 1, d: 1, g: 0 });
       return { rec, isReadOnly: false, hasArchive: true, onLeave, isFuture: ds > t.key };
@@ -7637,10 +7949,21 @@
       return !!(el && !el.classList.contains("hidden"));
     }
 
-    function openQuickMealModal(initialDate = null) {
+    function openQuickMealModal(initialDate = null, initialMemberId = null) {
       if (!currentMess || !currentAuthUser) return;
       const t = getTodayInfo();
       _qmDateStr = (initialDate && /^\d{4}-\d{2}-\d{2}$/.test(initialDate)) ? initialDate : t.key;
+      const isMgr = currentAuthUser.uid === currentMess.managerId;
+      if (isMgr) {
+        const list = getQmMemberList(currentMess, _qmDateStr);
+        if (initialMemberId && list.ids.includes(initialMemberId)) {
+          _qmTargetUid = initialMemberId;
+        } else if (!_qmTargetUid || !list.ids.includes(_qmTargetUid)) {
+          _qmTargetUid = list.ids.includes(currentAuthUser.uid) ? currentAuthUser.uid : (list.ids[0] || currentAuthUser.uid);
+        }
+      } else {
+        _qmTargetUid = currentAuthUser.uid;
+      }
       const inp = document.getElementById("qmDate");
       if (inp) inp.value = _qmDateStr;
       renderQuickMealModal();
@@ -7653,8 +7976,13 @@
       if (!_qmDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(_qmDateStr)) _qmDateStr = t.key;
 
       const uid = currentAuthUser.uid;
+      const isMgr = uid === currentMess.managerId;
       const ds = _qmDateStr;
-      const state = getQmDayState(currentMess, uid, ds);
+      const memList = getQmMemberList(currentMess, ds);
+      const tUid = getQmTargetUid(currentMess, ds);
+      _qmTargetUid = tUid;
+
+      const state = getQmDayState(currentMess, tUid, ds);
       const rec = state.rec;
       const total = getDayMealSum(rec);
 
@@ -7688,6 +8016,49 @@
         }
       }
 
+      // Role-specific member selection & control layout
+      const memWrap = document.getElementById("qmMemberWrap");
+      const memViewWrap = document.getElementById("qmMemberViewWrap");
+      const mgrRowsWrap = document.getElementById("qmMgrRowsWrap");
+      if (memWrap) memWrap.classList.toggle("hidden", !isMgr);
+      if (memViewWrap) memViewWrap.classList.toggle("hidden", isMgr);
+      if (mgrRowsWrap) mgrRowsWrap.classList.toggle("hidden", !isMgr);
+
+      if (isMgr) {
+        const memSel = document.getElementById("qmMemberSelect");
+        const memCnt = document.getElementById("qmMemberCount");
+        const prevBtn = document.getElementById("qmMemPrev");
+        const nextBtn = document.getElementById("qmMemNext");
+        const idx = memList.ids.indexOf(tUid);
+        if (memCnt) {
+          memCnt.textContent = memList.ids.length > 0 ? `${idx >= 0 ? idx + 1 : 1} / ${memList.ids.length}` : "0";
+        }
+        if (prevBtn) prevBtn.disabled = memList.ids.length <= 1;
+        if (nextBtn) nextBtn.disabled = memList.ids.length <= 1;
+        if (memSel) {
+          let optHtml = "";
+          if (!memList.ids.length) {
+            optHtml = `<option value="${escText(uid)}">No members in month</option>`;
+          } else {
+            optHtml = memList.ids.map((id) => {
+              const nm = memList.names[id] || "Member";
+              const ms = getQmDayState(currentMess, id, ds);
+              const mt = getDayMealSum(ms.rec);
+              const tag = ms.hasArchive ? (ms.onLeave && mt === 0 ? " · Leave" : ` · ${mt}`) : "";
+              return `<option value="${escText(id)}">${escText(nm)}${id === uid ? " (You)" : ""}${tag}</option>`;
+            }).join("");
+          }
+          if (memSel.dataset.sig !== optHtml) {
+            memSel.innerHTML = optHtml;
+            memSel.dataset.sig = optHtml;
+          }
+          memSel.disabled = memList.ids.length === 0;
+          if (memList.ids.includes(tUid) && memSel.value !== tUid) {
+            memSel.value = tUid;
+          }
+        }
+      }
+
       const totPill = document.getElementById("qmDayTotalPill");
       if (totPill) {
         const bc = total > 2 ? "badge-guest" : total === 2 ? "badge-high" : total === 1 ? "badge-mid" : "badge-zero";
@@ -7701,9 +8072,11 @@
       const lvNote = document.getElementById("qmLeaveNote");
       if (lvNote) lvNote.classList.toggle("hidden", state.isReadOnly || !state.onLeave);
 
+      const locked = state.isReadOnly || (isMgr && memList.ids.length === 0);
       const wrap = document.getElementById("qmControlsWrap");
-      if (wrap) wrap.classList.toggle("cal-locked", state.isReadOnly);
+      if (wrap) wrap.classList.toggle("cal-locked", locked);
 
+      // Sync Member big cards
       [["l", "L"], ["d", "D"]].forEach(([slot, suf]) => {
         const btn = document.getElementById(`qmToggle${suf}`);
         const lbl = document.getElementById(`qmStatus${suf}`);
@@ -7711,17 +8084,41 @@
         if (btn) {
           btn.classList.toggle("on", on);
           btn.setAttribute("aria-pressed", on ? "true" : "false");
-          btn.disabled = state.isReadOnly;
+          btn.disabled = locked;
         }
         if (lbl) lbl.textContent = on ? "ON (+1)" : "OFF";
       });
-
       const gCnt = document.getElementById("qmGuestCount");
       if (gCnt) gCnt.textContent = String(rec.g || 0);
       const gMinus = document.getElementById("qmGuestMinus");
       const gPlus = document.getElementById("qmGuestPlus");
-      if (gMinus) gMinus.disabled = state.isReadOnly || (rec.g || 0) <= 0;
-      if (gPlus) gPlus.disabled = state.isReadOnly;
+      if (gMinus) gMinus.disabled = locked || (rec.g || 0) <= 0;
+      if (gPlus) gPlus.disabled = locked;
+
+      // Sync Manager horizontal rows (Lunch ON/OFF, Dinner ON/OFF, Guest +/-)
+      [["l", "L"], ["d", "D"]].forEach(([slot, suf]) => {
+        const on = !!rec[slot];
+        const onBtn = document.getElementById(`qmMgr${suf}On`);
+        const offBtn = document.getElementById(`qmMgr${suf}Off`);
+        const subEl = document.getElementById(`qmMgrSub${suf}`);
+        if (onBtn) {
+          onBtn.classList.toggle("active", on);
+          onBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          onBtn.disabled = locked;
+        }
+        if (offBtn) {
+          offBtn.classList.toggle("active", !on);
+          offBtn.setAttribute("aria-pressed", !on ? "true" : "false");
+          offBtn.disabled = locked;
+        }
+        if (subEl) subEl.textContent = on ? "ON (+1 meal)" : "OFF (0 meal)";
+      });
+      const mgCnt = document.getElementById("qmMgrGuestCount");
+      if (mgCnt) mgCnt.textContent = String(rec.g || 0);
+      const mgMinus = document.getElementById("qmMgrGuestMinus");
+      const mgPlus = document.getElementById("qmMgrGuestPlus");
+      if (mgMinus) mgMinus.disabled = locked || (rec.g || 0) <= 0;
+      if (mgPlus) mgPlus.disabled = locked;
 
       const qmHint = document.getElementById("qmMidnightHint");
       if (qmHint) {
@@ -7729,6 +8126,24 @@
         const diff = Math.max(0, nxt - n), h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000);
         qmHint.textContent = `in ${h}h ${m}m`;
       }
+    }
+
+    function qmOnMemberChange(memberId) {
+      if (!currentMess || !currentAuthUser || currentAuthUser.uid !== currentMess.managerId) return;
+      _qmTargetUid = memberId;
+      renderQuickMealModal();
+    }
+
+    function qmStepMember(delta) {
+      if (!currentMess || !currentAuthUser || currentAuthUser.uid !== currentMess.managerId) return;
+      const ds = _qmDateStr || getTodayInfo().key;
+      const list = getQmMemberList(currentMess, ds);
+      if (list.ids.length <= 1) return;
+      const curId = getQmTargetUid(currentMess, ds);
+      const curIdx = Math.max(0, list.ids.indexOf(curId));
+      const nextIdx = (curIdx + delta + list.ids.length) % list.ids.length;
+      _qmTargetUid = list.ids[nextIdx];
+      renderQuickMealModal();
     }
 
     function qmSetQuickDateOffset(offsetDays) {
@@ -7753,27 +8168,38 @@
       renderQuickMealModal();
     }
 
-    async function qmPersistMealRecord(nextRec, toastMsg) {
+    function formatQmToastMsg(mess, tUid, actionText, ds) {
+      const isMgr = currentAuthUser && mess && currentAuthUser.uid === mess.managerId;
+      if (isMgr && tUid && tUid !== currentAuthUser.uid) {
+        const nm = (mess.memberNames && mess.memberNames[tUid]) || "Member";
+        return `${nm} · ${actionText} · ${formatQmShortDate(ds)}`;
+      }
+      return `${actionText} · ${formatQmShortDate(ds)}`;
+    }
+
+    async function qmPersistMealRecord(nextRec, actionText) {
       if (!currentMess || !currentMessId || !currentAuthUser) return;
       const uid = currentAuthUser.uid;
       const ds = _qmDateStr || getTodayInfo().key;
-      const state = getQmDayState(currentMess, uid, ds);
+      const tUid = getQmTargetUid(currentMess, ds);
+      if (!canEditCalendarFor(uid, currentMess, tUid)) return showToast("Permission denied.", "error");
+      const state = getQmDayState(currentMess, tUid, ds);
       if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
 
       // Optimistic local update for snappy rapid taps (e.g., Guest + / +)
       if (!currentMess.mealLogs) currentMess.mealLogs = {};
-      if (!currentMess.mealLogs[uid]) currentMess.mealLogs[uid] = {};
-      const hadPrev = Object.prototype.hasOwnProperty.call(currentMess.mealLogs[uid], ds);
-      const prevVal = hadPrev ? currentMess.mealLogs[uid][ds] : undefined;
-      currentMess.mealLogs[uid][ds] = nextRec;
+      if (!currentMess.mealLogs[tUid]) currentMess.mealLogs[tUid] = {};
+      const hadPrev = Object.prototype.hasOwnProperty.call(currentMess.mealLogs[tUid], ds);
+      const prevVal = hadPrev ? currentMess.mealLogs[tUid][ds] : undefined;
+      currentMess.mealLogs[tUid][ds] = nextRec;
       renderQuickMealModal();
 
       try {
-        await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${uid}.${ds}`]: nextRec });
-        if (toastMsg) showToast(toastMsg, "success");
+        await updateDoc(doc(db, "messes", currentMessId), { [`mealLogs.${tUid}.${ds}`]: nextRec });
+        if (actionText) showToast(formatQmToastMsg(currentMess, tUid, actionText, ds), "success");
       } catch (err) {
-        if (hadPrev) currentMess.mealLogs[uid][ds] = prevVal;
-        else delete currentMess.mealLogs[uid][ds];
+        if (hadPrev) currentMess.mealLogs[tUid][ds] = prevVal;
+        else delete currentMess.mealLogs[tUid][ds];
         renderQuickMealModal();
         showToast("Failed to save meal: " + err.message, "error");
       }
@@ -7782,35 +8208,51 @@
     async function qmToggleMealSlot(slot) {
       if (!currentMess || !currentAuthUser) return;
       const ds = _qmDateStr || getTodayInfo().key;
-      const state = getQmDayState(currentMess, currentAuthUser.uid, ds);
+      const tUid = getQmTargetUid(currentMess, ds);
+      const state = getQmDayState(currentMess, tUid, ds);
       if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
       const nextVal = state.rec[slot] ? 0 : 1;
       const nextRec = { ...state.rec, [slot]: nextVal };
       const slotName = slot === "l" ? "Lunch" : "Dinner";
-      await qmPersistMealRecord(nextRec, `${slotName} ${nextVal ? "ON" : "OFF"} · ${formatQmShortDate(ds)}`);
+      await qmPersistMealRecord(nextRec, `${slotName} ${nextVal ? "ON" : "OFF"}`);
+    }
+
+    async function qmSetMealSlot(slot, val) {
+      if (!currentMess || !currentAuthUser) return;
+      const ds = _qmDateStr || getTodayInfo().key;
+      const tUid = getQmTargetUid(currentMess, ds);
+      const state = getQmDayState(currentMess, tUid, ds);
+      if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
+      const targetVal = val ? 1 : 0;
+      if ((state.rec[slot] ? 1 : 0) === targetVal) return;
+      const nextRec = { ...state.rec, [slot]: targetVal };
+      const slotName = slot === "l" ? "Lunch" : "Dinner";
+      await qmPersistMealRecord(nextRec, `${slotName} ${targetVal ? "ON" : "OFF"}`);
     }
 
     async function qmAdjustGuest(delta) {
       if (!currentMess || !currentAuthUser) return;
       const ds = _qmDateStr || getTodayInfo().key;
-      const state = getQmDayState(currentMess, currentAuthUser.uid, ds);
+      const tUid = getQmTargetUid(currentMess, ds);
+      const state = getQmDayState(currentMess, tUid, ds);
       if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
       const nextG = Math.max(0, (state.rec.g || 0) + delta);
       if (nextG === (state.rec.g || 0)) return;
       const nextRec = { ...state.rec, g: nextG };
-      await qmPersistMealRecord(nextRec, `Guest meal: ${nextG} · ${formatQmShortDate(ds)}`);
+      await qmPersistMealRecord(nextRec, `Guest meal: ${nextG}`);
     }
 
     async function qmSetPreset(l, d) {
       if (!currentMess || !currentAuthUser) return;
       const ds = _qmDateStr || getTodayInfo().key;
-      const state = getQmDayState(currentMess, currentAuthUser.uid, ds);
+      const tUid = getQmTargetUid(currentMess, ds);
+      const state = getQmDayState(currentMess, tUid, ds);
       if (state.isReadOnly) return showToast("Past month archive is read-only.", "warn");
       const nextRec = { ...state.rec, l, d };
       if (l === 0 && d === 0) nextRec.g = 0;
       const msg = (l === 0 && d === 0)
-        ? `Day OFF (0 meals) · ${formatQmShortDate(ds)}`
-        : `Both ON · ${getDayMealSum(nextRec)} meals (${formatQmShortDate(ds)})`;
+        ? "Day OFF (0 meals)"
+        : `Both ON · ${getDayMealSum(nextRec)} meals`;
       await qmPersistMealRecord(nextRec, msg);
     }
 
@@ -7823,12 +8265,14 @@
       calYear = d.getFullYear();
       calMonth = d.getMonth();
       selectedDateStr = ds;
+      if (currentMess && currentAuthUser && currentAuthUser.uid === currentMess.managerId && _qmTargetUid) {
+        selectedCalMemberId = _qmTargetUid;
+      }
       selectedManualArchiveKey = (mk < liveMk && currentMess && currentMess.monthlyArchives && currentMess.monthlyArchives[mk]) ? mk : null;
       closeModal("quickMealModal");
       switchTab("calendar");
       renderApp();
     }
-
 
     async function submitLeave(e) {
       e.preventDefault();
@@ -9466,7 +9910,7 @@
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
-      openQuickMealModal, qmSetQuickDateOffset, qmStepDate, qmOnDateChange, qmToggleMealSlot, qmAdjustGuest, qmSetPreset, qmOpenFullCalendar,
+      openQuickMealModal, qmOnMemberChange, qmStepMember, qmSetQuickDateOffset, qmStepDate, qmOnDateChange, qmToggleMealSlot, qmSetMealSlot, qmAdjustGuest, qmSetPreset, qmOpenFullCalendar,
       submitLeave, openEditLeave, saveEditedLeave, cancelLeave,
       addPayment, addPaymentFromModal, openEditPayment, saveEditedPayment, deletePayment,
       addBazar, addBazarFromModal, openEditBazar, saveEditedBazar, deleteBazar, openBazarCalc, closeBazarCalc, bcalcKey, applyBazarCalcEntry,
