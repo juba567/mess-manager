@@ -2,422 +2,1229 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DhakaBasaBot — Personal Wallet Tutorial</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MyCashWallet Bot Tutorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --teal: #007979;
-      --bright: #00b8b8;
-      --cyan: #00ffff;
-      --tg-bg: #071414;
-      --tg-header: #022424;
-      --msg-in: #0a2d2d;
-      --msg-out: #005f5f;
-      --text: #e6ffff;
-      --muted: #7dd3d3;
+      --bg-0: #090604;
+      --bg-1: #120c08;
+      --card: rgba(28, 20, 14, 0.88);
+      --card-solid: #1b130e;
+      --border: rgba(245, 235, 214, 0.13);
+      --border-hi: rgba(245, 158, 11, 0.42);
+      --text: #f5ebd6;
+      --muted: #b5a38f;
+      --amber: #f59e0b;
+      --amber-d: #b45309;
+      --green: #4ade80;
+      --green-bg: rgba(74, 222, 128, 0.14);
+      --rose: #fb7185;
+      --rose-bg: rgba(251, 113, 133, 0.14);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --violet: #c084fc;
+      --violet-bg: rgba(192, 132, 252, 0.14);
+      --tg-bot-bg: #231a13;
+      --tg-usr-bg: linear-gradient(135deg, #b45309, #d97706);
+      --tg-btn-bg: rgba(56, 189, 248, 0.14);
+      --tg-btn-bd: rgba(56, 189, 248, 0.34);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; overflow: hidden; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--tg-bg);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    .phone {
+    html, body {
       width: 100%;
       height: 100%;
-      max-width: 420px;
-      background: var(--tg-bg);
-      display: flex;
-      flex-direction: column;
       overflow: hidden;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .app {
       position: relative;
-    }
-
-    .step-banner {
-      background: linear-gradient(90deg, #007979, #00b8b8);
-      color: #001818;
-      text-align: center;
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      transition: 0.3s;
-      flex-shrink: 0;
-    }
-
-    .tg-header {
-      background: var(--tg-header);
-      padding: 11px 15px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid rgba(0, 255, 255, 0.12);
-      flex-shrink: 0;
-    }
-    .bot-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), var(--cyan));
-      color: #001a1a;
-      font-weight: 800;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .bot-name { font-weight: 800; font-size: 0.95rem; color: #fff; }
-    .bot-status { font-size: 0.72rem; color: var(--cyan); }
-
-    .chat-body {
-      flex: 1;
-      padding: 14px 12px;
-      overflow-y: auto;
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      scroll-behavior: smooth;
-      background-image: radial-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 18px 18px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.22), transparent 44%),
+        radial-gradient(circle at 90% 85%, rgba(56, 189, 248, 0.12), transparent 46%),
+        radial-gradient(circle at 75% 20%, rgba(192, 132, 252, 0.10), transparent 40%),
+        linear-gradient(165deg, #0b0705 0%, #140d09 55%, #090604 100%);
+      overflow: hidden;
     }
-    .chat-body::-webkit-scrollbar { width: 4px; }
-    .chat-body::-webkit-scrollbar-thumb { background: rgba(0, 255, 255, 0.2); border-radius: 99px; }
 
-    .msg {
-      max-width: 88%;
-      padding: 10px 13px;
-      border-radius: 16px;
-      font-size: 0.83rem;
-      line-height: 1.48;
-      white-space: pre-line;
+    /* Animated subtle glow orb */
+    .orb {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.16), transparent 70%);
+      filter: blur(40px);
+      top: -60px;
+      right: -60px;
+      pointer-events: none;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-24px, 32px) scale(1.12); }
+    }
+
+    /* TOP HEADER + STORY BARS */
+    .top {
       position: relative;
-      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
-      word-wrap: break-word;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.95); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .msg-user {
-      align-self: flex-end;
-      background: var(--msg-out);
-      border-bottom-right-radius: 4px;
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.81rem;
-    }
-    .msg-bot {
-      align-self: flex-start;
-      background: var(--msg-in);
-      border: 1px solid rgba(0, 255, 255, 0.14);
-      border-bottom-left-radius: 4px;
-      color: var(--text);
-    }
-    .msg-bot strong { color: var(--cyan); }
-    .msg-time {
-      display: block;
-      text-align: right;
-      font-size: 0.65rem;
-      color: rgba(230, 255, 255, 0.55);
-      margin-top: 4px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .inline-kb {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .ik-btn {
-      padding: 7px 6px;
-      border-radius: 10px;
-      background: rgba(0, 255, 255, 0.11);
-      border: 1px solid rgba(0, 255, 255, 0.24);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-align: center;
-      transition: 0.2s;
-    }
-    .ik-btn.full { grid-column: 1 / -1; }
-    .ik-btn.clicked {
-      background: #00b8b8;
-      color: #001a1a;
-      transform: scale(0.94);
-      box-shadow: 0 0 16px rgba(0, 255, 255, 0.6);
-    }
-
-    .pdf-card {
+      z-index: 5;
+      padding: 10px 12px 8px;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(0, 255, 255, 0.08);
-      border: 1px solid rgba(0, 255, 255, 0.25);
-      margin-bottom: 8px;
-    }
-    .pdf-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #b52b2b, #e11d48);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      gap: 9px;
       flex-shrink: 0;
     }
-    .pdf-name { font-weight: 800; font-size: 0.79rem; color: #fff; }
-    .pdf-meta { font-size: 0.69rem; color: var(--muted); }
 
-    .typing-dots {
-      display: inline-flex;
+    .progress-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
       gap: 4px;
-      padding: 4px 2px;
     }
-    .typing-dots span {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
-      animation: bounce 1s infinite ease-in-out;
+    .prog-seg {
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(245, 235, 214, 0.18);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
     }
-    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fcd34d);
+      transition: width 0.12s linear;
+    }
+    .prog-seg.done .prog-fill { width: 100% !important; }
 
-    .tg-input-bar {
-      background: var(--tg-header);
-      padding: 10px 12px;
+    .hdr-row {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      border-top: 1px solid rgba(0, 255, 255, 0.12);
+      min-width: 0;
+    }
+    .brand-ava {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #08121a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
       flex-shrink: 0;
     }
-    .tg-input-box {
+    .brand-txt {
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hdr-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .chip-btn {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.16s, background 0.16s, transform 0.12s;
+    }
+    .chip-btn:hover { border-color: var(--border-hi); background: rgba(245, 158, 11, 0.12); }
+    .chip-btn:active { transform: scale(0.94); }
+    .chip-btn.is-active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--border-hi);
+      color: #fcd34d;
+    }
+
+    /* MAIN STAGE */
+    .stage {
+      position: relative;
+      z-index: 2;
       flex: 1;
-      background: #041919;
-      border: 1px solid rgba(0, 255, 255, 0.18);
-      border-radius: 20px;
-      padding: 9px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.81rem;
-      color: var(--cyan);
-      min-height: 38px;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 4px 12px 12px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .stage::-webkit-scrollbar { display: none; }
+
+    .slide {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: slideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .step-badge-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 15px;
-      background: var(--cyan);
-      margin-left: 2px;
-      animation: blink 0.7s infinite;
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      color: #fcd34d;
     }
-    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-    .send-circle {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), var(--cyan));
-      color: #001a1a;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1rem; flex-shrink: 0;
-      transition: transform 0.15s;
+    .step-pill.is-sky { background: var(--sky-bg); border-color: rgba(56,189,248,0.34); color: var(--sky); }
+    .step-pill.is-green { background: var(--green-bg); border-color: rgba(74,222,128,0.34); color: var(--green); }
+    .step-pill.is-violet { background: var(--violet-bg); border-color: rgba(192,132,252,0.34); color: var(--violet); }
+    .step-pill.is-rose { background: var(--rose-bg); border-color: rgba(251,113,133,0.34); color: var(--rose); }
+
+    .step-count {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
     }
-    .send-circle.pulse { transform: scale(0.86); }
+
+    .slide-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+    .slide-desc {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: rgba(245, 235, 214, 0.8);
+    }
+
+    /* MOCK TELEGRAM CHAT WINDOW */
+    .tg-window {
+      border-radius: 22px 12px 22px 12px;
+      border: 1px solid var(--border);
+      background: rgba(14, 10, 7, 0.88);
+      overflow: hidden;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.72);
+    }
+    .tg-win-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      background: rgba(30, 21, 15, 0.96);
+      border-bottom: 1px solid rgba(245, 235, 214, 0.08);
+    }
+    .tg-win-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tg-dot-ava {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #08121a;
+      font-weight: 800;
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tg-win-name { font-size: 0.76rem; font-weight: 800; }
+    .tg-win-status { font-size: 0.62rem; color: var(--sky); font-weight: 600; }
+    .tg-win-tag {
+      font-size: 0.62rem;
+      color: var(--muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tg-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(217,119,6,0.06), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(56,189,248,0.05), transparent 50%);
+    }
+
+    .msg {
+      max-width: 92%;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      line-height: 1.44;
+      white-space: pre-line;
+      word-break: break-word;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: msgPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes msgPop {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg.usr {
+      align-self: flex-end;
+      background: var(--tg-usr-bg);
+      color: #fffdf7;
+      border-radius: 14px 14px 4px 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px -4px rgba(217, 119, 6, 0.5);
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--tg-bot-bg);
+      color: var(--text);
+      border: 1px solid rgba(245, 235, 214, 0.11);
+      border-radius: 14px 14px 14px 4px;
+    }
+    .msg-meta {
+      display: block;
+      text-align: right;
+      font-size: 0.58rem;
+      opacity: 0.62;
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tg-kb {
+      align-self: flex-start;
+      width: 92%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(5px);
+      animation: msgPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tg-kb.one-col { grid-template-columns: 1fr; }
+    .tg-kb-btn {
+      padding: 5px 6px;
+      border-radius: 8px;
+      background: var(--tg-btn-bg);
+      border: 1px solid var(--tg-btn-bd);
+      color: #bae6fd;
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tg-kb-btn.is-sel {
+      background: rgba(245, 158, 11, 0.26);
+      border-color: rgba(245, 158, 11, 0.68);
+      color: #fde68a;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    .tg-kb-btn.is-ok {
+      background: rgba(74, 222, 128, 0.18);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+    .tg-kb-btn.is-cancel {
+      grid-column: 1 / -1;
+      background: rgba(251, 113, 133, 0.12);
+      border-color: rgba(251, 113, 133, 0.28);
+      color: #fecdd3;
+    }
+
+    /* MINI A4 PDF PREVIEW */
+    .pdf-card {
+      background: #f5ede8;
+      color: #2c2d27;
+      border-radius: 12px;
+      padding: 6px;
+      border: 1.5px solid #3c3e35;
+      align-self: flex-start;
+      width: 94%;
+      box-shadow: 0 8px 18px -6px rgba(0,0,0,0.65);
+      opacity: 0;
+      transform: translateY(6px);
+      animation: msgPop 0.3s ease forwards;
+    }
+    .pdf-inner {
+      border: 1px solid #4d4f45;
+      padding: 9px 10px;
+    }
+    .pdf-title {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #232620;
+      border-bottom: 2px solid #d6a468;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .pdf-sum-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .pdf-box {
+      background: #efe4dc;
+      border: 1px solid #aba69d;
+      text-align: center;
+      padding: 3px 2px;
+    }
+    .pdf-box.net { background: #323728; color: #f4efe8; border-color: #323728; }
+    .pdf-box small { display: block; font-size: 0.5rem; font-weight: 700; opacity: 0.8; }
+    .pdf-box b { font-size: 0.58rem; font-family: 'JetBrains Mono', monospace; }
+    .pdf-line {
+      height: 5px;
+      border-radius: 999px;
+      background: #d8cfc8;
+      margin-bottom: 3px;
+    }
+    .pdf-line.w70 { width: 70%; }
+    .pdf-line.w45 { width: 45%; background: #e7d3c1; }
+
+    /* COPYABLE COMMAND CHIPS */
+    .cmd-box {
+      padding: 9px 10px;
+      border-radius: 16px 10px 16px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cmd-box-lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .cmd-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 235, 214, 0.16);
+      color: #fde68a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .cmd-chip:hover { border-color: var(--amber); background: rgba(245, 158, 11, 0.16); }
+    .cmd-chip:active { transform: scale(0.94); }
+    .cmd-chip .cp-hint {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.59rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* INFO TIP CARD */
+    .tip-card {
+      padding: 8px 10px;
+      border-radius: 12px 18px 12px 18px;
+      background: rgba(217, 119, 6, 0.10);
+      border: 1px dashed rgba(245, 158, 11, 0.36);
+      font-size: 0.74rem;
+      line-height: 1.44;
+      color: rgba(245, 235, 214, 0.88);
+    }
+    .tip-card strong { color: #fcd34d; }
+
+    /* QUICK HIGHLIGHTS GRID (SLIDE 1 & 8) */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .mini-tile {
+      padding: 8px 10px;
+      border-radius: 14px 8px 14px 8px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      font-size: 0.71rem;
+      line-height: 1.35;
+    }
+    .mini-tile:nth-child(even) { border-radius: 8px 14px 8px 14px; }
+    .mini-tile b { display: block; font-size: 0.73rem; color: #fde68a; margin-bottom: 2px; }
+
+    /* CHEAT SHEET VIEW */
+    .sheet-view {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: slideIn 0.22s ease;
+    }
+    .sheet-group {
+      padding: 10px;
+      border-radius: 18px 10px 18px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .sheet-group h4 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fcd34d;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(245, 235, 214, 0.08);
+      margin-bottom: 5px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .sheet-row:last-child { margin-bottom: 0; }
+    .sheet-row:hover { border-color: var(--amber); background: rgba(245, 158, 11, 0.09); }
+    .sheet-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .sheet-desc {
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    /* BOTTOM CONTROLS */
+    .bottom {
+      position: relative;
+      z-index: 5;
+      padding: 9px 12px 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 7, 5, 0.94);
+      backdrop-filter: blur(16px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--border-hi); }
+    .nav-btn:active:not(:disabled) { transform: scale(0.95); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #b45309, #f59e0b);
+      border-color: transparent;
+      color: #140b04;
+      box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.6);
+    }
+
+    .mid-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .icon-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .icon-circle:hover { border-color: var(--border-hi); background: rgba(245, 158, 11, 0.14); }
+    .open-bot-mini {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .open-bot-mini:hover { background: rgba(56, 189, 248, 0.25); }
+
+    /* TOAST */
+    .toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 20;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #1f1712;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <div class="app" id="appRoot">
+    <div class="orb" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
 
-  <div class="phone">
-    <div id="stepBanner" class="step-banner">💰 Personal Wallet — Bot Tutorial</div>
-
-    <div class="tg-header">
-      <div class="bot-avatar">A</div>
-      <div>
-        <div class="bot-name">DhakaBasaBot</div>
-        <div id="botStatus" class="bot-status">bot • online</div>
+    <!-- TOP BAR -->
+    <header class="top">
+      <div id="progressRow" class="progress-row" aria-label="Tutorial progress"></div>
+      <div class="hdr-row">
+        <div class="brand">
+          <div class="brand-ava">W</div>
+          <div class="brand-txt">
+            <div class="brand-title js-bot-at">@MyCashWallet</div>
+            <div id="hdrSub" class="brand-sub">Cash Wallet Bot Guide</div>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button type="button" id="btnSheet" class="chip-btn" onclick="toggleCheatSheet()">All Cmds</button>
+          <button type="button" id="btnLang" class="chip-btn" onclick="toggleLang()">EN</button>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <div id="chatBody" class="chat-body"></div>
+    <!-- CONTENT STAGE -->
+    <main id="stage" class="stage"></main>
 
-    <div class="tg-input-bar">
-      <div class="tg-input-box">
-        <span id="inputText" style="color:var(--muted);">Message...</span>
+    <!-- BOTTOM CONTROLS -->
+    <footer class="bottom">
+      <button type="button" id="btnPrev" class="nav-btn" onclick="stepSlide(-1)">‹ Prev</button>
+      <div class="mid-controls">
+        <button type="button" id="btnPlay" class="icon-circle" title="Play / Pause" aria-label="Play or pause" onclick="togglePlay()">⏸</button>
+        <a id="botLinkBtn" class="open-bot-mini js-bot-link" href="https://t.me/MyCashWallet" target="_blank" rel="noopener">Open Bot ↗</a>
       </div>
-      <div id="sendBtn" class="send-circle">➤</div>
-    </div>
+      <button type="button" id="btnNext" class="nav-btn primary" onclick="stepSlide(1)">Next ›</button>
+    </footer>
   </div>
 
   <script>
-    const SCENES = [
+    // Change this single line if your @BotFather handle ends with "Bot" or "_bot"
+    const BOT_USERNAME = "MyCashWallet";
+    const SLIDE_DURATION_MS = 9500;
+
+    let lang = "bn";
+    let slideIdx = 0;
+    let isPlaying = true;
+    let showSheet = false;
+    let elapsedMs = 0;
+    let tickTimer = null;
+    let toastTimer = null;
+    let touchStartX = null;
+
+    const cleanBot = String(BOT_USERNAME || "").trim().replace(/^@+/, "");
+    const botAt = "@" + cleanBot;
+    const botUrl = "https://t.me/" + encodeURIComponent(cleanBot);
+
+    const SLIDES = [
       {
-        step: "Step 1: Income যোগ করা",
-        userCmd: "income 5000",
-        promptHeader: "🟢 Income: ৳5000\n\nWhich category?",
-        buttons: ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"],
-        pickIndex: 0,
-        editedHeader: "🟢 Income: ৳5000\n📂 Category: Home / Family",
-        userComment: "Abba pathaise",
-        finalBot: "🟢 Income Added (My Wallet)\n💰 Amount: ৳5000\n📂 Category: Home / Family\n📝 Note: Abba pathaise\n\n👛 Wallet Balance: <strong>৳5000</strong>",
-        time: "10:01 PM"
-      },
-      {
-        step: "Step 2: Expense যোগ করা",
-        userCmd: "exp 150",
-        promptHeader: "🔴 Expense: ৳150\n\nWhich category?",
-        buttons: ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"],
-        pickIndex: 1,
-        editedHeader: "🔴 Expense: ৳150\n📂 Category: Transport",
-        userComment: ".",
-        finalBot: "🔴 Expense Added (My Wallet)\n💰 Amount: ৳150\n📂 Category: Transport\n📝 Note: —\n\n👛 Wallet Balance: <strong>৳4850</strong>",
-        time: "10:03 PM"
-      },
-      {
-        step: "Step 3: Borrowed (নিসি) যোগ করা",
-        userCmd: "borrow 500 karim",
-        directPrompt: "📥 Borrowed: ৳500\n👤 From: karim\n\nOptional comment? (if no, leave a dot .)",
-        userComment: "Urgent",
-        finalBot: "📥 Borrowed Added (নিসি) (My Wallet)\n💰 Amount: ৳500\n👤 From: karim\n📝 Note: Urgent\n\n👛 Wallet Balance: <strong>৳5350</strong>",
-        time: "10:05 PM"
-      },
-      {
-        step: "Step 4: Lent (দিসি) যোগ করা",
-        userCmd: "lent 300 rahim",
-        directPrompt: "📤 Lent: ৳300\n👤 To: rahim\n\nOptional comment? (if no, leave a dot .)",
-        userComment: ".",
-        finalBot: "📤 Lent Added (দিসি) (My Wallet)\n💰 Amount: ৳300\n👤 To: rahim\n📝 Note: —\n\n👛 Wallet Balance: <strong>৳5050</strong>",
-        time: "10:07 PM"
-      },
-      {
-        step: "Step 5: মাসিক PDF রিপোর্ট ডাউনলোড",
-        userCmd: "wallet",
-        pdfDoc: {
-          name: "Wallet_Statement_2026-12.pdf",
-          meta: "PDF • 1st Dec to Today",
-          caption: "📄 Personal Wallet Statement\n📅 Period: 2026-12-01 to 2026-12-19\n🟢 Income: ৳5,000 | 🔴 Expense: ৳150\n👛 Net Balance: <strong>৳5,050</strong>"
+        pill: { bn: "Step 1 · লিংক করুন", en: "Step 1 · Link Account" },
+        pillCls: "is-sky",
+        title: { bn: "নতুন Wallet Bot-এ অ্যাকাউন্ট যুক্ত করুন", en: "Link Your Private Wallet Bot" },
+        desc: {
+          bn: `${botAt} সম্পূর্ণ আলাদা প্রাইভেট বট (মেস বট @DhakaBasaBot থেকে আলাদা)। কোনো মেস কোড বা ম্যানেজার অ্যাপ্রুভাল লাগে না — শুধু ইমেইল দিলেই লিংক হবে।`,
+          en: `${botAt} is completely separate from @DhakaBasaBot. No mess code or manager approval needed — just link with your MessWallet email.`
         },
-        time: "10:10 PM"
+        chatTag: "Direct Link",
+        msgs: [
+          { kind: "usr", text: "/start" },
+          { kind: "usr", text: "link your@email.com" },
+          { kind: "bot", text: "✅ Cash Wallet Bot লিংক সফল হয়েছে!\n👤 Jubo\n📧 your@email.com\n\nব্যবহার করতে লিখুন:\n• exp 120 | income 500\n• today | balance | loans | tpl | pdf\n• সব কমান্ড: help" }
+        ],
+        cmdsLabel: { bn: "ট্যাপ করে কপি করুন", en: "Tap to copy" },
+        cmds: ["link your@email.com", "help", "unlink"],
+        grid: [
+          { b: { bn: "🔐 প্রাইভেট", en: "🔐 Private" }, t: { bn: "ম্যানেজার/রুমমেট দেখতে পারবে না", en: "Hidden from mess & manager" } },
+          { b: { bn: "🔄 লাইভ সিঙ্ক", en: "🔄 Live Sync" }, t: { bn: "ওয়েবসাইট My Cash-এ সাথে সাথে সেভ", en: "Syncs directly to My Cash tab" } }
+        ]
+      },
+      {
+        pill: { bn: "Step 2 · আয় ও খরচ", en: "Step 2 · Income & Expense" },
+        pillCls: "is-green",
+        title: { bn: "বাটন ট্যাপ করে Income ও Expense লিখুন", en: "Log Income & Expense with Buttons" },
+        desc: {
+          bn: "অ্যামাউন্টসহ কমান্ড পাঠালে বট ক্যাটাগরি বাটন দেবে। বাটনে ট্যাপ করে নোট লিখুন বা Skip Note চাপুন (নোট না দিলে . লিখলেও হবে)।",
+          en: "Send an amount, tap a category button, then add an optional note or tap Skip Note (or send a dot .)."
+        },
+        chatTag: "Interactive",
+        msgs: [
+          { kind: "usr", text: "exp 120" },
+          { kind: "bot", text: "🔴 Expense: ৳120\n\nWhich category?" },
+          {
+            kind: "kb",
+            buttons: [
+              { text: "Food & Snacks", cls: "is-sel" },
+              { text: "Transport" },
+              { text: "Mobile & Internet" },
+              { text: "Shopping & Clothes" },
+              { text: "Bills & Study" },
+              { text: "Other Cost" },
+              { text: "❌ Cancel", cls: "is-cancel" }
+            ]
+          },
+          { kind: "usr", text: "Lunch outside" },
+          { kind: "bot", text: "🔴 Expense Added\n💰 Amount: ৳120\n📂 Category: Food & Snacks\n📝 Note: Lunch outside\n\n📅 Today: +৳500 | −৳120\n👛 Cash in Hand: ৳1,880" }
+        ],
+        cmdsLabel: { bn: "আয়/খরচ কমান্ড (aliases সহ)", en: "Income & expense aliases" },
+        cmds: ["income 500", "in 500", "exp 120", "cost 120"],
+        tip: {
+          bn: "<strong>Categories:</strong> Income-এ 4টি (Home / Family, Tuition / Salary, Freelance / Bonus, Other Income) এবং Expense-এ 6টি ক্যাটাগরি।",
+          en: "<strong>Aliases:</strong> <code>expense</code> and <code>expanse</code> also work for expenses. Pending step expires in ~10 min."
+        }
+      },
+      {
+        pill: { bn: "Step 3 · হাওলাত (ধার)", en: "Step 3 · Haolat (Loans)" },
+        pillCls: "is-violet",
+        title: { bn: "কার কাছ থেকে নিলেন বা কাকে দিলেন লিখুন", en: "Track Borrowed & Lent (Haolat)" },
+        desc: {
+          bn: "borrow/borrowed দিয়ে নিসি এবং lent/lend দিয়ে দিসি এন্ট্রি করুন। এরপর নোট দিন বা Skip Note ট্যাপ করুন — ওয়েবসাইটে সাথে সাথে সেভ হবে।",
+          en: "Use borrow for money you owe and lent for money you gave. Add an optional note or tap Skip Note."
+        },
+        chatTag: "Haolat Entry",
+        msgs: [
+          { kind: "usr", text: "borrow 500 karim" },
+          { kind: "bot", text: "📥 Borrowed: ৳500\n👤 From: karim\n\nOptional comment? (অথবা . লিখুন)" },
+          { kind: "kb", buttons: [{ text: "⏭️ Skip Note", cls: "is-sel" }, { text: "❌ Cancel", cls: "" }] },
+          { kind: "bot", text: "📥 Borrowed Added (নিসি)\n💰 Amount: ৳500\n👤 From: karim\n📅 Date: 2026-12-30\n\n👛 Cash in Hand: ৳2,380" }
+        ],
+        cmdsLabel: { bn: "হাওলাত কমান্ড", en: "Loan commands" },
+        cmds: ["borrow 500 karim", "lent 300 rafiq", "borrowed 200 ali", "lend 150 samin"],
+        tip: {
+          bn: "<strong>টিপস:</strong> নতুন হাওলাত অটো <code>settled: false</code> ও খালি <code>repayments</code>সহ সেভ হয়, তাই পরে আংশিক শোধ করা যায়।",
+          en: "<strong>Tip:</strong> New loans save with <code>settled: false</code> and an empty repayments list for partial paybacks."
+        }
+      },
+      {
+        pill: { bn: "Step 4 · Partial শোধ", en: "Step 4 · Partial Repay" },
+        pillCls: "is-violet",
+        title: { bn: "৫০০-এর মধ্যে ৩০০ শোধ/ফেরত নিন (Partial)", en: "Log Partial Paybacks & Settle" },
+        desc: {
+          bn: "loans লিখলেই সব বাকি হাওলাত বাটনসহ আসবে। + Partial চেপে যেকোনো আংশিক টাকা (যেমন 300) লিখুন — বাকি ৳200 অটো আপডেট হবে!",
+          en: "Send loans to see active haolat with buttons. Tap + Partial to log part of it (e.g. 300) — remaining updates automatically!"
+        },
+        chatTag: "Haolat Manager",
+        msgs: [
+          { kind: "usr", text: "loans" },
+          { kind: "bot", text: "🤝 Active Haolat (Borrowed / Lent):\n\n1. 📥 karim (নিসি · 2026-12-30)\n   Left: ৳500" },
+          { kind: "kb", buttons: [{ text: "1. + Partial (karim)", cls: "is-sel" }, { text: "✅ Settle #1", cls: "is-ok" }] },
+          { kind: "usr", text: "300" },
+          { kind: "bot", text: "💵 Partial Payment Logged!\n👤 karim (নিসি)\n➕ Paid: ৳300\n📉 Remaining: ৳200 (of ৳500)\n\n👛 Cash in Hand: ৳2,080" }
+        ],
+        cmdsLabel: { bn: "হাওলাত দেখার কমান্ড", en: "View active loans" },
+        cmds: ["loans", "haolat"],
+        tip: {
+          bn: "<strong>পুরো শোধ:</strong> বাকি সব টাকা একসাথে শোধ হলে বট অটো <strong>Settled</strong> করে দেয়, অথবা <code>✅ Settle #1</code> চাপলেও হবে। (একবারে সর্বোচ্চ ৮টি দেখায়)",
+          en: "<strong>Auto-Settle:</strong> Paying the full remaining amount marks it settled automatically. Shows up to 8 active loans per command."
+        }
+      },
+      {
+        pill: { bn: "Step 5 · দ্রুত এন্ট্রি", en: "Step 5 · One-Tap Templates" },
+        pillCls: "",
+        title: { bn: "Quick Templates (tpl) ও ভুল হলে undo", en: "One-Tap Templates & Instant Undo" },
+        desc: {
+          bn: "ওয়েবসাইটে পিন করা আপনার cashTemplates (না থাকলে ৪টি স্টার্টার) বটেও পাবেন। এক ট্যাপেই আজকের তারিখে সেভ হবে — ভুল হলে undo লিখুন!",
+          en: "Your website-pinned cashTemplates (or 4 starter templates) work right in Telegram. Tap once to save today, or undo if mistaken!"
+        },
+        chatTag: "Speed Log",
+        msgs: [
+          { kind: "usr", text: "tpl" },
+          { kind: "bot", text: "⚡ Quick Templates (ট্যাপ করলেই আজকের তারিখে সেভ হবে):" },
+          {
+            kind: "kb",
+            buttons: [
+              { text: "🔴 Cha / Nashta ৳40", cls: "is-sel" },
+              { text: "🔴 Bus / Metro ৳30" },
+              { text: "🔴 Mobile Pack ৳200" },
+              { text: "🔴 Lunch Outside ৳120" },
+              { text: "❌ Close", cls: "is-cancel" }
+            ]
+          },
+          { kind: "usr", text: "undo" },
+          { kind: "bot", text: "↩️ সর্বশেষ এন্ট্রি মুছে ফেলা হয়েছে:\n2026-12-30 | EXPENSE · Food & Snacks · ৳40" }
+        ],
+        cmdsLabel: { bn: "দ্রুত কমান্ড", en: "Speed commands" },
+        cmds: ["tpl", "quick", "undo", "cancel"]
+      },
+      {
+        pill: { bn: "Step 6 · প্রতিদিনের হিসাব", en: "Step 6 · Daily & Balance" },
+        pillCls: "is-sky",
+        title: { bn: "আজ, গতকাল বা যেকোনো তারিখের আয়-ব্যয় দেখুন", en: "Check Daily Spend, Income & Balance" },
+        desc: {
+          bn: "আজকের, গতকালের বা নির্দিষ্ট দিনের সম্পূর্ণ তালিকা + মোট যোগফল দেখতে আলাদা কমান্ড আছে। শেষ ১০টি এন্ট্রি দেখতে history লিখুন।",
+          en: "View totals and entries for today, yesterday, or any date — plus balance summary and your 10 most recent entries."
+        },
+        chatTag: "Daily View",
+        msgs: [
+          { kind: "usr", text: "today" },
+          { kind: "bot", text: "📅 Today Summary (2026-12-30)\n🟢 Income: +৳500\n🔴 Expense: −৳120\n⚖️ Day Net: +৳380\n\nEntries (2):\n🟢+ ৳500 · Home / Family\n🔴− ৳120 · Food & Snacks (Lunch outside)\n\n👛 Total Cash in Hand: ৳2,080" },
+          { kind: "usr", text: "day 28 dec" }
+        ],
+        cmdsLabel: { bn: "সামারি ও হিস্ট্রি কমান্ড", en: "Summary commands" },
+        cmds: ["today", "yesterday", "day 28 dec", "day 2026-12-28", "balance", "history"],
+        tip: {
+          bn: "<strong>শর্টকাট:</strong> <code>bal</code>, <code>yest</code>, <code>recent</code> ও বাংলা <code>aj</code>/<code>gotokal</code> তারিখ ফরম্যাটও কাজ করে।",
+          en: "<strong>Shortcuts:</strong> <code>bal</code>, <code>status</code>, <code>yest</code>, <code>recent</code>, and <code>list</code> are supported too."
+        }
+      },
+      {
+        pill: { bn: "Step 7 · A4 PDF রিপোর্ট", en: "Step 7 · PDF Statement" },
+        pillCls: "is-rose",
+        title: { bn: "এক কমান্ডেই মাসিক A4 PDF স্টেটমেন্ট", en: "Download Monthly A4 PDF Statement" },
+        desc: {
+          bn: "pdf লিখলেই চলতি মাসের, pdf last দিলে গত মাসের, আর pdf 2026-11 দিলে নির্দিষ্ট মাসের ক্যাটাগরিভিত্তিক PDF (Partial হিসাবসহ) পাঠাবে।",
+          en: "Send pdf for the current month, pdf last for previous month, or pdf YYYY-MM for any specific month (includes partial loan figures)."
+        },
+        chatTag: "PDF Export",
+        msgs: [
+          { kind: "usr", text: "pdf" },
+          { kind: "pdf" },
+          { kind: "bot", text: "📄 Personal Wallet Statement\n📅 Period: 2026-12-01 to 2026-12-30\n🟢 Income: ৳5,500 | 🔴 Expense: ৳2,820\n👛 Net Balance: ৳2,680" }
+        ],
+        cmdsLabel: { bn: "PDF রিপোর্ট কমান্ড", en: "PDF commands" },
+        cmds: ["pdf", "wallet", "pdf last", "pdf 2026-11"]
+      },
+      {
+        pill: { bn: "Step 8 · ডেইলি অ্যালার্ট", en: "Step 8 · Daily Summary" },
+        pillCls: "is-green",
+        title: { bn: "রাত ১১:০০টার অটো সামারি ও সেটিংস", en: "Opt-In Nightly Summary & Controls" },
+        desc: {
+          bn: "রাত ১১:০০টায় (Asia/Dhaka) আজকের আয়-ব্যয়ের হিসাব অটো পেতে daily on লিখুন — ডিফল্টে এটি OFF থাকে।",
+          en: "Send daily on to get an automatic summary at 23:00 (Asia/Dhaka). It stays OFF by default until you opt in."
+        },
+        chatTag: "Preferences",
+        msgs: [
+          { kind: "usr", text: "daily on" },
+          { kind: "bot", text: "🔔 Daily Summary ON! প্রতিদিন রাত 23:00-এ (Asia/Dhaka) আজকের আয়-ব্যয়ের হিসাব পাঠানো হবে।" },
+          { kind: "usr", text: "daily off" },
+          { kind: "bot", text: "🔕 Daily Summary OFF করা হয়েছে।" }
+        ],
+        cmdsLabel: { bn: "কন্ট্রোল কমান্ড", en: "Control commands" },
+        cmds: ["daily on", "daily off", "help", "unlink"],
+        grid: [
+          { b: { bn: "🚫 কনফ্লিক্ট নেই", en: "🚫 No Conflict" }, t: { bn: "মেস থেকে বের হলেও Wallet Bot চালু থাকবে", en: "Leaving a mess won't unlink this bot" } },
+          { b: { bn: "📋 সব কমান্ড", en: "📋 All Commands" }, t: { bn: "উপরের All Cmds বাটনে পুরো লিস্ট দেখুন", en: "Tap All Cmds above for full cheat sheet" } }
+        ]
       }
     ];
 
-    const chatBody = document.getElementById("chatBody");
-    const stepBanner = document.getElementById("stepBanner");
-    const inputText = document.getElementById("inputText");
-    const sendBtn = document.getElementById("sendBtn");
-    const botStatus = document.getElementById("botStatus");
-
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    const scrollBottom = () => { chatBody.scrollTop = chatBody.scrollHeight; };
-
-    async function typeInInput(text) {
-      inputText.style.color = "#00ffff";
-      inputText.innerHTML = `<span class="cursor"></span>`;
-      for (let i = 1; i <= text.length; i++) {
-        inputText.innerHTML = text.slice(0, i) + `<span class="cursor"></span>`;
-        await wait(55);
+    const CHEAT_GROUPS = [
+      {
+        title: { bn: "🔗 লিংক ও সেটিংস", en: "🔗 Link & Control" },
+        items: [
+          ["link your@email.com", { bn: "ইমেইল দিয়ে সরাসরি লিংক", en: "Link directly with email" }],
+          ["unlink", { bn: "ওয়ালেট বট ডিসকানেক্ট", en: "Disconnect wallet bot" }],
+          ["daily on / daily off", { bn: "রাত ১১:০০টার অটো সামারি", en: "23:00 nightly summary toggle" }],
+          ["help / start", { bn: "বটে কমান্ড লিস্ট", en: "Show command list" }],
+          ["cancel", { bn: "চলমান ধাপ বাতিল", en: "Cancel active prompt" }]
+        ]
+      },
+      {
+        title: { bn: "⚡ দ্রুত এন্ট্রি (Direct Save)", en: "⚡ Quick Logging" },
+        items: [
+          ["income 500", { bn: "আয় যোগ (alias: in)", en: "Add income (alias: in)" }],
+          ["exp 120", { bn: "খরচ যোগ (cost / expense)", en: "Add expense (cost/expense)" }],
+          ["borrow 500 karim", { bn: "ধার নিসি (alias: borrowed)", en: "Log borrowed money" }],
+          ["lent 300 rafiq", { bn: "ধার দিসি (alias: lend)", en: "Log lent money" }],
+          ["tpl / quick", { bn: "পিন করা টেমপ্লেটে ১ ট্যাপ", en: "One-tap quick templates" }],
+          ["undo", { bn: "সর্বশেষ এন্ট্রি ডিলিট", en: "Delete latest entry" }]
+        ]
+      },
+      {
+        title: { bn: "📊 দৈনিক হিসাব ও ব্যালেন্স", en: "📊 Daily & Balance" },
+        items: [
+          ["balance / bal", { bn: "মোট ক্যাশ ও এই মাসের হিসাব", en: "Total cash & monthly stats" }],
+          ["today", { bn: "আজকের আয়-ব্যয় ও তালিকা", en: "Today's income & spend" }],
+          ["yesterday / yest", { bn: "গতকালের আয়-ব্যয়", en: "Yesterday's summary" }],
+          ["day 28 dec", { bn: "নির্দিষ্ট তারিখের হিসাব", en: "Any date (or YYYY-MM-DD)" }],
+          ["history / recent", { bn: "শেষ ১০টি এন্ট্রি", en: "Last 10 transactions" }]
+        ]
+      },
+      {
+        title: { bn: "🤝 হাওলাত ও PDF রিপোর্ট", en: "🤝 Loans & PDF" },
+        items: [
+          ["loans / haolat", { bn: "Partial Pay / Settle বাটন", en: "Partial pay & settle buttons" }],
+          ["pdf / wallet", { bn: "চলতি মাসের A4 PDF", en: "Current month A4 PDF" }],
+          ["pdf last", { bn: "গত মাসের A4 PDF", en: "Last month A4 PDF" }],
+          ["pdf 2026-11", { bn: "নির্দিষ্ট মাসের A4 PDF", en: "Specific month PDF" }]
+        ]
       }
-      await wait(320);
-      sendBtn.classList.add("pulse");
-      await wait(150);
-      sendBtn.classList.remove("pulse");
-      inputText.style.color = "var(--muted)";
-      inputText.textContent = "Message...";
+    ];
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function addBubble(html, type, time) {
-      const div = document.createElement("div");
-      div.className = `msg ${type === "user" ? "msg-user" : "msg-bot"}`;
-      div.innerHTML = `${html}<span class="msg-time">${time}</span>`;
-      chatBody.appendChild(div);
-      scrollBottom();
-      return div;
+    function copyText(txt) {
+      const clean = String(txt || "").split(" / ")[0].trim();
+      const showDone = () => {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = lang === "bn" ? `কপি হয়েছে: ${clean}` : `Copied: ${clean}`;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(showDone).catch(() => fallbackCopy(clean, showDone));
+      } else {
+        fallbackCopy(clean, showDone);
+      }
     }
 
-    async function showBotTyping(ms = 750) {
-      botStatus.textContent = "typing...";
-      const tip = document.createElement("div");
-      tip.className = "msg msg-bot";
-      tip.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
-      chatBody.appendChild(tip);
-      scrollBottom();
-      await wait(ms);
-      tip.remove();
-      botStatus.textContent = "bot • online";
+    function fallbackCopy(txt, cb) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      } catch (e) {}
+      cb();
     }
 
-    async function startDemo() {
-      while (true) {
-        chatBody.innerHTML = "";
-        for (const sc of SCENES) {
-          stepBanner.textContent = sc.step;
-          await wait(600);
+    function syncBotHandles() {
+      document.querySelectorAll(".js-bot-at").forEach((el) => { el.textContent = botAt; });
+      document.querySelectorAll(".js-bot-link").forEach((el) => { el.setAttribute("href", botUrl); });
+    }
 
-          // 1. User sends command
-          await typeInInput(sc.userCmd);
-          addBubble(sc.userCmd, "user", sc.time);
+    function renderProgress() {
+      const row = document.getElementById("progressRow");
+      if (!row) return;
+      row.innerHTML = SLIDES.map((_, i) => {
+        const cls = i < slideIdx ? "prog-seg done" : "prog-seg";
+        const width = i === slideIdx ? Math.min(100, (elapsedMs / SLIDE_DURATION_MS) * 100) : (i < slideIdx ? 100 : 0);
+        return `<div class="${cls}" role="button" aria-label="Slide ${i + 1}" onclick="goToSlide(${i})"><div class="prog-fill" id="pf_${i}" style="width:${width}%;"></div></div>`;
+      }).join("");
+    }
 
-          // 2. Bot responds
-          if (sc.buttons) {
-            await showBotTyping(700);
-            const kbHtml = sc.buttons
-              .map((b, i) => `<div class="ik-btn" data-idx="${i}">${b}</div>`)
-              .join("") + `<div class="ik-btn full">❌ Cancel</div>`;
-            const card = addBubble(`${sc.promptHeader}<div class="inline-kb">${kbHtml}</div>`, "bot", sc.time);
+    function updateActiveBar() {
+      const fill = document.getElementById("pf_" + slideIdx);
+      if (fill) {
+        fill.style.width = `${Math.min(100, (elapsedMs / SLIDE_DURATION_MS) * 100)}%`;
+      }
+    }
 
-            await wait(950);
-            const targetBtn = card.querySelector(`[data-idx="${sc.pickIndex}"]`);
-            if (targetBtn) targetBtn.classList.add("clicked");
-            await wait(420);
-            card.innerHTML = `${sc.editedHeader}<span class="msg-time">${sc.time}</span>`;
-
-            await wait(450);
-            addBubble("Optional comment? (if no, leave a dot .)", "bot", sc.time);
-            await wait(700);
-
-            await typeInInput(sc.userComment);
-            addBubble(sc.userComment, "user", sc.time);
-            await showBotTyping(750);
-            addBubble(sc.finalBot, "bot", sc.time);
-          } else if (sc.directPrompt) {
-            await showBotTyping(700);
-            addBubble(sc.directPrompt, "bot", sc.time);
-            await wait(750);
-
-            await typeInInput(sc.userComment);
-            addBubble(sc.userComment, "user", sc.time);
-            await showBotTyping(750);
-            addBubble(sc.finalBot, "bot", sc.time);
-          } else if (sc.pdfDoc) {
-            await showBotTyping(950);
-            const pdfHtml =
-              `<div class="pdf-card">` +
-                `<div class="pdf-icon">PDF</div>` +
-                `<div><div class="pdf-name">${sc.pdfDoc.name}</div><div class="pdf-meta">${sc.pdfDoc.meta}</div></div>` +
-              `</div>` +
-              sc.pdfDoc.caption;
-            addBubble(pdfHtml, "bot", sc.time);
-          }
-
-          await wait(1600);
+    function renderChatMessages(msgs) {
+      return msgs.map((m, idx) => {
+        const delay = `${idx * 0.14}s`;
+        if (m.kind === "kb") {
+          const btns = m.buttons.map((b) => `<div class="tg-kb-btn ${b.cls || ""}">${esc(b.text)}</div>`).join("");
+          return `<div class="tg-kb ${m.buttons.length === 1 ? "one-col" : ""}" style="animation-delay:${delay};">${btns}</div>`;
         }
-        stepBanner.textContent = "✅ Personal Wallet Bot — Ready to Use!";
-        await wait(3000);
+        if (m.kind === "pdf") {
+          return `<div class="pdf-card" style="animation-delay:${delay};">
+            <div class="pdf-inner">
+              <div class="pdf-title">PERSONAL CASH STATEMENT • 2026</div>
+              <div class="pdf-sum-row">
+                <div class="pdf-box"><small style="color:#1e7145;">INC</small><b style="color:#1e7145;">৳5,500</b></div>
+                <div class="pdf-box"><small style="color:#b52b2b;">EXP</small><b style="color:#b52b2b;">৳2,820</b></div>
+                <div class="pdf-box"><small style="color:#b45309;">BOR</small><b style="color:#b45309;">৳200</b></div>
+                <div class="pdf-box net"><small style="color:#d6a468;">NET</small><b>৳2,680</b></div>
+              </div>
+              <div class="pdf-line"></div>
+              <div class="pdf-line w70"></div>
+              <div class="pdf-line w45"></div>
+            </div>
+          </div>`;
+        }
+        return `<div class="msg ${m.kind}" style="animation-delay:${delay};">${esc(m.text)}<span class="msg-meta">${m.kind === "usr" ? "12:18 ✓✓" : "12:18"}</span></div>`;
+      }).join("");
+    }
+
+    function renderSlide() {
+      const stage = document.getElementById("stage");
+      const s = SLIDES[slideIdx];
+      const gridHtml = s.grid
+        ? `<div class="mini-grid">${s.grid.map((g) => `<div class="mini-tile"><b>${esc(g.b[lang])}</b>${esc(g.t[lang])}</div>`).join("")}</div>`
+        : "";
+      const cmdsHtml = s.cmds
+        ? `<div class="cmd-box">
+            <div class="cmd-box-lbl">${esc(s.cmdsLabel[lang])}</div>
+            <div class="cmd-grid">${s.cmds.map((c) => `<button type="button" class="cmd-chip" onclick="copyText('${esc(c)}')"><span>${esc(c)}</span><span class="cp-hint">COPY</span></button>`).join("")}</div>
+          </div>`
+        : "";
+      const tipHtml = s.tip ? `<div class="tip-card">${s.tip[lang]}</div>` : "";
+
+      stage.innerHTML = `<section class="slide">
+        <div class="step-badge-row">
+          <span class="step-pill ${s.pillCls}">${esc(s.pill[lang])}</span>
+          <span class="step-count mono">${slideIdx + 1} / ${SLIDES.length}</span>
+        </div>
+        <h1 class="slide-title">${esc(s.title[lang])}</h1>
+        <p class="slide-desc">${esc(s.desc[lang])}</p>
+        <div class="tg-window">
+          <div class="tg-win-head">
+            <div class="tg-win-left">
+              <span class="tg-dot-ava">W</span>
+              <div>
+                <div class="tg-win-name">${esc(cleanBot)}</div>
+                <div class="tg-win-status">bot · online</div>
+              </div>
+            </div>
+            <span class="tg-win-tag">${esc(s.chatTag)}</span>
+          </div>
+          <div class="tg-body">${renderChatMessages(s.msgs)}</div>
+        </div>
+        ${cmdsHtml}
+        ${gridHtml}
+        ${tipHtml}
+      </section>`;
+
+      stage.scrollTop = 0;
+      document.getElementById("btnPrev").disabled = slideIdx === 0;
+      document.getElementById("btnNext").textContent = slideIdx === SLIDES.length - 1
+        ? (lang === "bn" ? "All Cmds ›" : "All Cmds ›")
+        : (lang === "bn" ? "Next ›" : "Next ›");
+      renderProgress();
+    }
+
+    function renderCheatSheet() {
+      const stage = document.getElementById("stage");
+      const groups = CHEAT_GROUPS.map((g) => {
+        const rows = g.items.map(([cmd, d]) =>
+          `<div class="sheet-row" onclick="copyText('${esc(cmd)}')">
+            <span class="sheet-cmd">${esc(cmd)}</span>
+            <span class="sheet-desc">${esc(d[lang])}</span>
+          </div>`
+        ).join("");
+        return `<div class="sheet-group"><h4>${esc(g.title[lang])}</h4>${rows}</div>`;
+      }).join("");
+
+      stage.innerHTML = `<section class="sheet-view">
+        <div class="step-badge-row">
+          <span class="step-pill is-sky">${lang === "bn" ? "সব কমান্ড লিস্ট" : "Full Cheat Sheet"}</span>
+          <span class="step-count">${lang === "bn" ? "যেকোনো লাইনে ট্যাপ করে কপি" : "Tap any row to copy"}</span>
+        </div>
+        ${groups}
+      </section>`;
+      stage.scrollTop = 0;
+    }
+
+    function render() {
+      document.getElementById("btnSheet").classList.toggle("is-active", showSheet);
+      document.getElementById("btnSheet").textContent = showSheet
+        ? (lang === "bn" ? "← Guide" : "← Guide")
+        : (lang === "bn" ? "All Cmds" : "All Cmds");
+      document.getElementById("btnLang").textContent = lang === "bn" ? "EN" : "বাংলা";
+      document.getElementById("hdrSub").textContent = lang === "bn"
+        ? "Cash Wallet Bot গাইড"
+        : "Cash Wallet Bot Guide";
+      document.getElementById("btnPlay").textContent = isPlaying && !showSheet ? "⏸" : "▶";
+      document.getElementById("btnPrev").disabled = showSheet || slideIdx === 0;
+      if (showSheet) {
+        document.getElementById("btnNext").textContent = lang === "bn" ? "← Back" : "← Back";
+        renderCheatSheet();
+      } else {
+        renderSlide();
       }
     }
 
-    window.addEventListener("load", () => setTimeout(startDemo, 400));
+    function goToSlide(idx) {
+      showSheet = false;
+      slideIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      elapsedMs = 0;
+      render();
+    }
+
+    function stepSlide(delta) {
+      if (showSheet) {
+        showSheet = false;
+        elapsedMs = 0;
+        render();
+        return;
+      }
+      if (delta > 0 && slideIdx === SLIDES.length - 1) {
+        showSheet = true;
+        render();
+        return;
+      }
+      goToSlide(slideIdx + delta);
+    }
+
+    function togglePlay() {
+      if (showSheet) {
+        showSheet = false;
+        isPlaying = true;
+        elapsedMs = 0;
+        render();
+        return;
+      }
+      isPlaying = !isPlaying;
+      document.getElementById("btnPlay").textContent = isPlaying ? "⏸" : "▶";
+    }
+
+    function toggleCheatSheet() {
+      showSheet = !showSheet;
+      elapsedMs = 0;
+      render();
+    }
+
+    function toggleLang() {
+      lang = lang === "bn" ? "en" : "bn";
+      render();
+    }
+
+    function startTicker() {
+      if (tickTimer) clearInterval(tickTimer);
+      tickTimer = setInterval(() => {
+        if (!isPlaying || showSheet) return;
+        elapsedMs += 100;
+        if (elapsedMs >= SLIDE_DURATION_MS) {
+          elapsedMs = 0;
+          if (slideIdx < SLIDES.length - 1) {
+            slideIdx++;
+            renderSlide();
+          } else {
+            isPlaying = false;
+            document.getElementById("btnPlay").textContent = "▶";
+            updateActiveBar();
+          }
+        } else {
+          updateActiveBar();
+        }
+      }, 100);
+    }
+
+    // Keyboard & touch swipe navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") stepSlide(1);
+      else if (e.key === "ArrowLeft") stepSlide(-1);
+      else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+    });
+
+    const appEl = document.getElementById("appRoot");
+    appEl.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    appEl.addEventListener("touchend", (e) => {
+      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 55 && !showSheet) {
+        stepSlide(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    syncBotHandles();
+    render();
+    startTicker();
   </script>
 </body>
 </html>
