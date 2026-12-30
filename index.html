@@ -242,6 +242,25 @@
     body[data-theme="dark"] .tg-badge-pending { color: #fbbf24 !important; }
     .tg-badge-sent { color: var(--pos-col) !important; border-color: rgba(45,106,79,0.4) !important; }
     .tg-badge-failed { color: var(--neg-col) !important; border-color: rgba(185,28,28,0.4) !important; }
+    .tg-sched-box { padding: 11px 12px; border-radius: 14px; background: rgba(109, 40, 217, 0.08); border: 1px dashed rgba(109, 40, 217, 0.36); margin-bottom: 12px; }
+    body[data-theme="dark"] .tg-sched-box { background: rgba(139, 92, 246, 0.11); border-color: rgba(192, 132, 252, 0.35); }
+    .tg-sched-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tg-badge-sched { color: #6d28d9 !important; border-color: rgba(109, 40, 217, 0.42) !important; }
+    body[data-theme="dark"] .tg-badge-sched { color: #d8b4fe !important; border-color: rgba(192, 132, 252, 0.42) !important; }
+    .tg-kind-pdf { background: rgba(185, 28, 28, 0.12); color: var(--neg-col); border-color: rgba(185, 28, 28, 0.35); font-size: 0.66rem; padding: 2px 7px; }
+    .tg-kind-msg { background: rgba(2, 132, 199, 0.12); color: #0369a1; border-color: rgba(2, 132, 199, 0.32); font-size: 0.66rem; padding: 2px 7px; }
+    body[data-theme="dark"] .tg-kind-msg { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.34); }
+    .tg-pdf-prev-card { background: #f5ede8; color: #2c2d27; border: 1.5px solid #3c3e35; border-radius: 10px; padding: 6px; margin-bottom: 8px; }
+    .tg-pdf-prev-in { border: 1px solid #4d4f45; padding: 8px 9px; }
+    .tg-pdf-prev-t { text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; border-bottom: 2px solid #d6a468; padding-bottom: 4px; margin-bottom: 7px; color: #232620; }
+    .tg-pdf-prev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; font-size: 0.7rem; }
+    .tg-pdf-prev-box { background: #efe4dc; border: 1px solid #aba69d; padding: 4px 6px; text-align: center; }
+    .tg-pdf-prev-box.is-dark { background: #323728; color: #f4efe8; border-color: #323728; grid-column: 1 / -1; }
+    .tg-queue-head-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .tg-queue-filters { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+    .tg-sched-note { display: block; font-size: 0.72rem; color: #6d28d9; font-weight: 700; margin-top: 3px; }
+    body[data-theme="dark"] .tg-sched-note { color: #d8b4fe; }
+    .tg-cap-counter { font-size: 0.68rem; color: var(--text-muted); text-align: right; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
 
     /* Global Month Switcher & Archive Read-Only UI */
     .global-month-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 11px 16px; border-radius: 18px; margin-bottom: 16px; }
@@ -414,7 +433,7 @@
       .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #btnSideCollapse, #btnSideExpand, #sideRailTooltip, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #notifBackdrop, #notifPopover, #topNotifBtn, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
-      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard, #cwMoreBackdrop, #cwMoreMenu, #cwLogBackdrop, #cwLogCard.is-sheet-open { display: none !important; }
+      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard, #cwMoreBackdrop, #cwMoreMenu, #cwLogBackdrop, #cwLogCard.is-sheet-open, #cwAmbientLayer, #cwPortalFlash, #cwWorldPill, #cwVibeBtn { display: none !important; }
       .main-area { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .report-sheet { max-width: 100% !important; }
 
@@ -4545,12 +4564,863 @@
       .cw-hf-metrics { font-size: 0.69rem; }
     }
 
+
+    /* ====== MY CASH WALLET — ALTERNATE WORLD ("CASH VAULT") ====== */
+    /* Seamless sub-universe that transforms the entire app shell, ambient backdrop,
+       scrollbars, buttons, modals & hero card ONLY while inside My Cash Wallet. */
+
+    .cw-ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    body.in-cash-world .cw-ambient-layer {
+      opacity: 1;
+      visibility: visible;
+    }
+    body.in-cash-world .bubble-stage {
+      opacity: 0;
+    }
+    .bubble-stage {
+      transition: opacity 0.5s ease, background 0.45s ease;
+    }
+
+    /* Animated Aurora Mesh + Color Breathing */
+    .cw-aurora-mesh {
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(ellipse 46% 38% at 18% 22%, var(--cw-a1, rgba(34, 211, 238, 0.24)), transparent 70%),
+        radial-gradient(ellipse 44% 42% at 84% 20%, var(--cw-a2, rgba(139, 92, 246, 0.26)), transparent 70%),
+        radial-gradient(ellipse 50% 42% at 72% 84%, var(--cw-a3, rgba(16, 185, 129, 0.20)), transparent 72%),
+        radial-gradient(ellipse 42% 36% at 16% 82%, var(--cw-a4, rgba(244, 114, 182, 0.16)), transparent 72%);
+      filter: blur(52px);
+      animation: cwAuroraDrift 18s ease-in-out infinite alternate, cwColorBreathe 16s ease-in-out infinite alternate;
+      will-change: transform, filter;
+    }
+    @keyframes cwAuroraDrift {
+      0%   { transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg); }
+      50%  { transform: translate3d(2%, 1.5%, 0) scale(1.06) rotate(4deg); }
+      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.03) rotate(-3deg); }
+    }
+    @keyframes cwColorBreathe {
+      0%   { filter: blur(52px) hue-rotate(-14deg) saturate(1.04); }
+      50%  { filter: blur(52px) hue-rotate(16deg) saturate(1.18); }
+      100% { filter: blur(52px) hue-rotate(30deg) saturate(1.08); }
+    }
+
+    /* Orbiting Soft Luminous Orbs */
+    .cw-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: var(--cw-orb-op, 0.42);
+      will-change: transform;
+    }
+    .cw-orb-1 {
+      width: 430px; height: 430px; top: -110px; left: -90px;
+      background: var(--cw-orb1-bg, radial-gradient(circle, #06b6d4, transparent 70%));
+      animation: cwOrbFloat1 15s ease-in-out infinite alternate;
+    }
+    .cw-orb-2 {
+      width: 480px; height: 480px; bottom: -140px; right: -100px;
+      background: var(--cw-orb2-bg, radial-gradient(circle, #7c3aed, transparent 70%));
+      animation: cwOrbFloat2 19s ease-in-out infinite alternate;
+    }
+    .cw-orb-3 {
+      width: 300px; height: 300px; top: 38%; left: 54%;
+      background: var(--cw-orb3-bg, radial-gradient(circle, #10b981, transparent 72%));
+      animation: cwOrbFloat3 13s ease-in-out infinite alternate;
+    }
+    .cw-orb-4 {
+      width: 260px; height: 260px; top: 14%; right: 20%;
+      background: var(--cw-orb4-bg, radial-gradient(circle, #ec4899, transparent 72%));
+      animation: cwOrbFloat1 17s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes cwOrbFloat1 {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(52px, 38px, 0) scale(1.14); }
+    }
+    @keyframes cwOrbFloat2 {
+      from { transform: translate3d(0, 0, 0) scale(1.04); }
+      to   { transform: translate3d(-48px, -42px, 0) scale(0.96); }
+    }
+    @keyframes cwOrbFloat3 {
+      from { transform: translate3d(-24px, 16px, 0) scale(0.92); }
+      to   { transform: translate3d(34px, -28px, 0) scale(1.16); }
+    }
+
+    /* Crisp Subtle Dot Grid Overlay */
+    .cw-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--cw-grid-dot, rgba(15, 23, 42, 0.08)) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, rgba(0,0,0,0.85), transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, rgba(0,0,0,0.85), transparent 95%);
+      animation: cwGridPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes cwGridPulse {
+      from { opacity: 0.48; }
+      to   { opacity: 0.92; }
+    }
+
+    /* Rising Ambient Sparkle / Bokeh Particles */
+    .cw-sparkles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .cw-sparkles span {
+      position: absolute;
+      bottom: -24px;
+      border-radius: 50%;
+      background: var(--cw-accent-glow, #38bdf8);
+      box-shadow: 0 0 14px var(--cw-accent-glow, #38bdf8);
+      opacity: 0;
+      animation: cwSparkleRise linear infinite;
+    }
+    .cw-sparkles span:nth-child(1) { left: 14%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: 0s; }
+    .cw-sparkles span:nth-child(2) { left: 32%; width: 4px; height: 4px; animation-duration: 18s; animation-delay: -5s; background: var(--cw-accent-2, #a78bfa); box-shadow: 0 0 12px var(--cw-accent-2, #a78bfa); }
+    .cw-sparkles span:nth-child(3) { left: 53%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -9s; background: var(--cw-accent-3, #34d399); box-shadow: 0 0 16px var(--cw-accent-3, #34d399); }
+    .cw-sparkles span:nth-child(4) { left: 71%; width: 4px; height: 4px; animation-duration: 20s; animation-delay: -3s; }
+    .cw-sparkles span:nth-child(5) { left: 86%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -11s; background: var(--cw-accent-2, #a78bfa); box-shadow: 0 0 14px var(--cw-accent-2, #a78bfa); }
+    .cw-sparkles span:nth-child(6) { left: 43%; width: 3.5px; height: 3.5px; animation-duration: 22s; animation-delay: -14s; background: var(--cw-accent-3, #34d399); box-shadow: 0 0 10px var(--cw-accent-3, #34d399); }
+    @keyframes cwSparkleRise {
+      0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      15%  { opacity: 0.55; }
+      50%  { transform: translate3d(20px, -48vh, 0) scale(1.1); opacity: 0.42; }
+      85%  { opacity: 0.28; }
+      100% { transform: translate3d(-14px, -104vh, 0) scale(0.75); opacity: 0; }
+    }
+
+    /* Portal Entrance Ripple Sweep */
+    .cw-portal-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 970;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 22% 18%, var(--cw-accent-glow, rgba(34, 211, 238, 0.55)) 0%, transparent 45%),
+        radial-gradient(circle at 78% 72%, var(--cw-accent-2, rgba(139, 92, 246, 0.48)) 0%, transparent 50%);
+      transform: scale(0.88);
+    }
+    .cw-portal-flash.is-pulsing {
+      animation: cwPortalSweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes cwPortalSweep {
+      0%   { opacity: 0.62; transform: scale(0.88); }
+      45%  { opacity: 0.34; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.14); }
+    }
+
+    /* Keyframes for lively gradient text, flowing hero & shimmering buttons */
+    @keyframes cwHeroFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes cwSheen {
+      0%   { transform: translateX(-140%) skewX(-22deg); }
+      42%  { transform: translateX(190%) skewX(-22deg); }
+      100% { transform: translateX(190%) skewX(-22deg); }
+    }
+    @keyframes cwOrbSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ---------- LIGHT MODE + VIBE: AURORA (DEFAULT) ---------- */
+    html.in-cash-world,
+    body.in-cash-world {
+      --wine: #0F172A;
+      --rose: #0284C7;
+      --coral: #6366F1;
+      --sand: #EEF6FF;
+      --blush: #E0E7FF;
+      --bg-stage: linear-gradient(145deg, #EAF6FF 0%, #EEF2FF 48%, #ECFEFF 78%, #F5F3FF 100%);
+      --card-surface: rgba(255, 255, 255, 0.78);
+      --card-strong: #F4F9FF;
+      --input-bg: rgba(255, 255, 255, 0.88);
+      --border-soft: rgba(15, 23, 42, 0.11);
+      --row-hover: rgba(14, 165, 233, 0.10);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #FFFFFF;
+      --sidebar-bg: linear-gradient(180deg, #091126 0%, #111A3A 56%, #1B1540 100%);
+      --sidebar-text: rgba(226, 232, 240, 0.78);
+      --sidebar-active: linear-gradient(120deg, #06B6D4, #4F46E5, #9333EA);
+      --dock-bg: rgba(10, 17, 38, 0.90);
+      --btn-pri: linear-gradient(120deg, #0F172A, #1E3A8A, #4F46E5);
+      --btn-sec: linear-gradient(120deg, #0284C7, #4F46E5, #7C3AED);
+      --hero-bg: linear-gradient(125deg, #082F49 0%, #0E7490 28%, #4338CA 62%, #7E22CE 100%);
+      --pos-col: #059669;
+      --neg-col: #E11D48;
+      --chart-inc: #10B981;
+      --chart-exp: #F43F5E;
+      --chart-bor: #F59E0B;
+      --chart-len: #8B5CF6;
+      --cat-food: #06B6D4;
+      --cat-trans: #6366F1;
+      --cat-net: #10B981;
+      --cat-shop: #EC4899;
+      --cat-bill: #F43F5E;
+      --cat-other: #8B5CF6;
+      --shadow-soft: 0 14px 34px -10px rgba(30, 58, 138, 0.16);
+      --shadow-hero: 0 22px 48px -12px rgba(67, 56, 202, 0.42);
+      --cw-a1: rgba(6, 182, 212, 0.24);
+      --cw-a2: rgba(99, 102, 241, 0.24);
+      --cw-a3: rgba(16, 185, 129, 0.20);
+      --cw-a4: rgba(236, 72, 153, 0.16);
+      --cw-orb1-bg: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+      --cw-orb2-bg: radial-gradient(circle, rgba(139, 92, 246, 0.48), transparent 70%);
+      --cw-orb3-bg: radial-gradient(circle, rgba(52, 211, 153, 0.44), transparent 72%);
+      --cw-orb4-bg: radial-gradient(circle, rgba(244, 114, 182, 0.36), transparent 72%);
+      --cw-orb-op: 0.55;
+      --cw-grid-dot: rgba(30, 64, 175, 0.10);
+      --cw-accent-glow: #0EA5E9;
+      --cw-accent-2: #8B5CF6;
+      --cw-accent-3: #10B981;
+      --cw-cta-ink: #FFFFFF;
+      --cw-sheet-bg: #F3F8FF;
+      --cw-scroll-a: rgba(6, 182, 212, 0.55);
+      --cw-scroll-b: rgba(99, 102, 241, 0.62);
+      --cw-world-grad: linear-gradient(95deg, #0284C7, #6366F1, #0D9488, #9333EA, #0284C7);
+      background: var(--sand);
+    }
+
+    /* ---------- DARK MODE + VIBE: AURORA (DEFAULT) ---------- */
+    html.in-cash-world[data-theme="dark"],
+    body.in-cash-world[data-theme="dark"] {
+      --wine: #E0F2FE;
+      --rose: #22D3EE;
+      --coral: #A78BFA;
+      --sand: #040814;
+      --blush: #141C3A;
+      --bg-stage: linear-gradient(148deg, #040814 0%, #071226 42%, #0C0E28 74%, #050914 100%);
+      --card-surface: rgba(11, 19, 39, 0.72);
+      --card-strong: #0D1730;
+      --input-bg: rgba(6, 11, 26, 0.86);
+      --border-soft: rgba(125, 211, 252, 0.15);
+      --row-hover: rgba(34, 211, 238, 0.10);
+      --text-main: #F0F9FF;
+      --text-muted: #94A3B8;
+      --text-light: #04101C;
+      --sidebar-bg: linear-gradient(180deg, #050A18 0%, #081229 58%, #100E2E 100%);
+      --sidebar-text: rgba(203, 213, 225, 0.74);
+      --sidebar-active: linear-gradient(120deg, #06B6D4, #6366F1, #A855F7);
+      --dock-bg: rgba(7, 13, 30, 0.90);
+      --btn-pri: linear-gradient(120deg, #0891B2, #4F46E5, #7C3AED);
+      --btn-sec: linear-gradient(120deg, #06B6D4, #6366F1, #A855F7);
+      --hero-bg: linear-gradient(125deg, #061A33 0%, #0C4A6E 28%, #3730A3 62%, #6B21A8 100%);
+      --pos-col: #34D399;
+      --neg-col: #FB7185;
+      --chart-inc: #34D399;
+      --chart-exp: #FB7185;
+      --chart-bor: #FBBF24;
+      --chart-len: #C084FC;
+      --cat-food: #22D3EE;
+      --cat-trans: #818CF8;
+      --cat-net: #34D399;
+      --cat-shop: #F472B6;
+      --cat-bill: #FB7185;
+      --cat-other: #C084FC;
+      --shadow-soft: 0 14px 36px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.06);
+      --shadow-hero: 0 24px 54px -12px rgba(6, 182, 212, 0.30), 0 0 38px -12px rgba(139, 92, 246, 0.42);
+      --cw-a1: rgba(34, 211, 238, 0.28);
+      --cw-a2: rgba(139, 92, 246, 0.30);
+      --cw-a3: rgba(52, 211, 153, 0.22);
+      --cw-a4: rgba(244, 114, 182, 0.18);
+      --cw-orb1-bg: radial-gradient(circle, #06b6d4, transparent 70%);
+      --cw-orb2-bg: radial-gradient(circle, #8b5cf6, transparent 70%);
+      --cw-orb3-bg: radial-gradient(circle, #10b981, transparent 72%);
+      --cw-orb4-bg: radial-gradient(circle, #ec4899, transparent 72%);
+      --cw-orb-op: 0.34;
+      --cw-grid-dot: rgba(125, 211, 252, 0.16);
+      --cw-accent-glow: #22D3EE;
+      --cw-accent-2: #A855F7;
+      --cw-accent-3: #34D399;
+      --cw-cta-ink: #FFFFFF;
+      --cw-sheet-bg: #0C152B;
+      --cw-scroll-a: rgba(34, 211, 238, 0.52);
+      --cw-scroll-b: rgba(168, 85, 247, 0.60);
+      --cw-world-grad: linear-gradient(95deg, #22D3EE, #A78BFA, #34D399, #F472B6, #22D3EE);
+    }
+
+    /* ---------- VIBE 2: MINT VAULT (EMERALD ↔ TEAL ↔ SKY) ---------- */
+    html.in-cash-world[data-cw-vibe="emerald"],
+    body.in-cash-world[data-cw-vibe="emerald"] {
+      --rose: #059669;
+      --coral: #0D9488;
+      --sand: #ECFDF5;
+      --bg-stage: linear-gradient(148deg, #ECFDF5 0%, #E6FFFA 48%, #ECFEFF 82%, #F0FDF4 100%);
+      --sidebar-bg: linear-gradient(180deg, #04211D 0%, #063130 58%, #073847 100%);
+      --sidebar-active: linear-gradient(120deg, #10B981, #0D9488, #0284C7);
+      --dock-bg: rgba(5, 36, 32, 0.92);
+      --btn-pri: linear-gradient(120deg, #064E3B, #0F766E, #0369A1);
+      --btn-sec: linear-gradient(120deg, #059669, #0D9488, #0284C7);
+      --hero-bg: linear-gradient(125deg, #064E3B 0%, #059669 34%, #0D9488 64%, #0369A1 100%);
+      --shadow-hero: 0 22px 46px -12px rgba(5, 150, 105, 0.40);
+      --cw-a1: rgba(16, 185, 129, 0.24);
+      --cw-a2: rgba(20, 184, 166, 0.24);
+      --cw-a3: rgba(56, 189, 248, 0.20);
+      --cw-a4: rgba(132, 204, 22, 0.16);
+      --cw-orb1-bg: radial-gradient(circle, rgba(16, 185, 129, 0.50), transparent 70%);
+      --cw-orb2-bg: radial-gradient(circle, rgba(14, 165, 233, 0.44), transparent 70%);
+      --cw-orb3-bg: radial-gradient(circle, rgba(45, 212, 191, 0.45), transparent 72%);
+      --cw-orb4-bg: radial-gradient(circle, rgba(163, 230, 53, 0.32), transparent 72%);
+      --cw-grid-dot: rgba(4, 120, 87, 0.11);
+      --cw-accent-glow: #10B981;
+      --cw-accent-2: #06B6D4;
+      --cw-accent-3: #84CC16;
+      --cw-sheet-bg: #F1FDF8;
+      --cw-scroll-a: rgba(16, 185, 129, 0.55);
+      --cw-scroll-b: rgba(14, 165, 233, 0.58);
+      --cw-world-grad: linear-gradient(95deg, #059669, #0891B2, #10B981, #2563EB, #059669);
+    }
+    html.in-cash-world[data-theme="dark"][data-cw-vibe="emerald"],
+    body.in-cash-world[data-theme="dark"][data-cw-vibe="emerald"] {
+      --rose: #34D399;
+      --coral: #2DD4BF;
+      --sand: #030E0C;
+      --bg-stage: linear-gradient(148deg, #030E0C 0%, #051B18 46%, #052028 78%, #020A09 100%);
+      --card-surface: rgba(7, 25, 24, 0.74);
+      --card-strong: #0A2221;
+      --input-bg: rgba(4, 15, 14, 0.88);
+      --border-soft: rgba(52, 211, 153, 0.18);
+      --row-hover: rgba(16, 185, 129, 0.11);
+      --sidebar-bg: linear-gradient(180deg, #03110F 0%, #052220 60%, #052630 100%);
+      --sidebar-active: linear-gradient(120deg, #10B981, #14B8A6, #0EA5E9);
+      --dock-bg: rgba(4, 22, 20, 0.92);
+      --btn-pri: linear-gradient(120deg, #047857, #0D9488, #0284C7);
+      --btn-sec: linear-gradient(120deg, #10B981, #14B8A6, #38BDF8);
+      --hero-bg: linear-gradient(125deg, #052E16 0%, #047857 36%, #0F766E 66%, #075985 100%);
+      --shadow-hero: 0 24px 52px -12px rgba(16, 185, 129, 0.34), 0 0 36px -12px rgba(56, 189, 248, 0.28);
+      --cw-a1: rgba(16, 185, 129, 0.28);
+      --cw-a2: rgba(45, 212, 191, 0.26);
+      --cw-a3: rgba(56, 189, 248, 0.22);
+      --cw-a4: rgba(163, 230, 53, 0.14);
+      --cw-orb1-bg: radial-gradient(circle, #10b981, transparent 70%);
+      --cw-orb2-bg: radial-gradient(circle, #0ea5e9, transparent 70%);
+      --cw-orb3-bg: radial-gradient(circle, #2dd4bf, transparent 72%);
+      --cw-orb4-bg: radial-gradient(circle, #a3e635, transparent 72%);
+      --cw-grid-dot: rgba(110, 231, 183, 0.15);
+      --cw-accent-glow: #34D399;
+      --cw-accent-2: #38BDF8;
+      --cw-accent-3: #A3E635;
+      --cw-cta-ink: #031511;
+      --cw-sheet-bg: #081E1D;
+      --cw-scroll-a: rgba(52, 211, 153, 0.54);
+      --cw-scroll-b: rgba(56, 189, 248, 0.56);
+      --cw-world-grad: linear-gradient(95deg, #34D399, #2DD4BF, #38BDF8, #A3E635, #34D399);
+    }
+
+    /* ---------- VIBE 3: NEON DUSK (MAGENTA ↔ VIOLET ↔ ELECTRIC BLUE) ---------- */
+    html.in-cash-world[data-cw-vibe="cyber"],
+    body.in-cash-world[data-cw-vibe="cyber"] {
+      --rose: #C026D3;
+      --coral: #7C3AED;
+      --sand: #FCF3FF;
+      --bg-stage: linear-gradient(148deg, #FDF2F8 0%, #F5F3FF 48%, #EFF6FF 84%, #FFF1F2 100%);
+      --sidebar-bg: linear-gradient(180deg, #1B0B2E 0%, #2B1145 58%, #161844 100%);
+      --sidebar-active: linear-gradient(120deg, #EC4899, #A855F7, #3B82F6);
+      --dock-bg: rgba(27, 11, 46, 0.92);
+      --btn-pri: linear-gradient(120deg, #4C1D95, #9333EA, #2563EB);
+      --btn-sec: linear-gradient(120deg, #DB2777, #9333EA, #2563EB);
+      --hero-bg: linear-gradient(125deg, #4A044E 0%, #A21CAF 30%, #6D28D9 64%, #1D4ED8 100%);
+      --shadow-hero: 0 22px 46px -12px rgba(162, 28, 175, 0.42);
+      --cw-a1: rgba(236, 72, 153, 0.22);
+      --cw-a2: rgba(139, 92, 246, 0.24);
+      --cw-a3: rgba(59, 130, 246, 0.20);
+      --cw-a4: rgba(251, 113, 133, 0.18);
+      --cw-orb1-bg: radial-gradient(circle, rgba(244, 114, 182, 0.50), transparent 70%);
+      --cw-orb2-bg: radial-gradient(circle, rgba(139, 92, 246, 0.48), transparent 70%);
+      --cw-orb3-bg: radial-gradient(circle, rgba(56, 189, 248, 0.40), transparent 72%);
+      --cw-orb4-bg: radial-gradient(circle, rgba(251, 146, 60, 0.30), transparent 72%);
+      --cw-grid-dot: rgba(126, 34, 206, 0.10);
+      --cw-accent-glow: #EC4899;
+      --cw-accent-2: #8B5CF6;
+      --cw-accent-3: #38BDF8;
+      --cw-sheet-bg: #FCF5FF;
+      --cw-scroll-a: rgba(236, 72, 153, 0.55);
+      --cw-scroll-b: rgba(139, 92, 246, 0.62);
+      --cw-world-grad: linear-gradient(95deg, #DB2777, #7C3AED, #2563EB, #EC4899, #DB2777);
+    }
+    html.in-cash-world[data-theme="dark"][data-cw-vibe="cyber"],
+    body.in-cash-world[data-theme="dark"][data-cw-vibe="cyber"] {
+      --rose: #F472B6;
+      --coral: #C084FC;
+      --sand: #0B0514;
+      --bg-stage: linear-gradient(148deg, #0B0514 0%, #170A29 44%, #0C1030 78%, #07030D 100%);
+      --card-surface: rgba(21, 11, 38, 0.74);
+      --card-strong: #1A0E30;
+      --input-bg: rgba(11, 6, 22, 0.88);
+      --border-soft: rgba(232, 121, 249, 0.18);
+      --row-hover: rgba(236, 72, 153, 0.11);
+      --sidebar-bg: linear-gradient(180deg, #0D0618 0%, #190B2F 58%, #0D1131 100%);
+      --sidebar-active: linear-gradient(120deg, #EC4899, #A855F7, #38BDF8);
+      --dock-bg: rgba(17, 8, 32, 0.92);
+      --btn-pri: linear-gradient(120deg, #BE185D, #7E22CE, #2563EB);
+      --btn-sec: linear-gradient(120deg, #EC4899, #A855F7, #38BDF8);
+      --hero-bg: linear-gradient(125deg, #3B0764 0%, #BE185D 34%, #6D28D9 66%, #1D4ED8 100%);
+      --shadow-hero: 0 24px 54px -12px rgba(236, 72, 153, 0.34), 0 0 38px -12px rgba(139, 92, 246, 0.44);
+      --cw-a1: rgba(236, 72, 153, 0.28);
+      --cw-a2: rgba(168, 85, 247, 0.30);
+      --cw-a3: rgba(56, 189, 248, 0.22);
+      --cw-a4: rgba(251, 146, 60, 0.15);
+      --cw-orb1-bg: radial-gradient(circle, #ec4899, transparent 70%);
+      --cw-orb2-bg: radial-gradient(circle, #8b5cf6, transparent 70%);
+      --cw-orb3-bg: radial-gradient(circle, #38bdf8, transparent 72%);
+      --cw-orb4-bg: radial-gradient(circle, #fb923c, transparent 72%);
+      --cw-grid-dot: rgba(232, 121, 249, 0.15);
+      --cw-accent-glow: #F472B6;
+      --cw-accent-2: #C084FC;
+      --cw-accent-3: #38BDF8;
+      --cw-cta-ink: #FFFFFF;
+      --cw-sheet-bg: #170C2A;
+      --cw-scroll-a: rgba(244, 114, 182, 0.56);
+      --cw-scroll-b: rgba(168, 85, 247, 0.62);
+      --cw-world-grad: linear-gradient(95deg, #F472B6, #C084FC, #38BDF8, #FB923C, #F472B6);
+    }
+
+    /* ---------- GLOBAL SHELL TRANSFORMATION INSIDE CASH WORLD ---------- */
+    body.in-cash-world .sidebar {
+      background: var(--sidebar-bg) !important;
+      border-right-color: var(--border-soft) !important;
+      box-shadow: 4px 0 32px -12px rgba(0, 0, 0, 0.38);
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.45s ease,
+                  border-right-color 0.35s ease;
+    }
+    body.in-cash-world .side-logo,
+    body.in-cash-world .mob-only-logo {
+      background: var(--btn-sec) !important;
+      background-size: 200% 200% !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 22px -2px var(--cw-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+      animation: cwHeroFlow 7s ease infinite;
+    }
+    body.in-cash-world .side-item.active {
+      background: var(--sidebar-active) !important;
+      background-size: 200% 200% !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 8px 22px -6px var(--cw-accent-glow);
+      animation: cwHeroFlow 8s ease infinite;
+    }
+    body.in-cash-world .sync-dot {
+      background: var(--cw-accent-3) !important;
+      box-shadow: 0 0 8px var(--cw-accent-3);
+    }
+    body.in-cash-world .side-collapse-btn {
+      background: var(--card-strong) !important;
+      border-color: var(--cw-accent-glow) !important;
+      color: var(--cw-accent-glow) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    }
+    body.in-cash-world .side-collapse-btn:hover {
+      background: var(--btn-sec) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+    }
+    body.in-cash-world .side-theme-switch .sts-thumb {
+      background: var(--btn-sec) !important;
+    }
+    body.in-cash-world .side-util-btn {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      color: #E2E8F0 !important;
+    }
+    body.in-cash-world .side-util-btn:hover {
+      border-color: var(--cw-accent-glow) !important;
+      background: rgba(255, 255, 255, 0.11) !important;
+    }
+
+    body.in-cash-world .mobile-dock {
+      background: var(--dock-bg) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), 0 0 24px -10px var(--cw-accent-glow) !important;
+    }
+    body.in-cash-world .dock-btn.active {
+      background: var(--sidebar-active) !important;
+      background-size: 200% 200% !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 18px -6px var(--cw-accent-glow);
+      animation: cwHeroFlow 8s ease infinite;
+    }
+
+    /* Living Gradient Brand Title + Tiny Vault Badge */
+    body.in-cash-world #dashMessName {
+      background: var(--cw-world-grad);
+      background-size: 280% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      animation: cwHeroFlow 8s linear infinite;
+      letter-spacing: -0.02em;
+    }
+    .cw-world-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.34);
+      color: var(--rose);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.in-cash-world[data-theme="dark"] .cw-world-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-soft);
+      color: var(--cw-accent-glow);
+      box-shadow: 0 0 16px -6px var(--cw-accent-glow);
+    }
+    .cw-world-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cw-accent-3, #10b981);
+      box-shadow: 0 0 8px var(--cw-accent-3, #10b981);
+      animation: pulseDot 2s infinite;
+    }
+
+    /* Glowing Cash World Top Strip & Bell */
+    body.in-cash-world .top-notif-btn {
+      background: var(--card-surface);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    body.in-cash-world .top-notif-btn:hover {
+      border-color: var(--cw-accent-glow);
+      color: var(--cw-accent-glow);
+    }
+    body.in-cash-world .top-notif-badge {
+      background: var(--btn-sec);
+      color: #FFFFFF;
+      border-color: var(--sand);
+    }
+
+    /* Vibrant Liquid-Glass Scrollbar in Cash World */
+    html.in-cash-world::-webkit-scrollbar-track,
+    html.in-cash-world ::-webkit-scrollbar-track,
+    body.in-cash-world::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    html.in-cash-world::-webkit-scrollbar-thumb,
+    html.in-cash-world ::-webkit-scrollbar-thumb,
+    body.in-cash-world::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--cw-scroll-a), var(--cw-scroll-b)) !important;
+      border-radius: 999px;
+    }
+
+    /* ---------- LIVING CARDS, HERO, BUTTONS & VIBE ORB ---------- */
+    body.in-cash-world .cw-top-bar { position: relative; z-index: 2; }
+    body.in-cash-world .cw-subtab-bar {
+      background: var(--card-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    body.in-cash-world .cw-subtab-btn.active {
+      background: var(--btn-sec) !important;
+      background-size: 220% 220% !important;
+      color: var(--cw-cta-ink) !important;
+      box-shadow: 0 7px 20px -6px var(--cw-accent-glow) !important;
+      animation: cwHeroFlow 7s ease infinite;
+    }
+
+    /* One-Tap Vibe Switcher Orb Button */
+    .cw-vibe-btn {
+      width: 36px;
+      padding: 0;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cw-vibe-orb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #06B6D4, #6366F1, #EC4899, #10B981, #06B6D4);
+      box-shadow: 0 0 12px var(--cw-accent-glow, rgba(34, 211, 238, 0.55));
+      animation: cwOrbSpin 6s linear infinite;
+      display: inline-block;
+    }
+    body.in-cash-world[data-cw-vibe="emerald"] .cw-vibe-orb {
+      background: conic-gradient(from 0deg, #10B981, #2DD4BF, #38BDF8, #A3E635, #10B981);
+    }
+    body.in-cash-world[data-cw-vibe="cyber"] .cw-vibe-orb {
+      background: conic-gradient(from 0deg, #EC4899, #A855F7, #38BDF8, #FB923C, #EC4899);
+    }
+
+    /* Animated Holographic Hero Balance Card */
+    body.in-cash-world .cw-hero-unified {
+      background: var(--hero-bg) !important;
+      background-size: 260% 260% !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: var(--shadow-hero) !important;
+      animation: cwHeroFlow 11s ease-in-out infinite;
+    }
+    body.in-cash-world .cw-hero-unified::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      pointer-events: none;
+      animation: cwSheen 7.5s ease-in-out infinite;
+      z-index: 0;
+    }
+    body.in-cash-world .cw-hero-unified::after {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 68%) !important;
+    }
+    body.in-cash-world .cw-month-label,
+    body.in-cash-world .cw-hero-lbl,
+    body.in-cash-world .cw-hero-sub,
+    body.in-cash-world .cw-hero-select,
+    body.in-cash-world .cw-hf-select,
+    body.in-cash-world .cw-hf-metrics {
+      color: #F8FAFC !important;
+    }
+    body.in-cash-world .cw-hero-val {
+      color: #FFFFFF !important;
+      text-shadow: 0 4px 24px rgba(255, 255, 255, 0.18);
+    }
+    body.in-cash-world .cw-hero-val.is-neg {
+      color: #FECDD3 !important;
+    }
+    body.in-cash-world .cw-hero-arrow {
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+    body.in-cash-world .cw-hero-arrow:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+    body.in-cash-world .cw-hero-select,
+    body.in-cash-world .cw-hf-select {
+      border-color: rgba(255, 255, 255, 0.26) !important;
+      background: rgba(0, 0, 0, 0.24) !important;
+    }
+    body.in-cash-world .cw-hero-select option,
+    body.in-cash-world .cw-hf-select option {
+      background: #0F172A;
+      color: #F0F9FF;
+    }
+    body.in-cash-world .cw-hero-footer {
+      border-top-color: rgba(255, 255, 255, 0.20);
+    }
+
+    /* Glassy Luminous KPI Boxes (Desktop 2x2 Beside Hero + Mobile Compact 2x2) */
+    body.in-cash-world .cw-kpi-tile {
+      border-color: var(--border-soft);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    body.in-cash-world .cw-kpi-tile.is-inc {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), var(--card-surface) 64%);
+      border-left: 3.5px solid #10B981;
+    }
+    body.in-cash-world .cw-kpi-tile.is-exp {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), var(--card-surface) 64%);
+      border-left: 3.5px solid #F43F5E;
+    }
+    body.in-cash-world .cw-kpi-tile.is-bor {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), var(--card-surface) 64%);
+      border-left: 3.5px solid #F59E0B;
+    }
+    body.in-cash-world .cw-kpi-tile.is-len {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), var(--card-surface) 64%);
+      border-left: 3.5px solid #8B5CF6;
+    }
+    body.in-cash-world .cw-kpi-tile:hover {
+      transform: translateY(-3px) scale(1.012);
+      border-color: var(--cw-accent-glow);
+      box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.28), 0 0 22px -8px var(--cw-accent-glow);
+    }
+    body.in-cash-world[data-theme="dark"] .cw-kpi-tile.is-inc {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), var(--card-surface) 68%);
+      border-left-color: #34D399;
+    }
+    body.in-cash-world[data-theme="dark"] .cw-kpi-tile.is-exp {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.14), var(--card-surface) 68%);
+      border-left-color: #FB7185;
+    }
+    body.in-cash-world[data-theme="dark"] .cw-kpi-tile.is-bor {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), var(--card-surface) 68%);
+      border-left-color: #FBBF24;
+    }
+    body.in-cash-world[data-theme="dark"] .cw-kpi-tile.is-len {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.15), var(--card-surface) 68%);
+      border-left-color: #C084FC;
+    }
+
+    /* Main Glass Panels & Lively CTAs inside Cash World */
+    body.in-cash-world .cw-log-card,
+    body.in-cash-world .cw-graph-card,
+    body.in-cash-world .cw-history-card,
+    body.in-cash-world #cashRepControlsCard {
+      background: var(--card-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    body.in-cash-world .cw-log-card:hover,
+    body.in-cash-world .cw-graph-card:hover,
+    body.in-cash-world .cw-history-card:hover {
+      border-color: rgba(125, 211, 252, 0.34);
+    }
+    body.in-cash-world .cw-save-btn,
+    body.in-cash-world .cw-mob-log-cta,
+    body.in-cash-world .cw-tpl-go,
+    body.in-cash-world .cw-qdate-chip.active,
+    body.in-cash-world .cw-range-chip.active {
+      background: var(--btn-sec) !important;
+      background-size: 220% 220% !important;
+      color: var(--cw-cta-ink) !important;
+      box-shadow: 0 8px 22px -6px var(--cw-accent-glow);
+      animation: cwHeroFlow 7s ease infinite;
+    }
+    body.in-cash-world .mini-chip.on {
+      background: var(--btn-sec) !important;
+      color: var(--cw-cta-ink) !important;
+      border-color: transparent !important;
+    }
+    body.in-cash-world .cw-amt-hero-box:focus-within,
+    body.in-cash-world input:focus,
+    body.in-cash-world select:focus,
+    body.in-cash-world textarea:focus {
+      border-color: var(--cw-accent-glow) !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
+    }
+    body.in-cash-world .cw-tx-card:hover {
+      border-color: var(--cw-accent-glow) !important;
+      box-shadow: 0 8px 20px -10px var(--cw-accent-glow);
+    }
+    body.in-cash-world .cw-prog-fill {
+      background: linear-gradient(90deg, var(--cw-accent-glow), var(--cw-accent-2), var(--cw-accent-3)) !important;
+    }
+    body.in-cash-world .donut-hole {
+      background: var(--card-strong);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.08);
+    }
+    body.in-cash-world[data-theme="dark"] .donut-hole {
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
+    }
+    body.in-cash-world .donut-ring {
+      box-shadow: 0 0 30px -8px var(--cw-accent-glow);
+    }
+    body.in-cash-world .cw-more-menu,
+    body.in-cash-world .cw-modal-box,
+    body.in-cash-world #editCashModal .modal-box,
+    body.in-cash-world .bcalc-panel,
+    body.in-cash-world .notif-popover {
+      background: var(--cw-sheet-bg) !important;
+      border-color: var(--border-soft) !important;
+    }
+    body.in-cash-world .toast {
+      background: var(--sidebar-bg) !important;
+      color: #F0F9FF !important;
+      border-color: var(--cw-accent-glow) !important;
+    }
+    body.in-cash-world .cw-fab-hint,
+    body.in-cash-world .fab-btn {
+      background: var(--btn-sec) !important;
+      color: var(--cw-cta-ink) !important;
+      box-shadow: 0 12px 28px -4px var(--cw-accent-glow) !important;
+    }
+    body.in-cash-world .pill-code {
+      background: var(--card-strong) !important;
+      color: var(--text-main) !important;
+    }
+    body.in-cash-world .cw-mob-tpl-chip {
+      background: var(--card-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: var(--border-soft);
+    }
+
+    /* Keep Mobile Bottom Sheet strictly unblurred & cleanly themed in Cash World */
+    @media (max-width: 960px) {
+      body.in-cash-world .top-strip {
+        background: var(--card-surface) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-color: var(--border-soft) !important;
+      }
+      body.in-cash-world .cw-kpi-tile {
+        border-left: 3px solid var(--border-soft) !important;
+      }
+      body.in-cash-world .cw-kpi-tile.is-inc { border-left-color: #10B981 !important; background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), var(--card-surface) 70%) !important; }
+      body.in-cash-world .cw-kpi-tile.is-exp { border-left-color: #F43F5E !important; background: linear-gradient(135deg, rgba(244, 63, 94, 0.13), var(--card-surface) 70%) !important; }
+      body.in-cash-world .cw-kpi-tile.is-bor { border-left-color: #F59E0B !important; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), var(--card-surface) 70%) !important; }
+      body.in-cash-world .cw-kpi-tile.is-len { border-left-color: #8B5CF6 !important; background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), var(--card-surface) 70%) !important; }
+      body.in-cash-world .cw-log-card.is-sheet-open {
+        background: var(--cw-sheet-bg) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-top: 1px solid var(--border-soft);
+        box-shadow: 0 -22px 54px rgba(0, 0, 0, 0.58), 0 -4px 28px -10px var(--cw-accent-glow);
+      }
+    }
+    @media (max-width: 400px) {
+      .cw-world-pill { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cw-aurora-mesh, .cw-orb, .cw-dot-grid, .cw-sparkles span,
+      .cw-portal-flash, .cw-vibe-orb,
+      body.in-cash-world .cw-hero-unified,
+      body.in-cash-world .cw-hero-unified::before,
+      body.in-cash-world #dashMessName,
+      body.in-cash-world .side-logo,
+      body.in-cash-world .mob-only-logo,
+      body.in-cash-world .side-item.active,
+      body.in-cash-world .dock-btn.active,
+      body.in-cash-world .cw-subtab-btn.active,
+      body.in-cash-world .cw-save-btn,
+      body.in-cash-world .cw-mob-log-cta,
+      body.in-cash-world .cw-tpl-go,
+      body.in-cash-world .cw-qdate-chip.active,
+      body.in-cash-world .cw-range-chip.active {
+        animation: none !important;
+      }
+    }
+    @media print {
+      #cwAmbientLayer, #cwPortalFlash, #cwWorldPill, #cwVibeBtn { display: none !important; }
+    }
+
   </style>
 </head>
 <body data-theme="light">
   <div class="bubble-stage">
     <div class="big-bubble b1"></div><div class="big-bubble b2"></div><div class="big-bubble b3"></div><div class="big-bubble b4"></div><div class="big-bubble b5"></div><div class="big-bubble b6"></div>
   </div>
+  <div id="cwAmbientLayer" class="cw-ambient-layer" aria-hidden="true">
+    <div class="cw-aurora-mesh"></div>
+    <div class="cw-orb cw-orb-1"></div>
+    <div class="cw-orb cw-orb-2"></div>
+    <div class="cw-orb cw-orb-3"></div>
+    <div class="cw-orb cw-orb-4"></div>
+    <div class="cw-dot-grid"></div>
+    <div class="cw-sparkles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div id="cwPortalFlash" class="cw-portal-flash" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- SHIMMER SKELETON LOADING -->
@@ -4741,10 +5611,10 @@
       <div>
         <div class="side-brand">
           <div class="side-brand-info">
-            <div class="side-logo">M</div>
+            <div id="sideLogoMark" class="side-logo">M</div>
             <div class="side-brand-text">
               <div id="sideMessName" style="font-weight:800; font-size:1.05rem; color:#FDFBD4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Mess Name</div>
-              <div style="font-size:0.72rem; color:var(--sidebar-text); white-space:nowrap;"><span class="sync-dot"></span> Live Cloud Sync</div>
+              <div id="sideBrandSub" style="font-size:0.72rem; color:var(--sidebar-text); white-space:nowrap;"><span class="sync-dot"></span> Live Cloud Sync</div>
             </div>
           </div>
         </div>
@@ -4781,8 +5651,9 @@
       <header class="top-strip">
         <div class="top-brand-left">
           <button type="button" id="btnSideExpand" class="side-expand-btn" title="Show side panel" aria-label="Show side panel" aria-expanded="false" onclick="toggleSidebar(false)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          <div class="side-logo mob-only-logo">M</div>
+          <div id="mobLogoMark" class="side-logo mob-only-logo">M</div>
           <h2 id="dashMessName" style="font-weight:800; font-size:1.35rem;">Mess</h2>
+          <span id="cwWorldPill" class="cw-world-pill hidden">VAULT</span>
           <span id="dashCodeBadge" class="pill pill-code mono" onclick="copyInviteCode()">CODE</span>
           <span id="dashSlotBadge" class="pill">0/0</span>
           <span id="dashRoleBadge" class="pill">ROLE</span>
@@ -5006,6 +5877,7 @@
           </div>
           <div class="cw-top-actions">
             <input type="file" id="cwJsonFileInput" accept=".json,application/json" class="hidden" onchange="onCwJsonFileSelected(event)" />
+            <button type="button" id="cwVibeBtn" class="cw-top-btn cw-vibe-btn" onclick="cycleCwVibe()" title="Change Wallet Vibe (Aurora / Emerald / Neon Dusk)" aria-label="Change Wallet Vibe"><span class="cw-vibe-orb" aria-hidden="true"></span></button>
             <button type="button" id="cwTopBotBtn" class="cw-top-btn cw-top-bot-btn" onclick="openWalletBotModal()" title="Wallet Telegram Bot" aria-label="Wallet Telegram Bot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span class="cw-top-bot-lbl">Bot</span></button>
             <button type="button" id="cwTopMoreBtn" class="cw-top-btn cw-top-more-btn" aria-label="More wallet options" aria-expanded="false" aria-controls="cwMoreMenu" title="More options" onclick="toggleCwMoreMenu()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
           </div>
@@ -5547,11 +6419,92 @@
                   <textarea id="tgBcText" rows="5" placeholder="Write your message for Telegram members..." oninput="onTgBcInput()"></textarea>
                 </div>
 
-                <div class="tg-row-2">
+                <div class="sched-mode-bar" style="margin-bottom:10px;">
+                  <button type="button" id="tgBcModeNow" class="sched-mode-btn active" onclick="setTgBcSendMode('now')">Send Now</button>
+                  <button type="button" id="tgBcModeSched" class="sched-mode-btn" onclick="setTgBcSendMode('schedule')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Schedule</button>
+                </div>
+                <div id="tgBcSchedWrap" class="tg-sched-box hidden">
+                  <div class="field" style="margin-bottom:4px;">
+                    <label for="tgBcSchedTime">Send At (Asia/Dhaka)</label>
+                    <input type="datetime-local" id="tgBcSchedTime" oninput="renderTgPreview()" />
+                  </div>
+                  <div class="tg-sched-chips">
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgBcSchedTime','15m')">+15m</button>
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgBcSchedTime','1h')">+1h</button>
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgBcSchedTime','tonight21')">Tonight 9 PM</button>
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgBcSchedTime','tom9')">Tomorrow 9 AM</button>
+                  </div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); margin-top:7px;">Schedule as many separate messages as needed — each stays queued until its exact time.</div>
+                </div>
+
+                                <div class="tg-row-2">
                   <button type="button" id="btnTgTestSend" class="btn btn-ghost btn-full" onclick="sendTgBroadcast(true)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg> Send Test to Me</button>
                   <button type="button" id="btnTgSendBc" class="btn btn-peach btn-full" onclick="sendTgBroadcast(false)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Queue Broadcast</button>
                 </div>
-                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:10px;">Queued in <span class="mono">tgBroadcasts</span> for <span class="mono">script.js</span> to deliver (typically ~1 min after updating bot script). Private wallet data is never included.</p>
+                <p style="font-size:0.74rem; color:var(--text-muted); margin-top:10px;">Queued in <span class="mono">tgBroadcasts</span> for <span class="mono">script-v5.js</span> (<span class="mono">Code.gs</span>) to deliver (typically ~1 min once due). Private wallet data is never included.</p>
+              </div>
+
+              <!-- MESS REPORT PDF SENDER & SCHEDULER -->
+              <div id="tgPdfCard" class="bento-card panel">
+                <div class="panel-title">
+                  <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Mess Report PDF (Telegram)</span>
+                  <span id="tgPdfTargetCountPill" class="pill mono">0 targets</span>
+                </div>
+
+                <div class="field">
+                  <label for="tgPdfMonthSelect">Select Report Month</label>
+                  <select id="tgPdfMonthSelect" onchange="onTgPdfMonthChange()"></select>
+                </div>
+
+                <div style="font-size:0.73rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); font-weight:700; margin-bottom:7px;">Target Audience</div>
+                <div class="tg-target-pills">
+                  <button type="button" id="tgPdfTargetAll" class="tg-target-btn active" onclick="setTgPdfTargetMode('all')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Everyone</button>
+                  <button type="button" id="tgPdfTargetPayable" class="tg-target-btn" onclick="setTgPdfTargetMode('payable')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Payable / Due</button>
+                  <button type="button" id="tgPdfTargetSpecific" class="tg-target-btn" onclick="setTgPdfTargetMode('specific')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Specific</button>
+                </div>
+
+                <div id="tgPdfPayableHint" class="tg-hint-box hidden"></div>
+
+                <div id="tgPdfSpecificBox" class="hidden">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                    <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">Select Recipients</span>
+                    <div style="display:flex; gap:6px;">
+                      <button type="button" class="mini-chip" onclick="selectAllTgPdfMembers(true)">All</button>
+                      <button type="button" class="mini-chip" onclick="selectAllTgPdfMembers(false)">Clear</button>
+                    </div>
+                  </div>
+                  <div id="tgPdfMemberCheckList" class="tg-member-list"></div>
+                </div>
+
+                <div class="field">
+                  <label for="tgPdfCaption">PDF Caption (Optional — click chip to insert)</label>
+                  <div id="tgPdfPhChips" class="tg-chip-bar"></div>
+                  <textarea id="tgPdfCaption" rows="3" maxlength="1020" placeholder="📄 {mess} Mess Report — {month}&#10;Meal Rate: ৳{rate} | Bazar: ৳{bazar} | Collected: ৳{collected}" oninput="onTgPdfCaptionInput()"></textarea>
+                  <div id="tgPdfCapCount" class="tg-cap-counter">0 / 1020</div>
+                </div>
+
+                <div class="sched-mode-bar" style="margin-bottom:10px;">
+                  <button type="button" id="tgPdfModeNow" class="sched-mode-btn active" onclick="setTgPdfSendMode('now')">Send Now</button>
+                  <button type="button" id="tgPdfModeSched" class="sched-mode-btn" onclick="setTgPdfSendMode('schedule')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Schedule</button>
+                </div>
+                <div id="tgPdfSchedWrap" class="tg-sched-box hidden">
+                  <div class="field" style="margin-bottom:4px;">
+                    <label for="tgPdfSchedTime">Send PDF At (Asia/Dhaka)</label>
+                    <input type="datetime-local" id="tgPdfSchedTime" oninput="renderTgPreview()" />
+                  </div>
+                  <div class="tg-sched-chips">
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgPdfSchedTime','15m')">+15m</button>
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgPdfSchedTime','1h')">+1h</button>
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgPdfSchedTime','tom9')">Tomorrow 9 AM</button>
+                    <button type="button" class="mini-chip" onclick="applyTgQuickSched('tgPdfSchedTime','monthend')">Month End 11:30 PM</button>
+                  </div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); margin-top:7px;">At send time, <span class="mono">script-v5.js</span> builds the latest A4 Mess Report PDF fresh from Firestore.</div>
+                </div>
+
+                <div class="tg-row-2">
+                  <button type="button" id="btnTgPdfTest" class="btn btn-ghost btn-full" onclick="sendTgReportPdf(true)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg> Send Test PDF</button>
+                  <button type="button" id="btnTgPdfSend" class="btn btn-emerald btn-full" onclick="sendTgReportPdf(false)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Queue PDF Now</button>
+                </div>
               </div>
             </div>
 
@@ -5563,6 +6516,7 @@
                   <div class="sub-tab-bar" style="padding:3px;">
                     <button type="button" id="btnPrevAuto" class="sub-tab-btn active" style="padding:5px 10px; font-size:0.75rem;" onclick="setTgPreviewMode('auto')">Auto Alert</button>
                     <button type="button" id="btnPrevBc" class="sub-tab-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="setTgPreviewMode('broadcast')">Broadcast</button>
+                    <button type="button" id="btnPrevPdf" class="sub-tab-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="setTgPreviewMode('pdf')">PDF</button>
                   </div>
                 </div>
 
@@ -5582,6 +6536,7 @@
                   <div class="tg-preview-stage">
                     <div id="tgPreviewStatusNote" class="hidden" style="font-size:0.72rem; text-align:center; padding:5px 9px; border-radius:999px; background:rgba(185,28,28,0.18); color:#b91c1c; font-weight:700;">Auto alert is currently OFF</div>
                     <div class="tg-preview-bubble">
+                      <div id="tgPdfPreviewCard" class="tg-pdf-prev-card hidden"></div>
                       <span id="tgPreviewText"></span>
                       <span id="tgPreviewTime" class="tg-preview-time">00:01</span>
                     </div>
@@ -5599,16 +6554,25 @@
           <!-- BROADCAST QUEUE & SENT HISTORY -->
           <div class="bento-card panel" style="margin-top:18px;">
             <div class="panel-title">
-              <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Broadcast Queue &amp; Sent History</span>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="clearFinishedTgBroadcasts()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Clear Finished</button>
+              <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Broadcast, Scheduled &amp; PDF Queue</span>
+              <div class="tg-queue-head-acts">
+                <div class="tg-queue-filters" role="group" aria-label="Filter queue">
+                  <button type="button" id="tgQFAll" class="mini-chip on" onclick="setTgQueueFilter('all')">All</button>
+                  <button type="button" id="tgQFSched" class="mini-chip" onclick="setTgQueueFilter('scheduled')">Scheduled</button>
+                  <button type="button" id="tgQFPdf" class="mini-chip" onclick="setTgQueueFilter('pdf')">PDF</button>
+                  <button type="button" id="tgQFSent" class="mini-chip" onclick="setTgQueueFilter('sent')">Sent</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="clearFinishedTgBroadcasts()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Clear Finished</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table class="app-table mob-cards">
                 <thead>
                   <tr>
-                    <th>Time</th>
+                    <th>Time / Schedule</th>
+                    <th>Type</th>
                     <th>Target</th>
-                    <th>Message</th>
+                    <th>Message / PDF</th>
                     <th>Status</th>
                     <th>Action</th>
                   </tr>
@@ -5695,6 +6659,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(-1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Prev</button>
             <button class="btn btn-ghost btn-sm" onclick="changeCalMonth(1)">Next <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" id="btnSendRepToTg" class="btn btn-violet btn-sm hidden" onclick="jumpReportToTgPdf()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Send to TG</button>
             <button class="btn btn-emerald btn-sm" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Print / PDF</button>
           </div>
         </div>
@@ -5994,6 +6959,39 @@
         <div class="field"><label>Cost (৳)</label><div class="cost-calc-wrap"><input type="number" id="reschedBazCost" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('reschedBazCost', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
         <div class="field"><label>Publish At (Scheduled Time)</label><input type="datetime-local" id="reschedBazTime" required /></div>
         <div style="display:flex; gap:10px;"><button type="button" class="btn btn-ghost btn-full" onclick="closeModal('reschedBazarModal')">Cancel</button><button type="submit" class="btn btn-violet btn-full">Save Schedule</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESCHEDULE TELEGRAM MESSAGE / PDF MODAL -->
+  <div id="reschedTgBcModal" class="modal-backdrop hidden" onclick="closeModal('reschedTgBcModal')">
+    <div class="bento-card modal-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 id="reschedTgBcTitle" class="panel-title inline-ico" style="color:#6d28d9;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Edit Scheduled Telegram Item</h3>
+      <form onsubmit="saveRescheduledTgBc(event)">
+        <input type="hidden" id="reschedTgBcId" />
+        <div id="reschedTgPdfMonthWrap" class="field hidden">
+          <label for="reschedTgPdfMonth">Report Month</label>
+          <select id="reschedTgPdfMonth"></select>
+        </div>
+        <div class="field">
+          <label id="reschedTgBcMsgLabel" for="reschedTgBcMsg">Message / Caption</label>
+          <textarea id="reschedTgBcMsg" rows="4" required></textarea>
+        </div>
+        <div class="field">
+          <label for="reschedTgBcTime">Scheduled Time (Asia/Dhaka)</label>
+          <input type="datetime-local" id="reschedTgBcTime" required />
+          <div class="tg-sched-chips">
+            <button type="button" class="mini-chip" onclick="applyTgQuickSched('reschedTgBcTime','15m')">+15m</button>
+            <button type="button" class="mini-chip" onclick="applyTgQuickSched('reschedTgBcTime','1h')">+1h</button>
+            <button type="button" class="mini-chip" onclick="applyTgQuickSched('reschedTgBcTime','tonight21')">Tonight 9 PM</button>
+            <button type="button" class="mini-chip" onclick="applyTgQuickSched('reschedTgBcTime','tom9')">Tomorrow 9 AM</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('reschedTgBcModal')">Cancel</button>
+          <button type="submit" class="btn btn-violet btn-full">Save Schedule</button>
+        </div>
       </form>
     </div>
   </div>
@@ -6879,6 +7877,16 @@
       }
     }
 
+    const CW_VIBES = ["aurora", "emerald", "cyber"];
+    const CW_VIBE_META = {
+      aurora:  { name: "Aurora Pulse", themeLight: "#091126", themeDark: "#040814" },
+      emerald: { name: "Mint Vault",   themeLight: "#04211D", themeDark: "#030E0C" },
+      cyber:   { name: "Neon Dusk",    themeLight: "#1B0B2E", themeDark: "#0B0514" }
+    };
+    let currentCwVibe = localStorage.getItem("alloy_cw_vibe_v1") || "aurora";
+    if (!CW_VIBES.includes(currentCwVibe)) currentCwVibe = "aurora";
+    let _wasInCashWorld = false;
+
     let currentTheme = localStorage.getItem("alloy_ui_theme_v2") || "light";
     function applyTheme() {
       const isDark = currentTheme === "dark";
@@ -6895,7 +7903,71 @@
       const miniIco = document.getElementById("sideThemeMiniIco");
       if (miniIco) miniIco.innerHTML = isDark ? ico("moon") : ico("sun");
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", isDark ? "#0E0A07" : "#38240D");
+      if (meta) {
+        if (document.body.classList.contains("in-cash-world")) {
+          const v = CW_VIBE_META[currentCwVibe] || CW_VIBE_META.aurora;
+          meta.setAttribute("content", isDark ? v.themeDark : v.themeLight);
+        } else {
+          meta.setAttribute("content", isDark ? "#0E0A07" : "#38240D");
+        }
+      }
+    }
+
+    function triggerCwPortalFlash() {
+      const pf = document.getElementById("cwPortalFlash");
+      if (!pf) return;
+      pf.classList.remove("is-pulsing");
+      void pf.offsetWidth;
+      pf.classList.add("is-pulsing");
+    }
+
+    function syncCashWorldTheme(forcePulse = false) {
+      const hasSession = !!(currentAuthUser && currentMess);
+      const inCash = hasSession && activeMainTab === "cash";
+      document.documentElement.classList.toggle("in-cash-world", inCash);
+      document.body.classList.toggle("in-cash-world", inCash);
+      document.documentElement.setAttribute("data-cw-vibe", currentCwVibe);
+      document.body.setAttribute("data-cw-vibe", currentCwVibe);
+
+      const metaObj = CW_VIBE_META[currentCwVibe] || CW_VIBE_META.aurora;
+      const vibeBtn = document.getElementById("cwVibeBtn");
+      if (vibeBtn) {
+        vibeBtn.setAttribute("title", `Vibe: ${metaObj.name} (tap to change)`);
+        vibeBtn.setAttribute("aria-label", `Change wallet vibe, current ${metaObj.name}`);
+      }
+
+      const sideLogo = document.getElementById("sideLogoMark");
+      const mobLogo = document.getElementById("mobLogoMark");
+      const sideName = document.getElementById("sideMessName");
+      const sideSub = document.getElementById("sideBrandSub");
+      const worldPill = document.getElementById("cwWorldPill");
+
+      if (sideLogo) sideLogo.textContent = inCash ? "৳" : "M";
+      if (mobLogo) mobLogo.textContent = inCash ? "৳" : "M";
+      if (sideName) sideName.textContent = inCash ? "Cash Vault" : (currentMess ? currentMess.name : "Mess");
+      if (sideSub) sideSub.innerHTML = inCash ? '<span class="sync-dot"></span> Private Vault Universe' : '<span class="sync-dot"></span> Live Cloud Sync';
+      if (worldPill) worldPill.classList.toggle("hidden", !inCash);
+      document.title = inCash ? "Cash Vault — My Cash Wallet" : "MessWallet — Mess & Personal Wallet Manager";
+
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        const isDark = currentTheme === "dark";
+        meta.setAttribute("content", inCash ? (isDark ? metaObj.themeDark : metaObj.themeLight) : (isDark ? "#0E0A07" : "#38240D"));
+      }
+
+      if ((inCash && !_wasInCashWorld) || (inCash && forcePulse)) {
+        triggerCwPortalFlash();
+      }
+      _wasInCashWorld = inCash;
+    }
+
+    function cycleCwVibe() {
+      const idx = CW_VIBES.indexOf(currentCwVibe);
+      currentCwVibe = CW_VIBES[(idx + 1) % CW_VIBES.length];
+      localStorage.setItem("alloy_cw_vibe_v1", currentCwVibe);
+      syncCashWorldTheme(true);
+      const metaObj = CW_VIBE_META[currentCwVibe] || CW_VIBE_META.aurora;
+      showToast(`Wallet Vibe: ${metaObj.name}`, "info");
     }
     function toggleThemeMode() {
       currentTheme = currentTheme === "dark" ? "light" : "dark";
@@ -9282,6 +10354,7 @@
        MANAGER TELEGRAM CONTROL CENTER
        ============================================================ */
     const TG_PLACEHOLDERS = ["{name}", "{mess}", "{rate}", "{balance}", "{balanceStatus}", "{fund}", "{paid}", "{meals}", "{cost}", "{due}", "{date}"];
+    const TG_PDF_PLACEHOLDERS = ["{mess}", "{month}", "{rate}", "{bazar}", "{other}", "{collected}", "{fund}", "{name}", "{balance}", "{due}"];
     const DEFAULT_TG_SETTINGS = {
       enabled: true,
       sendTime: "00:01",
@@ -9300,6 +10373,11 @@
     let tgTargetMode = "all";
     let tgPreviewMode = "auto";
     let tgBcSelectedUids = new Set();
+    let tgBcSendMode = "now";
+    let tgPdfSendMode = "now";
+    let tgPdfTargetMode = "all";
+    let tgPdfSelectedUids = new Set();
+    let tgQueueFilter = "all";
     let lastComputedMessStats = { mealRate: 0, cashInHand: 0, totalBazar: 0, totalCollected: 0, totalUtilities: 0, sumMeals: 0, members: [] };
 
     function escText(str) {
@@ -9338,6 +10416,11 @@
         bcBox.dataset.ready = "1";
         bcBox.innerHTML = TG_PLACEHOLDERS.map((ph) => `<button type="button" class="tg-ph-chip" onclick="insertTgPlaceholder('tgBcText','${ph}')">${ph}</button>`).join("");
       }
+      const pdfBox = document.getElementById("tgPdfPhChips");
+      if (pdfBox && !pdfBox.dataset.ready) {
+        pdfBox.dataset.ready = "1";
+        pdfBox.innerHTML = TG_PDF_PLACEHOLDERS.map((ph) => `<button type="button" class="tg-ph-chip" onclick="insertTgPlaceholder('tgPdfCaption','${ph}')">${ph}</button>`).join("");
+      }
     }
 
     function insertTgPlaceholder(textareaId, token) {
@@ -9350,6 +10433,7 @@
       const pos = start + token.length;
       el.setSelectionRange(pos, pos);
       if (textareaId === "tgSetTemplate") onTgSettingChange("auto");
+      else if (textareaId === "tgPdfCaption") onTgPdfCaptionInput();
       else onTgBcInput();
     }
 
@@ -9407,17 +10491,19 @@
     }
 
     function setTgPreviewMode(mode, skipRender = false) {
-      tgPreviewMode = mode === "broadcast" ? "broadcast" : "auto";
-      document.getElementById("btnPrevAuto").classList.toggle("active", tgPreviewMode === "auto");
-      document.getElementById("btnPrevBc").classList.toggle("active", tgPreviewMode === "broadcast");
+      tgPreviewMode = (mode === "broadcast" || mode === "pdf") ? mode : "auto";
+      document.getElementById("btnPrevAuto")?.classList.toggle("active", tgPreviewMode === "auto");
+      document.getElementById("btnPrevBc")?.classList.toggle("active", tgPreviewMode === "broadcast");
+      document.getElementById("btnPrevPdf")?.classList.toggle("active", tgPreviewMode === "pdf");
       if (!skipRender) renderTgPreview();
     }
 
-    function formatTgTokens(template, memberObj) {
+    function formatTgTokens(template, memberObj, statsOverride, extraTokens) {
+      const st = statsOverride || lastComputedMessStats;
       const t = getTodayInfo();
       const dateStr = `${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
-      const rateStr = Number(lastComputedMessStats.mealRate || 0).toFixed(2);
-      const fundVal = Number(lastComputedMessStats.cashInHand || 0);
+      const rateStr = Number(st.mealRate || 0).toFixed(2);
+      const fundVal = Number(st.cashInHand || 0);
       const fundStr = `${fundVal >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(fundVal))}`;
 
       const diff = Number(memberObj ? memberObj.diff : 0);
@@ -9427,6 +10513,7 @@
       const paidStr = `৳${fmtInt(memberObj ? memberObj.paid : 0)}`;
       const costStr = `৳${Number(memberObj ? memberObj.totalCost : 0).toFixed(2)}`;
       const mealsStr = String(memberObj ? memberObj.total : 0);
+      const extra = extraTokens || {};
 
       const map = {
         "{name}": memberObj ? memberObj.name : "Member",
@@ -9439,9 +10526,45 @@
         "{meals}": mealsStr,
         "{cost}": costStr,
         "{due}": dueStr,
-        "{date}": dateStr
+        "{date}": dateStr,
+        "{month}": extra.month || formatMonthLabel(currentMess?.activeMonth || t.key.slice(0, 7)),
+        "{bazar}": extra.bazar !== undefined ? extra.bazar : fmtInt(st.totalBazar || 0),
+        "{other}": extra.other !== undefined ? extra.other : fmtInt(st.totalUtilities || 0),
+        "{collected}": extra.collected !== undefined ? extra.collected : fmtInt(st.totalCollected || 0)
       };
-      return String(template || "").replace(/\{(name|mess|rate|balance|balanceStatus|fund|paid|meals|cost|due|date)\}/g, (m) => map[m] ?? m);
+      return String(template || "").replace(/\{(name|mess|rate|balance|balanceStatus|fund|paid|meals|cost|due|date|month|bazar|other|collected)\}/g, (m) => map[m] ?? m);
+    }
+
+    function getTgReportPackForKey(reportKey) {
+      if (!currentMess) return null;
+      const t = getTodayInfo();
+      const todayMk = t.key.slice(0, 7);
+      const key = String(reportKey || "live");
+      if (key !== "live") {
+        const arc = (currentMess.monthlyArchives || {})[key];
+        if (!arc) return null;
+        const baseMk = String(arc.monthKey || key).slice(0, 7);
+        const mp = /^\d{4}-\d{2}$/.test(baseMk) ? baseMk.split("-").map(Number) : [t.year, t.month + 1];
+        const yr = mp[0], mo = mp[1] - 1;
+        const dim = new Date(yr, mo + 1, 0).getDate();
+        const stats = computeMessStatsForCtx({
+          mode: "archive",
+          year: yr,
+          month: mo,
+          countableDays: arc.countableDays || dim,
+          memberIds: arc.memberIds || [],
+          memberNames: arc.memberNames || {},
+          bazarLogs: arc.bazarLogs || [],
+          paymentLogs: arc.paymentLogs || [],
+          utilities: arc.utilities || [],
+          leaves: arc.leaves || [],
+          mealLogs: arc.mealLogs || {}
+        });
+        return { key, monthKey: baseMk, label: arc.label || formatMonthLabel(baseMk, arc), isArchive: true, stats };
+      }
+      const liveMk = currentMess.activeMonth || todayMk;
+      const stats = computeLiveMessStats(currentMess);
+      return { key: "live", monthKey: liveMk, label: formatMonthLabel(liveMk), isArchive: false, stats };
     }
 
     function renderTgPreview() {
@@ -9454,11 +10577,13 @@
       const cfg = readTgSettingsForm();
       const statusNote = document.getElementById("tgPreviewStatusNote");
       const repliesBox = document.getElementById("tgRepliesPreviewBox");
+      const pdfPrev = document.getElementById("tgPdfPreviewCard");
       let outText = "";
 
       if (tgPreviewMode === "auto") {
         statusNote.classList.toggle("hidden", cfg.enabled);
         repliesBox.classList.remove("hidden");
+        if (pdfPrev) pdfPrev.classList.add("hidden");
         if (cfg.mode === "custom") {
           outText = formatTgTokens(cfg.customTemplate, sample);
         } else {
@@ -9475,14 +10600,51 @@
         document.getElementById("tgPreviewMeta").textContent = `auto alert • ${cfg.sendTime || "00:01"} Asia/Dhaka`;
         document.getElementById("tgPrevApprove").textContent = cfg.approveReply;
         document.getElementById("tgPrevReject").textContent = cfg.rejectReply;
+      } else if (tgPreviewMode === "pdf") {
+        statusNote.classList.add("hidden");
+        repliesBox.classList.add("hidden");
+        const repKey = document.getElementById("tgPdfMonthSelect")?.value || "live";
+        const pack = getTgReportPackForKey(repKey);
+        if (pdfPrev && pack) {
+          const st = pack.stats;
+          pdfPrev.classList.remove("hidden");
+          pdfPrev.innerHTML = `<div class="tg-pdf-prev-in">
+            <div class="tg-pdf-prev-t">MESS REPORT • ${escText(pack.label.toUpperCase())}${pack.isArchive ? " • ARCH" : ""}</div>
+            <div class="tg-pdf-prev-grid">
+              <div class="tg-pdf-prev-box"><div>RATE</div><b>৳${Number(st.mealRate || 0).toFixed(2)}</b></div>
+              <div class="tg-pdf-prev-box"><div>BAZAR</div><b>৳${fmtInt(st.totalBazar || 0)}</b></div>
+              <div class="tg-pdf-prev-box"><div>OTHER</div><b>৳${fmtInt(st.totalUtilities || 0)}</b></div>
+              <div class="tg-pdf-prev-box"><div>COLLECTED</div><b>৳${fmtInt(st.totalCollected || 0)}</b></div>
+              <div class="tg-pdf-prev-box is-dark">Mess_Report_${escText(String(currentMess.name || "Mess").replace(/[^A-Za-z0-9_-]+/g, "_"))}_${escText(pack.monthKey)}.pdf</div>
+            </div>
+          </div>`;
+          const repSample = (st.members || []).find((m) => m.id === sample.id) || sample;
+          const extra = { month: pack.label, bazar: fmtInt(st.totalBazar || 0), other: fmtInt(st.totalUtilities || 0), collected: fmtInt(st.totalCollected || 0) };
+          const defaultCap = `📄 {mess} Mess Report — {month}\nMeal Rate: ৳{rate} | Bazar: ৳{bazar}\nOther: ৳{other} | Collected: ৳{collected}`;
+          const rawCap = (document.getElementById("tgPdfCaption")?.value || "").trim() || defaultCap;
+          outText = formatTgTokens(rawCap, repSample, st, extra);
+        } else {
+          if (pdfPrev) pdfPrev.classList.add("hidden");
+          outText = "Select a report month to preview the Telegram PDF.";
+        }
+        const schVal = tgPdfSendMode === "schedule" ? parseDhakaScheduleMs(document.getElementById("tgPdfSchedTime")?.value) : NaN;
+        document.getElementById("tgPreviewTime").textContent = Number.isFinite(schVal) ? formatDhakaShortDT(schVal) : "Now";
+        document.getElementById("tgPreviewMeta").textContent = Number.isFinite(schVal) ? `scheduled PDF • Asia/Dhaka` : `mess report PDF • preview as ${sample.name}`;
       } else {
         statusNote.classList.add("hidden");
         repliesBox.classList.add("hidden");
+        if (pdfPrev) pdfPrev.classList.add("hidden");
         const rawBc = document.getElementById("tgBcText").value;
         outText = rawBc.trim() ? formatTgTokens(rawBc, sample) : "Start typing a broadcast message or tap a quick preset to preview it here.";
-        const now = new Date();
-        document.getElementById("tgPreviewTime").textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        document.getElementById("tgPreviewMeta").textContent = `manual broadcast • preview as ${sample.name}`;
+        const schVal = tgBcSendMode === "schedule" ? parseDhakaScheduleMs(document.getElementById("tgBcSchedTime")?.value) : NaN;
+        if (Number.isFinite(schVal)) {
+          document.getElementById("tgPreviewTime").textContent = formatDhakaShortDT(schVal);
+          document.getElementById("tgPreviewMeta").textContent = `scheduled broadcast • Asia/Dhaka`;
+        } else {
+          const now = new Date();
+          document.getElementById("tgPreviewTime").textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+          document.getElementById("tgPreviewMeta").textContent = `manual broadcast • preview as ${sample.name}`;
+        }
       }
 
       document.getElementById("tgPreviewText").textContent = outText;
@@ -9537,7 +10699,7 @@
     function selectAllTgMembers(checkAll) {
       const members = lastComputedMessStats.members || [];
       if (checkAll) members.forEach((m) => tgBcSelectedUids.add(m.id));
-      else tgBcSelectedUids.clear();
+      else tgBcSelectedUids.clear(); tgPdfSelectedUids.clear();
       renderTgRecipientControls();
     }
 
@@ -9604,12 +10766,236 @@
       box.focus();
     }
 
+    // Strict Asia/Dhaka (UTC+06:00, Bangladesh has no DST) schedule helpers
+    function parseDhakaScheduleMs(val) {
+      const s = String(val || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) return NaN;
+      return Date.parse(s + ":00+06:00");
+    }
+    function toDhakaDatetimeLocal(ms) {
+      const n = Number(ms);
+      if (!Number.isFinite(n)) return "";
+      return new Date(n + 6 * 3600000).toISOString().slice(0, 16);
+    }
+    function formatDhakaShortDT(ms) {
+      const n = Number(ms);
+      if (!Number.isFinite(n) || n <= 0) return "Now";
+      const d = new Date(n + 6 * 3600000);
+      let hr = d.getUTCHours();
+      const mn = String(d.getUTCMinutes()).padStart(2, "0");
+      const ap = hr >= 12 ? "PM" : "AM";
+      hr = hr % 12 || 12;
+      return `${d.getUTCDate()} ${SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${hr}:${mn} ${ap}`;
+    }
+    function applyTgQuickSched(inputId, preset) {
+      const nowDhaka = new Date(Date.now() + 6 * 3600000);
+      let targetMs = Date.now() + 15 * 60000;
+      if (preset === "1h") {
+        targetMs = Date.now() + 3600000;
+      } else if (preset === "tonight21") {
+        targetMs = Date.UTC(nowDhaka.getUTCFullYear(), nowDhaka.getUTCMonth(), nowDhaka.getUTCDate(), 15, 0, 0); // 21:00+06
+        if (targetMs <= Date.now()) targetMs += 86400000;
+      } else if (preset === "tom9") {
+        targetMs = Date.UTC(nowDhaka.getUTCFullYear(), nowDhaka.getUTCMonth(), nowDhaka.getUTCDate() + 1, 3, 0, 0); // 09:00+06
+      } else if (preset === "monthend") {
+        const dim = new Date(Date.UTC(nowDhaka.getUTCFullYear(), nowDhaka.getUTCMonth() + 1, 0)).getUTCDate();
+        targetMs = Date.UTC(nowDhaka.getUTCFullYear(), nowDhaka.getUTCMonth(), dim, 17, 30, 0); // 23:30+06
+        if (targetMs <= Date.now()) {
+          const nextDim = new Date(Date.UTC(nowDhaka.getUTCFullYear(), nowDhaka.getUTCMonth() + 2, 0)).getUTCDate();
+          targetMs = Date.UTC(nowDhaka.getUTCFullYear(), nowDhaka.getUTCMonth() + 1, nextDim, 17, 30, 0);
+        }
+      }
+      const el = document.getElementById(inputId);
+      if (el) el.value = toDhakaDatetimeLocal(targetMs);
+      renderTgPreview();
+    }
+
+    function mergeAndTrimTgQueue(newEntry, existing) {
+      const combined = [newEntry, ...(Array.isArray(existing) ? existing : [])];
+      const pending = combined.filter((x) => x && x.status === "pending");
+      const finished = combined.filter((x) => x && x.status !== "pending").slice(0, 40);
+      return [...pending, ...finished];
+    }
+
+    function setTgBcSendMode(mode) {
+      tgBcSendMode = mode === "schedule" ? "schedule" : "now";
+      const isSch = tgBcSendMode === "schedule";
+      document.getElementById("tgBcModeNow")?.classList.toggle("active", !isSch);
+      document.getElementById("tgBcModeSched")?.classList.toggle("active", isSch);
+      document.getElementById("tgBcSchedWrap")?.classList.toggle("hidden", !isSch);
+      const inp = document.getElementById("tgBcSchedTime");
+      if (isSch && inp && !inp.value) inp.value = toDhakaDatetimeLocal(Date.now() + 3600000);
+      const btn = document.getElementById("btnTgSendBc");
+      if (btn) {
+        btn.innerHTML = isSch ? `${ico("clock")} Schedule Message` : `${ico("rocket")} Queue Broadcast`;
+        btn.className = isSch ? "btn btn-violet btn-full" : "btn btn-peach btn-full";
+      }
+      setTgPreviewMode("broadcast", true);
+      renderTgPreview();
+    }
+
+    function setTgPdfSendMode(mode) {
+      tgPdfSendMode = mode === "schedule" ? "schedule" : "now";
+      const isSch = tgPdfSendMode === "schedule";
+      document.getElementById("tgPdfModeNow")?.classList.toggle("active", !isSch);
+      document.getElementById("tgPdfModeSched")?.classList.toggle("active", isSch);
+      document.getElementById("tgPdfSchedWrap")?.classList.toggle("hidden", !isSch);
+      const inp = document.getElementById("tgPdfSchedTime");
+      if (isSch && inp && !inp.value) inp.value = toDhakaDatetimeLocal(Date.now() + 3600000);
+      const btn = document.getElementById("btnTgPdfSend");
+      if (btn) {
+        btn.innerHTML = isSch ? `${ico("clock")} Schedule PDF` : `${ico("send")} Queue PDF Now`;
+        btn.className = isSch ? "btn btn-violet btn-full" : "btn btn-emerald btn-full";
+      }
+      setTgPreviewMode("pdf", true);
+      renderTgPreview();
+    }
+
+    function onTgPdfCaptionInput() {
+      const val = document.getElementById("tgPdfCaption")?.value || "";
+      const cnt = document.getElementById("tgPdfCapCount");
+      if (cnt) cnt.textContent = `${val.length} / 1020`;
+      if (tgPreviewMode !== "pdf") setTgPreviewMode("pdf", true);
+      renderTgPreview();
+    }
+
+    function onTgPdfMonthChange() {
+      updateTgPdfTargetCounters();
+      setTgPreviewMode("pdf", true);
+      renderTgPreview();
+    }
+
+    function populateTgPdfMonthSelect() {
+      const sel = document.getElementById("tgPdfMonthSelect");
+      if (!sel || !currentMess) return;
+      const prev = sel.value;
+      const liveMk = currentMess.activeMonth || getTodayInfo().key.slice(0, 7);
+      const opts = [`<option value="live">${escText(formatMonthLabel(liveMk))} (LIVE)</option>`];
+      const arcKeys = Object.keys(currentMess.monthlyArchives || {}).sort((a, b) => b.localeCompare(a));
+      arcKeys.forEach((k) => {
+        const arc = currentMess.monthlyArchives[k];
+        opts.push(`<option value="${escText(k)}">${escText((arc && arc.label) || formatMonthLabel(k, arc))} (Archived)</option>`);
+      });
+      sel.innerHTML = opts.join("");
+      if (prev && Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
+    }
+
+    function setTgPdfTargetMode(mode) {
+      tgPdfTargetMode = mode;
+      document.getElementById("tgPdfTargetAll")?.classList.toggle("active", mode === "all");
+      document.getElementById("tgPdfTargetPayable")?.classList.toggle("active", mode === "payable");
+      document.getElementById("tgPdfTargetSpecific")?.classList.toggle("active", mode === "specific");
+      document.getElementById("tgPdfSpecificBox")?.classList.toggle("hidden", mode !== "specific");
+      document.getElementById("tgPdfPayableHint")?.classList.toggle("hidden", mode !== "payable");
+      updateTgPdfTargetCounters();
+    }
+
+    function toggleTgPdfMemberCheck(uid, checked) {
+      if (checked) tgPdfSelectedUids.add(uid);
+      else tgPdfSelectedUids.delete(uid);
+      updateTgPdfTargetCounters();
+    }
+
+    function selectAllTgPdfMembers(checkAll) {
+      const members = lastComputedMessStats.members || [];
+      if (checkAll) members.forEach((m) => tgPdfSelectedUids.add(m.id));
+      else tgPdfSelectedUids.clear();
+      renderTgPdfRecipientControls();
+    }
+
+    function getResolvedTgPdfTargets() {
+      const liveMembers = lastComputedMessStats.members || [];
+      if (tgPdfTargetMode === "all") return liveMembers.map((m) => m.id);
+      if (tgPdfTargetMode === "payable") {
+        const liveIds = new Set(liveMembers.map((m) => m.id));
+        const repKey = document.getElementById("tgPdfMonthSelect")?.value || "live";
+        const pack = getTgReportPackForKey(repKey);
+        const refMembers = (pack && pack.stats && pack.stats.members) ? pack.stats.members : liveMembers;
+        return refMembers.filter((m) => m.diff < -0.005 && liveIds.has(m.id)).map((m) => m.id);
+      }
+      return liveMembers.filter((m) => tgPdfSelectedUids.has(m.id)).map((m) => m.id);
+    }
+
+    function updateTgPdfTargetCounters() {
+      const liveMembers = lastComputedMessStats.members || [];
+      const liveIds = new Set(liveMembers.map((m) => m.id));
+      const targets = getResolvedTgPdfTargets();
+      const pill = document.getElementById("tgPdfTargetCountPill");
+      if (pill) pill.textContent = `${targets.length} target${targets.length === 1 ? "" : "s"}`;
+      const payBox = document.getElementById("tgPdfPayableHint");
+      if (payBox && tgPdfTargetMode === "payable") {
+        const repKey = document.getElementById("tgPdfMonthSelect")?.value || "live";
+        const pack = getTgReportPackForKey(repKey);
+        const refMembers = (pack && pack.stats && pack.stats.members) ? pack.stats.members : liveMembers;
+        const dueMembers = refMembers.filter((m) => m.diff < -0.005 && liveIds.has(m.id));
+        const tag = pack && pack.isArchive ? ` (${escText(pack.label)})` : "";
+        payBox.innerHTML = dueMembers.length
+          ? `⚠️ Will send PDF to <strong>${dueMembers.length}</strong> payable active member${dueMembers.length === 1 ? "" : "s"}${tag}: ` +
+            dueMembers.map((m) => `${escText(m.name)} (৳${Math.abs(m.diff).toFixed(0)})`).join(", ")
+          : `✅ No active members have a payable balance in this report${tag}.`;
+      }
+    }
+
+    function renderTgPdfRecipientControls() {
+      const members = lastComputedMessStats.members || [];
+      const validIds = new Set(members.map((m) => m.id));
+      Array.from(tgPdfSelectedUids).forEach((id) => { if (!validIds.has(id)) tgPdfSelectedUids.delete(id); });
+      const listEl = document.getElementById("tgPdfMemberCheckList");
+      if (listEl) {
+        listEl.innerHTML = members.map((m) => {
+          const checked = tgPdfSelectedUids.has(m.id) ? "checked" : "";
+          const badge = m.diff < -0.005
+            ? `<span style="font-size:0.68rem; color:var(--neg-col); font-weight:800;">Due ৳${Math.abs(m.diff).toFixed(0)}</span>`
+            : m.diff > 0.005
+              ? `<span style="font-size:0.68rem; color:var(--pos-col); font-weight:700;">+৳${m.diff.toFixed(0)}</span>`
+              : `<span style="font-size:0.68rem; color:var(--text-muted);">Settled</span>`;
+          return `<label class="tg-member-check"><span class="tg-member-left"><input type="checkbox" ${checked} onchange="toggleTgPdfMemberCheck('${escText(m.id)}', this.checked)" /><span><strong>${escText(m.name)}</strong></span></span>${badge}</label>`;
+        }).join("");
+      }
+      updateTgPdfTargetCounters();
+    }
+
+    function setTgQueueFilter(flt) {
+      tgQueueFilter = flt || "all";
+      document.getElementById("tgQFAll")?.classList.toggle("on", tgQueueFilter === "all");
+      document.getElementById("tgQFSched")?.classList.toggle("on", tgQueueFilter === "scheduled");
+      document.getElementById("tgQFPdf")?.classList.toggle("on", tgQueueFilter === "pdf");
+      document.getElementById("tgQFSent")?.classList.toggle("on", tgQueueFilter === "sent");
+      renderTgBroadcastHistory();
+    }
+
+    function jumpReportToTgPdf() {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const ctx = getViewMessContext(currentMess);
+      const targetKey = (ctx && ctx.mode === "archive") ? ctx.viewKey : "live";
+      switchTab("manager");
+      switchManagerSubTab("telegram");
+      populateTgPdfMonthSelect();
+      const sel = document.getElementById("tgPdfMonthSelect");
+      if (sel && Array.from(sel.options).some((o) => o.value === targetKey)) sel.value = targetKey;
+      updateTgPdfTargetCounters();
+      setTgPreviewMode("pdf");
+      const card = document.getElementById("tgPdfCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     async function sendTgBroadcast(testOnly) {
       if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
       const message = document.getElementById("tgBcText").value.trim();
       if (!message) {
         document.getElementById("tgBcText").focus();
         return showToast("Write a broadcast message first.");
+      }
+
+      const isScheduled = !testOnly && tgBcSendMode === "schedule";
+      let scheduledFor = null;
+      let scheduledLabel = "";
+      if (isScheduled) {
+        scheduledFor = parseDhakaScheduleMs(document.getElementById("tgBcSchedTime")?.value);
+        if (!Number.isFinite(scheduledFor) || scheduledFor <= Date.now()) {
+          return showToast("Pick a future date & time (Asia/Dhaka).", "warn");
+        }
+        scheduledLabel = formatDhakaShortDT(scheduledFor);
       }
 
       const targetUids = testOnly ? [currentAuthUser.uid] : getResolvedTgTargets();
@@ -9625,17 +11011,20 @@
             ? `Payable (${targetUids.length})`
             : `Specific (${targetUids.length})`;
 
-      if (!testOnly && !(await uiConfirm({ title: "Queue Broadcast?", message: `Send this Telegram message to ${targetLabel}?`, confirmText: "Queue Now" }))) return;
+      if (!testOnly && !(await uiConfirm({
+        title: isScheduled ? "Schedule Broadcast?" : "Queue Broadcast?",
+        message: isScheduled
+          ? `Schedule this Telegram message for ${targetLabel} at ${scheduledLabel} (Asia/Dhaka)?`
+          : `Send this Telegram message to ${targetLabel}?`,
+        confirmText: isScheduled ? "Schedule Now" : "Queue Now"
+      }))) return;
 
       const btn = document.getElementById(testOnly ? "btnTgTestSend" : "btnTgSendBc");
       btn.disabled = true;
       try {
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, "0");
-        const mm = String(now.getMinutes()).padStart(2, "0");
-        const t = getTodayInfo();
         const entry = {
           id: genId("bc"),
+          kind: "message",
           status: "pending",
           testOnly: !!testOnly,
           targetMode: testOnly ? "specific" : tgTargetMode,
@@ -9644,21 +11033,154 @@
           targetCount: targetUids.length,
           sentCount: 0,
           message,
+          scheduledFor,
+          scheduledLabel,
           createdBy: currentUserProfile.name || "Manager",
-          createdAt: now.toISOString(),
-          createdLabel: `${t.day} ${SHORT_MONTHS[t.month]} ${t.year}, ${hh}:${mm}`
+          createdAt: new Date().toISOString(),
+          createdLabel: formatDhakaShortDT(Date.now())
         };
 
         const existing = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
         await updateDoc(doc(db, "messes", currentMessId), {
-          tgBroadcasts: [entry, ...existing].slice(0, 30)
+          tgBroadcasts: mergeAndTrimTgQueue(entry, existing)
         });
-        showToast(testOnly ? "Test queued! Bot delivers in ~1 min." : `Queued for ${targetLabel}!`);
+        showToast(isScheduled ? `Message scheduled for ${scheduledLabel}!` : (testOnly ? "Test queued! Bot delivers in ~1 min." : `Queued for ${targetLabel}!`), "success");
       } catch (err) {
-        showToast("Queue failed: " + err.message);
+        showToast("Queue failed: " + err.message, "error");
       } finally {
         btn.disabled = false;
       }
+    }
+
+    async function sendTgReportPdf(testOnly) {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const sel = document.getElementById("tgPdfMonthSelect");
+      const reportKey = (sel && sel.value) || "live";
+      const pack = getTgReportPackForKey(reportKey);
+      if (!pack) return showToast("Selected report month not found.", "warn");
+      const reportLabel = pack.label + (pack.isArchive ? " (Archived)" : " (LIVE)");
+      const caption = (document.getElementById("tgPdfCaption")?.value || "").trim().slice(0, 1020);
+
+      const isScheduled = !testOnly && tgPdfSendMode === "schedule";
+      let scheduledFor = null;
+      let scheduledLabel = "";
+      if (isScheduled) {
+        scheduledFor = parseDhakaScheduleMs(document.getElementById("tgPdfSchedTime")?.value);
+        if (!Number.isFinite(scheduledFor) || scheduledFor <= Date.now()) {
+          return showToast("Pick a future date & time (Asia/Dhaka).", "warn");
+        }
+        scheduledLabel = formatDhakaShortDT(scheduledFor);
+      }
+
+      const targetUids = testOnly ? [currentAuthUser.uid] : getResolvedTgPdfTargets();
+      if (!targetUids.length) {
+        return showToast(tgPdfTargetMode === "payable" ? "No active payable members for this report." : "Select at least 1 recipient.");
+      }
+      const targetLabel = testOnly
+        ? "Test PDF (Mgr)"
+        : tgPdfTargetMode === "all"
+          ? `Everyone (${targetUids.length})`
+          : tgPdfTargetMode === "payable"
+            ? `Payable (${targetUids.length})`
+            : `Specific (${targetUids.length})`;
+
+      if (!testOnly && !(await uiConfirm({
+        title: isScheduled ? "Schedule Report PDF?" : "Send Mess Report PDF?",
+        message: isScheduled
+          ? `Schedule ${reportLabel} PDF to ${targetLabel} at ${scheduledLabel} (Asia/Dhaka)?`
+          : `Queue ${reportLabel} PDF for ${targetLabel}?`,
+        confirmText: isScheduled ? "Schedule PDF" : "Send PDF Now"
+      }))) return;
+
+      const btn = document.getElementById(testOnly ? "btnTgPdfTest" : "btnTgPdfSend");
+      btn.disabled = true;
+      try {
+        const entry = {
+          id: genId("pdf"),
+          kind: "report_pdf",
+          reportKey,
+          reportLabel,
+          status: "pending",
+          testOnly: !!testOnly,
+          targetMode: testOnly ? "specific" : tgPdfTargetMode,
+          targetUids,
+          targetLabel,
+          targetCount: targetUids.length,
+          sentCount: 0,
+          message: caption || `📄 {mess} Mess Report — {month}\nMeal Rate: ৳{rate} | Bazar: ৳{bazar}\nOther: ৳{other} | Collected: ৳{collected}`,
+          scheduledFor,
+          scheduledLabel,
+          createdBy: currentUserProfile.name || "Manager",
+          createdAt: new Date().toISOString(),
+          createdLabel: formatDhakaShortDT(Date.now())
+        };
+        const existing = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
+        await updateDoc(doc(db, "messes", currentMessId), {
+          tgBroadcasts: mergeAndTrimTgQueue(entry, existing)
+        });
+        showToast(isScheduled ? `PDF scheduled for ${scheduledLabel}!` : (testOnly ? "Test PDF queued! Bot sends in ~1 min." : `Report PDF queued for ${targetLabel}!`), "success");
+      } catch (err) {
+        showToast("PDF queue failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openRescheduleTgBc(id) {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return;
+      const item = (currentMess.tgBroadcasts || []).find((x) => x && x.id === id);
+      if (!item || item.status !== "pending") return;
+      document.getElementById("reschedTgBcId").value = item.id;
+      document.getElementById("reschedTgBcMsg").value = item.message || "";
+      document.getElementById("reschedTgBcTime").value = toDhakaDatetimeLocal(item.scheduledFor || (Date.now() + 3600000));
+      const isPdf = item.kind === "report_pdf";
+      document.getElementById("reschedTgBcTitle").innerHTML = `${ico("clock")} ${isPdf ? "Edit Scheduled PDF" : "Edit Scheduled Message"}`;
+      document.getElementById("reschedTgBcMsgLabel").textContent = isPdf ? "PDF Caption" : "Message";
+      const mWrap = document.getElementById("reschedTgPdfMonthWrap");
+      const mSel = document.getElementById("reschedTgPdfMonth");
+      if (mWrap && mSel) {
+        mWrap.classList.toggle("hidden", !isPdf);
+        if (isPdf) {
+          populateTgPdfMonthSelect();
+          const mainSel = document.getElementById("tgPdfMonthSelect");
+          mSel.innerHTML = mainSel ? mainSel.innerHTML : `<option value="live">LIVE</option>`;
+          mSel.value = (item.reportKey && Array.from(mSel.options).some((o) => o.value === item.reportKey)) ? item.reportKey : "live";
+        }
+      }
+      openModal("reschedTgBcModal");
+    }
+
+    async function saveRescheduledTgBc(e) {
+      e.preventDefault();
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      const id = document.getElementById("reschedTgBcId").value;
+      const msg = document.getElementById("reschedTgBcMsg").value.trim();
+      const ms = parseDhakaScheduleMs(document.getElementById("reschedTgBcTime").value);
+      if (!Number.isFinite(ms) || ms <= Date.now()) return showToast("Pick a future time (Asia/Dhaka).", "warn");
+      const existing = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
+      const next = existing.map((x) => {
+        if (!x || x.id !== id) return x;
+        if (x.kind === "report_pdf") {
+          const mSel = document.getElementById("reschedTgPdfMonth");
+          const repKey = (mSel && mSel.value) || x.reportKey || "live";
+          const pack = getTgReportPackForKey(repKey);
+          const repLbl = pack ? (pack.label + (pack.isArchive ? " (Archived)" : " (LIVE)")) : x.reportLabel;
+          return { ...x, reportKey: repKey, reportLabel: repLbl, message: msg.slice(0, 1020), scheduledFor: ms, scheduledLabel: formatDhakaShortDT(ms) };
+        }
+        return { ...x, message: msg, scheduledFor: ms, scheduledLabel: formatDhakaShortDT(ms) };
+      });
+      await updateDoc(doc(db, "messes", currentMessId), { tgBroadcasts: next });
+      closeModal("reschedTgBcModal");
+      showToast("Schedule updated!", "success");
+    }
+
+    async function sendScheduledTgNow(id) {
+      if (!currentMess || currentAuthUser.uid !== currentMess.managerId) return showToast("Manager only.");
+      if (!(await uiConfirm({ title: "Send Right Now?", message: "Move this scheduled item to immediate delivery (~1 min)?", confirmText: "Send Now" }))) return;
+      const existing = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
+      const next = existing.map((x) => (x && x.id === id ? { ...x, scheduledFor: null, scheduledLabel: "" } : x));
+      await updateDoc(doc(db, "messes", currentMessId), { tgBroadcasts: next });
+      showToast("Moved to immediate queue!", "success");
     }
 
     async function deleteTgBroadcast(id) {
@@ -9666,12 +11188,13 @@
       const existing = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
       const item = existing.find((x) => x.id === id);
       if (!item) return;
-      const msg = item.status === "pending" ? "Cancel this pending broadcast?" : "Remove this log from history?";
-      if (!(await uiConfirm({ title: item.status === "pending" ? "Cancel Broadcast?" : "Delete Log?", message: msg, confirmText: item.status === "pending" ? "Cancel Broadcast" : "Delete", danger: true }))) return;
+      const isPend = item.status === "pending";
+      const msg = isPend ? "Cancel this queued/scheduled Telegram item?" : "Remove this log from history?";
+      if (!(await uiConfirm({ title: isPend ? "Cancel Item?" : "Delete Log?", message: msg, confirmText: isPend ? "Cancel Item" : "Delete", danger: true }))) return;
       await updateDoc(doc(db, "messes", currentMessId), {
         tgBroadcasts: existing.filter((x) => x.id !== id)
       });
-      showToast(item.status === "pending" ? "Broadcast canceled." : "Log deleted.");
+      showToast(isPend ? "Item canceled." : "Log deleted.");
     }
 
     async function clearFinishedTgBroadcasts() {
@@ -9679,7 +11202,7 @@
       const existing = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
       const pendingOnly = existing.filter((x) => x.status === "pending");
       if (pendingOnly.length === existing.length) return showToast("No finished logs to clear.");
-      if (!(await uiConfirm({ title: "Clear Finished Logs?", message: "Remove all sent and failed broadcast logs? Pending broadcasts stay queued.", confirmText: "Clear Logs", danger: true }))) return;
+      if (!(await uiConfirm({ title: "Clear Finished Logs?", message: "Remove all sent and failed logs? Pending & scheduled items stay queued.", confirmText: "Clear Logs", danger: true }))) return;
       await updateDoc(doc(db, "messes", currentMessId), { tgBroadcasts: pendingOnly });
       showToast("Finished logs cleared.");
     }
@@ -9687,22 +11210,61 @@
     function renderTgBroadcastHistory() {
       const body = document.getElementById("tgBroadcastHistoryBody");
       if (!body || !currentMess) return;
-      const list = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
-      body.innerHTML = list.length ? list.map((b) => {
+      const rawList = Array.isArray(currentMess.tgBroadcasts) ? currentMess.tgBroadcasts : [];
+      const nowMs = Date.now();
+      const filtered = rawList.filter((b) => {
+        if (!b) return false;
+        if (tgQueueFilter === "scheduled") return b.status === "pending" && !!b.scheduledFor;
+        if (tgQueueFilter === "pdf") return b.kind === "report_pdf";
+        if (tgQueueFilter === "sent") return b.status === "sent" || b.status === "failed";
+        return true;
+      });
+      filtered.sort((a, b) => {
+        const aP = a.status === "pending" ? 0 : 1;
+        const bP = b.status === "pending" ? 0 : 1;
+        if (aP !== bP) return aP - bP;
+        if (aP === 0) {
+          const aS = a.scheduledFor ? Number(a.scheduledFor) : 0;
+          const bS = b.scheduledFor ? Number(b.scheduledFor) : 0;
+          return aS - bS;
+        }
+        return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+      });
+
+      body.innerHTML = filtered.length ? filtered.map((b) => {
+        const isPdf = b.kind === "report_pdf";
+        const isFutureSched = b.status === "pending" && b.scheduledFor && Number(b.scheduledFor) > nowMs;
         const snippet = String(b.message || "").replace(/\s+/g, " ").trim();
         const shortMsg = snippet.length > 52 ? snippet.slice(0, 52) + "…" : snippet;
+        const titleHtml = isPdf
+          ? `<strong>${escText(b.reportLabel || b.reportKey || "Mess Report")}</strong><div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">${escText(shortMsg)}</div>`
+          : escText(shortMsg);
+        const typePill = isPdf
+          ? `<span class="pill tg-kind-pdf inline-ico">${ico("fileText")} PDF</span>`
+          : `<span class="pill tg-kind-msg inline-ico">${ico("megaphone")} MSG</span>`;
         let statusHtml = `<span class="pill tg-badge-pending inline-ico">${ico("clock")} Pending</span>`;
-        if (b.status === "sent") statusHtml = `<span class="pill tg-badge-sent inline-ico">${ico("checkCircle")} Sent (${b.sentCount ?? b.targetCount}/${b.targetCount || 0})</span>`;
-        else if (b.status === "failed") statusHtml = `<span class="pill tg-badge-failed inline-ico">${ico("alert")} Failed</span>`;
-        const actLabel = b.status === "pending" ? "Cancel" : ico("trash");
+        if (isFutureSched) statusHtml = `<span class="pill tg-badge-sched inline-ico">${ico("clock")} Scheduled</span>`;
+        else if (b.status === "sent") statusHtml = `<span class="pill tg-badge-sent inline-ico">${ico("checkCircle")} Sent (${b.sentCount ?? b.targetCount}/${b.targetCount || 0})</span>`;
+        else if (b.status === "failed") statusHtml = `<span class="pill tg-badge-failed inline-ico" title="${escText(b.errorMsg || "")}">${ico("alert")} Failed</span>`;
+        const timeHtml = b.scheduledFor
+          ? `${escText(b.createdLabel || "—")}<span class="tg-sched-note">Go: ${escText(b.scheduledLabel || formatDhakaShortDT(b.scheduledFor))}</span>`
+          : `${escText(b.createdLabel || "—")}${b.sentAt ? `<span style="display:block;font-size:0.7rem;color:var(--pos-col);margin-top:2px;">Sent: ${escText(b.sentAt)}</span>` : ""}`;
+        const acts = b.status === "pending"
+          ? `<span class="act-group">
+               ${b.scheduledFor ? `<button type="button" class="btn btn-emerald btn-sm" onclick="sendScheduledTgNow('${escText(b.id)}')" title="Send immediately">${ico("send")}</button>` : ""}
+               <button type="button" class="btn btn-ghost btn-sm" onclick="openRescheduleTgBc('${escText(b.id)}')" title="Edit message / schedule">${ico("edit")}</button>
+               <button type="button" class="btn btn-danger btn-sm" onclick="deleteTgBroadcast('${escText(b.id)}')">Cancel</button>
+             </span>`
+          : `<button type="button" class="btn btn-danger btn-sm" onclick="deleteTgBroadcast('${escText(b.id)}')">${ico("trash")}</button>`;
         return `<tr>
-          <td class="mono" data-label="Time" style="font-size:0.78rem; color:var(--text-muted);">${escText(b.createdLabel || "—")}</td>
+          <td class="mono" data-label="Time" style="font-size:0.77rem; color:var(--text-muted);">${timeHtml}</td>
+          <td data-label="Type">${typePill}</td>
           <td data-label="Target"><span class="pill">${escText(b.targetLabel || b.targetMode || "All")}</span></td>
-          <td class="mc-title" data-label="Message" style="max-width:260px; white-space:normal; font-size:0.84rem;">${escText(shortMsg)}</td>
+          <td class="mc-title" data-label="Message" style="max-width:250px; white-space:normal; font-size:0.83rem;">${titleHtml}</td>
           <td data-label="Status">${statusHtml}</td>
-          <td class="mc-actions"><button type="button" class="btn btn-danger btn-sm" onclick="deleteTgBroadcast('${escText(b.id)}')">${actLabel}</button></td>
+          <td class="mc-actions">${acts}</td>
         </tr>`;
-      }).join("") : `<tr class="mc-empty-row"><td colspan="5">${emptyStateHtml({ icon: "megaphone", title: "No broadcasts queued", subtitle: "Use a preset above or compose a message to reach Telegram members." })}</td></tr>`;
+      }).join("") : `<tr class="mc-empty-row"><td colspan="6">${emptyStateHtml({ icon: "megaphone", title: "No items in this view", subtitle: "Schedule messages or send a Mess Report PDF above." })}</td></tr>`;
     }
 
     function renderTelegramControl() {
@@ -9725,7 +11287,9 @@
         if (prevVal && members.some((m) => m.id === prevVal)) prevSel.value = prevVal;
       }
 
+      populateTgPdfMonthSelect();
       renderTgRecipientControls();
+      renderTgPdfRecipientControls();
       renderTgBroadcastHistory();
       renderTgPreview();
     }
@@ -10171,14 +11735,14 @@
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); toggleCwMoreMenu(false); closeCwLogSheet(); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); tgPdfSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); toggleCwMoreMenu(false); closeCwLogSheet(); syncCashWorldTheme(false); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
       selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); toggleCwMoreMenu(false); closeCwLogSheet(); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); toggleCwMoreMenu(false); closeCwLogSheet(); syncCashWorldTheme(false); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
@@ -11528,6 +13092,7 @@
       if (codeEl) codeEl.classList.toggle("hidden", isCash);
       if (slotEl) slotEl.classList.toggle("hidden", isCash);
       if (roleEl) roleEl.classList.toggle("hidden", isCash);
+      syncCashWorldTheme(false);
     }
 
     function toggleTopOverview() {
@@ -11860,6 +13425,8 @@
       if (schQuickBtn) schQuickBtn.classList.toggle("hidden", !isManager || isRO);
       const utQuickBtn = document.getElementById("btnQuickAddUtility");
       if (utQuickBtn) utQuickBtn.classList.toggle("hidden", !isManager || isRO);
+      const repTgBtn = document.getElementById("btnSendRepToTg");
+      if (repTgBtn) repTgBtn.classList.toggle("hidden", !isManager);
       document.getElementById("leaveMemberField").classList.toggle("hidden", !isManager || isRO);
       document.getElementById("leaveReadOnlyBanner").classList.toggle("hidden", !isRO);
       document.getElementById("leaveForm").classList.toggle("hidden", isRO);
@@ -12591,11 +14158,11 @@
       setBazarFormMode, openScheduledBazarModal, processDueScheduledBazar, openRescheduleBazar, saveRescheduledBazar, cancelScheduledBazar,
       onTgModeChange, onTgSettingChange, onTgBcInput, insertTgPlaceholder, setTgPreviewMode, renderTgPreview,
       saveTgSettings, resetTgSettingsDefault, setTgTargetMode, toggleTgMemberCheck, selectAllTgMembers,
-      applyTgPreset, sendTgBroadcast, deleteTgBroadcast, clearFinishedTgBroadcasts,
+      applyTgPreset, setTgBcSendMode, setTgPdfSendMode, onTgPdfCaptionInput, onTgPdfMonthChange, setTgPdfTargetMode, toggleTgPdfMemberCheck, selectAllTgPdfMembers, applyTgQuickSched, setTgQueueFilter, jumpReportToTgPdf, sendTgBroadcast, sendTgReportPdf, openRescheduleTgBc, saveRescheduledTgBc, sendScheduledTgNow, deleteTgBroadcast, clearFinishedTgBroadcasts,
       setAuthMode, toggleAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleTopOverview, toggleSidebar, toggleMobileMore,
       openTelegramModal, copyTgCommand, openWalletBotModal, copyWalletTgCommand,
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
-      toggleCwMoreMenu, openCwLogSheet, closeCwLogSheet, openCwLogOrFocus, cwJumpFilterFromKpi, setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
+      cycleCwVibe, toggleCwMoreMenu, openCwLogSheet, closeCwLogSheet, openCwLogOrFocus, cwJumpFilterFromKpi, setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       openQuickMealModal, qmOnMemberChange, qmStepMember, qmSetQuickDateOffset, qmStepDate, qmOnDateChange, qmToggleMealSlot, qmSetMealSlot, qmAdjustGuest, qmSetPreset, qmOpenFullCalendar,
