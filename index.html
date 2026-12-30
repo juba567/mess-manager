@@ -3210,6 +3210,1035 @@
       .qm-guest-ctrl .qm-step-btn { width: 34px; height: 34px; }
     }
 
+
+    /* ====== MY CASH WALLET PRO (LIVELY MIXED-GEOMETRY UI) ====== */
+    .cw-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .cw-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--card-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .cw-pill-btn .ico { width: 14px; height: 14px; }
+    .cw-pill-btn:hover { transform: translateY(-1px); border-color: var(--rose); }
+    .cw-pill-btn:active { transform: scale(0.96); }
+    .cw-pill-btn.is-backup {
+      background: rgba(45, 106, 79, 0.13);
+      border-color: rgba(45, 106, 79, 0.34);
+      color: var(--pos-col);
+    }
+    .cw-pill-btn.is-restore {
+      background: rgba(109, 40, 217, 0.12);
+      border-color: rgba(109, 40, 217, 0.32);
+      color: #6d28d9;
+    }
+    body[data-theme="dark"] .cw-pill-btn.is-backup {
+      background: rgba(74, 222, 128, 0.12);
+      border-color: rgba(74, 222, 128, 0.30);
+      color: #86efac;
+    }
+    body[data-theme="dark"] .cw-pill-btn.is-restore {
+      background: rgba(192, 132, 252, 0.14);
+      border-color: rgba(192, 132, 252, 0.32);
+      color: #d8b4fe;
+    }
+
+    /* Top Today / Yesterday / This Month Strip */
+    .cw-today-strip {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 10px 12px 10px 16px;
+      margin-bottom: 12px;
+      border-radius: 999px 22px 22px 999px;
+      background:
+        radial-gradient(circle at 6% 50%, rgba(192, 88, 0, 0.16), transparent 46%),
+        linear-gradient(120deg, rgba(255, 253, 232, 0.92), rgba(244, 234, 182, 0.85));
+      border: 1.5px solid rgba(192, 88, 0, 0.24);
+      box-shadow: 0 10px 24px -10px rgba(56, 36, 13, 0.22);
+    }
+    body[data-theme="dark"] .cw-today-strip {
+      background:
+        radial-gradient(circle at 8% 50%, rgba(217, 119, 6, 0.22), transparent 44%),
+        radial-gradient(circle at 92% 40%, rgba(16, 185, 129, 0.10), transparent 40%),
+        rgba(28, 20, 14, 0.92);
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.72);
+    }
+    .cw-today-left {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      min-width: 0;
+    }
+    .cw-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pos-col);
+      box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.22);
+      flex-shrink: 0;
+      animation: pulseDot 2s infinite;
+    }
+    body[data-theme="dark"] .cw-live-dot {
+      background: #4ADE80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.20);
+    }
+    .cw-today-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .cw-today-metrics {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cw-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cw-stat-pill.is-inc {
+      background: rgba(45, 106, 79, 0.14);
+      color: var(--pos-col);
+      border: 1px solid rgba(45, 106, 79, 0.25);
+    }
+    .cw-stat-pill.is-exp {
+      background: rgba(185, 28, 28, 0.12);
+      color: var(--neg-col);
+      border: 1px solid rgba(185, 28, 28, 0.22);
+    }
+    .cw-stat-pill.is-net {
+      background: var(--sidebar-bg);
+      color: #FDFBD4;
+      border: 1px solid transparent;
+    }
+    .cw-stat-pill.is-net.is-neg {
+      background: linear-gradient(135deg, #b91c1c, #e11d48);
+      color: #fff;
+    }
+    body[data-theme="dark"] .cw-stat-pill.is-inc {
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.26);
+    }
+    body[data-theme="dark"] .cw-stat-pill.is-exp {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.26);
+    }
+    body[data-theme="dark"] .cw-stat-pill.is-net {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+    body[data-theme="dark"] .cw-stat-pill.is-net.is-neg {
+      background: rgba(251, 113, 133, 0.20);
+      color: #FECDD3;
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+    .cw-today-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cw-strip-seg {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(56, 36, 13, 0.08);
+      border: 1px solid var(--border-soft);
+    }
+    body[data-theme="dark"] .cw-strip-seg {
+      background: rgba(12, 8, 6, 0.72);
+    }
+    .cw-strip-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .cw-strip-tab.active {
+      background: var(--btn-pri);
+      color: #FDFBD4;
+    }
+    body[data-theme="dark"] .cw-strip-tab.active { color: #FFFDF7; }
+    .cw-strip-jump {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .cw-strip-jump:hover { background: var(--rose); color: #fff; border-color: transparent; transform: translateX(2px); }
+    .cw-strip-jump .ico { width: 15px; height: 15px; }
+
+    /* Month Switcher & Quick Date Range Bar */
+    .cw-range-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      border-radius: 22px 12px 22px 12px;
+      background: var(--card-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    .cw-month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cw-round-nav {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-round-nav:hover { border-color: var(--rose); background: var(--row-hover); }
+    .cw-round-nav:active { transform: scale(0.92); }
+    .cw-round-nav .ico { width: 16px; height: 16px; }
+    .cw-month-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 118px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .cw-range-chips {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cw-range-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .cw-range-chip:hover { color: var(--text-main); border-color: var(--rose); }
+    .cw-range-chip.active {
+      background: var(--btn-sec);
+      color: #FDFBD4;
+      border-color: transparent;
+      box-shadow: 0 5px 14px -5px rgba(192, 88, 0, 0.48);
+    }
+    body[data-theme="dark"] .cw-range-chip.active { color: #1C1006; }
+
+    /* Mixed-Geometry KPI Showcase (1 Hero + 4 Lively Asymmetric Tiles) */
+    .cw-kpi-showcase {
+      display: grid;
+      grid-template-columns: minmax(245px, 1.08fr) minmax(0, 1.75fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .cw-kpi-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 22px 18px;
+      border-radius: 32px 14px 32px 18px;
+      background: var(--hero-bg);
+      color: #FDFBD4;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-hero);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cw-kpi-hero::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 46% 54% 62% 38% / 44% 38% 62% 56%;
+      top: -68px;
+      right: -52px;
+      background: radial-gradient(circle, rgba(253, 251, 212, 0.22), transparent 72%);
+      pointer-events: none;
+    }
+    body[data-theme="dark"] .cw-kpi-hero {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+        linear-gradient(145deg, #1A120D 0%, #2B1A0F 58%, #150E09 100%);
+      border-color: rgba(245, 158, 11, 0.26);
+    }
+    .cw-hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cw-hero-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      color: rgba(253, 251, 212, 0.84);
+    }
+    .cw-hero-lock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(253, 251, 212, 0.24);
+      color: #FDFBD4;
+    }
+    .cw-hero-lock .ico { width: 12px; height: 12px; }
+    .cw-hero-val {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.95rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #FDFBD4 !important;
+      margin-top: 2px;
+    }
+    .cw-hero-val.is-neg { color: #FCA5A5 !important; }
+    body[data-theme="dark"] .cw-hero-val.is-pos { color: #6EE7B7 !important; }
+    body[data-theme="dark"] .cw-hero-val.is-neg { color: #FDA4AF !important; }
+    .cw-hero-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cw-hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 253, 232, 0.14);
+      border: 1px solid rgba(253, 251, 212, 0.20);
+      color: rgba(253, 251, 212, 0.94);
+      font-variant-numeric: tabular-nums;
+    }
+    body[data-theme="dark"] .cw-hero-chip {
+      background: rgba(245, 235, 214, 0.08);
+      border-color: rgba(245, 235, 214, 0.14);
+    }
+
+    .cw-kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cw-metric-tile {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+    }
+    .cw-metric-tile:hover { transform: translateY(-2px); }
+    .cw-tile-inc {
+      border-radius: 14px 28px 16px 26px;
+      border-left: 4px solid #2d6a4f;
+      background: linear-gradient(135deg, rgba(45, 106, 79, 0.11), var(--card-surface) 60%);
+    }
+    .cw-tile-exp {
+      border-radius: 28px 14px 26px 14px;
+      border-left: 4px solid #b91c1c;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.10), var(--card-surface) 60%);
+    }
+    .cw-tile-bor {
+      border-radius: 24px 12px 28px 16px;
+      border-left: 4px solid #d97706;
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), var(--card-surface) 60%);
+    }
+    .cw-tile-len {
+      border-radius: 16px 26px 14px 28px;
+      border-left: 4px solid #7c3aed;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.11), var(--card-surface) 60%);
+    }
+    body[data-theme="dark"] .cw-tile-inc {
+      border-left-color: #4ADE80;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.10), rgba(26, 19, 14, 0.92) 65%);
+    }
+    body[data-theme="dark"] .cw-tile-exp {
+      border-left-color: #FB7185;
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.10), rgba(26, 19, 14, 0.92) 65%);
+    }
+    body[data-theme="dark"] .cw-tile-bor {
+      border-left-color: #F59E0B;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(26, 19, 14, 0.92) 65%);
+    }
+    body[data-theme="dark"] .cw-tile-len {
+      border-left-color: #C084FC;
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.12), rgba(26, 19, 14, 0.92) 65%);
+    }
+    .cw-tile-ico {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cw-tile-ico .ico { width: 18px; height: 18px; stroke-width: 2.1; }
+    .cw-tile-inc .cw-tile-ico { border-radius: 50%; background: rgba(45, 106, 79, 0.18); color: var(--pos-col); }
+    .cw-tile-exp .cw-tile-ico { border-radius: 12px 6px 12px 6px; background: rgba(185, 28, 28, 0.15); color: var(--neg-col); }
+    .cw-tile-bor .cw-tile-ico { border-radius: 6px 14px 6px 14px; background: rgba(217, 119, 6, 0.18); color: #d97706; }
+    .cw-tile-len .cw-tile-ico { border-radius: 14px; background: rgba(124, 58, 237, 0.17); color: #7c3aed; }
+    body[data-theme="dark"] .cw-tile-bor .cw-tile-ico { color: #FBBF24; }
+    body[data-theme="dark"] .cw-tile-len .cw-tile-ico { color: #D8B4FE; }
+    .cw-tile-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mixed-Geometry Panel Contours (Log, Graph Outer, History) */
+    .cw-log-card { border-radius: 30px 14px 26px 18px !important; }
+    .cw-graph-card { border-radius: 16px 30px 16px 26px !important; }
+    .cw-history-card { border-radius: 28px 16px 28px 14px !important; }
+    .cw-log-card .cash-type-switch { border-radius: 20px 10px 20px 10px; }
+    .cw-log-card .cash-type-btn { border-radius: 14px 8px 14px 8px; }
+
+    /* Fast One-Tap Templates, Quick Amount & Quick Date Chips */
+    .cw-tpl-wrap {
+      margin-bottom: 13px;
+      padding: 9px 10px;
+      border-radius: 18px 10px 18px 10px;
+      background: var(--input-bg);
+      border: 1px dashed rgba(192, 88, 0, 0.28);
+    }
+    body[data-theme="dark"] .cw-tpl-wrap {
+      border-color: rgba(245, 158, 11, 0.24);
+    }
+    .cw-tpl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .cw-tpl-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cw-tpl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 4px 3px 10px;
+      border-radius: 999px;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .cw-tpl-pill:hover { border-color: var(--rose); transform: translateY(-1px); }
+    .cw-tpl-pill.is-inc { border-color: rgba(45, 106, 79, 0.36); }
+    .cw-tpl-pill.is-exp { border-color: rgba(185, 28, 28, 0.28); }
+    .cw-tpl-fill {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      cursor: pointer;
+      padding: 2px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      touch-action: manipulation;
+    }
+    .cw-tpl-amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      opacity: 0.85;
+    }
+    .cw-tpl-go {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--btn-sec);
+      color: #FDFBD4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      touch-action: manipulation;
+    }
+    body[data-theme="dark"] .cw-tpl-go { color: #1C1006; }
+    .cw-tpl-go:hover { filter: brightness(1.1); }
+    .cw-tpl-del {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.78rem;
+      opacity: 0.65;
+    }
+    .cw-tpl-del:hover { opacity: 1; color: var(--neg-col); background: rgba(185, 28, 28, 0.12); }
+
+    .cw-quick-amt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .cw-amt-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-amt-chip:hover { border-color: var(--rose); background: var(--row-hover); }
+    .cw-amt-chip:active { transform: scale(0.93); }
+    .cw-amt-chip.is-clr {
+      color: var(--neg-col);
+      border-color: rgba(185, 28, 28, 0.28);
+      font-family: inherit;
+    }
+    .cw-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cw-label-row label { margin-bottom: 0 !important; }
+    .cw-qdate-chips {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .cw-qdate-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-qdate-chip.active {
+      background: var(--btn-pri);
+      color: #FDFBD4;
+      border-color: transparent;
+    }
+    body[data-theme="dark"] .cw-qdate-chip.active { color: #FFFDF7; }
+    .cw-submit-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .cw-pin-btn {
+      padding: 0 13px;
+      border-radius: 14px 20px 14px 20px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+    .cw-pin-btn:hover { border-color: var(--rose); color: var(--rose); }
+    .cw-pin-btn .ico { width: 14px; height: 14px; }
+
+    /* History Date Filter Row + Live Filtered Summary */
+    .cw-hist-date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding: 8px 11px;
+      border-radius: 18px 10px 18px 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+    }
+    .cw-hist-date-chips {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cw-hist-date-pick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cw-hist-date-input {
+      width: auto !important;
+      min-width: 146px;
+      height: 34px;
+      padding: 4px 10px !important;
+      font-size: 0.79rem !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      border-radius: 999px !important;
+    }
+    .cw-hist-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 13px;
+      border-radius: 999px 14px 14px 999px;
+      background: rgba(192, 88, 0, 0.08);
+      border: 1px dashed rgba(192, 88, 0, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    body[data-theme="dark"] .cw-hist-summary {
+      background: rgba(217, 119, 6, 0.10);
+      border-color: rgba(245, 158, 11, 0.26);
+    }
+
+    /* Day-Grouped History */
+    .cw-day-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cw-day-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cw-day-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px 8px 11px;
+      border-radius: 999px 18px 18px 999px;
+      background: linear-gradient(90deg, rgba(56, 36, 13, 0.09), rgba(192, 88, 0, 0.06));
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+    body[data-theme="dark"] .cw-day-head {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.13), rgba(255, 255, 255, 0.03));
+      border-color: rgba(245, 235, 214, 0.13);
+    }
+    .cw-day-head:hover { border-color: var(--rose); }
+    .cw-day-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cw-day-cal-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--btn-pri);
+      color: #FDFBD4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    body[data-theme="dark"] .cw-day-cal-badge { color: #FFFDF7; }
+    .cw-day-title {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .cw-day-count {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+    }
+    .cw-day-badges {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cw-day-chev {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .cw-day-group.is-collapsed .cw-day-chev { transform: rotate(-90deg); }
+    .cw-day-items {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-left: 10px;
+    }
+    .cw-day-group.is-collapsed .cw-day-items { display: none; }
+
+    /* Mixed-Radius Lively Transaction Rows */
+    .cw-tx-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--rose);
+      border-radius: 18px 10px 18px 10px;
+      padding: 10px 13px;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cw-tx-card:hover {
+      transform: translateX(2px);
+      box-shadow: 0 6px 16px -8px rgba(56, 36, 13, 0.25);
+    }
+    .cw-tx-card.type-income { border-left-color: #2d6a4f; border-radius: 10px 20px 10px 20px; }
+    .cw-tx-card.type-expense { border-left-color: #b91c1c; border-radius: 20px 10px 20px 10px; }
+    .cw-tx-card.type-borrowed { border-left-color: #d97706; border-radius: 16px 22px 12px 22px; }
+    .cw-tx-card.type-lent { border-left-color: #7c3aed; border-radius: 22px 12px 22px 16px; }
+    body[data-theme="dark"] .cw-tx-card.type-income { border-left-color: #4ADE80; }
+    body[data-theme="dark"] .cw-tx-card.type-expense { border-left-color: #FB7185; }
+    body[data-theme="dark"] .cw-tx-card.type-borrowed { border-left-color: #F59E0B; }
+    body[data-theme="dark"] .cw-tx-card.type-lent { border-left-color: #C084FC; }
+    .cw-tx-card.is-settled { opacity: 0.64; }
+
+    .cw-tx-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto auto;
+      gap: 10px 14px;
+      align-items: center;
+    }
+    .cw-tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .cw-tx-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .cw-tx-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cw-tx-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .cw-tx-note {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .cw-tx-amt-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .cw-tx-amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+    .cw-tx-sub-amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .cw-tx-acts {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .cw-tx-acts .btn-sm {
+      padding: 6px 9px;
+      font-size: 0.73rem;
+      border-radius: 999px;
+    }
+    .cw-ico-act {
+      width: 30px;
+      height: 30px;
+      padding: 0 !important;
+      border-radius: 50% !important;
+    }
+
+    /* Loan Partial Repayment Progress & Expandable Drawer */
+    .cw-loan-prog {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cw-prog-track {
+      flex: 1;
+      min-width: 110px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .cw-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #2d6a4f);
+      transition: width 0.3s ease;
+    }
+    body[data-theme="dark"] .cw-prog-fill {
+      background: linear-gradient(90deg, #f59e0b, #4ade80);
+    }
+    .cw-prog-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cw-repay-drawer {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 14px 8px 14px 8px;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cw-repay-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+    }
+    .cw-repay-del {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(185, 28, 28, 0.12);
+      color: var(--neg-col);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .cw-repay-del:hover { background: var(--neg-col); color: #fff; }
+
+    /* Partial Repayment & Restore Modals */
+    .cw-partial-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+    .cw-ps-box {
+      padding: 9px 8px;
+      border-radius: 16px 8px 16px 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+    .cw-ps-box:nth-child(2) { border-radius: 8px 16px 8px 16px; }
+    .cw-ps-box.is-left {
+      background: rgba(192, 88, 0, 0.11);
+      border-color: rgba(192, 88, 0, 0.34);
+    }
+    .cw-ps-lbl { font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .cw-ps-val { font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+    .cw-restore-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .cw-modal-box {
+      border-radius: 28px 16px 28px 16px;
+    }
+
+    @media (max-width: 960px) {
+      .cw-today-strip { border-radius: 22px 12px 22px 12px; padding: 10px 12px; }
+      .cw-kpi-showcase { grid-template-columns: 1fr; gap: 11px; }
+      .cw-kpi-hero { border-radius: 26px 12px 26px 16px; padding: 18px 18px 15px; }
+      .cw-kpi-grid-4 { gap: 9px; }
+      .cw-metric-tile { padding: 12px 12px; gap: 7px; }
+      .cw-tile-val { font-size: 1.2rem; }
+      .cw-tile-ico { width: 30px; height: 30px; }
+      .cw-range-bar { border-radius: 20px 12px 20px 12px; padding: 9px 11px; }
+      .cw-month-nav { width: 100%; justify-content: space-between; }
+      .cw-range-chips { width: 100%; justify-content: space-between; }
+      .cw-range-chip { flex: 1; text-align: center; padding: 6px 8px; font-size: 0.72rem; }
+      .cw-day-head { border-radius: 18px 10px 18px 10px; padding: 8px 11px; }
+      .cw-day-items { padding-left: 4px; }
+      .cw-tx-main { grid-template-columns: 1fr auto; gap: 8px; }
+      .cw-tx-acts {
+        grid-column: 1 / -1;
+        padding-top: 7px;
+        border-top: 1px dashed var(--border-soft);
+        justify-content: flex-end;
+      }
+      .cw-modal-box { border-radius: 26px 16px 0 0; }
+      .cw-hist-date-pick { width: 100%; }
+      .cw-hist-date-input { flex: 1; }
+    }
+    @media (max-width: 400px) {
+      .cw-partial-summary { gap: 6px; }
+      .cw-ps-val { font-size: 0.86rem; }
+      .cw-submit-row { grid-template-columns: 1fr; }
+      .cw-pin-btn { justify-content: center; height: 40px; }
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -3668,25 +4697,121 @@
             <button id="btnCashSubWallet" class="sub-tab-btn active inline-ico" onclick="switchCashSubTab('wallet')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> Wallet</button>
             <button id="btnCashSubReport" class="sub-tab-btn inline-ico" onclick="switchCashSubTab('report')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Letter Report &amp; CSV</button>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-peach btn-sm" onclick="openModal('walletTutorialModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Wallet Bot Tutorial</button>
-            <span class="pill inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private Wallet</span>
+          <div class="cw-top-actions">
+            <input type="file" id="cwJsonFileInput" accept=".json,application/json" class="hidden" onchange="onCwJsonFileSelected(event)" />
+            <button type="button" class="cw-pill-btn is-backup" onclick="exportMyCashJSON()" title="Download JSON Backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Backup JSON</button>
+            <button type="button" class="cw-pill-btn is-restore" onclick="triggerImportMyCashJSON()" title="Import / Restore JSON Backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Restore JSON</button>
+            <button type="button" class="btn btn-peach btn-sm" style="border-radius:999px;" onclick="openModal('walletTutorialModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Tutorial</button>
+            <span class="pill inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private</span>
           </div>
         </div>
 
         <!-- SUB-TAB A: WALLET -->
         <div id="cash-sub-wallet">
-          <div class="cash-kpi-grid">
-            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Income</div><div id="cashKpiInc" class="mini-kpi-val mono" style="color:var(--pos-col);">৳0</div><div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div></div>
-            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl">Expense</div><div id="cashKpiExp" class="mini-kpi-val mono" style="color:var(--neg-col);">৳0</div><div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div></div>
-            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg> Borrowed (নিসি)</div><div id="cashKpiBor" class="mini-kpi-val mono" style="color:#f59e0b;">৳0</div><div id="cashKpiBorSub" class="mini-kpi-sub">You owe</div></div>
-            <div class="bento-card mini-kpi"><div class="mini-kpi-lbl inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg> Lent (দিসি)</div><div id="cashKpiLen" class="mini-kpi-val mono" style="color:#8b5cf6;">৳0</div><div id="cashKpiLenSub" class="mini-kpi-sub">You will get</div></div>
-            <div class="bento-card mini-kpi"><div><div class="mini-kpi-lbl">My Wallet Balance</div><div class="mini-kpi-sub inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private cash in hand</div></div><div id="cashKpiBal" class="mini-kpi-val mono">৳0</div></div>
+          <!-- TOP TODAY / YESTERDAY / THIS MONTH STRIP -->
+          <div id="cwTodayStrip" class="cw-today-strip">
+            <div class="cw-today-left">
+              <span class="cw-live-dot" aria-hidden="true"></span>
+              <span id="cwStripLabel" class="cw-today-label">Today:</span>
+              <div class="cw-today-metrics">
+                <span id="cwStripInc" class="cw-stat-pill is-inc">+৳0 Income</span>
+                <span id="cwStripExp" class="cw-stat-pill is-exp">−৳0 Expense</span>
+                <span id="cwStripNet" class="cw-stat-pill is-net">Net ৳0</span>
+              </div>
+            </div>
+            <div class="cw-today-right">
+              <div class="cw-strip-seg" role="group" aria-label="Quick summary toggle">
+                <button type="button" id="cwStripBtnToday" class="cw-strip-tab active" onclick="setCwStripMode('today')">Today</button>
+                <button type="button" id="cwStripBtnYest" class="cw-strip-tab" onclick="setCwStripMode('yesterday')">Yesterday</button>
+                <button type="button" id="cwStripBtnMonth" class="cw-strip-tab" onclick="setCwStripMode('month')">This Month</button>
+              </div>
+              <button type="button" class="cw-strip-jump" title="Filter History to this view" aria-label="Filter History to this view" onclick="jumpCwStripToHistory()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+
+          <!-- MONTH SWITCHER & QUICK DATE RANGE -->
+          <div id="cwRangeBar" class="cw-range-bar">
+            <div class="cw-month-nav">
+              <button type="button" class="cw-round-nav" aria-label="Previous Month" onclick="stepCwMonth(-1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <span id="cwMonthLabel" class="cw-month-label">December 2026</span>
+              <button type="button" class="cw-round-nav" aria-label="Next Month" onclick="stepCwMonth(1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+            <div class="cw-range-chips" role="group" aria-label="Wallet date range">
+              <button type="button" id="cwRngToday" class="cw-range-chip" onclick="setCwRangeMode('today')">Today</button>
+              <button type="button" id="cwRngWeek" class="cw-range-chip" onclick="setCwRangeMode('week')">This Week</button>
+              <button type="button" id="cwRngMonth" class="cw-range-chip active" onclick="setCwRangeMode('month')">This Month</button>
+              <button type="button" id="cwRngAll" class="cw-range-chip" onclick="setCwRangeMode('all')">All Time</button>
+            </div>
+          </div>
+
+          <!-- LIVELY MIXED-GEOMETRY KPI SHOWCASE -->
+          <div class="cw-kpi-showcase">
+            <div class="cw-kpi-hero">
+              <div>
+                <div class="cw-hero-top">
+                  <span class="cw-hero-lbl">My Wallet Balance</span>
+                  <span class="cw-hero-lock"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Cash in Hand</span>
+                </div>
+                <div id="cashKpiBal" class="cw-hero-val mono">৳0</div>
+              </div>
+              <div class="cw-hero-pills">
+                <span id="cwCarryChip" class="cw-hero-chip">Opening: ৳0</span>
+                <span id="cwPeriodNetChip" class="cw-hero-chip">Period net: ৳0</span>
+              </div>
+            </div>
+
+            <div class="cw-kpi-grid-4">
+              <div class="cw-metric-tile cw-tile-inc">
+                <div>
+                  <div class="mini-kpi-lbl">Income</div>
+                  <div id="cashKpiInc" class="cw-tile-val mono" style="color:var(--pos-col);">৳0</div>
+                  <div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div>
+                </div>
+                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+              </div>
+
+              <div class="cw-metric-tile cw-tile-exp">
+                <div>
+                  <div class="mini-kpi-lbl">Expense</div>
+                  <div id="cashKpiExp" class="cw-tile-val mono" style="color:var(--neg-col);">৳0</div>
+                  <div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div>
+                </div>
+                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
+              </div>
+
+              <div class="cw-metric-tile cw-tile-bor">
+                <div>
+                  <div class="mini-kpi-lbl">Borrowed (নিসি)</div>
+                  <div id="cashKpiBor" class="cw-tile-val mono" style="color:#f59e0b;">৳0</div>
+                  <div id="cashKpiBorSub" class="mini-kpi-sub">You owe</div>
+                </div>
+                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
+              </div>
+
+              <div class="cw-metric-tile cw-tile-len">
+                <div>
+                  <div class="mini-kpi-lbl">Lent (দিসি)</div>
+                  <div id="cashKpiLen" class="cw-tile-val mono" style="color:#8b5cf6;">৳0</div>
+                  <div id="cashKpiLenSub" class="mini-kpi-sub">You will get</div>
+                </div>
+                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              </div>
+            </div>
           </div>
 
           <div class="cash-grid">
-            <div class="bento-card panel">
-              <div class="panel-title"><span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Log Personal Cash</span><span class="pill inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private</span></div>
+            <div class="bento-card panel cw-log-card">
+              <div class="panel-title"><span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Log Personal Cash</span><span class="pill inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Quick Log</span></div>
+
+              <!-- ONE-TAP TEMPLATES -->
+              <div id="cwTemplatesWrap" class="cw-tpl-wrap">
+                <div class="cw-tpl-head">
+                  <span>Quick Templates (tap to fill · + saves instantly)</span>
+                  <button type="button" class="cw-qdate-chip" onclick="resetCwTemplates()" title="Restore default templates">Reset</button>
+                </div>
+                <div id="cwTemplatesList" class="cw-tpl-list"></div>
+              </div>
+
               <div class="cash-type-switch">
                 <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
                 <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
@@ -3694,16 +4819,41 @@
                 <button type="button" id="btnCashTypeLen" class="cash-type-btn" onclick="setCashEntryType('lent')" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg> Lent (দিসি)</button>
               </div>
               <form onsubmit="addPersonalCashEntry(event)">
+                <datalist id="cwPersonSuggestions"></datalist>
                 <div id="cashCatField" class="field"><label>Category</label><select id="cashCategory"></select></div>
-                <div id="cashPersonField" class="field hidden"><label id="cashPersonLabel">Person Name</label><input type="text" id="cashPerson" placeholder="e.g., Rahim / Friend" /></div>
-                <div class="field"><label>Amount (৳)</label><div class="cost-calc-wrap"><input type="number" id="cashAmount" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 500" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('cashAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
-                <div class="field"><label>Date</label><input type="date" id="cashDate" required /></div>
+                <div id="cashPersonField" class="field hidden"><label id="cashPersonLabel">Person Name</label><input type="text" id="cashPerson" list="cwPersonSuggestions" placeholder="e.g., Rahim / Friend" /></div>
+                <div class="field">
+                  <label>Amount (৳)</label>
+                  <div class="cost-calc-wrap"><input type="number" id="cashAmount" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 500" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('cashAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div>
+                  <div class="cw-quick-amt-row" role="group" aria-label="Quick amount chips">
+                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(50)">+50</button>
+                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(100)">+100</button>
+                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(200)">+200</button>
+                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(500)">+500</button>
+                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(1000)">+1000</button>
+                    <button type="button" class="cw-amt-chip is-clr" onclick="cwAddQuickAmount(0)">Clear</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="cw-label-row">
+                    <label for="cashDate">Date</label>
+                    <div class="cw-qdate-chips">
+                      <button type="button" id="cwQDate0" class="cw-qdate-chip active" onclick="cwSetFormDateOffset(0)">Today</button>
+                      <button type="button" id="cwQDate1" class="cw-qdate-chip" onclick="cwSetFormDateOffset(-1)">Yesterday</button>
+                      <button type="button" id="cwQDate2" class="cw-qdate-chip" onclick="cwSetFormDateOffset(-2)">2d ago</button>
+                    </div>
+                  </div>
+                  <input type="date" id="cashDate" required onchange="syncCwFormDateChips()" />
+                </div>
                 <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Optional note" /></div>
-                <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full">+ Add Income</button>
+                <div class="cw-submit-row">
+                  <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full" style="border-radius:20px 12px 20px 12px;">+ Add Income</button>
+                  <button type="button" class="cw-pin-btn" title="Pin current entry as a quick template" onclick="pinCurrentCashTemplate()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Pin</button>
+                </div>
               </form>
             </div>
 
-            <div class="bento-card panel">
+            <div class="bento-card panel cw-graph-card">
               <div class="panel-title"><span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Cash Flow Graph</span><span id="cashSavingsRatePill" class="pill pill-code mono">0% Saved</span></div>
               <div class="donut-wrap">
                 <div id="cashDonutRing" class="donut-ring" style="background: conic-gradient(var(--chart-inc) 0deg 360deg);">
@@ -3724,24 +4874,41 @@
             </div>
           </div>
 
-          <div class="bento-card panel" style="margin-top:16px;">
+          <div id="cwHistoryCard" class="bento-card panel cw-history-card" style="margin-top:16px;">
             <div class="panel-title">
               <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg> Personal History</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="mini-chip on" id="filterCashAll" onclick="setCashFilter('all')">All</button>
-                <button class="mini-chip" id="filterCashInc" onclick="setCashFilter('income')">Income</button>
-                <button class="mini-chip" id="filterCashExp" onclick="setCashFilter('expense')">Expense</button>
-                <button class="mini-chip" id="filterCashBor" onclick="setCashFilter('borrowed')">Borrowed</button>
-                <button class="mini-chip" id="filterCashLen" onclick="setCashFilter('lent')">Lent</button>
-                <button class="mini-chip inline-ico" id="btnCashSort" onclick="toggleCashSort()" title="Sort by Date"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg> Newest</button>
+                <button class="mini-chip on" id="filterCashAll" style="border-radius:999px;" onclick="setCashFilter('all')">All</button>
+                <button class="mini-chip" id="filterCashInc" style="border-radius:999px;" onclick="setCashFilter('income')">Income</button>
+                <button class="mini-chip" id="filterCashExp" style="border-radius:999px;" onclick="setCashFilter('expense')">Expense</button>
+                <button class="mini-chip" id="filterCashBor" style="border-radius:999px;" onclick="setCashFilter('borrowed')">Borrowed</button>
+                <button class="mini-chip" id="filterCashLen" style="border-radius:999px;" onclick="setCashFilter('lent')">Lent</button>
+                <button class="mini-chip inline-ico" id="btnCashSort" style="border-radius:999px;" onclick="toggleCashSort()" title="Sort by Date"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg> Newest</button>
               </div>
             </div>
+
+            <!-- HISTORY DATE FILTER (ALL / TODAY / YESTERDAY / THIS WEEK / DATE PICKER) -->
+            <div class="cw-hist-date-bar">
+              <div class="cw-hist-date-chips" role="group" aria-label="Filter history by date">
+                <button type="button" id="cwHistDateAll" class="cw-range-chip active" onclick="setCwHistDateMode('all')">All Dates</button>
+                <button type="button" id="cwHistDateToday" class="cw-range-chip" onclick="setCwHistDateMode('today')">Today</button>
+                <button type="button" id="cwHistDateYest" class="cw-range-chip" onclick="setCwHistDateMode('yesterday')">Yesterday</button>
+                <button type="button" id="cwHistDateWeek" class="cw-range-chip" onclick="setCwHistDateMode('week')">This Week</button>
+              </div>
+              <div class="cw-hist-date-pick">
+                <input type="date" id="cwHistDateInput" class="cw-hist-date-input" aria-label="Pick specific history date" onchange="onCwHistDatePick(this.value)" />
+                <button type="button" id="cwHistDateClearBtn" class="cw-amt-chip is-clr hidden" onclick="setCwHistDateMode('all')">Clear</button>
+              </div>
+            </div>
+
             <div class="search-bar-wrap">
               <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" id="cashSearchInput" class="search-input" placeholder="Search category, person, note, or date..." oninput="renderPersonalCash()" />
+              <input type="text" id="cashSearchInput" class="search-input" style="border-radius:999px !important;" placeholder="Search category, person, note, or date..." oninput="renderPersonalCash()" />
               <button type="button" id="btnClearCashSearch" class="search-clear-btn hidden" aria-label="Clear search" onclick="clearSearch('cashSearchInput', renderPersonalCash)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
-            <div class="table-wrap"><table class="app-table mob-cards"><thead><tr><th>Date</th><th>Type</th><th>Category / Person</th><th>Note</th><th>Amount</th><th>Action</th></tr></thead><tbody id="cashHistoryBody"></tbody></table></div>
+
+            <div id="cwHistSummaryBar" class="cw-hist-summary"></div>
+            <div id="cwGroupedHistory" class="cw-day-groups"></div>
           </div>
         </div>
 
@@ -3753,6 +4920,8 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-ghost btn-sm" onclick="resetCashReportFilters()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> All Time</button>
                 <button type="button" class="btn btn-peach btn-sm" onclick="exportMyCashCSV()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download CSV</button>
+                <button type="button" class="cw-pill-btn is-backup" onclick="exportMyCashJSON()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> JSON Backup</button>
+                <button type="button" class="cw-pill-btn is-restore" onclick="triggerImportMyCashJSON()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Restore JSON</button>
                 <button type="button" class="btn btn-emerald btn-sm" onclick="printMyCashLetter()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Print / Save PDF</button>
               </div>
             </div>
@@ -4519,7 +5688,7 @@
           </select>
         </div>
         <div id="editCashCatField" class="field"><label>Category</label><select id="editCashCategory"></select></div>
-        <div id="editCashPersonField" class="field hidden"><label id="editCashPersonLabel">Person Name</label><input type="text" id="editCashPerson" placeholder="e.g., Rahim" /></div>
+        <div id="editCashPersonField" class="field hidden"><label id="editCashPersonLabel">Person Name</label><input type="text" id="editCashPerson" list="cwPersonSuggestions" placeholder="e.g., Rahim" /></div>
         <div class="field"><label>Amount (৳)</label><div class="cost-calc-wrap"><input type="number" id="editCashAmount" min="0.01" step="any" inputmode="decimal" required /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('editCashAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div></div>
         <div class="field"><label>Date</label><input type="date" id="editCashDate" required /></div>
         <div class="field"><label>Note</label><input type="text" id="editCashNote" placeholder="Optional note" /></div>
@@ -4528,6 +5697,71 @@
           <button type="submit" class="btn btn-emerald btn-full">Save Changes</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- PARTIAL HAOLAT REPAYMENT MODAL -->
+  <div id="cwPartialModal" class="modal-backdrop hidden" onclick="closeModal('cwPartialModal')">
+    <div class="bento-card modal-box cw-modal-box" role="dialog" aria-label="Partial Repayment" aria-modal="true" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <h3 id="cwPartialTitle" class="panel-title inline-ico" style="margin-bottom:0;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Partial Pay / Receive</h3>
+        <button type="button" class="qm-close-btn" aria-label="Close" onclick="closeModal('cwPartialModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div id="cwPartialMeta" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;"></div>
+      <div class="cw-partial-summary">
+        <div class="cw-ps-box"><div class="cw-ps-lbl">Original</div><div id="cwPsOrig" class="cw-ps-val">৳0</div></div>
+        <div class="cw-ps-box"><div id="cwPsPaidLbl" class="cw-ps-lbl">Paid Back</div><div id="cwPsPaid" class="cw-ps-val" style="color:var(--pos-col);">৳0</div></div>
+        <div class="cw-ps-box is-left"><div class="cw-ps-lbl">Remaining</div><div id="cwPsLeft" class="cw-ps-val" style="color:var(--rose);">৳0</div></div>
+      </div>
+
+      <form onsubmit="submitCwPartialRepay(event)">
+        <div class="field">
+          <label id="cwPartialAmtLabel">Amount Paid / Received (৳)</label>
+          <div class="cost-calc-wrap">
+            <input type="number" id="cwPartialAmt" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 300" />
+            <button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('cwPartialAmt', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button>
+          </div>
+          <div id="cwPartialQuickChips" class="cw-quick-amt-row"></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field"><label>Date</label><input type="date" id="cwPartialDate" required /></div>
+          <div class="field"><label>Note</label><input type="text" id="cwPartialNote" placeholder="Cash / bKash" /></div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-ghost btn-full" style="border-radius:999px;" onclick="closeModal('cwPartialModal')">Cancel</button>
+          <button type="submit" id="cwPartialSubmitBtn" class="btn btn-emerald btn-full" style="border-radius:999px;">Save Partial</button>
+        </div>
+      </form>
+
+      <div id="cwPartialHistoryWrap" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-soft);">
+        <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:8px;">Payment History</div>
+        <div id="cwPartialHistoryList" style="display:flex; flex-direction:column; gap:6px; max-height:170px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON BACKUP RESTORE MODAL -->
+  <div id="cwRestoreModal" class="modal-backdrop hidden" onclick="closeModal('cwRestoreModal')">
+    <div class="bento-card modal-box cw-modal-box" role="dialog" aria-label="Restore Personal Cash JSON" aria-modal="true" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 class="panel-title inline-ico" style="margin-bottom:0; color:#6d28d9;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Restore JSON Backup</h3>
+        <button type="button" class="qm-close-btn" aria-label="Close" onclick="closeModal('cwRestoreModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <p id="cwRestoreFileLabel" style="font-size:0.82rem; color:var(--text-muted); word-break:break-word;"></p>
+      <div class="cw-restore-stats">
+        <div class="cw-ps-box"><div class="cw-ps-lbl">Valid Entries</div><div id="cwResValidCnt" class="cw-ps-val">0</div></div>
+        <div class="cw-ps-box"><div class="cw-ps-lbl">New (Not Present)</div><div id="cwResNewCnt" class="cw-ps-val" style="color:var(--pos-col);">0</div></div>
+        <div class="cw-ps-box"><div class="cw-ps-lbl">Already Exists</div><div id="cwResDupCnt" class="cw-ps-val" style="color:var(--rose);">0</div></div>
+        <div class="cw-ps-box"><div class="cw-ps-lbl">Templates Found</div><div id="cwResTplCnt" class="cw-ps-val" style="color:#6d28d9;">0</div></div>
+      </div>
+      <p id="cwRestoreWarnNote" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px; line-height:1.45;">Choose <strong>Merge</strong> to keep existing entries and add only new ones, or <strong>Replace All</strong> to overwrite your current wallet records with this backup.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:9px;">
+        <button type="button" class="btn btn-emerald btn-sm" style="height:42px; border-radius:999px;" onclick="applyCwJsonRestore('merge')">Merge Backup</button>
+        <button type="button" class="btn btn-danger btn-sm" style="height:42px; border-radius:999px;" onclick="applyCwJsonRestore('replace')">Replace All</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-full btn-sm" style="border-radius:999px;" onclick="closeModal('cwRestoreModal')">Cancel</button>
     </div>
   </div>
 
@@ -6220,11 +7454,344 @@
     }
     function copyTgCommand() { navigator.clipboard?.writeText(document.getElementById("tgCommandPreview").value); showToast("Copied! Paste this in @DhakaBasaBot"); }
 
-    /* PERSONAL CASH + HAOLAT (BORROWED / LENT) + LETTER REPORT & CSV */
+    /* PERSONAL CASH + HAOLAT (PARTIAL REPAY) + ONE-TAP LOG + JSON BACKUP + DAY-GROUPED HISTORY */
     let cashEntryType = "income", cashHistoryFilter = "all", cashHistorySort = "desc";
+    let cwRangeMode = "month"; // "today" | "week" | "month" | "all"
+    let cwStripMode = "today"; // "today" | "yesterday" | "month"
+    let cwHistDateMode = "all"; // "all" | "today" | "yesterday" | "week" | "custom"
+    let cwHistCustomDate = "";
+    let cwViewYear = lastKnownToday.year;
+    let cwViewMonth = lastKnownToday.month;
+    let _cwPartialLoanId = null;
+    let _cwPendingRestore = null;
+    const _cwExpandedLoans = new Set();
+    const _cwCollapsedDays = new Set();
+
     const INCOME_CATS = ["Home / Family", "Tuition / Salary", "Freelance / Bonus", "Other Income"];
     const EXPENSE_CATS = ["Food & Snacks", "Transport", "Mobile & Internet", "Shopping & Clothes", "Bills & Study", "Other Cost"];
     const CAT_COLORS = { "Food & Snacks": "var(--cat-food)", "Transport": "var(--cat-trans)", "Mobile & Internet": "var(--cat-net)", "Shopping & Clothes": "var(--cat-shop)", "Bills & Study": "var(--cat-bill)", "Other Cost": "var(--cat-other)" };
+    const DEFAULT_CW_TEMPLATES = [
+      { id: "tpl_cha", type: "expense", category: "Food & Snacks", amount: 40, note: "Cha / Nashta" },
+      { id: "tpl_bus", type: "expense", category: "Transport", amount: 30, note: "Bus / Metro" },
+      { id: "tpl_net", type: "expense", category: "Mobile & Internet", amount: 200, note: "Mobile Pack" },
+      { id: "tpl_lunch", type: "expense", category: "Food & Snacks", amount: 120, note: "Lunch Outside" }
+    ];
+    const CW_DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    const cwRound2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+    const cwFmtAmt = (n) => {
+      const v = cwRound2(n);
+      return Number.isInteger(v) ? fmtInt(v) : fmtNum(v, 2);
+    };
+
+    /* ---- Loan Partial Repayment Helpers ---- */
+    function getLoanRepayments(item) {
+      return (item && Array.isArray(item.repayments)) ? item.repayments : [];
+    }
+    function getLoanRepaidTotal(item) {
+      return cwRound2(getLoanRepayments(item).reduce((s, r) => s + Number((r && r.amount) || 0), 0));
+    }
+    function getLoanRemaining(item) {
+      if (!item) return 0;
+      const orig = Math.max(0, Number(item.amount || 0));
+      if (item.type !== "borrowed" && item.type !== "lent") return cwRound2(orig);
+      if (item.settled) return 0;
+      return Math.max(0, cwRound2(orig - getLoanRepaidTotal(item)));
+    }
+    function getLoanStatus(item) {
+      if (!item || (item.type !== "borrowed" && item.type !== "lent")) return "normal";
+      const rem = getLoanRemaining(item);
+      if (item.settled || rem <= 0.004) return "settled";
+      if (getLoanRepaidTotal(item) > 0.004) return "partial";
+      return "active";
+    }
+
+    /* ---- Date & Range Helpers ---- */
+    function getCwMonthKey(y, m) {
+      return `${y}-${String(m + 1).padStart(2, "0")}`;
+    }
+    function getCwWeekBounds(anchorKey) {
+      const d = parseLocalDate(anchorKey);
+      const sun = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
+      const sat = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + 6);
+      return {
+        start: formatDateKey(sun.getFullYear(), sun.getMonth(), sun.getDate()),
+        end: formatDateKey(sat.getFullYear(), sat.getMonth(), sat.getDate())
+      };
+    }
+    function getCwRangeBounds() {
+      const t = getTodayInfo();
+      if (cwRangeMode === "today") return { start: t.key, end: t.key, label: "Today" };
+      if (cwRangeMode === "week") {
+        const wb = getCwWeekBounds(t.key);
+        const sD = parseLocalDate(wb.start), eD = parseLocalDate(wb.end);
+        return { start: wb.start, end: wb.end, label: `${sD.getDate()} ${SHORT_MONTHS[sD.getMonth()]} – ${eD.getDate()} ${SHORT_MONTHS[eD.getMonth()]}` };
+      }
+      if (cwRangeMode === "month") {
+        const dim = new Date(cwViewYear, cwViewMonth + 1, 0).getDate();
+        return {
+          start: formatDateKey(cwViewYear, cwViewMonth, 1),
+          end: formatDateKey(cwViewYear, cwViewMonth, dim),
+          label: `${MONTH_NAMES[cwViewMonth]} ${cwViewYear}`
+        };
+      }
+      return { start: "", end: "", label: "All Time" };
+    }
+    function formatCwDayHeading(ds) {
+      if (!ds || !/^\d{4}-\d{2}-\d{2}$/.test(ds)) return { num: "?", title: ds || "Unknown Date" };
+      const t = getTodayInfo().key;
+      const yest = addDaysToDateKey(t, -1);
+      const d = parseLocalDate(ds);
+      const shortDate = `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]}`;
+      const num = String(d.getDate());
+      if (ds === t) return { num, title: `Today · ${shortDate}` };
+      if (ds === yest) return { num, title: `Yesterday · ${shortDate}` };
+      return { num, title: `${shortDate} ${d.getFullYear()} · ${CW_DAY_NAMES[d.getDay()]}` };
+    }
+    function calcCwTotals(list) {
+      let inc = 0, exp = 0, bor = 0, len = 0, incCnt = 0, expCnt = 0, activeBorCnt = 0, activeLenCnt = 0;
+      (list || []).forEach((x) => {
+        if (!x) return;
+        const amt = Number(x.amount || 0);
+        if (x.type === "income") { inc += amt; incCnt++; }
+        else if (x.type === "expense") { exp += amt; expCnt++; }
+        else if (x.type === "borrowed") {
+          const rem = getLoanRemaining(x);
+          bor += rem;
+          if (rem > 0.004) activeBorCnt++;
+        } else if (x.type === "lent") {
+          const rem = getLoanRemaining(x);
+          len += rem;
+          if (rem > 0.004) activeLenCnt++;
+        }
+      });
+      inc = cwRound2(inc); exp = cwRound2(exp); bor = cwRound2(bor); len = cwRound2(len);
+      return {
+        inc, exp, bor, len,
+        net: cwRound2((inc + bor) - (exp + len)),
+        incCnt, expCnt, activeBorCnt, activeLenCnt
+      };
+    }
+
+    function setCwStripMode(mode) {
+      cwStripMode = mode;
+      renderPersonalCash();
+    }
+    function jumpCwStripToHistory() {
+      if (cwStripMode === "today") {
+        setCwHistDateMode("today");
+      } else if (cwStripMode === "yesterday") {
+        setCwHistDateMode("yesterday");
+      } else {
+        const t = getTodayInfo();
+        cwRangeMode = "month";
+        cwViewYear = t.year;
+        cwViewMonth = t.month;
+        cwHistDateMode = "all";
+        cwHistCustomDate = "";
+        const inp = document.getElementById("cwHistDateInput");
+        if (inp) inp.value = "";
+        renderPersonalCash();
+      }
+      const hc = document.getElementById("cwHistoryCard");
+      if (hc) hc.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function setCwRangeMode(mode) {
+      cwRangeMode = mode;
+      if (mode === "month") {
+        const t = getTodayInfo();
+        cwViewYear = t.year;
+        cwViewMonth = t.month;
+      }
+      cwHistDateMode = "all";
+      cwHistCustomDate = "";
+      const inp = document.getElementById("cwHistDateInput");
+      if (inp) inp.value = "";
+      renderPersonalCash();
+    }
+    function stepCwMonth(delta) {
+      cwRangeMode = "month";
+      cwViewMonth += delta;
+      if (cwViewMonth < 0) { cwViewMonth = 11; cwViewYear--; }
+      if (cwViewMonth > 11) { cwViewMonth = 0; cwViewYear++; }
+      cwHistDateMode = "all";
+      cwHistCustomDate = "";
+      const inp = document.getElementById("cwHistDateInput");
+      if (inp) inp.value = "";
+      renderPersonalCash();
+    }
+    function setCwHistDateMode(mode) {
+      cwHistDateMode = mode;
+      if (mode !== "custom") {
+        cwHistCustomDate = "";
+        const inp = document.getElementById("cwHistDateInput");
+        if (inp) inp.value = "";
+      }
+      renderPersonalCash();
+    }
+    function onCwHistDatePick(val) {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        setCwHistDateMode("all");
+        return;
+      }
+      cwHistDateMode = "custom";
+      cwHistCustomDate = val;
+      renderPersonalCash();
+    }
+    function toggleCwDayGroup(ds) {
+      if (_cwCollapsedDays.has(ds)) _cwCollapsedDays.delete(ds);
+      else _cwCollapsedDays.add(ds);
+      renderPersonalCash();
+    }
+    function toggleCwLoanDrawer(id) {
+      if (_cwExpandedLoans.has(id)) _cwExpandedLoans.delete(id);
+      else _cwExpandedLoans.add(id);
+      renderPersonalCash();
+    }
+
+    /* ---- Quick Templates, Quick Amount & Quick Date ---- */
+    function getCwTemplates() {
+      if (currentUserProfile && Array.isArray(currentUserProfile.cashTemplates)) {
+        return currentUserProfile.cashTemplates;
+      }
+      return DEFAULT_CW_TEMPLATES;
+    }
+    function renderCwTemplates() {
+      const listEl = document.getElementById("cwTemplatesList");
+      if (!listEl) return;
+      const tpls = getCwTemplates();
+      if (!tpls.length) {
+        listEl.innerHTML = `<span style="font-size:0.74rem; color:var(--text-muted);">No pinned templates yet. Fill the form and click <strong>+ Pin</strong>.</span>`;
+        return;
+      }
+      listEl.innerHTML = tpls.map((t) => {
+        const cls = t.type === "income" ? "is-inc" : (t.type === "expense" ? "is-exp" : "");
+        const sign = (t.type === "income" || t.type === "borrowed") ? "+" : "−";
+        const label = t.note || t.category;
+        return `<span class="cw-tpl-pill ${cls}">
+          <button type="button" class="cw-tpl-fill" title="Fill form with ${escText(label)}" onclick="applyCwTemplate('${escText(t.id)}', false)">
+            <span>${escText(label)}</span>
+            <span class="cw-tpl-amt">${sign}৳${cwFmtAmt(t.amount)}</span>
+          </button>
+          <button type="button" class="cw-tpl-go" title="Add instantly today" aria-label="Add ${escText(label)} instantly" onclick="applyCwTemplate('${escText(t.id)}', true)">+</button>
+          <button type="button" class="cw-tpl-del" title="Remove template" aria-label="Remove ${escText(label)}" onclick="deleteCwTemplate('${escText(t.id)}')">×</button>
+        </span>`;
+      }).join("");
+    }
+    async function applyCwTemplate(id, instantSave = false) {
+      const tpl = getCwTemplates().find((t) => t && t.id === id);
+      if (!tpl) return;
+      const todayKey = getTodayInfo().key;
+      if (instantSave) {
+        if (!currentAuthUser || !currentUserProfile) return;
+        const entry = {
+          id: genId("pc"),
+          type: tpl.type || "expense",
+          category: tpl.category || "Other Cost",
+          amount: Number(tpl.amount || 0),
+          date: todayKey,
+          note: tpl.note || tpl.category || ""
+        };
+        if (entry.type === "borrowed" || entry.type === "lent") {
+          entry.settled = false;
+          entry.repayments = [];
+        }
+        const nextList = [entry, ...(currentUserProfile.personalCash || [])];
+        await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: nextList });
+        showToast(`Logged ${entry.note} (৳${cwFmtAmt(entry.amount)})!`, {
+          type: "success",
+          onUndo: async () => {
+            const cur = currentUserProfile.personalCash || [];
+            await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: cur.filter((x) => x.id !== entry.id) });
+            showToast("Template entry removed!", "info");
+          }
+        });
+        return;
+      }
+      setCashEntryType(tpl.type || "expense");
+      const isLoan = tpl.type === "borrowed" || tpl.type === "lent";
+      if (isLoan) {
+        const pEl = document.getElementById("cashPerson");
+        if (pEl) pEl.value = tpl.category || "";
+      } else {
+        const cEl = document.getElementById("cashCategory");
+        if (cEl) {
+          if (!Array.from(cEl.options).some((o) => o.value === tpl.category)) {
+            const opt = document.createElement("option");
+            opt.value = tpl.category; opt.textContent = tpl.category;
+            cEl.appendChild(opt);
+          }
+          cEl.value = tpl.category;
+        }
+      }
+      const amtEl = document.getElementById("cashAmount");
+      if (amtEl) {
+        amtEl.value = tpl.amount;
+        amtEl.classList.remove("calc-input-flash");
+        void amtEl.offsetWidth;
+        amtEl.classList.add("calc-input-flash");
+      }
+      const noteEl = document.getElementById("cashNote");
+      if (noteEl) noteEl.value = tpl.note || "";
+      const dateEl = document.getElementById("cashDate");
+      if (dateEl) dateEl.value = todayKey;
+      syncCwFormDateChips();
+      showToast(`Filled "${tpl.note || tpl.category}" — tap Save!`, "info");
+    }
+    async function pinCurrentCashTemplate() {
+      if (!currentAuthUser || !currentUserProfile) return;
+      const isLoan = cashEntryType === "borrowed" || cashEntryType === "lent";
+      const category = isLoan ? document.getElementById("cashPerson").value.trim() : document.getElementById("cashCategory").value;
+      const amount = parseFloat(document.getElementById("cashAmount").value);
+      const note = document.getElementById("cashNote").value.trim() || category;
+      if (!category || !Number.isFinite(amount) || amount <= 0) {
+        return showToast("Enter category/person and amount first to pin.", "warn");
+      }
+      const cur = [...getCwTemplates()];
+      if (cur.length >= 12) return showToast("Max 12 quick templates. Remove one first.", "warn");
+      cur.push({ id: genId("tpl"), type: cashEntryType, category, amount: cwRound2(amount), note });
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { cashTemplates: cur });
+      showToast(`Pinned "${note}" (৳${cwFmtAmt(amount)})!`, "success");
+    }
+    async function deleteCwTemplate(id) {
+      if (!currentAuthUser || !currentUserProfile) return;
+      const next = getCwTemplates().filter((t) => t && t.id !== id);
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { cashTemplates: next });
+      showToast("Template removed.", "info");
+    }
+    async function resetCwTemplates() {
+      if (!currentAuthUser || !currentUserProfile) return;
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { cashTemplates: DEFAULT_CW_TEMPLATES.map((t) => ({ ...t })) });
+      showToast("Default templates restored!", "success");
+    }
+    function cwAddQuickAmount(val) {
+      const inp = document.getElementById("cashAmount");
+      if (!inp) return;
+      if (val === 0) { inp.value = ""; inp.focus(); return; }
+      const cur = parseFloat(inp.value);
+      const next = cwRound2((Number.isFinite(cur) && cur > 0 ? cur : 0) + val);
+      inp.value = next;
+      inp.classList.remove("calc-input-flash");
+      void inp.offsetWidth;
+      inp.classList.add("calc-input-flash");
+    }
+    function cwSetFormDateOffset(offsetDays) {
+      const inp = document.getElementById("cashDate");
+      if (!inp) return;
+      inp.value = addDaysToDateKey(getTodayInfo().key, offsetDays);
+      syncCwFormDateChips();
+    }
+    function syncCwFormDateChips() {
+      const inp = document.getElementById("cashDate");
+      const v = inp ? inp.value : "";
+      const t = getTodayInfo().key;
+      const b0 = document.getElementById("cwQDate0");
+      const b1 = document.getElementById("cwQDate1");
+      const b2 = document.getElementById("cwQDate2");
+      if (b0) b0.classList.toggle("active", v === t);
+      if (b1) b1.classList.toggle("active", v === addDaysToDateKey(t, -1));
+      if (b2) b2.classList.toggle("active", v === addDaysToDateKey(t, -2));
+    }
 
     function setCashEntryType(type) {
       cashEntryType = type;
@@ -6245,6 +7812,7 @@
       else if (type === "expense") { subBtn.className = "btn btn-primary btn-full"; subBtn.innerHTML = `${ico("minus")} Add Expense`; }
       else if (type === "borrowed") { subBtn.className = "btn btn-amber btn-full"; subBtn.innerHTML = `${ico("arrowDownLeft")} Save Borrowed (নিসি)`; }
       else { subBtn.className = "btn btn-violet btn-full"; subBtn.innerHTML = `${ico("arrowUpRight")} Save Lent (দিসি)`; }
+      subBtn.style.borderRadius = "20px 12px 20px 12px";
 
       if (!isLoan) {
         const catSel = document.getElementById("cashCategory");
@@ -6270,16 +7838,46 @@
       e.preventDefault();
       const isLoan = cashEntryType === "borrowed" || cashEntryType === "lent";
       const category = isLoan ? document.getElementById("cashPerson").value.trim() : document.getElementById("cashCategory").value;
-      const amount = parseFloat(document.getElementById("cashAmount").value);
+      const amount = cwRound2(parseFloat(document.getElementById("cashAmount").value));
+      if (!Number.isFinite(amount) || amount <= 0) return showToast("Enter a valid positive amount.", "warn");
       const date = document.getElementById("cashDate").value || getTodayInfo().key;
       const note = document.getElementById("cashNote").value.trim() || (cashEntryType === "borrowed" ? "Haolat Nisi" : cashEntryType === "lent" ? "Haolat Disi" : category);
+      const entry = { id: genId("pc"), type: cashEntryType, category, amount, date, note };
+      if (isLoan) { entry.settled = false; entry.repayments = []; }
       await updateDoc(doc(db, "users", currentAuthUser.uid), {
-        personalCash: [{ id: genId("pc"), type: cashEntryType, category, amount, date, note }, ...(currentUserProfile.personalCash || [])]
+        personalCash: [entry, ...(currentUserProfile.personalCash || [])]
       });
       document.getElementById("cashAmount").value = "";
       document.getElementById("cashNote").value = "";
       document.getElementById("cashPerson").value = "";
-      showToast("Saved to My Cash!");
+      showToast("Saved to My Cash!", "success");
+    }
+
+    async function duplicatePersonalCashEntry(id) {
+      if (!currentAuthUser || !currentUserProfile) return;
+      const list = currentUserProfile.personalCash || [];
+      const src = list.find((x) => x && x.id === id);
+      if (!src) return;
+      const todayKey = getTodayInfo().key;
+      const isLoan = src.type === "borrowed" || src.type === "lent";
+      const copy = {
+        id: genId("pc"),
+        type: src.type,
+        category: src.category,
+        amount: Number(src.amount || 0),
+        date: todayKey,
+        note: src.note || ""
+      };
+      if (isLoan) { copy.settled = false; copy.repayments = []; }
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: [copy, ...list] });
+      showToast(`Duplicated "${copy.category}" (৳${cwFmtAmt(copy.amount)}) to Today!`, {
+        type: "success",
+        onUndo: async () => {
+          const cur = currentUserProfile.personalCash || [];
+          await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: cur.filter((x) => x.id !== copy.id) });
+          showToast("Duplicate removed!", "info");
+        }
+      });
     }
 
     async function deletePersonalCashEntry(id) {
@@ -6289,7 +7887,7 @@
       const removed = list[removedIdx];
       const ok = await uiConfirm({
         title: "Delete Transaction?",
-        message: `Remove "${removed.category}" (৳${fmtInt(removed.amount)}) from My Cash?`,
+        message: `Remove "${removed.category}" (৳${cwFmtAmt(removed.amount)}) from My Cash?`,
         confirmText: "Delete",
         danger: true
       });
@@ -6318,6 +7916,147 @@
       showToast(nowItem && nowItem.settled ? "Marked as settled!" : "Reopened as active!", "success");
     }
 
+    /* ---- Partial Pay / Receive Modal & Repayment History ---- */
+    function openCwPartialModal(loanId) {
+      if (!currentUserProfile) return;
+      const item = (currentUserProfile.personalCash || []).find((x) => x && x.id === loanId);
+      if (!item || (item.type !== "borrowed" && item.type !== "lent")) return;
+      _cwPartialLoanId = loanId;
+      document.getElementById("cwPartialDate").value = getTodayInfo().key;
+      document.getElementById("cwPartialAmt").value = "";
+      document.getElementById("cwPartialNote").value = "";
+      renderCwPartialModal();
+      openModal("cwPartialModal");
+      setTimeout(() => {
+        const amt = document.getElementById("cwPartialAmt");
+        if (amt) amt.focus();
+      }, 60);
+    }
+
+    function renderCwPartialModal() {
+      if (!currentUserProfile || !_cwPartialLoanId) return;
+      const item = (currentUserProfile.personalCash || []).find((x) => x && x.id === _cwPartialLoanId);
+      if (!item) { closeModal("cwPartialModal"); return; }
+
+      const isBor = item.type === "borrowed";
+      const orig = Number(item.amount || 0);
+      const reps = getLoanRepayments(item);
+      const repaid = getLoanRepaidTotal(item);
+      const rem = item.settled ? 0 : Math.max(0, cwRound2(orig - repaid));
+
+      document.getElementById("cwPartialTitle").innerHTML = `${ico(isBor ? "arrowDownLeft" : "arrowUpRight")} ${isBor ? "Partial Pay Back (শোধ)" : "Partial Receive (ফেরত)"}`;
+      document.getElementById("cwPartialMeta").innerHTML = `<strong>${escText(item.category)}</strong> · ${escText(item.date)} · ${escText(item.note || (isBor ? "Haolat Nisi" : "Haolat Disi"))}`;
+      document.getElementById("cwPsOrig").textContent = `৳${cwFmtAmt(orig)}`;
+      document.getElementById("cwPsPaidLbl").textContent = isBor ? "Paid Back" : "Received";
+      document.getElementById("cwPsPaid").textContent = `৳${cwFmtAmt(repaid)}`;
+      document.getElementById("cwPsLeft").textContent = `৳${cwFmtAmt(rem)}`;
+      document.getElementById("cwPartialAmtLabel").textContent = isBor ? "Amount Paying Back (৳)" : "Amount Received Back (৳)";
+
+      const subBtn = document.getElementById("cwPartialSubmitBtn");
+      subBtn.className = `btn ${isBor ? "btn-amber" : "btn-violet"} btn-full`;
+      subBtn.disabled = rem <= 0.004;
+      subBtn.textContent = rem <= 0.004 ? "Already Settled" : (isBor ? "Save Partial Pay" : "Save Partial Receive");
+
+      const quickWrap = document.getElementById("cwPartialQuickChips");
+      if (rem > 0.004) {
+        const candidates = [];
+        [100, 200, 500].forEach((v) => { if (v < rem) candidates.push({ lbl: `৳${v}`, val: v }); });
+        const half = cwRound2(rem / 2);
+        if (half >= 1 && !candidates.some((c) => Math.abs(c.val - half) < 1)) candidates.push({ lbl: `Half (৳${cwFmtAmt(half)})`, val: half });
+        candidates.push({ lbl: `Full (৳${cwFmtAmt(rem)})`, val: rem });
+        quickWrap.innerHTML = candidates.slice(0, 5).map((c) =>
+          `<button type="button" class="cw-amt-chip" onclick="setCwPartialQuickAmt(${c.val})">${escText(c.lbl)}</button>`
+        ).join("");
+      } else {
+        quickWrap.innerHTML = "";
+      }
+
+      const histEl = document.getElementById("cwPartialHistoryList");
+      if (!reps.length) {
+        histEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:6px 2px;">No partial payments logged yet.</div>`;
+      } else {
+        const sortedReps = [...reps].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        histEl.innerHTML = sortedReps.map((r) => `
+          <div class="cw-repay-item">
+            <div style="min-width:0;">
+              <strong class="mono" style="color:var(--pos-col);">+৳${cwFmtAmt(r.amount)}</strong>
+              <span class="mono" style="color:var(--text-muted); margin-left:6px;">${escText(r.date || "")}</span>
+              ${r.note ? `<div style="color:var(--text-muted); font-size:0.72rem; margin-top:1px;">${escText(r.note)}</div>` : ""}
+            </div>
+            <button type="button" class="cw-repay-del" aria-label="Remove payment" title="Remove this repayment" onclick="deleteCwRepayment('${escText(item.id)}', '${escText(r.id)}')">×</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function setCwPartialQuickAmt(val) {
+      const inp = document.getElementById("cwPartialAmt");
+      if (inp) { inp.value = cwRound2(val); inp.focus(); }
+    }
+
+    async function submitCwPartialRepay(e) {
+      e.preventDefault();
+      if (!currentAuthUser || !currentUserProfile || !_cwPartialLoanId) return;
+      const list = currentUserProfile.personalCash || [];
+      const item = list.find((x) => x && x.id === _cwPartialLoanId);
+      if (!item) return;
+
+      const amt = cwRound2(parseFloat(document.getElementById("cwPartialAmt").value));
+      const date = document.getElementById("cwPartialDate").value || getTodayInfo().key;
+      const note = document.getElementById("cwPartialNote").value.trim() || (item.type === "borrowed" ? "Partial Pay" : "Partial Receive");
+      const repaid = getLoanRepaidTotal(item);
+      const rem = item.settled ? 0 : Math.max(0, cwRound2(Number(item.amount || 0) - repaid));
+
+      if (!Number.isFinite(amt) || amt <= 0) return showToast("Enter a valid positive amount.", "warn");
+      if (rem <= 0.004) return showToast("This haolat is already settled.", "warn");
+      if (amt > rem + 0.004) return showToast(`Maximum remaining amount is ৳${cwFmtAmt(rem)}.`, "warn");
+
+      const repEntry = { id: genId("rp"), amount: Math.min(amt, rem), date, note, createdAt: Date.now() };
+      const nextReps = [...getLoanRepayments(item), repEntry];
+      const nextTotalRepaid = cwRound2(repaid + repEntry.amount);
+      const nextRem = Math.max(0, cwRound2(Number(item.amount || 0) - nextTotalRepaid));
+      const isNowSettled = nextRem <= 0.004;
+
+      const updated = list.map((x) => x.id !== item.id ? x : { ...x, repayments: nextReps, settled: isNowSettled });
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
+      _cwExpandedLoans.add(item.id);
+      document.getElementById("cwPartialAmt").value = "";
+      document.getElementById("cwPartialNote").value = "";
+      renderCwPartialModal();
+      if (isNowSettled) {
+        showToast(`${item.category} fully settled!`, "success");
+        closeModal("cwPartialModal");
+      } else {
+        showToast(`Logged ৳${cwFmtAmt(repEntry.amount)} · ৳${cwFmtAmt(nextRem)} remaining!`, "success");
+      }
+    }
+
+    async function deleteCwRepayment(loanId, repId) {
+      if (!currentAuthUser || !currentUserProfile) return;
+      const list = currentUserProfile.personalCash || [];
+      const item = list.find((x) => x && x.id === loanId);
+      if (!item) return;
+      const target = getLoanRepayments(item).find((r) => r && r.id === repId);
+      if (!target) return;
+      const ok = await uiConfirm({
+        title: "Remove Partial Payment?",
+        message: `Remove ৳${cwFmtAmt(target.amount)} (${target.date}) from ${item.category}'s repayment history?`,
+        confirmText: "Remove",
+        danger: true
+      });
+      if (!ok) return;
+      const nextReps = getLoanRepayments(item).filter((r) => r && r.id !== repId);
+      const nextRepaid = cwRound2(nextReps.reduce((s, r) => s + Number(r.amount || 0), 0));
+      const nextSettled = cwRound2(Number(item.amount || 0) - nextRepaid) <= 0.004;
+      const updated = list.map((x) => x.id !== loanId ? x : { ...x, repayments: nextReps, settled: nextSettled });
+      await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
+      showToast("Partial payment removed.", "info");
+      if (_cwPartialLoanId === loanId && !document.getElementById("cwPartialModal").classList.contains("hidden")) {
+        renderCwPartialModal();
+      }
+    }
+
+    /* ---- Edit Cash Modal ---- */
     function onEditCashTypeChange(selectedCat = "") {
       const type = document.getElementById("editCashType").value;
       const isLoan = type === "borrowed" || type === "lent";
@@ -6354,18 +8093,199 @@
       const type = document.getElementById("editCashType").value;
       const isLoan = type === "borrowed" || type === "lent";
       const category = isLoan ? document.getElementById("editCashPerson").value.trim() : document.getElementById("editCashCategory").value;
-      const amount = parseFloat(document.getElementById("editCashAmount").value);
+      const amount = cwRound2(parseFloat(document.getElementById("editCashAmount").value));
       const date = document.getElementById("editCashDate").value;
       const note = document.getElementById("editCashNote").value.trim();
 
-      const updated = (currentUserProfile.personalCash || []).map((x) =>
-        x.id !== id ? x : { ...x, type, category, amount, date, note, settled: isLoan ? !!x.settled : false }
-      );
+      const updated = (currentUserProfile.personalCash || []).map((x) => {
+        if (x.id !== id) return x;
+        if (!isLoan) return { ...x, type, category, amount, date, note, settled: false, repayments: [] };
+        const reps = getLoanRepayments(x);
+        const repaid = cwRound2(reps.reduce((s, r) => s + Number(r.amount || 0), 0));
+        const nextSettled = amount <= repaid + 0.004 ? true : !!x.settled;
+        return { ...x, type, category, amount, date, note, repayments: reps, settled: nextSettled };
+      });
       await updateDoc(doc(db, "users", currentAuthUser.uid), { personalCash: updated });
       closeModal("editCashModal");
       showToast("Transaction updated!", "success");
     }
 
+    /* ---- JSON Backup / Restore ---- */
+    function exportMyCashJSON() {
+      if (!currentUserProfile) return;
+      const payload = {
+        app: "MessWallet",
+        type: "personalCashBackup",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        accountName: currentUserProfile.name || "Member",
+        personalCash: currentUserProfile.personalCash || [],
+        cashTemplates: getCwTemplates()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `MessWallet_CashBackup_${getTodayInfo().key}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`JSON backup downloaded (${payload.personalCash.length} entries)!`, "success");
+    }
+
+    function triggerImportMyCashJSON() {
+      const inp = document.getElementById("cwJsonFileInput");
+      if (!inp) return;
+      inp.value = "";
+      inp.click();
+    }
+
+    function sanitizeCwEntry(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const type = String(raw.type || "").toLowerCase().trim();
+      if (!["income", "expense", "borrowed", "lent"].includes(type)) return null;
+      const amount = cwRound2(parseFloat(raw.amount));
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      let date = String(raw.date || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}T/.test(date)) date = date.slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+      const category = String(raw.category || "").trim() || (type === "income" ? "Other Income" : type === "expense" ? "Other Cost" : "Unknown");
+      const note = String(raw.note || "").trim();
+      const id = String(raw.id || "").trim() || genId("pc");
+      const out = { id, type, category, amount, date, note };
+      if (type === "borrowed" || type === "lent") {
+        const rawReps = Array.isArray(raw.repayments) ? raw.repayments : [];
+        const reps = rawReps.map((r) => {
+          if (!r || typeof r !== "object") return null;
+          const rAmt = cwRound2(parseFloat(r.amount));
+          if (!Number.isFinite(rAmt) || rAmt <= 0) return null;
+          const rDate = /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? String(r.date) : date;
+          return {
+            id: String(r.id || "").trim() || genId("rp"),
+            amount: rAmt,
+            date: rDate,
+            note: String(r.note || "").trim(),
+            createdAt: Number(r.createdAt) || Date.now()
+          };
+        }).filter(Boolean);
+        out.repayments = reps;
+        const repaidSum = cwRound2(reps.reduce((s, r) => s + r.amount, 0));
+        out.settled = !!raw.settled || repaidSum >= amount - 0.004;
+      }
+      return out;
+    }
+
+    function sanitizeCwTemplate(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const type = String(raw.type || "").toLowerCase().trim();
+      if (!["income", "expense", "borrowed", "lent"].includes(type)) return null;
+      const amount = cwRound2(parseFloat(raw.amount));
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      const category = String(raw.category || "").trim();
+      if (!category) return null;
+      return {
+        id: String(raw.id || "").trim() || genId("tpl"),
+        type,
+        category,
+        amount,
+        note: String(raw.note || "").trim()
+      };
+    }
+
+    async function onCwJsonFileSelected(e) {
+      const file = e && e.target && e.target.files ? e.target.files[0] : null;
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const rawArr = Array.isArray(parsed)
+          ? parsed
+          : (parsed && Array.isArray(parsed.personalCash) ? parsed.personalCash : null);
+        if (!rawArr) return showToast("Invalid JSON format. Missing personalCash array.", "error");
+
+        const validEntries = [];
+        let skipped = 0;
+        rawArr.forEach((item) => {
+          const clean = sanitizeCwEntry(item);
+          if (clean) validEntries.push(clean);
+          else skipped++;
+        });
+        if (!validEntries.length) return showToast("No valid cash entries found in this JSON file.", "error");
+
+        const rawTpls = (!Array.isArray(parsed) && Array.isArray(parsed.cashTemplates)) ? parsed.cashTemplates : [];
+        const validTpls = rawTpls.map(sanitizeCwTemplate).filter(Boolean).slice(0, 12);
+
+        const existingIds = new Set((currentUserProfile.personalCash || []).map((x) => x.id));
+        const newCount = validEntries.filter((x) => !existingIds.has(x.id)).length;
+        const dupCount = validEntries.length - newCount;
+
+        _cwPendingRestore = { fileName: file.name, entries: validEntries, templates: validTpls, skipped };
+        document.getElementById("cwRestoreFileLabel").textContent = `File: ${file.name}${skipped ? ` (${skipped} invalid skipped)` : ""}`;
+        document.getElementById("cwResValidCnt").textContent = String(validEntries.length);
+        document.getElementById("cwResNewCnt").textContent = String(newCount);
+        document.getElementById("cwResDupCnt").textContent = String(dupCount);
+        document.getElementById("cwResTplCnt").textContent = String(validTpls.length);
+        openModal("cwRestoreModal");
+      } catch (err) {
+        showToast("Could not read JSON: " + err.message, "error");
+      }
+    }
+
+    async function applyCwJsonRestore(mode) {
+      if (!currentAuthUser || !currentUserProfile || !_cwPendingRestore) return;
+      const pending = _cwPendingRestore;
+      const prevCash = [...(currentUserProfile.personalCash || [])];
+      const prevTpls = currentUserProfile.cashTemplates ? [...currentUserProfile.cashTemplates] : null;
+
+      if (mode === "replace" && prevCash.length > 0) {
+        const ok = await uiConfirm({
+          title: "Replace All Cash Data?",
+          message: `Overwrite ${prevCash.length} existing entries with ${pending.entries.length} entries from "${pending.fileName}"?`,
+          confirmText: "Replace All",
+          danger: true
+        });
+        if (!ok) return;
+      }
+
+      let nextCash = [];
+      let msg = "";
+      const payload = {};
+      if (mode === "merge") {
+        const existingIds = new Set(prevCash.map((x) => x.id));
+        const toAdd = pending.entries.filter((x) => !existingIds.has(x.id));
+        nextCash = [...toAdd, ...prevCash];
+        msg = `Merged ${toAdd.length} new entries!`;
+        if (pending.templates.length) {
+          const curTpls = [...getCwTemplates()];
+          const tIds = new Set(curTpls.map((t) => t.id));
+          pending.templates.forEach((t) => { if (!tIds.has(t.id) && curTpls.length < 12) curTpls.push(t); });
+          payload.cashTemplates = curTpls;
+        }
+      } else {
+        nextCash = pending.entries;
+        msg = `Restored ${nextCash.length} entries (Replace All)!`;
+        if (pending.templates.length) payload.cashTemplates = pending.templates;
+      }
+
+      nextCash.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      payload.personalCash = nextCash;
+
+      await updateDoc(doc(db, "users", currentAuthUser.uid), payload);
+      _cwPendingRestore = null;
+      closeModal("cwRestoreModal");
+      showToast(msg, {
+        type: "success",
+        onUndo: async () => {
+          const restoreObj = { personalCash: prevCash };
+          if (prevTpls !== null) restoreObj.cashTemplates = prevTpls;
+          await updateDoc(doc(db, "users", currentAuthUser.uid), restoreObj);
+          showToast("Previous wallet data restored!", "info");
+        }
+      });
+    }
+
+    /* ---- Letter Report & CSV ---- */
     function getFilteredCashReportEntries() {
       const all = (currentUserProfile && currentUserProfile.personalCash) || [];
       const start = document.getElementById("cashRepStart").value;
@@ -6400,11 +8320,11 @@
       const borList = list.filter((x) => x.type === "borrowed");
       const lenList = list.filter((x) => x.type === "lent");
 
-      const inc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const exp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const bor = borList.filter((x) => !x.settled).reduce((s, x) => s + Number(x.amount || 0), 0);
-      const len = lenList.filter((x) => !x.settled).reduce((s, x) => s + Number(x.amount || 0), 0);
-      const net = (inc + bor) - (exp + len);
+      const inc = cwRound2(incList.reduce((s, x) => s + Number(x.amount || 0), 0));
+      const exp = cwRound2(expList.reduce((s, x) => s + Number(x.amount || 0), 0));
+      const bor = cwRound2(borList.reduce((s, x) => s + getLoanRemaining(x), 0));
+      const len = cwRound2(lenList.reduce((s, x) => s + getLoanRemaining(x), 0));
+      const net = cwRound2((inc + bor) - (exp + len));
 
       document.getElementById("cashLetterYear").textContent = t.year;
       document.getElementById("cashLetterHolder").textContent = currentUserProfile.name || "Member";
@@ -6415,11 +8335,11 @@
       document.getElementById("cashLetterIssued").textContent = `${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
       document.getElementById("cashLetterFooterLeft").textContent = `${currentUserProfile.name || "Member"} · generated ${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
 
-      document.getElementById("clSumInc").textContent = `৳${fmtInt(inc)}`;
-      document.getElementById("clSumExp").textContent = `৳${fmtInt(exp)}`;
-      document.getElementById("clSumBor").textContent = `৳${fmtInt(bor)}`;
-      document.getElementById("clSumLen").textContent = `৳${fmtInt(len)}`;
-      document.getElementById("clSumNet").textContent = `${net >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(net))}`;
+      document.getElementById("clSumInc").textContent = `৳${cwFmtAmt(inc)}`;
+      document.getElementById("clSumExp").textContent = `৳${cwFmtAmt(exp)}`;
+      document.getElementById("clSumBor").textContent = `৳${cwFmtAmt(bor)}`;
+      document.getElementById("clSumLen").textContent = `৳${cwFmtAmt(len)}`;
+      document.getElementById("clSumNet").textContent = `${net >= 0 ? "৳" : "-৳"}${cwFmtAmt(Math.abs(net))}`;
 
       const sections = [
         { key: "income",   title: "Income Summary",   colHeader: "CATEGORY",      color: "#1e7145", sign: "+", items: incList, total: inc },
@@ -6437,16 +8357,26 @@
 
       container.innerHTML = activeSections.map((sec) => {
         const rowsHtml = sec.items.length
-          ? sec.items.map((item) => `
-              <tr style="${item.settled ? "opacity:0.55; text-decoration:line-through;" : ""}">
+          ? sec.items.map((item) => {
+              const isLoan = item.type === "borrowed" || item.type === "lent";
+              const st = isLoan ? getLoanStatus(item) : "normal";
+              const rem = isLoan ? getLoanRemaining(item) : Number(item.amount || 0);
+              const repaid = isLoan ? getLoanRepaidTotal(item) : 0;
+              const statusSuffix = st === "settled"
+                ? " (Settled)"
+                : (st === "partial" ? ` (Partial · Paid ৳${cwFmtAmt(repaid)} / Left ৳${cwFmtAmt(rem)})` : "");
+              const dispAmt = st === "partial" ? rem : Number(item.amount || 0);
+              return `
+              <tr style="${st === "settled" ? "opacity:0.55; text-decoration:line-through;" : ""}">
                 <td style="text-align:left;">${escText(item.date)}</td>
-                <td style="text-align:left;">${escText(item.category)}${item.settled ? " (Settled)" : ""}</td>
+                <td style="text-align:left;">${escText(item.category)}${escText(statusSuffix)}</td>
                 <td style="text-align:left;">${escText(item.note || "—")}</td>
-                <td style="text-align:right; color:${sec.color};"><b>${sec.sign}${fmtInt(item.amount)}</b></td>
-              </tr>`).join("") +
+                <td style="text-align:right; color:${sec.color};"><b>${sec.sign}${cwFmtAmt(dispAmt)}</b></td>
+              </tr>`;
+            }).join("") +
             `<tr class="rep-total-row">
               <td colspan="3" style="text-align:left;">Total ${sec.title} (${sec.items.length} entries)</td>
-              <td style="text-align:right; color:${sec.color};">${sec.sign}৳${fmtInt(sec.total)}</td>
+              <td style="text-align:right; color:${sec.color};">${sec.sign}৳${cwFmtAmt(sec.total)}</td>
             </tr>`
           : `<tr><td colspan="4" style="text-align:center; padding:12px; color:#6b6a64;">No ${sec.key} records in this period.</td></tr>`;
 
@@ -6457,9 +8387,9 @@
               <thead>
                 <tr>
                   <th style="width:18%;">DATE</th>
-                  <th style="text-align:left; width:28%;">${sec.colHeader}</th>
+                  <th style="text-align:left; width:30%;">${sec.colHeader}</th>
                   <th style="text-align:left;">NOTE</th>
-                  <th style="text-align:right; width:20%;">AMOUNT (৳)</th>
+                  <th style="text-align:right; width:18%;">AMOUNT (৳)</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
@@ -6472,10 +8402,15 @@
       const list = getFilteredCashReportEntries();
       if (!list.length) return showToast("No records to export.");
       const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const rows = [["Date", "Type", "Category / Person", "Note", "Signed Amount (BDT)"]];
+      const rows = [["Date", "Type", "Category / Person", "Note", "Signed Amount (BDT)", "Status", "Repaid", "Remaining"]];
       list.forEach((x) => {
+        const isLoan = x.type === "borrowed" || x.type === "lent";
         const sign = (x.type === "income" || x.type === "borrowed") ? 1 : -1;
-        rows.push([x.date, x.type.toUpperCase(), x.category, x.note || "", sign * Number(x.amount || 0)]);
+        const st = isLoan ? getLoanStatus(x) : "normal";
+        const repaid = isLoan ? getLoanRepaidTotal(x) : 0;
+        const rem = isLoan ? getLoanRemaining(x) : Number(x.amount || 0);
+        const signedVal = isLoan ? (st === "settled" ? 0 : sign * rem) : sign * Number(x.amount || 0);
+        rows.push([x.date, x.type.toUpperCase(), x.category, x.note || "", signedVal, st.toUpperCase(), repaid, isLoan ? rem : ""]);
       });
       const csv = "\uFEFF" + rows.map((r) => r.map(esc).join(",")).join("\r\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -6500,31 +8435,107 @@
 
     function renderPersonalCash() {
       if (!currentUserProfile) return;
-      const entries = currentUserProfile.personalCash || [];
-      const incList = entries.filter((x) => x.type === "income");
-      const expList = entries.filter((x) => x.type === "expense");
-      const borList = entries.filter((x) => x.type === "borrowed");
-      const lenList = entries.filter((x) => x.type === "lent");
+      const t = getTodayInfo();
+      const allEntries = currentUserProfile.personalCash || [];
 
-      const activeBorList = borList.filter((x) => !x.settled);
-      const activeLenList = lenList.filter((x) => !x.settled);
-      const totalInc = incList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalExp = expList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalBor = activeBorList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const totalLen = activeLenList.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const netBal = (totalInc + totalBor) - (totalExp + totalLen);
+      // Populate Haolat person autocomplete datalist
+      const dl = document.getElementById("cwPersonSuggestions");
+      if (dl) {
+        const uniqPeople = Array.from(new Set(
+          allEntries.filter((x) => x && (x.type === "borrowed" || x.type === "lent") && x.category).map((x) => String(x.category).trim())
+        )).sort((a, b) => a.localeCompare(b));
+        dl.innerHTML = uniqPeople.map((p) => `<option value="${escText(p)}"></option>`).join("");
+      }
 
-      setAnimatedValue("cashKpiInc", totalInc, (v) => `৳${fmtInt(v)}`);
-      document.getElementById("cashKpiIncSub").textContent = `${incList.length} entries`;
-      setAnimatedValue("cashKpiExp", totalExp, (v) => `৳${fmtInt(v)}`);
-      document.getElementById("cashKpiExpSub").textContent = `${expList.length} entries`;
-      setAnimatedValue("cashKpiBor", totalBor, (v) => `৳${fmtInt(v)}`);
-      document.getElementById("cashKpiBorSub").textContent = `${activeBorList.length} active (owe)`;
-      setAnimatedValue("cashKpiLen", totalLen, (v) => `৳${fmtInt(v)}`);
-      document.getElementById("cashKpiLenSub").textContent = `${activeLenList.length} active (get)`;
-      setAnimatedValue("cashKpiBal", netBal, (v) => `${v >= 0 ? "৳" : "-৳"}${fmtInt(Math.abs(v))}`);
-      document.getElementById("cashKpiBal").style.color = netBal >= 0 ? "var(--pos-col)" : "var(--neg-col)";
+      // 1. Top Today / Yesterday / This Month Strip
+      const curMk = getCwMonthKey(t.year, t.month);
+      const yestKey = addDaysToDateKey(t.key, -1);
+      const stripList = allEntries.filter((x) => {
+        if (!x || !x.date) return false;
+        if (cwStripMode === "today") return x.date === t.key;
+        if (cwStripMode === "yesterday") return x.date === yestKey;
+        return x.date.slice(0, 7) === curMk;
+      });
+      const stTotals = calcCwTotals(stripList);
+      const stFlowNet = cwRound2(stTotals.inc - stTotals.exp);
+      const stLblMap = { today: "Today:", yesterday: "Yesterday:", month: `${SHORT_MONTHS[t.month]}:` };
+      const stLblEl = document.getElementById("cwStripLabel");
+      if (stLblEl) stLblEl.textContent = stLblMap[cwStripMode] || "Today:";
+      const stIncEl = document.getElementById("cwStripInc");
+      if (stIncEl) stIncEl.textContent = `+৳${cwFmtAmt(stTotals.inc)} Income`;
+      const stExpEl = document.getElementById("cwStripExp");
+      if (stExpEl) stExpEl.textContent = `−৳${cwFmtAmt(stTotals.exp)} Expense`;
+      const stNetEl = document.getElementById("cwStripNet");
+      if (stNetEl) {
+        stNetEl.textContent = `Net ${stFlowNet >= 0 ? "+" : "−"}৳${cwFmtAmt(Math.abs(stFlowNet))}`;
+        stNetEl.className = `cw-stat-pill is-net ${stFlowNet < 0 ? "is-neg" : ""}`;
+      }
+      ["today", "yesterday", "month"].forEach((m) => {
+        const bid = m === "today" ? "cwStripBtnToday" : (m === "yesterday" ? "cwStripBtnYest" : "cwStripBtnMonth");
+        const b = document.getElementById(bid);
+        if (b) b.classList.toggle("active", cwStripMode === m);
+      });
 
+      // 2. Month Switcher & Range Bar
+      const range = getCwRangeBounds();
+      const ml = document.getElementById("cwMonthLabel");
+      if (ml) ml.textContent = `${MONTH_NAMES[cwViewMonth]} ${cwViewYear}`;
+      [["today", "cwRngToday"], ["week", "cwRngWeek"], ["month", "cwRngMonth"], ["all", "cwRngAll"]].forEach(([m, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", cwRangeMode === m);
+      });
+
+      const periodEntries = (cwRangeMode === "all")
+        ? allEntries
+        : allEntries.filter((x) => x && x.date && x.date >= range.start && x.date <= range.end);
+
+      const openingEntries = (cwRangeMode === "all" || !range.start)
+        ? []
+        : allEntries.filter((x) => x && x.date && x.date < range.start);
+
+      const allTotals = calcCwTotals(allEntries);
+      const pTotals = calcCwTotals(periodEntries);
+      const openTotals = calcCwTotals(openingEntries);
+
+      const expList = periodEntries.filter((x) => x.type === "expense");
+      const totalInc = pTotals.inc;
+      const totalExp = pTotals.exp;
+      const totalBor = pTotals.bor;
+      const totalLen = pTotals.len;
+      const netBal = pTotals.net;
+
+      // Hero Balance reflects real Cash in Hand (opening carry-forward + period net)
+      const cashInHand = cwRangeMode === "all" ? allTotals.net : cwRound2(openTotals.net + pTotals.net);
+      setAnimatedValue("cashKpiBal", cashInHand, (v) => `${v >= 0 ? "৳" : "-৳"}${cwFmtAmt(Math.abs(v))}`);
+      const balEl = document.getElementById("cashKpiBal");
+      if (balEl) balEl.className = `cw-hero-val mono ${cashInHand < 0 ? "is-neg" : "is-pos"}`;
+      const carryChip = document.getElementById("cwCarryChip");
+      const pNetChip = document.getElementById("cwPeriodNetChip");
+      if (carryChip) {
+        carryChip.textContent = cwRangeMode === "all"
+          ? `${allEntries.length} total entries`
+          : `Opening: ${openTotals.net >= 0 ? "৳" : "-৳"}${cwFmtAmt(Math.abs(openTotals.net))}`;
+      }
+      if (pNetChip) {
+        pNetChip.textContent = cwRangeMode === "all"
+          ? "All-time cash"
+          : `${range.label} net: ${pTotals.net >= 0 ? "+" : "−"}৳${cwFmtAmt(Math.abs(pTotals.net))}`;
+      }
+
+      setAnimatedValue("cashKpiInc", totalInc, (v) => `৳${cwFmtAmt(v)}`);
+      document.getElementById("cashKpiIncSub").textContent = `${pTotals.incCnt} entr${pTotals.incCnt === 1 ? "y" : "ies"} · ${cwRangeMode === "all" ? "all time" : range.label}`;
+      setAnimatedValue("cashKpiExp", totalExp, (v) => `৳${cwFmtAmt(v)}`);
+      document.getElementById("cashKpiExpSub").textContent = `${pTotals.expCnt} entr${pTotals.expCnt === 1 ? "y" : "ies"} · ${cwRangeMode === "all" ? "all time" : range.label}`;
+      setAnimatedValue("cashKpiBor", totalBor, (v) => `৳${cwFmtAmt(v)}`);
+      document.getElementById("cashKpiBorSub").textContent = (cwRangeMode !== "all" && allTotals.bor !== totalBor)
+        ? `${pTotals.activeBorCnt} in range · Total ৳${cwFmtAmt(allTotals.bor)}`
+        : `${pTotals.activeBorCnt} active (owe)`;
+      setAnimatedValue("cashKpiLen", totalLen, (v) => `৳${cwFmtAmt(v)}`);
+      document.getElementById("cashKpiLenSub").textContent = (cwRangeMode !== "all" && allTotals.len !== totalLen)
+        ? `${pTotals.activeLenCnt} in range · Total ৳${cwFmtAmt(allTotals.len)}`
+        : `${pTotals.activeLenCnt} active (get)`;
+
+      // 3. Existing Cash Flow Graph (VISUAL MARKUP & LOGIC UNTOUCHED!)
       const totalFlow = totalInc + totalExp + totalBor + totalLen;
       const spentPct = totalInc > 0 ? Math.min(100, Math.round((totalExp / totalInc) * 100)) : (totalExp > 0 ? 100 : 0);
       const savedPct = totalInc > 0 ? Math.max(0, Math.round(((totalInc - totalExp) / totalInc) * 100)) : 0;
@@ -6551,15 +8562,44 @@
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
       document.getElementById("cashCategoryBars").innerHTML = sortedCats.length ? sortedCats.map(([cat, val]) => {
         const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0, color = CAT_COLORS[cat] || "#C05800";
-        return `<div class="cat-bar-row"><div class="cat-bar-head"><span><strong>${cat}</strong> (${pct}%)</span><span class="mono" style="color:${color};font-weight:700;">৳${fmtInt(val)}</span></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
-      }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records yet.</p>`;
+        return `<div class="cat-bar-row"><div class="cat-bar-head"><span><strong>${escText(cat)}</strong> (${pct}%)</span><span class="mono" style="color:${color};font-weight:700;">৳${fmtInt(val)}</span></div><div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
+      }).join("") : `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">No expense records in this period.</p>`;
+
+      // 4. Templates & Quick Date Chips
+      renderCwTemplates();
+      syncCwFormDateChips();
+
+      // 5. History Date Filter Chips & Base Pool
+      [["all", "cwHistDateAll"], ["today", "cwHistDateToday"], ["yesterday", "cwHistDateYest"], ["week", "cwHistDateWeek"]].forEach(([m, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", cwHistDateMode === m);
+      });
+      const clrDateBtn = document.getElementById("cwHistDateClearBtn");
+      if (clrDateBtn) clrDateBtn.classList.toggle("hidden", cwHistDateMode === "all");
+
+      let histBase = periodEntries;
+      let histScopeLbl = cwRangeMode === "all" ? "All Time" : range.label;
+      if (cwHistDateMode === "today") {
+        histBase = allEntries.filter((x) => x && x.date === t.key);
+        histScopeLbl = `Today (${t.key})`;
+      } else if (cwHistDateMode === "yesterday") {
+        histBase = allEntries.filter((x) => x && x.date === yestKey);
+        histScopeLbl = `Yesterday (${yestKey})`;
+      } else if (cwHistDateMode === "week") {
+        const wb = getCwWeekBounds(t.key);
+        histBase = allEntries.filter((x) => x && x.date && x.date >= wb.start && x.date <= wb.end);
+        histScopeLbl = `This Week (${wb.start.slice(5)} to ${wb.end.slice(5)})`;
+      } else if (cwHistDateMode === "custom" && cwHistCustomDate) {
+        histBase = allEntries.filter((x) => x && x.date === cwHistCustomDate);
+        histScopeLbl = cwHistCustomDate;
+      }
 
       const qInput = document.getElementById("cashSearchInput");
       const q = qInput ? qInput.value.trim().toLowerCase() : "";
       const clrBtn = document.getElementById("btnClearCashSearch");
       if (clrBtn) clrBtn.classList.toggle("hidden", !q);
 
-      const filtered = entries
+      const filtered = histBase
         .filter((x) => cashHistoryFilter === "all" || x.type === cashHistoryFilter)
         .filter((x) => {
           if (!q) return true;
@@ -6569,31 +8609,148 @@
           ? (b.date || "").localeCompare(a.date || "")
           : (a.date || "").localeCompare(b.date || ""));
 
+      // Filtered Summary Strip
+      const fTotals = calcCwTotals(filtered);
+      const fFlowNet = cwRound2(fTotals.inc - fTotals.exp);
+      const sumBar = document.getElementById("cwHistSummaryBar");
+      if (sumBar) {
+        sumBar.innerHTML = `
+          <span><strong>${escText(histScopeLbl)}</strong> · ${filtered.length} entr${filtered.length === 1 ? "y" : "ies"}</span>
+          <span class="cw-today-metrics">
+            <span class="cw-stat-pill is-inc">+৳${cwFmtAmt(fTotals.inc)}</span>
+            <span class="cw-stat-pill is-exp">−৳${cwFmtAmt(fTotals.exp)}</span>
+            <span class="cw-stat-pill is-net ${fFlowNet < 0 ? "is-neg" : ""}">Net ${fFlowNet >= 0 ? "+" : "−"}৳${cwFmtAmt(Math.abs(fFlowNet))}</span>
+          </span>`;
+      }
+
+      // 6. Day-Grouped History Rendering
+      const groupWrap = document.getElementById("cwGroupedHistory");
+      if (!groupWrap) return;
+      if (!filtered.length) {
+        const hasAnyFilter = !!(q || cwHistDateMode !== "all" || cashHistoryFilter !== "all");
+        groupWrap.innerHTML = emptyStateHtml(hasAnyFilter
+          ? { icon: "search", title: "No matching transactions", subtitle: q ? `Nothing matched "${q}".` : `No entries in ${histScopeLbl}.`, ctaLabel: q ? "Clear Search" : "Show All Dates", ctaAction: q ? "clearSearch('cashSearchInput', renderPersonalCash)" : "setCwHistDateMode('all')" }
+          : { icon: "wallet", title: "No transactions yet", subtitle: "Log your first income, expense, or haolat entry above.", ctaLabel: "Add Entry", ctaAction: "document.getElementById('cashAmount').focus()" }
+        );
+        renderCashLetterReport();
+        return;
+      }
+
+      const groupsMap = new Map();
+      filtered.forEach((item) => {
+        const dk = item.date || "Unknown";
+        if (!groupsMap.has(dk)) groupsMap.set(dk, []);
+        groupsMap.get(dk).push(item);
+      });
+
       const typeMeta = {
         income:   { label: "Income",   icon: "plus",          sign: "+", cls: "bal-pos" },
         expense:  { label: "Expense",  icon: "minus",         sign: "−", cls: "bal-neg" },
         borrowed: { label: "Borrowed", icon: "arrowDownLeft", sign: "+", cls: "bal-pos" },
         lent:     { label: "Lent",     icon: "arrowUpRight",  sign: "−", cls: "bal-neg" }
       };
-      document.getElementById("cashHistoryBody").innerHTML = filtered.length ? filtered.map((item) => {
-        const tm = typeMeta[item.type] || typeMeta.expense;
-        const isLoan = item.type === "borrowed" || item.type === "lent";
-        const settleBtn = isLoan
-          ? `<button type="button" class="btn ${item.settled ? "btn-ghost" : "btn-emerald"} btn-sm" onclick="toggleCashSettled('${escText(item.id)}')" title="${item.settled ? "Mark Active" : "Mark Settled"}">${item.settled ? `${ico("undo")} Undo` : `${ico("check")} Settled`}</button>`
-          : "";
-        return `<tr class="${item.settled ? "settled-row" : ""}">
-          <td class="mono" data-label="Date" style="color:var(--text-muted);">${escText(item.date)}</td>
-          <td data-label="Type"><span class="pill inline-ico">${ico(tm.icon)} ${tm.label}</span>${item.settled ? ` <span class="pill inline-ico" style="color:var(--pos-col);">${ico("check")} Settled</span>` : ""}</td>
-          <td class="mc-title ${item.settled ? "settled-strike" : ""}" data-label="Category / Person"><span class="av-cell">${avatarHtml(item.category, true)}<strong>${escText(item.category)}</strong></span></td>
-          <td class="mc-note" data-label="Note" style="color:var(--text-muted);">${escText(item.note || "—")}</td>
-          <td class="mono ${tm.cls} ${item.settled ? "settled-strike" : ""}" data-label="Amount">${tm.sign}৳${fmtInt(item.amount)}</td>
-          <td class="mc-actions"><div class="act-group">${settleBtn}<button type="button" class="btn btn-peach btn-sm" aria-label="Edit" onclick="openEditPersonalCash('${escText(item.id)}')" title="Edit">${ico("edit")}</button><button type="button" class="btn btn-danger btn-sm" aria-label="Delete" onclick="deletePersonalCashEntry('${escText(item.id)}')" title="Delete">${ico("trash")}</button></div></td>
-        </tr>`;
-      }).join("") : `<tr class="mc-empty-row"><td colspan="6">${emptyStateHtml(q
-        ? { icon: "search", title: "No matching transactions", subtitle: `Nothing matched "${q}".`, ctaLabel: "Clear Search", ctaAction: "clearSearch('cashSearchInput', renderPersonalCash)" }
-        : { icon: "wallet", title: "No transactions yet", subtitle: "Log your first income, expense, or haolat entry above.", ctaLabel: "Add Entry", ctaAction: "document.getElementById('cashAmount').focus()" }
-      )}</td></tr>`;
 
+      const groupsHtml = [];
+      groupsMap.forEach((items, dk) => {
+        const dayTot = calcCwTotals(items);
+        const h = formatCwDayHeading(dk);
+        const collapsed = _cwCollapsedDays.has(dk);
+        const badgeParts = [];
+        if (dayTot.inc > 0) badgeParts.push(`<span class="cw-stat-pill is-inc">+৳${cwFmtAmt(dayTot.inc)}</span>`);
+        if (dayTot.exp > 0) badgeParts.push(`<span class="cw-stat-pill is-exp">−৳${cwFmtAmt(dayTot.exp)}</span>`);
+        if (dayTot.bor > 0) badgeParts.push(`<span class="pill mono" style="color:#d97706; font-size:0.7rem; padding:3px 8px;">Bor ৳${cwFmtAmt(dayTot.bor)}</span>`);
+        if (dayTot.len > 0) badgeParts.push(`<span class="pill mono" style="color:#7c3aed; font-size:0.7rem; padding:3px 8px;">Len ৳${cwFmtAmt(dayTot.len)}</span>`);
+        if (!badgeParts.length) badgeParts.push(`<span class="pill mono" style="font-size:0.7rem; padding:3px 8px;">Settled</span>`);
+
+        const cardsHtml = items.map((item) => {
+          const tm = typeMeta[item.type] || typeMeta.expense;
+          const isLoan = item.type === "borrowed" || item.type === "lent";
+          const st = isLoan ? getLoanStatus(item) : "normal";
+          const reps = isLoan ? getLoanRepayments(item) : [];
+          const repaid = isLoan ? getLoanRepaidTotal(item) : 0;
+          const rem = isLoan ? getLoanRemaining(item) : Number(item.amount || 0);
+          const orig = Number(item.amount || 0);
+          const pctPaid = (isLoan && orig > 0) ? Math.min(100, Math.round((st === "settled" ? 100 : (repaid / orig) * 100))) : 0;
+          const drawerOpen = isLoan && _cwExpandedLoans.has(item.id);
+
+          const statusPill = st === "settled"
+            ? ` <span class="pill inline-ico" style="color:var(--pos-col); font-size:0.68rem;">${ico("check")} Settled</span>`
+            : (st === "partial" ? ` <span class="pill inline-ico" style="color:#d97706; font-size:0.68rem;">Partial · ${pctPaid}%</span>` : "");
+
+          const partialBtn = (isLoan && st !== "settled")
+            ? `<button type="button" class="btn ${item.type === "borrowed" ? "btn-amber" : "btn-violet"} btn-sm" onclick="openCwPartialModal('${escText(item.id)}')">${ico("plus")} Partial</button>`
+            : "";
+          const histToggleBtn = (isLoan && reps.length > 0)
+            ? `<button type="button" class="btn btn-ghost btn-sm" onclick="toggleCwLoanDrawer('${escText(item.id)}')" title="Show/hide partial payment history">${ico("clock")} ${reps.length}</button>`
+            : "";
+          const settleBtn = isLoan
+            ? `<button type="button" class="btn ${st === "settled" ? "btn-ghost" : "btn-emerald"} btn-sm" onclick="toggleCashSettled('${escText(item.id)}')">${st === "settled" ? `${ico("undo")} Undo` : `${ico("check")} Settled`}</button>`
+            : "";
+
+          const loanProgHtml = (isLoan && reps.length > 0)
+            ? `<div class="cw-loan-prog">
+                <div class="cw-prog-track"><div class="cw-prog-fill" style="width:${pctPaid}%;"></div></div>
+                <span class="cw-prog-meta">${item.type === "borrowed" ? "Paid" : "Back"} ৳${cwFmtAmt(repaid)} / ৳${cwFmtAmt(orig)}${st === "partial" ? ` · Left ৳${cwFmtAmt(rem)}` : ""}</span>
+              </div>`
+            : "";
+
+          const drawerHtml = drawerOpen
+            ? `<div class="cw-repay-drawer">
+                ${[...reps].sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map((r) => `
+                  <div class="cw-repay-item">
+                    <span><strong class="mono" style="color:var(--pos-col);">+৳${cwFmtAmt(r.amount)}</strong> <span class="mono" style="color:var(--text-muted); margin-left:6px;">${escText(r.date || "")}</span>${r.note ? ` · <span style="color:var(--text-muted);">${escText(r.note)}</span>` : ""}</span>
+                    <button type="button" class="cw-repay-del" title="Remove this repayment" aria-label="Remove repayment" onclick="deleteCwRepayment('${escText(item.id)}', '${escText(r.id)}')">×</button>
+                  </div>`).join("")}
+              </div>`
+            : "";
+
+          const amtDisplay = st === "partial"
+            ? `<div class="cw-tx-amt ${tm.cls}">${tm.sign}৳${cwFmtAmt(rem)}</div><div class="cw-tx-sub-amt">left of ৳${cwFmtAmt(orig)}</div>`
+            : `<div class="cw-tx-amt ${tm.cls} ${st === "settled" ? "settled-strike" : ""}">${tm.sign}৳${cwFmtAmt(orig)}</div>`;
+
+          return `<div class="cw-tx-card type-${escText(item.type)} ${st === "settled" ? "is-settled" : ""}">
+            <div class="cw-tx-main">
+              <div class="cw-tx-left">
+                ${avatarHtml(item.category, true)}
+                <div class="cw-tx-info">
+                  <div class="cw-tx-top">
+                    <span class="cw-tx-title ${st === "settled" ? "settled-strike" : ""}">${escText(item.category)}</span>
+                    <span class="pill inline-ico" style="font-size:0.68rem; padding:2px 8px;">${ico(tm.icon)} ${tm.label}</span>${statusPill}
+                  </div>
+                  ${item.note ? `<div class="cw-tx-note">${escText(item.note)}</div>` : ""}
+                </div>
+              </div>
+              <div class="cw-tx-amt-col">${amtDisplay}</div>
+              <div class="cw-tx-acts">
+                ${partialBtn}${histToggleBtn}${settleBtn}
+                <button type="button" class="btn btn-ghost btn-sm cw-ico-act" title="Duplicate to Today" aria-label="Duplicate to Today" onclick="duplicatePersonalCashEntry('${escText(item.id)}')">${ico("copy")}</button>
+                <button type="button" class="btn btn-peach btn-sm cw-ico-act" title="Edit" aria-label="Edit" onclick="openEditPersonalCash('${escText(item.id)}')">${ico("edit")}</button>
+                <button type="button" class="btn btn-danger btn-sm cw-ico-act" title="Delete" aria-label="Delete" onclick="deletePersonalCashEntry('${escText(item.id)}')">${ico("trash")}</button>
+              </div>
+            </div>
+            ${loanProgHtml}
+            ${drawerHtml}
+          </div>`;
+        }).join("");
+
+        groupsHtml.push(`
+          <div class="cw-day-group ${collapsed ? "is-collapsed" : ""}">
+            <button type="button" class="cw-day-head" onclick="toggleCwDayGroup('${escText(dk)}')">
+              <span class="cw-day-head-left">
+                <span class="cw-day-cal-badge">${escText(h.num)}</span>
+                <span class="cw-day-title">${escText(h.title)}</span>
+                <span class="cw-day-count">${items.length}</span>
+              </span>
+              <span class="cw-day-badges">
+                ${badgeParts.join("")}
+                ${ico("chevDown", "ico cw-day-chev")}
+              </span>
+            </button>
+            <div class="cw-day-items">${cardsHtml}</div>
+          </div>`);
+      });
+
+      groupWrap.innerHTML = groupsHtml.join("");
       renderCashLetterReport();
     }
 
@@ -7490,14 +9647,14 @@
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
       selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; closeModal("quickMealModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
@@ -9816,7 +11973,8 @@
       closeBazarCalc();
       const labelMap = {
         bazCost: "Bazar Cost", mBazCost: "Bazar Cost", editBazCost: "Bazar Cost",
-        depAmount: "Payment Amount", mPayAmount: "Payment Amount", editPayAmount: "Payment Amount",
+        depAmount: "Payment Amount", mPayAmount: "Payment Amount",
+      cwPartialAmt: "Partial Amount", editPayAmount: "Payment Amount",
         utilAmount: "Other Cost", mUtAmount: "Other Cost", editUtAmount: "Other Cost",
         cashAmount: "Wallet Amount", editCashAmount: "Wallet Amount"
       };
@@ -9908,6 +12066,7 @@
       setAuthMode, toggleAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleTopOverview, toggleSidebar, toggleMobileMore,
       openTelegramModal, copyTgCommand,
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
+      setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       openQuickMealModal, qmOnMemberChange, qmStepMember, qmSetQuickDateOffset, qmStepDate, qmOnDateChange, qmToggleMealSlot, qmSetMealSlot, qmAdjustGuest, qmSetPreset, qmOpenFullCalendar,
