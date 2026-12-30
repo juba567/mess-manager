@@ -414,7 +414,7 @@
       .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #btnSideCollapse, #btnSideExpand, #sideRailTooltip, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #notifBackdrop, #notifPopover, #topNotifBtn, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
-      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard { display: none !important; }
+      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard, #cwMoreBackdrop, #cwMoreMenu, #cwLogBackdrop { display: none !important; }
       .main-area { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .report-sheet { max-width: 100% !important; }
 
@@ -3211,13 +3211,105 @@
     }
 
 
-    /* ====== MY CASH WALLET PRO (LIVELY MIXED-GEOMETRY UI) ====== */
+    /* ====== MY CASH WALLET — CALM FINTECH MIXED-GEOMETRY UI ====== */
+    /* Shape System:
+       - Main panels: smooth 24px (Hero has subtle signature corner 28px 28px 28px 10px)
+       - Toggles, chips, filters & buttons: full capsule 999px
+       - Inner tiles, boxes & transaction cards: crisp 14px squircle + 1px hairline border
+       Color System:
+       - ~90% neutral glass surface; Amber accent for active tab & primary Save/Add CTAs;
+         semantic green/red/amber/violet strictly for money figures & tiny dots/icons. */
+
+    /* --- 1. Single Slim Top Action Bar --- */
+    .cw-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+      margin-bottom: 14px;
+    }
+    .cw-subtab-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      min-width: 0;
+    }
+    .cw-subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      touch-action: manipulation;
+    }
+    .cw-subtab-btn .ico { width: 15px; height: 15px; }
+    .cw-subtab-btn:hover:not(.active) { color: var(--text-main); }
+    .cw-subtab-btn.active {
+      background: var(--btn-sec);
+      color: #FDFBD4;
+      box-shadow: 0 5px 14px -6px rgba(192, 88, 0, 0.52);
+    }
+    body[data-theme="dark"] .cw-subtab-btn.active {
+      color: #1C1006;
+      box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.45);
+    }
+
     .cw-top-actions {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
+    .cw-top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-top-btn .ico { width: 15px; height: 15px; }
+    .cw-top-btn:hover { border-color: var(--rose); background: var(--row-hover); }
+    .cw-top-btn:active { transform: scale(0.95); }
+    .cw-top-more-btn {
+      width: 36px;
+      padding: 0;
+      border-radius: 50%;
+    }
+    .cw-top-more-btn.is-open {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    /* Calm neutral utility pills (used in Report toolbar etc.) */
     .cw-pill-btn {
       display: inline-flex;
       align-items: center;
@@ -3225,59 +3317,101 @@
       height: 34px;
       padding: 0 13px;
       border-radius: 999px;
-      border: 1.5px solid var(--border-soft);
-      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
       touch-action: manipulation;
       white-space: nowrap;
     }
     .cw-pill-btn .ico { width: 14px; height: 14px; }
-    .cw-pill-btn:hover { transform: translateY(-1px); border-color: var(--rose); }
+    .cw-pill-btn:hover { transform: translateY(-1px); border-color: var(--rose); background: var(--row-hover); }
     .cw-pill-btn:active { transform: scale(0.96); }
-    .cw-pill-btn.is-backup {
-      background: rgba(45, 106, 79, 0.13);
-      border-color: rgba(45, 106, 79, 0.34);
-      color: var(--pos-col);
+
+    /* More Menu Dropdown (Desktop) / Slide-up Sheet (Mobile) */
+    .cw-more-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1080;
+      background: transparent;
     }
-    .cw-pill-btn.is-restore {
-      background: rgba(109, 40, 217, 0.12);
-      border-color: rgba(109, 40, 217, 0.32);
-      color: #6d28d9;
+    .cw-more-menu {
+      position: fixed;
+      z-index: 1090;
+      width: 248px;
+      padding: 8px;
+      border-radius: 18px;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 42px -12px rgba(56, 36, 13, 0.36), 0 4px 12px rgba(0, 0, 0, 0.12);
+      animation: cwMenuIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top right;
     }
-    body[data-theme="dark"] .cw-pill-btn.is-backup {
-      background: rgba(74, 222, 128, 0.12);
-      border-color: rgba(74, 222, 128, 0.30);
-      color: #86efac;
+    body[data-theme="dark"] .cw-more-menu {
+      background: rgba(24, 17, 13, 0.97);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: rgba(245, 235, 214, 0.14);
+      box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.85);
     }
-    body[data-theme="dark"] .cw-pill-btn.is-restore {
-      background: rgba(192, 132, 252, 0.14);
-      border-color: rgba(192, 132, 252, 0.32);
-      color: #d8b4fe;
+    @keyframes cwMenuIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .cw-pill-btn.is-tg {
-      background: rgba(2, 132, 199, 0.12);
-      border-color: rgba(2, 132, 199, 0.32);
-      color: #0369a1;
+    .cw-more-priv {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
     }
-    body[data-theme="dark"] .cw-pill-btn.is-tg {
-      background: rgba(56, 189, 248, 0.13);
-      border-color: rgba(56, 189, 248, 0.32);
-      color: #7dd3fc;
+    .cw-more-priv-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
+    .cw-more-priv-ico .ico { width: 15px; height: 15px; }
+    .cw-more-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-more-item .ico { width: 16px; height: 16px; color: var(--text-muted); }
+    .cw-more-item:hover { background: var(--row-hover); }
+    .cw-more-item:hover .ico { color: var(--rose); }
+
     .cw-bot-cmds-wrap {
       margin-top: 13px;
       padding: 10px 11px;
-      border-radius: 16px 10px 16px 10px;
+      border-radius: 14px;
       background: var(--input-bg);
-      border: 1px dashed rgba(2, 132, 199, 0.32);
-    }
-    body[data-theme="dark"] .cw-bot-cmds-wrap {
-      border-color: rgba(56, 189, 248, 0.28);
+      border: 1px solid var(--border-soft);
     }
     .cw-bot-cmds-lbl {
       font-size: 0.68rem;
@@ -3287,13 +3421,9 @@
       color: var(--text-muted);
       margin-bottom: 7px;
     }
-    .cw-bot-cmds {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .cw-bot-cmds { display: flex; flex-wrap: wrap; gap: 5px; }
     .cw-bot-cmd-chip {
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--card-strong);
       border: 1px solid var(--border-soft);
@@ -3303,462 +3433,547 @@
       font-weight: 700;
     }
 
-    /* Top Today / Yesterday / This Month Strip */
-    .cw-today-strip {
+    /* --- 2. Unified Hero Balance Card (Month + Range + Balance + Today Footer) --- */
+    .cw-hero-unified {
       position: relative;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      padding: 10px 12px 10px 16px;
-      margin-bottom: 12px;
-      border-radius: 999px 22px 22px 999px;
-      background:
-        radial-gradient(circle at 6% 50%, rgba(192, 88, 0, 0.16), transparent 46%),
-        linear-gradient(120deg, rgba(255, 253, 232, 0.92), rgba(244, 234, 182, 0.85));
-      border: 1.5px solid rgba(192, 88, 0, 0.24);
-      box-shadow: 0 10px 24px -10px rgba(56, 36, 13, 0.22);
-    }
-    body[data-theme="dark"] .cw-today-strip {
-      background:
-        radial-gradient(circle at 8% 50%, rgba(217, 119, 6, 0.22), transparent 44%),
-        radial-gradient(circle at 92% 40%, rgba(16, 185, 129, 0.10), transparent 40%),
-        rgba(28, 20, 14, 0.92);
-      border-color: rgba(245, 158, 11, 0.28);
-      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.72);
-    }
-    .cw-today-left {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 10px;
-      min-width: 0;
-    }
-    .cw-live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--pos-col);
-      box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.22);
-      flex-shrink: 0;
-      animation: pulseDot 2s infinite;
-    }
-    body[data-theme="dark"] .cw-live-dot {
-      background: #4ADE80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.20);
-    }
-    .cw-today-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .cw-today-metrics {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .cw-stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .cw-stat-pill.is-inc {
-      background: rgba(45, 106, 79, 0.14);
-      color: var(--pos-col);
-      border: 1px solid rgba(45, 106, 79, 0.25);
-    }
-    .cw-stat-pill.is-exp {
-      background: rgba(185, 28, 28, 0.12);
-      color: var(--neg-col);
-      border: 1px solid rgba(185, 28, 28, 0.22);
-    }
-    .cw-stat-pill.is-net {
-      background: var(--sidebar-bg);
-      color: #FDFBD4;
-      border: 1px solid transparent;
-    }
-    .cw-stat-pill.is-net.is-neg {
-      background: linear-gradient(135deg, #b91c1c, #e11d48);
-      color: #fff;
-    }
-    body[data-theme="dark"] .cw-stat-pill.is-inc {
-      background: rgba(74, 222, 128, 0.14);
-      border-color: rgba(74, 222, 128, 0.26);
-    }
-    body[data-theme="dark"] .cw-stat-pill.is-exp {
-      background: rgba(251, 113, 133, 0.14);
-      border-color: rgba(251, 113, 133, 0.26);
-    }
-    body[data-theme="dark"] .cw-stat-pill.is-net {
-      background: rgba(245, 158, 11, 0.18);
-      color: #FCD34D;
-      border-color: rgba(245, 158, 11, 0.34);
-    }
-    body[data-theme="dark"] .cw-stat-pill.is-net.is-neg {
-      background: rgba(251, 113, 133, 0.20);
-      color: #FECDD3;
-      border-color: rgba(251, 113, 133, 0.38);
-    }
-    .cw-today-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .cw-strip-seg {
-      display: inline-flex;
-      gap: 3px;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(56, 36, 13, 0.08);
-      border: 1px solid var(--border-soft);
-    }
-    body[data-theme="dark"] .cw-strip-seg {
-      background: rgba(12, 8, 6, 0.72);
-    }
-    .cw-strip-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-    .cw-strip-tab.active {
-      background: var(--btn-pri);
-      color: #FDFBD4;
-    }
-    body[data-theme="dark"] .cw-strip-tab.active { color: #FFFDF7; }
-    .cw-strip-jump {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .cw-strip-jump:hover { background: var(--rose); color: #fff; border-color: transparent; transform: translateX(2px); }
-    .cw-strip-jump .ico { width: 15px; height: 15px; }
-
-    /* Month Switcher & Quick Date Range Bar */
-    .cw-range-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 9px 14px;
-      margin-bottom: 14px;
-      border-radius: 22px 12px 22px 12px;
-      background: var(--card-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-soft);
-    }
-    .cw-month-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cw-round-nav {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
-      touch-action: manipulation;
-    }
-    .cw-round-nav:hover { border-color: var(--rose); background: var(--row-hover); }
-    .cw-round-nav:active { transform: scale(0.92); }
-    .cw-round-nav .ico { width: 16px; height: 16px; }
-    .cw-month-label {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text-main);
-      min-width: 118px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .cw-range-chips {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .cw-range-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-    .cw-range-chip:hover { color: var(--text-main); border-color: var(--rose); }
-    .cw-range-chip.active {
-      background: var(--btn-sec);
-      color: #FDFBD4;
-      border-color: transparent;
-      box-shadow: 0 5px 14px -5px rgba(192, 88, 0, 0.48);
-    }
-    body[data-theme="dark"] .cw-range-chip.active { color: #1C1006; }
-
-    /* Mixed-Geometry KPI Showcase (1 Hero + 4 Lively Asymmetric Tiles) */
-    .cw-kpi-showcase {
-      display: grid;
-      grid-template-columns: minmax(245px, 1.08fr) minmax(0, 1.75fr);
-      gap: 14px;
-      align-items: stretch;
-    }
-    .cw-kpi-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 20px 22px 18px;
-      border-radius: 32px 14px 32px 18px;
+      padding: 18px 22px 14px;
+      border-radius: 28px 28px 28px 10px;
       background: var(--hero-bg);
       color: #FDFBD4;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: var(--shadow-hero);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 14px;
     }
-    .cw-kpi-hero::after {
+    .cw-hero-unified::after {
       content: "";
       position: absolute;
-      width: 200px;
-      height: 200px;
-      border-radius: 46% 54% 62% 38% / 44% 38% 62% 56%;
-      top: -68px;
-      right: -52px;
-      background: radial-gradient(circle, rgba(253, 251, 212, 0.22), transparent 72%);
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      top: -96px;
+      right: -68px;
+      background: radial-gradient(circle, rgba(253, 251, 212, 0.16), transparent 72%);
       pointer-events: none;
     }
-    body[data-theme="dark"] .cw-kpi-hero {
+    body[data-theme="dark"] .cw-hero-unified {
       background:
-        radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
-        linear-gradient(145deg, #1A120D 0%, #2B1A0F 58%, #150E09 100%);
-      border-color: rgba(245, 158, 11, 0.26);
+        radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 12% 92%, rgba(74, 222, 128, 0.08) 0%, transparent 46%),
+        linear-gradient(145deg, #1A120D 0%, #26170E 56%, #130C08 100%);
+      border-color: rgba(245, 235, 214, 0.12);
     }
-    .cw-hero-top {
+
+    .cw-hero-nav-row {
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
-    .cw-hero-lbl {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      font-weight: 700;
-      color: rgba(253, 251, 212, 0.84);
-    }
-    .cw-hero-lock {
+    .cw-hero-month {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(253, 251, 212, 0.24);
-      color: #FDFBD4;
+      gap: 6px;
+      min-width: 0;
     }
-    .cw-hero-lock .ico { width: 12px; height: 12px; }
-    .cw-hero-val {
+    .cw-hero-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(253, 251, 212, 0.22);
+      background: rgba(0, 0, 0, 0.20);
+      color: #FDFBD4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      touch-action: manipulation;
+    }
+    .cw-hero-arrow:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(253, 251, 212, 0.42); }
+    .cw-hero-arrow:active { transform: scale(0.92); }
+    .cw-hero-arrow .ico { width: 15px; height: 15px; }
+    .cw-month-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #FDFBD4;
+      min-width: 78px;
+      text-align: center;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .cw-pill-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .cw-pill-select-wrap .cw-sel-chev {
+      position: absolute;
+      right: 10px;
+      width: 13px;
+      height: 13px;
+      color: rgba(253, 251, 212, 0.82);
+      pointer-events: none;
+    }
+    .cw-hero-select {
+      width: auto !important;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 30px;
+      padding: 0 28px 0 12px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(253, 251, 212, 0.24) !important;
+      background: rgba(0, 0, 0, 0.24) !important;
+      color: #FDFBD4 !important;
+      font-family: inherit;
+      font-size: 0.75rem !important;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .cw-hero-select:hover, .cw-hero-select:focus {
+      background: rgba(0, 0, 0, 0.36) !important;
+      border-color: rgba(245, 158, 11, 0.6) !important;
+      box-shadow: none !important;
+    }
+    .cw-hero-select option {
+      background: #1B130E;
+      color: #F5EBD6;
+    }
+
+    .cw-hero-mid {
       position: relative;
       z-index: 1;
-      font-size: clamp(1.95rem, 3.2vw, 2.55rem);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cw-hero-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: rgba(253, 251, 212, 0.76);
+    }
+    .cw-hero-lbl .ico { width: 12px; height: 12px; opacity: 0.85; }
+    .cw-hero-val {
+      font-size: clamp(2.05rem, 3.8vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
       color: #FDFBD4 !important;
-      margin-top: 2px;
     }
     .cw-hero-val.is-neg { color: #FCA5A5 !important; }
-    body[data-theme="dark"] .cw-hero-val.is-pos { color: #6EE7B7 !important; }
     body[data-theme="dark"] .cw-hero-val.is-neg { color: #FDA4AF !important; }
-    .cw-hero-pills {
+    .cw-hero-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.77rem;
+      color: rgba(253, 251, 212, 0.72);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .cw-hero-sub .cw-dot-sep { opacity: 0.5; }
+
+    /* Unified Today / Yesterday / Month Footer Row */
+    .cw-hero-footer {
       position: relative;
       z-index: 1;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
       flex-wrap: wrap;
-      gap: 6px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(253, 251, 212, 0.14);
     }
-    .cw-hero-chip {
+    .cw-hf-left {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .cw-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+      flex-shrink: 0;
+      animation: pulseDot 2.2s infinite;
+    }
+    .cw-hf-select {
+      width: auto !important;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 26px;
+      padding: 0 22px 0 9px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(253, 251, 212, 0.18) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #FDFBD4 !important;
+      font-family: inherit;
+      font-size: 0.73rem !important;
       font-weight: 700;
-      background: rgba(255, 253, 232, 0.14);
-      border: 1px solid rgba(253, 251, 212, 0.20);
-      color: rgba(253, 251, 212, 0.94);
-      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      outline: none;
     }
-    body[data-theme="dark"] .cw-hero-chip {
-      background: rgba(245, 235, 214, 0.08);
-      border-color: rgba(245, 235, 214, 0.14);
-    }
+    .cw-hf-select:focus { box-shadow: none !important; border-color: rgba(245, 158, 11, 0.6) !important; }
+    .cw-hf-select option { background: #1B130E; color: #F5EBD6; }
+    .cw-hf-sel-wrap .cw-sel-chev { right: 6px; width: 12px; height: 12px; }
 
-    .cw-kpi-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    .cw-hf-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      border: none;
+      background: transparent;
+      padding: 3px 6px;
+      margin: -3px -6px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: rgba(253, 251, 212, 0.90);
+      transition: background 0.15s ease;
+      touch-action: manipulation;
     }
-    .cw-metric-tile {
-      position: relative;
-      overflow: hidden;
-      padding: 14px 16px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+    .cw-hf-metrics:hover { background: rgba(255, 255, 255, 0.09); }
+    .cw-hf-metrics .ico { width: 14px; height: 14px; opacity: 0.72; color: #FDFBD4; }
+    .cw-hf-inc { color: #86EFAC; }
+    .cw-hf-exp { color: #FDA4AF; }
+    .cw-hf-net { color: #FDFBD4; }
+    .cw-hf-net.is-neg { color: #FCA5A5; }
+    .cw-hf-sep { opacity: 0.42; color: #FDFBD4; }
+
+    /* --- 3. Compact 4-Column KPI Strip (14px Squircle, Calm Neutral Glass) --- */
+    .cw-kpi-strip-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
+      margin-top: 12px;
+    }
+    .cw-kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: var(--card-surface);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-soft);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      touch-action: manipulation;
     }
-    .cw-metric-tile:hover { transform: translateY(-2px); }
-    .cw-tile-inc {
-      border-radius: 14px 28px 16px 26px;
-      border-left: 4px solid #2d6a4f;
-      background: linear-gradient(135deg, rgba(45, 106, 79, 0.11), var(--card-surface) 60%);
+    .cw-kpi-tile:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .cw-kpi-tile:active { transform: scale(0.98); }
+    .cw-kpi-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
-    .cw-tile-exp {
-      border-radius: 28px 14px 26px 14px;
-      border-left: 4px solid #b91c1c;
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.10), var(--card-surface) 60%);
-    }
-    .cw-tile-bor {
-      border-radius: 24px 12px 28px 16px;
-      border-left: 4px solid #d97706;
-      background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), var(--card-surface) 60%);
-    }
-    .cw-tile-len {
-      border-radius: 16px 26px 14px 28px;
-      border-left: 4px solid #7c3aed;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.11), var(--card-surface) 60%);
-    }
-    body[data-theme="dark"] .cw-tile-inc {
-      border-left-color: #4ADE80;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.10), rgba(26, 19, 14, 0.92) 65%);
-    }
-    body[data-theme="dark"] .cw-tile-exp {
-      border-left-color: #FB7185;
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.10), rgba(26, 19, 14, 0.92) 65%);
-    }
-    body[data-theme="dark"] .cw-tile-bor {
-      border-left-color: #F59E0B;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(26, 19, 14, 0.92) 65%);
-    }
-    body[data-theme="dark"] .cw-tile-len {
-      border-left-color: #C084FC;
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0.12), rgba(26, 19, 14, 0.92) 65%);
-    }
-    .cw-tile-ico {
-      width: 36px;
-      height: 36px;
+    .cw-kpi-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .cw-tile-ico .ico { width: 18px; height: 18px; stroke-width: 2.1; }
-    .cw-tile-inc .cw-tile-ico { border-radius: 50%; background: rgba(45, 106, 79, 0.18); color: var(--pos-col); }
-    .cw-tile-exp .cw-tile-ico { border-radius: 12px 6px 12px 6px; background: rgba(185, 28, 28, 0.15); color: var(--neg-col); }
-    .cw-tile-bor .cw-tile-ico { border-radius: 6px 14px 6px 14px; background: rgba(217, 119, 6, 0.18); color: #d97706; }
-    .cw-tile-len .cw-tile-ico { border-radius: 14px; background: rgba(124, 58, 237, 0.17); color: #7c3aed; }
-    body[data-theme="dark"] .cw-tile-bor .cw-tile-ico { color: #FBBF24; }
-    body[data-theme="dark"] .cw-tile-len .cw-tile-ico { color: #D8B4FE; }
+    .cw-kpi-dot .ico { width: 13px; height: 13px; stroke-width: 2.3; }
+    .cw-kpi-dot.is-inc { background: rgba(45, 106, 79, 0.14); color: var(--pos-col); }
+    .cw-kpi-dot.is-exp { background: rgba(185, 28, 28, 0.12); color: var(--neg-col); }
+    .cw-kpi-dot.is-bor { background: rgba(217, 119, 6, 0.15); color: #d97706; }
+    .cw-kpi-dot.is-len { background: rgba(124, 58, 237, 0.14); color: #7c3aed; }
+    body[data-theme="dark"] .cw-kpi-dot.is-inc { background: rgba(74, 222, 128, 0.13); }
+    body[data-theme="dark"] .cw-kpi-dot.is-exp { background: rgba(251, 113, 133, 0.13); }
+    body[data-theme="dark"] .cw-kpi-dot.is-bor { background: rgba(245, 158, 11, 0.14); color: #FBBF24; }
+    body[data-theme="dark"] .cw-kpi-dot.is-len { background: rgba(192, 132, 252, 0.14); color: #D8B4FE; }
+    .cw-kpi-lbl {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .cw-tile-val {
-      font-size: 1.4rem;
+      font-size: 1.24rem;
       font-weight: 800;
-      margin: 4px 0 2px;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
+      line-height: 1.18;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cw-tile-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Mixed-Geometry Panel Contours (Log, Graph Outer, History) */
-    .cw-log-card { border-radius: 30px 14px 26px 18px !important; }
-    .cw-graph-card { border-radius: 16px 30px 16px 26px !important; }
-    .cw-history-card { border-radius: 28px 16px 28px 14px !important; }
-    .cw-log-card .cash-type-switch { border-radius: 20px 10px 20px 10px; }
-    .cw-log-card .cash-type-btn { border-radius: 14px 8px 14px 8px; }
+    /* --- 4. Mobile Quick-Log Bar (1-Line Templates + "+ Log Entry") --- */
+    .cw-mob-log-bar { display: none; }
+    .cw-log-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1080;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .cw-log-sheet-handle { display: none; }
+    .cw-log-close-btn { display: none; }
 
-    /* Fast One-Tap Templates, Quick Amount & Quick Date Chips */
+    /* --- 5. Main Panel Contours (Structured 24px Radius) --- */
+    .cw-log-card,
+    .cw-graph-card,
+    .cw-history-card,
+    .cw-modal-box {
+      border-radius: 24px !important;
+    }
+    .cash-grid { margin-top: 14px; }
+
+    /* --- 6. Fintech Log Personal Cash Form --- */
+    .cw-type-seg {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+      padding: 4px;
+      margin-bottom: 13px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+    }
+    .cw-type-btn {
+      height: 33px;
+      padding: 0 4px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      touch-action: manipulation;
+    }
+    .cw-type-btn:hover { color: var(--text-main); }
+    .cw-type-btn.active-inc { background: rgba(45, 106, 79, 0.18); color: var(--pos-col); }
+    .cw-type-btn.active-exp { background: rgba(185, 28, 28, 0.15); color: var(--neg-col); }
+    .cw-type-btn.active-bor { background: rgba(217, 119, 6, 0.20); color: #b45309; }
+    .cw-type-btn.active-len { background: rgba(124, 58, 237, 0.18); color: #6d28d9; }
+    body[data-theme="dark"] .cw-type-btn.active-inc { background: rgba(74, 222, 128, 0.18); color: #86EFAC; }
+    body[data-theme="dark"] .cw-type-btn.active-exp { background: rgba(251, 113, 133, 0.18); color: #FECDD3; }
+    body[data-theme="dark"] .cw-type-btn.active-bor { background: rgba(245, 158, 11, 0.22); color: #FCD34D; }
+    body[data-theme="dark"] .cw-type-btn.active-len { background: rgba(192, 132, 252, 0.22); color: #E9D5FF; }
+
+    /* Big Fintech Amount Input */
+    .cw-amt-hero-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border-soft);
+      padding: 4px 6px 4px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cw-amt-hero-box:focus-within {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(192, 88, 0, 0.16);
+    }
+    body[data-theme="dark"] .cw-amt-hero-box:focus-within {
+      border-color: #D97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
+    .cw-amt-currency {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 6px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .cw-amt-hero-box input[type="number"] {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 8px 44px 8px 0 !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.65rem !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .cw-amt-hero-box input[type="number"]::-webkit-outer-spin-button,
+    .cw-amt-hero-box input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .cw-amt-hero-box .cost-calc-btn {
+      right: 8px;
+      border-radius: 10px;
+      border-color: var(--border-soft);
+      background: var(--card-strong);
+      color: var(--text-muted);
+    }
+    .cw-amt-hero-box .cost-calc-btn:hover {
+      background: var(--btn-sec);
+      border-color: transparent;
+      color: #FDFBD4;
+    }
+    body[data-theme="dark"] .cw-amt-hero-box .cost-calc-btn:hover { color: #1C1006; }
+
+    /* Single-line scrollable strips (Quick Amounts & Quick Templates) */
+    .cw-hscroll-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 1px;
+    }
+    .cw-hscroll-row::-webkit-scrollbar { display: none; }
+    .cw-quick-amt-row { margin-top: 8px; }
+    .cw-amt-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-amt-chip:hover { border-color: var(--rose); background: var(--row-hover); }
+    .cw-amt-chip:active { transform: scale(0.93); }
+    .cw-amt-chip.is-clr {
+      color: var(--neg-col);
+      border-color: var(--border-soft);
+      font-family: inherit;
+    }
+
+    /* 2-Column Category / Date row (cleanly aligned plain labels + quick date pills underneath) */
+    .cw-form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .cw-form-row-2 .field { min-width: 0; margin-bottom: 6px !important; }
+    .cw-form-row-2 select,
+    .cw-form-row-2 input {
+      border-radius: 14px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      height: 42px;
+    }
+    .cw-qdate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin: 0 0 11px;
+    }
+    .cw-qdate-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.67rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+    }
+    .cw-qdate-chip:hover { color: var(--text-main); border-color: var(--rose); }
+    .cw-qdate-chip.active {
+      background: var(--btn-sec);
+      color: #FDFBD4;
+      border-color: transparent;
+    }
+    body[data-theme="dark"] .cw-qdate-chip.active { color: #1C1006; }
+
+    /* One-line Quick Templates container inside form */
     .cw-tpl-wrap {
       margin-bottom: 13px;
-      padding: 9px 10px;
-      border-radius: 18px 10px 18px 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
       background: var(--input-bg);
-      border: 1px dashed rgba(192, 88, 0, 0.28);
-    }
-    body[data-theme="dark"] .cw-tpl-wrap {
-      border-color: rgba(245, 158, 11, 0.24);
+      border: 1px solid var(--border-soft);
     }
     .cw-tpl-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 0.69rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
-    .cw-tpl-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .cw-tpl-reset-link {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 999px;
     }
+    .cw-tpl-reset-link:hover { color: var(--rose); }
     .cw-tpl-pill {
       display: inline-flex;
       align-items: center;
@@ -3767,14 +3982,14 @@
       border-radius: 999px;
       background: var(--card-strong);
       border: 1px solid var(--border-soft);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-main);
-      transition: transform 0.14s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: border-color 0.14s ease;
     }
-    .cw-tpl-pill:hover { border-color: var(--rose); transform: translateY(-1px); }
-    .cw-tpl-pill.is-inc { border-color: rgba(45, 106, 79, 0.36); }
-    .cw-tpl-pill.is-exp { border-color: rgba(185, 28, 28, 0.28); }
+    .cw-tpl-pill:hover { border-color: var(--rose); }
     .cw-tpl-fill {
       border: none;
       background: transparent;
@@ -3789,14 +4004,12 @@
       gap: 5px;
       touch-action: manipulation;
     }
-    .cw-tpl-amt {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.71rem;
-      opacity: 0.85;
-    }
+    .cw-tpl-amt { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--text-muted); }
+    .cw-tpl-pill.is-inc .cw-tpl-amt { color: var(--pos-col); }
+    .cw-tpl-pill.is-exp .cw-tpl-amt { color: var(--neg-col); }
     .cw-tpl-go {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       border: none;
       background: var(--btn-sec);
@@ -3811,10 +4024,9 @@
       touch-action: manipulation;
     }
     body[data-theme="dark"] .cw-tpl-go { color: #1C1006; }
-    .cw-tpl-go:hover { filter: brightness(1.1); }
     .cw-tpl-del {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       border: none;
       background: transparent;
@@ -3829,73 +4041,29 @@
     }
     .cw-tpl-del:hover { opacity: 1; color: var(--neg-col); background: rgba(185, 28, 28, 0.12); }
 
-    .cw-quick-amt-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-    }
-    .cw-amt-chip {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-      touch-action: manipulation;
-    }
-    .cw-amt-chip:hover { border-color: var(--rose); background: var(--row-hover); }
-    .cw-amt-chip:active { transform: scale(0.93); }
-    .cw-amt-chip.is-clr {
-      color: var(--neg-col);
-      border-color: rgba(185, 28, 28, 0.28);
-      font-family: inherit;
-    }
-    .cw-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .cw-label-row label { margin-bottom: 0 !important; }
-    .cw-qdate-chips {
-      display: inline-flex;
-      gap: 4px;
-    }
-    .cw-qdate-chip {
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.69rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-      touch-action: manipulation;
-    }
-    .cw-qdate-chip.active {
-      background: var(--btn-pri);
-      color: #FDFBD4;
-      border-color: transparent;
-    }
-    body[data-theme="dark"] .cw-qdate-chip.active { color: #FFFDF7; }
     .cw-submit-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
       align-items: stretch;
     }
+    .cw-save-btn {
+      height: 44px;
+      border-radius: 999px !important;
+      background: var(--btn-sec) !important;
+      color: #FDFBD4 !important;
+      border: none !important;
+      box-shadow: 0 8px 20px -8px rgba(192, 88, 0, 0.55);
+    }
+    body[data-theme="dark"] .cw-save-btn {
+      color: #1C1006 !important;
+      box-shadow: 0 8px 22px -8px rgba(245, 158, 11, 0.45);
+    }
     .cw-pin-btn {
-      padding: 0 13px;
-      border-radius: 14px 20px 14px 20px;
-      border: 1.5px solid var(--border-soft);
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
       background: var(--input-bg);
       color: var(--text-main);
       font-family: inherit;
@@ -3906,13 +4074,53 @@
       gap: 5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: border-color 0.14s ease, color 0.14s ease;
       touch-action: manipulation;
     }
     .cw-pin-btn:hover { border-color: var(--rose); color: var(--rose); }
     .cw-pin-btn .ico { width: 14px; height: 14px; }
 
-    /* History Date Filter Row + Live Filtered Summary */
+    /* --- 7. Harmonized History Controls & 14px Squircle Rows --- */
+    .cw-range-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+    .cw-range-chip:hover { color: var(--text-main); border-color: var(--rose); }
+    .cw-range-chip.active {
+      background: var(--btn-sec);
+      color: #FDFBD4;
+      border-color: transparent;
+    }
+    body[data-theme="dark"] .cw-range-chip.active { color: #1C1006; }
+
+    .cw-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+    }
+    .cw-stat-pill.is-inc { color: var(--pos-col); }
+    .cw-stat-pill.is-exp { color: var(--neg-col); }
+    .cw-stat-pill.is-net { color: var(--text-main); }
+    .cw-stat-pill.is-net.is-neg { color: var(--neg-col); }
+
     .cw-hist-date-bar {
       display: flex;
       align-items: center;
@@ -3920,29 +4128,19 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 11px;
-      padding: 8px 11px;
-      border-radius: 18px 10px 18px 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
       background: var(--input-bg);
       border: 1px solid var(--border-soft);
     }
-    .cw-hist-date-chips {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .cw-hist-date-pick {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .cw-hist-date-chips { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .cw-hist-date-pick { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .cw-hist-date-input {
       width: auto !important;
       min-width: 146px;
-      height: 34px;
+      height: 32px;
       padding: 4px 10px !important;
-      font-size: 0.79rem !important;
+      font-size: 0.78rem !important;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       border-radius: 999px !important;
@@ -3954,29 +4152,18 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
-      padding: 8px 13px;
-      border-radius: 999px 14px 14px 999px;
-      background: rgba(192, 88, 0, 0.08);
-      border: 1px dashed rgba(192, 88, 0, 0.28);
-      font-size: 0.78rem;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      font-size: 0.77rem;
       font-weight: 700;
     }
-    body[data-theme="dark"] .cw-hist-summary {
-      background: rgba(217, 119, 6, 0.10);
-      border-color: rgba(245, 158, 11, 0.26);
-    }
+    .cw-today-metrics { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 
     /* Day-Grouped History */
-    .cw-day-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .cw-day-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .cw-day-groups { display: flex; flex-direction: column; gap: 13px; }
+    .cw-day-group { display: flex; flex-direction: column; gap: 6px; }
     .cw-day-head {
       width: 100%;
       display: flex;
@@ -3984,100 +4171,72 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 8px 14px 8px 11px;
-      border-radius: 999px 18px 18px 999px;
-      background: linear-gradient(90deg, rgba(56, 36, 13, 0.09), rgba(192, 88, 0, 0.06));
+      padding: 7px 12px 7px 9px;
+      border-radius: 14px;
+      background: var(--input-bg);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
       font-family: inherit;
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease;
       touch-action: manipulation;
     }
-    body[data-theme="dark"] .cw-day-head {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.13), rgba(255, 255, 255, 0.03));
-      border-color: rgba(245, 235, 214, 0.13);
-    }
     .cw-day-head:hover { border-color: var(--rose); }
-    .cw-day-head-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .cw-day-head-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
     .cw-day-cal-badge {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: var(--btn-pri);
-      color: #FDFBD4;
+      background: var(--card-strong);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       flex-shrink: 0;
     }
-    body[data-theme="dark"] .cw-day-cal-badge { color: #FFFDF7; }
-    .cw-day-title {
-      font-size: 0.87rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
+    .cw-day-title { font-size: 0.84rem; font-weight: 800; color: var(--text-main); }
     .cw-day-count {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--input-bg);
+      background: var(--card-strong);
       border: 1px solid var(--border-soft);
     }
-    .cw-day-badges {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .cw-day-chev {
-      width: 15px;
-      height: 15px;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
-    }
+    .cw-day-badges { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .cw-day-chev { width: 15px; height: 15px; color: var(--text-muted); transition: transform 0.2s ease; }
     .cw-day-group.is-collapsed .cw-day-chev { transform: rotate(-90deg); }
-    .cw-day-items {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-left: 10px;
-    }
+    .cw-day-items { display: flex; flex-direction: column; gap: 6px; }
     .cw-day-group.is-collapsed .cw-day-items { display: none; }
 
-    /* Mixed-Radius Lively Transaction Rows */
+    /* Calm 14px Squircle Transaction Rows (1px hairline border + subtle semantic dot) */
     .cw-tx-card {
       background: var(--input-bg);
       border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--rose);
-      border-radius: 18px 10px 18px 10px;
+      border-radius: 14px;
       padding: 10px 13px;
-      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, transform 0.14s ease;
     }
-    .cw-tx-card:hover {
-      transform: translateX(2px);
-      box-shadow: 0 6px 16px -8px rgba(56, 36, 13, 0.25);
+    .cw-tx-card:hover { border-color: rgba(192, 88, 0, 0.36); transform: translateX(1px); }
+    body[data-theme="dark"] .cw-tx-card:hover { border-color: rgba(245, 158, 11, 0.30); }
+    .cw-tx-card.is-settled { opacity: 0.62; }
+    .cw-type-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
     }
-    .cw-tx-card.type-income { border-left-color: #2d6a4f; border-radius: 10px 20px 10px 20px; }
-    .cw-tx-card.type-expense { border-left-color: #b91c1c; border-radius: 20px 10px 20px 10px; }
-    .cw-tx-card.type-borrowed { border-left-color: #d97706; border-radius: 16px 22px 12px 22px; }
-    .cw-tx-card.type-lent { border-left-color: #7c3aed; border-radius: 22px 12px 22px 16px; }
-    body[data-theme="dark"] .cw-tx-card.type-income { border-left-color: #4ADE80; }
-    body[data-theme="dark"] .cw-tx-card.type-expense { border-left-color: #FB7185; }
-    body[data-theme="dark"] .cw-tx-card.type-borrowed { border-left-color: #F59E0B; }
-    body[data-theme="dark"] .cw-tx-card.type-lent { border-left-color: #C084FC; }
-    .cw-tx-card.is-settled { opacity: 0.64; }
+    .cw-type-dot.type-income { background: var(--pos-col); }
+    .cw-type-dot.type-expense { background: var(--neg-col); }
+    .cw-type-dot.type-borrowed { background: #f59e0b; }
+    .cw-type-dot.type-lent { background: #8b5cf6; }
 
     .cw-tx-main {
       display: grid;
@@ -4085,66 +4244,17 @@
       gap: 10px 14px;
       align-items: center;
     }
-    .cw-tx-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .cw-tx-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .cw-tx-top {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .cw-tx-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .cw-tx-note {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-    .cw-tx-amt-col {
-      text-align: right;
-      white-space: nowrap;
-    }
-    .cw-tx-amt {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
-    .cw-tx-sub-amt {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-    .cw-tx-acts {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .cw-tx-acts .btn-sm {
-      padding: 6px 9px;
-      font-size: 0.73rem;
-      border-radius: 999px;
-    }
-    .cw-ico-act {
-      width: 30px;
-      height: 30px;
-      padding: 0 !important;
-      border-radius: 50% !important;
-    }
+    .cw-tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .cw-tx-info { min-width: 0; flex: 1; }
+    .cw-tx-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .cw-tx-title { font-size: 0.89rem; font-weight: 800; color: var(--text-main); }
+    .cw-tx-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+    .cw-tx-amt-col { text-align: right; white-space: nowrap; }
+    .cw-tx-amt { font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; font-weight: 800; }
+    .cw-tx-sub-amt { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); margin-top: 1px; }
+    .cw-tx-acts { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .cw-tx-acts .btn-sm { padding: 6px 10px; font-size: 0.72rem; border-radius: 999px; }
+    .cw-ico-act { width: 30px; height: 30px; padding: 0 !important; border-radius: 50% !important; }
 
     /* Loan Partial Repayment Progress & Expandable Drawer */
     .cw-loan-prog {
@@ -4159,7 +4269,7 @@
     .cw-prog-track {
       flex: 1;
       min-width: 110px;
-      height: 7px;
+      height: 6px;
       border-radius: 999px;
       background: var(--card-strong);
       border: 1px solid var(--border-soft);
@@ -4171,11 +4281,9 @@
       background: linear-gradient(90deg, #d97706, #2d6a4f);
       transition: width 0.3s ease;
     }
-    body[data-theme="dark"] .cw-prog-fill {
-      background: linear-gradient(90deg, #f59e0b, #4ade80);
-    }
+    body[data-theme="dark"] .cw-prog-fill { background: linear-gradient(90deg, #f59e0b, #4ade80); }
     .cw-prog-meta {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
@@ -4183,20 +4291,20 @@
     }
     .cw-repay-drawer {
       margin-top: 8px;
-      padding: 9px 11px;
-      border-radius: 14px 8px 14px 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
       background: var(--card-strong);
       border: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .cw-repay-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       padding: 5px 8px;
       border-radius: 10px;
       background: var(--input-bg);
@@ -4220,50 +4328,138 @@
     .cw-repay-del:hover { background: var(--neg-col); color: #fff; }
 
     /* Partial Repayment & Restore Modals */
-    .cw-partial-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 13px;
-    }
+    .cw-partial-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 13px; }
     .cw-ps-box {
       padding: 9px 8px;
-      border-radius: 16px 8px 16px 8px;
+      border-radius: 14px;
       background: var(--input-bg);
       border: 1px solid var(--border-soft);
       text-align: center;
     }
-    .cw-ps-box:nth-child(2) { border-radius: 8px 16px 8px 16px; }
-    .cw-ps-box.is-left {
-      background: rgba(192, 88, 0, 0.11);
-      border-color: rgba(192, 88, 0, 0.34);
-    }
+    .cw-ps-box.is-left { border-color: rgba(217, 119, 6, 0.38); }
     .cw-ps-lbl { font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
     .cw-ps-val { font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
-    .cw-restore-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 12px 0 14px;
-    }
-    .cw-modal-box {
-      border-radius: 28px 16px 28px 16px;
-    }
+    .cw-restore-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
 
+    /* --- 8. Mobile Responsive Layout (Compact & Bottom Sheet Log Drawer) --- */
     @media (max-width: 960px) {
-      .cw-today-strip { border-radius: 22px 12px 22px 12px; padding: 10px 12px; }
-      .cw-kpi-showcase { grid-template-columns: 1fr; gap: 11px; }
-      .cw-kpi-hero { border-radius: 26px 12px 26px 16px; padding: 18px 18px 15px; }
-      .cw-kpi-grid-4 { gap: 9px; }
-      .cw-metric-tile { padding: 12px 12px; gap: 7px; }
-      .cw-tile-val { font-size: 1.2rem; }
-      .cw-tile-ico { width: 30px; height: 30px; }
-      .cw-range-bar { border-radius: 20px 12px 20px 12px; padding: 9px 11px; }
-      .cw-month-nav { width: 100%; justify-content: space-between; }
-      .cw-range-chips { width: 100%; justify-content: space-between; }
-      .cw-range-chip { flex: 1; text-align: center; padding: 6px 8px; font-size: 0.72rem; }
-      .cw-day-head { border-radius: 18px 10px 18px 10px; padding: 8px 11px; }
-      .cw-day-items { padding-left: 4px; }
+      .cw-top-bar { gap: 8px; margin-bottom: 11px; }
+      .cw-subtab-btn { height: 31px; padding: 0 12px; font-size: 0.79rem; }
+      .cw-hero-unified { padding: 15px 16px 12px; border-radius: 26px 26px 26px 10px; gap: 11px; }
+      .cw-hero-val { font-size: 2.05rem; }
+      .cw-hero-footer { padding-top: 9px; gap: 6px; }
+      .cw-hf-metrics { font-size: 0.73rem; gap: 4px; }
+      .cw-kpi-strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+      .cw-kpi-tile { padding: 10px 12px; gap: 2px; }
+      .cw-tile-val { font-size: 1.12rem; }
+      .cw-tile-sub { font-size: 0.67rem; }
+
+      /* Mobile Quick-Log Bar (1-line templates + "+ Log Entry" CTA) */
+      .cw-mob-log-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 11px;
+      }
+      .cw-mob-tpl-row {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .cw-mob-tpl-row::-webkit-scrollbar { display: none; }
+      .cw-mob-tpl-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: var(--card-surface);
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .cw-mob-tpl-chip:active { transform: scale(0.95); }
+      .cw-mob-tpl-amt { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; }
+      .cw-mob-tpl-amt.is-inc { color: var(--pos-col); }
+      .cw-mob-tpl-amt.is-exp { color: var(--neg-col); }
+      .cw-mob-log-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: none;
+        background: var(--btn-sec);
+        color: #FDFBD4;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 800;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        box-shadow: 0 6px 16px -6px rgba(192, 88, 0, 0.55);
+        touch-action: manipulation;
+      }
+      body[data-theme="dark"] .cw-mob-log-cta { color: #1C1006; }
+      .cw-mob-log-cta:active { transform: scale(0.95); }
+      .cw-mob-log-cta .ico { width: 15px; height: 15px; stroke-width: 2.4; }
+
+      /* Mobile Log Personal Cash becomes a crisp Bottom Sheet Drawer */
+      .cw-log-card { display: none; }
+      .cw-log-card.is-sheet-open {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1090;
+        max-height: 90dvh;
+        overflow-y: auto;
+        border-radius: 24px 24px 0 0 !important;
+        padding: 12px 16px calc(22px + env(safe-area-inset-bottom)) !important;
+        background: var(--card-strong) !important;
+        border-bottom: none;
+        box-shadow: 0 -18px 46px rgba(0, 0, 0, 0.62);
+        animation: sheetUp 0.22s ease;
+      }
+      .cw-log-card.is-sheet-open .cw-log-sheet-handle { display: block; }
+      .cw-log-card.is-sheet-open .cw-log-close-btn { display: inline-flex; }
+
+      /* Mobile More Menu becomes a Slide-Up Sheet */
+      .cw-more-backdrop {
+        background: rgba(0, 0, 0, 0.48);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+      .cw-more-menu {
+        top: auto !important;
+        right: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        border-radius: 24px 24px 0 0;
+        padding: 12px 14px calc(22px + env(safe-area-inset-bottom));
+        animation: sheetUp 0.2s ease;
+        transform-origin: bottom center;
+      }
+      .cw-more-menu .sheet-handle { display: block; }
+      .cw-more-item { height: 44px; font-size: 0.9rem; }
+
+      .cash-grid { margin-top: 12px; }
       .cw-tx-main { grid-template-columns: 1fr auto; gap: 8px; }
       .cw-tx-acts {
         grid-column: 1 / -1;
@@ -4271,15 +4467,20 @@
         border-top: 1px dashed var(--border-soft);
         justify-content: flex-end;
       }
-      .cw-modal-box { border-radius: 26px 16px 0 0; }
+      .cw-modal-box { border-radius: 24px 24px 0 0 !important; }
       .cw-hist-date-pick { width: 100%; }
       .cw-hist-date-input { flex: 1; }
     }
-    @media (max-width: 400px) {
+    @media (max-width: 520px) {
+      .cw-top-bot-lbl { display: none; }
+      .cw-top-bot-btn { width: 36px; padding: 0; border-radius: 50%; }
+      .cw-form-row-2 { gap: 8px; }
+    }
+    @media (max-width: 390px) {
       .cw-partial-summary { gap: 6px; }
       .cw-ps-val { font-size: 0.86rem; }
-      .cw-submit-row { grid-template-columns: 1fr; }
-      .cw-pin-btn { justify-content: center; height: 40px; }
+      .cw-hero-nav-row { gap: 6px; }
+      .cw-hf-metrics { font-size: 0.69rem; }
     }
 
   </style>
@@ -4735,163 +4936,196 @@
 
       <!-- TAB 2: MY CASH (WALLET + LETTER REPORT & CSV) -->
       <section id="tab-cash" class="hidden">
-        <div id="cashSubNavBar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div class="sub-tab-bar">
-            <button id="btnCashSubWallet" class="sub-tab-btn active inline-ico" onclick="switchCashSubTab('wallet')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> Wallet</button>
-            <button id="btnCashSubReport" class="sub-tab-btn inline-ico" onclick="switchCashSubTab('report')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Letter Report &amp; CSV</button>
+        <!-- 1. SLIM SINGLE TOP ACTION BAR -->
+        <div id="cashSubNavBar" class="cw-top-bar">
+          <div class="cw-subtab-bar" role="tablist" aria-label="Cash wallet views">
+            <button type="button" id="btnCashSubWallet" class="cw-subtab-btn active" role="tab" aria-selected="true" onclick="switchCashSubTab('wallet')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Wallet</span></button>
+            <button type="button" id="btnCashSubReport" class="cw-subtab-btn" role="tab" aria-selected="false" onclick="switchCashSubTab('report')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Report</span></button>
           </div>
           <div class="cw-top-actions">
             <input type="file" id="cwJsonFileInput" accept=".json,application/json" class="hidden" onchange="onCwJsonFileSelected(event)" />
-            <button type="button" class="cw-pill-btn is-backup" onclick="exportMyCashJSON()" title="Download JSON Backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Backup JSON</button>
-            <button type="button" class="cw-pill-btn is-restore" onclick="triggerImportMyCashJSON()" title="Import / Restore JSON Backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Restore JSON</button>
-            <button type="button" class="cw-pill-btn is-tg" onclick="openWalletBotModal()" title="Connect Cash Wallet Telegram Bot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Wallet Bot</button>
-            <button type="button" class="btn btn-peach btn-sm" style="border-radius:999px;" onclick="openModal('walletTutorialModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Tutorial</button>
-            <span class="pill inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private</span>
+            <button type="button" id="cwTopBotBtn" class="cw-top-btn cw-top-bot-btn" onclick="openWalletBotModal()" title="Wallet Telegram Bot" aria-label="Wallet Telegram Bot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span class="cw-top-bot-lbl">Bot</span></button>
+            <button type="button" id="cwTopMoreBtn" class="cw-top-btn cw-top-more-btn" aria-label="More wallet options" aria-expanded="false" aria-controls="cwMoreMenu" title="More options" onclick="toggleCwMoreMenu()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
           </div>
         </div>
 
         <!-- SUB-TAB A: WALLET -->
         <div id="cash-sub-wallet">
-          <!-- TOP TODAY / YESTERDAY / THIS MONTH STRIP -->
-          <div id="cwTodayStrip" class="cw-today-strip">
-            <div class="cw-today-left">
-              <span class="cw-live-dot" aria-hidden="true"></span>
-              <span id="cwStripLabel" class="cw-today-label">Today:</span>
-              <div class="cw-today-metrics">
-                <span id="cwStripInc" class="cw-stat-pill is-inc">+৳0 Income</span>
-                <span id="cwStripExp" class="cw-stat-pill is-exp">−৳0 Expense</span>
-                <span id="cwStripNet" class="cw-stat-pill is-net">Net ৳0</span>
+          <!-- 2. UNIFIED HERO BALANCE CARD (Month + Range + Balance + Today Footer) -->
+          <div id="cwHeroCard" class="cw-hero-unified">
+            <div class="cw-hero-nav-row">
+              <div class="cw-hero-month">
+                <button type="button" class="cw-hero-arrow" aria-label="Previous Month" onclick="stepCwMonth(-1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <span id="cwMonthLabel" class="cw-month-label">Dec 2026</span>
+                <button type="button" class="cw-hero-arrow" aria-label="Next Month" onclick="stepCwMonth(1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <div class="cw-pill-select-wrap">
+                <select id="cwRangeSelect" class="cw-hero-select" aria-label="Wallet date range" onchange="setCwRangeMode(this.value)">
+                  <option value="today">Today</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="all">All Time</option>
+                </select>
+                <svg class="ico cw-sel-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </div>
             </div>
-            <div class="cw-today-right">
-              <div class="cw-strip-seg" role="group" aria-label="Quick summary toggle">
-                <button type="button" id="cwStripBtnToday" class="cw-strip-tab active" onclick="setCwStripMode('today')">Today</button>
-                <button type="button" id="cwStripBtnYest" class="cw-strip-tab" onclick="setCwStripMode('yesterday')">Yesterday</button>
-                <button type="button" id="cwStripBtnMonth" class="cw-strip-tab" onclick="setCwStripMode('month')">This Month</button>
+
+            <div class="cw-hero-mid">
+              <div class="cw-hero-lbl">
+                <span>Cash in Hand</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
-              <button type="button" class="cw-strip-jump" title="Filter History to this view" aria-label="Filter History to this view" onclick="jumpCwStripToHistory()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              <div id="cashKpiBal" class="cw-hero-val mono">৳0</div>
+              <div class="cw-hero-sub">
+                <span id="cwCarryChip">Opening ৳0</span>
+                <span class="cw-dot-sep" aria-hidden="true">·</span>
+                <span id="cwPeriodNetChip">Period net ৳0</span>
+              </div>
+            </div>
+
+            <div class="cw-hero-footer">
+              <div class="cw-hf-left">
+                <span class="cw-live-dot" aria-hidden="true"></span>
+                <div class="cw-pill-select-wrap cw-hf-sel-wrap">
+                  <select id="cwStripSelect" class="cw-hf-select" aria-label="Quick summary toggle" onchange="setCwStripMode(this.value)">
+                    <option value="today" selected>Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="month">This Month</option>
+                  </select>
+                  <svg class="ico cw-sel-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <button type="button" class="cw-hf-metrics" title="View in Personal History" aria-label="Filter Personal History to this view" onclick="jumpCwStripToHistory()">
+                <span id="cwStripInc" class="cw-hf-inc">+৳0</span>
+                <span class="cw-hf-sep" aria-hidden="true">·</span>
+                <span id="cwStripExp" class="cw-hf-exp">−৳0</span>
+                <span class="cw-hf-sep" aria-hidden="true">·</span>
+                <span id="cwStripNet" class="cw-hf-net">Net ৳0</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
             </div>
           </div>
 
-          <!-- MONTH SWITCHER & QUICK DATE RANGE -->
-          <div id="cwRangeBar" class="cw-range-bar">
-            <div class="cw-month-nav">
-              <button type="button" class="cw-round-nav" aria-label="Previous Month" onclick="stepCwMonth(-1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-              <span id="cwMonthLabel" class="cw-month-label">December 2026</span>
-              <button type="button" class="cw-round-nav" aria-label="Next Month" onclick="stepCwMonth(1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-            </div>
-            <div class="cw-range-chips" role="group" aria-label="Wallet date range">
-              <button type="button" id="cwRngToday" class="cw-range-chip" onclick="setCwRangeMode('today')">Today</button>
-              <button type="button" id="cwRngWeek" class="cw-range-chip" onclick="setCwRangeMode('week')">This Week</button>
-              <button type="button" id="cwRngMonth" class="cw-range-chip active" onclick="setCwRangeMode('month')">This Month</button>
-              <button type="button" id="cwRngAll" class="cw-range-chip" onclick="setCwRangeMode('all')">All Time</button>
-            </div>
+          <!-- 3. COMPACT 4-COLUMN KPI STRIP (14px Squircle, Tap to Filter History) -->
+          <div class="cw-kpi-strip-4">
+            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('income')" title="Show Income in History">
+              <div class="cw-kpi-head">
+                <span class="cw-kpi-dot is-inc" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+                <span class="cw-kpi-lbl">Income</span>
+              </div>
+              <div id="cashKpiInc" class="cw-tile-val mono" style="color:var(--pos-col);">৳0</div>
+              <div id="cashKpiIncSub" class="cw-tile-sub">0 items</div>
+            </button>
+
+            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('expense')" title="Show Expense in History">
+              <div class="cw-kpi-head">
+                <span class="cw-kpi-dot is-exp" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
+                <span class="cw-kpi-lbl">Expense</span>
+              </div>
+              <div id="cashKpiExp" class="cw-tile-val mono" style="color:var(--neg-col);">৳0</div>
+              <div id="cashKpiExpSub" class="cw-tile-sub">0 items</div>
+            </button>
+
+            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('borrowed')" title="Show Borrowed in History">
+              <div class="cw-kpi-head">
+                <span class="cw-kpi-dot is-bor" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
+                <span class="cw-kpi-lbl">Borrowed</span>
+              </div>
+              <div id="cashKpiBor" class="cw-tile-val mono" style="color:#f59e0b;">৳0</div>
+              <div id="cashKpiBorSub" class="cw-tile-sub">You owe</div>
+            </button>
+
+            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('lent')" title="Show Lent in History">
+              <div class="cw-kpi-head">
+                <span class="cw-kpi-dot is-len" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                <span class="cw-kpi-lbl">Lent</span>
+              </div>
+              <div id="cashKpiLen" class="cw-tile-val mono" style="color:#8b5cf6;">৳0</div>
+              <div id="cashKpiLenSub" class="cw-tile-sub">You get</div>
+            </button>
           </div>
 
-          <!-- LIVELY MIXED-GEOMETRY KPI SHOWCASE -->
-          <div class="cw-kpi-showcase">
-            <div class="cw-kpi-hero">
-              <div>
-                <div class="cw-hero-top">
-                  <span class="cw-hero-lbl">My Wallet Balance</span>
-                  <span class="cw-hero-lock"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Cash in Hand</span>
-                </div>
-                <div id="cashKpiBal" class="cw-hero-val mono">৳0</div>
-              </div>
-              <div class="cw-hero-pills">
-                <span id="cwCarryChip" class="cw-hero-chip">Opening: ৳0</span>
-                <span id="cwPeriodNetChip" class="cw-hero-chip">Period net: ৳0</span>
-              </div>
-            </div>
-
-            <div class="cw-kpi-grid-4">
-              <div class="cw-metric-tile cw-tile-inc">
-                <div>
-                  <div class="mini-kpi-lbl">Income</div>
-                  <div id="cashKpiInc" class="cw-tile-val mono" style="color:var(--pos-col);">৳0</div>
-                  <div id="cashKpiIncSub" class="mini-kpi-sub">0 entries</div>
-                </div>
-                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
-              </div>
-
-              <div class="cw-metric-tile cw-tile-exp">
-                <div>
-                  <div class="mini-kpi-lbl">Expense</div>
-                  <div id="cashKpiExp" class="cw-tile-val mono" style="color:var(--neg-col);">৳0</div>
-                  <div id="cashKpiExpSub" class="mini-kpi-sub">0 entries</div>
-                </div>
-                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
-              </div>
-
-              <div class="cw-metric-tile cw-tile-bor">
-                <div>
-                  <div class="mini-kpi-lbl">Borrowed (নিসি)</div>
-                  <div id="cashKpiBor" class="cw-tile-val mono" style="color:#f59e0b;">৳0</div>
-                  <div id="cashKpiBorSub" class="mini-kpi-sub">You owe</div>
-                </div>
-                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
-              </div>
-
-              <div class="cw-metric-tile cw-tile-len">
-                <div>
-                  <div class="mini-kpi-lbl">Lent (দিসি)</div>
-                  <div id="cashKpiLen" class="cw-tile-val mono" style="color:#8b5cf6;">৳0</div>
-                  <div id="cashKpiLenSub" class="mini-kpi-sub">You will get</div>
-                </div>
-                <span class="cw-tile-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-              </div>
-            </div>
+          <!-- 4. MOBILE QUICK-LOG BAR (1-line templates + "+ Log Entry" Bottom Sheet trigger) -->
+          <div id="cwMobileLogBar" class="cw-mob-log-bar">
+            <div id="cwMobileTplRow" class="cw-mob-tpl-row" aria-label="Quick templates"></div>
+            <button type="button" class="cw-mob-log-cta" onclick="openCwLogSheet()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Log Entry</span></button>
           </div>
 
           <div class="cash-grid">
-            <div class="bento-card panel cw-log-card">
-              <div class="panel-title"><span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Log Personal Cash</span><span class="pill inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Quick Log</span></div>
-
-              <!-- ONE-TAP TEMPLATES -->
-              <div id="cwTemplatesWrap" class="cw-tpl-wrap">
-                <div class="cw-tpl-head">
-                  <span>Quick Templates (tap to fill · + saves instantly)</span>
-                  <button type="button" class="cw-qdate-chip" onclick="resetCwTemplates()" title="Restore default templates">Reset</button>
-                </div>
-                <div id="cwTemplatesList" class="cw-tpl-list"></div>
+            <!-- 5. FINTECH LOG PERSONAL CASH CARD (Inline Desktop / Bottom Sheet Mobile) -->
+            <div id="cwLogCard" class="bento-card panel cw-log-card">
+              <div class="sheet-handle cw-log-sheet-handle"></div>
+              <div class="panel-title" style="margin-bottom:12px;">
+                <span class="inline-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Log Personal Cash</span>
+                <button type="button" class="qm-close-btn cw-log-close-btn" aria-label="Close" onclick="closeCwLogSheet()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
               </div>
 
-              <div class="cash-type-switch">
-                <button type="button" id="btnCashTypeInc" class="cash-type-btn active-inc" onclick="setCashEntryType('income')">+ Income</button>
-                <button type="button" id="btnCashTypeExp" class="cash-type-btn" onclick="setCashEntryType('expense')">− Expense</button>
-                <button type="button" id="btnCashTypeBor" class="cash-type-btn" onclick="setCashEntryType('borrowed')" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg> Borrowed (নিসি)</button>
-                <button type="button" id="btnCashTypeLen" class="cash-type-btn" onclick="setCashEntryType('lent')" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg> Lent (দিসি)</button>
+              <!-- 1-Line 4-Pill Type Segment -->
+              <div class="cw-type-seg" role="group" aria-label="Transaction type">
+                <button type="button" id="btnCashTypeInc" class="cw-type-btn active-inc" onclick="setCashEntryType('income')">Inc</button>
+                <button type="button" id="btnCashTypeExp" class="cw-type-btn" onclick="setCashEntryType('expense')">Exp</button>
+                <button type="button" id="btnCashTypeBor" class="cw-type-btn" onclick="setCashEntryType('borrowed')">Bor</button>
+                <button type="button" id="btnCashTypeLen" class="cw-type-btn" onclick="setCashEntryType('lent')">Lent</button>
               </div>
+
               <form onsubmit="addPersonalCashEntry(event)">
                 <datalist id="cwPersonSuggestions"></datalist>
-                <div id="cashCatField" class="field"><label>Category</label><select id="cashCategory"></select></div>
-                <div id="cashPersonField" class="field hidden"><label id="cashPersonLabel">Person Name</label><input type="text" id="cashPerson" list="cwPersonSuggestions" placeholder="e.g., Rahim / Friend" /></div>
-                <div class="field">
-                  <label>Amount (৳)</label>
-                  <div class="cost-calc-wrap"><input type="number" id="cashAmount" min="0.01" step="any" inputmode="decimal" required placeholder="e.g., 500" /><button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('cashAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button></div>
-                  <div class="cw-quick-amt-row" role="group" aria-label="Quick amount chips">
+
+                <!-- BIG Amount Input First -->
+                <div class="field" style="margin-bottom:12px;">
+                  <label for="cashAmount">Amount</label>
+                  <div class="cw-amt-hero-box">
+                    <span class="cw-amt-currency" aria-hidden="true">৳</span>
+                    <input type="number" id="cashAmount" min="0.01" step="any" inputmode="decimal" required placeholder="0" />
+                    <button type="button" class="cost-calc-btn" title="Open Calculator" aria-label="Open Calculator" onclick="openBazarCalc('cashAmount', this)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button>
+                  </div>
+                  <div class="cw-hscroll-row cw-quick-amt-row" role="group" aria-label="Quick amount chips">
                     <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(50)">+50</button>
                     <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(100)">+100</button>
                     <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(200)">+200</button>
                     <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(500)">+500</button>
-                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(1000)">+1000</button>
+                    <button type="button" class="cw-amt-chip" onclick="cwAddQuickAmount(1000)">+1K</button>
                     <button type="button" class="cw-amt-chip is-clr" onclick="cwAddQuickAmount(0)">Clear</button>
                   </div>
                 </div>
-                <div class="field">
-                  <div class="cw-label-row">
-                    <label for="cashDate">Date</label>
-                    <div class="cw-qdate-chips">
-                      <button type="button" id="cwQDate0" class="cw-qdate-chip active" onclick="cwSetFormDateOffset(0)">Today</button>
-                      <button type="button" id="cwQDate1" class="cw-qdate-chip" onclick="cwSetFormDateOffset(-1)">Yesterday</button>
-                      <button type="button" id="cwQDate2" class="cw-qdate-chip" onclick="cwSetFormDateOffset(-2)">2d ago</button>
-                    </div>
+
+                <!-- 2-Column Category/Person + Date (cleanly aligned plain labels + quick date pills underneath) -->
+                <div class="cw-form-row-2">
+                  <div id="cashCatField" class="field">
+                    <label for="cashCategory">Category</label>
+                    <select id="cashCategory"></select>
                   </div>
-                  <input type="date" id="cashDate" required onchange="syncCwFormDateChips()" />
+                  <div id="cashPersonField" class="field hidden">
+                    <label id="cashPersonLabel" for="cashPerson">From (নিসি)</label>
+                    <input type="text" id="cashPerson" list="cwPersonSuggestions" placeholder="Rahim / Friend" />
+                  </div>
+                  <div class="field">
+                    <label for="cashDate">Date</label>
+                    <input type="date" id="cashDate" required onchange="syncCwFormDateChips()" />
+                  </div>
                 </div>
-                <div class="field"><label>Note</label><input type="text" id="cashNote" placeholder="Optional note" /></div>
+                <div class="cw-qdate-bar" role="group" aria-label="Quick date presets">
+                  <button type="button" id="cwQDate0" class="cw-qdate-chip active" onclick="cwSetFormDateOffset(0)">Today</button>
+                  <button type="button" id="cwQDate1" class="cw-qdate-chip" onclick="cwSetFormDateOffset(-1)">Yesterday</button>
+                  <button type="button" id="cwQDate2" class="cw-qdate-chip" onclick="cwSetFormDateOffset(-2)">2d ago</button>
+                </div>
+
+                <div class="field" style="margin-bottom:12px;">
+                  <label for="cashNote">Note</label>
+                  <input type="text" id="cashNote" placeholder="Optional note (e.g., Cha / Rent)" style="border-radius:14px; padding:10px 12px; font-size:0.9rem;" />
+                </div>
+
+                <!-- 1-Line Scrollable Quick Templates -->
+                <div id="cwTemplatesWrap" class="cw-tpl-wrap">
+                  <div class="cw-tpl-head">
+                    <span>Templates (tap fill · + instant)</span>
+                    <button type="button" class="cw-tpl-reset-link" onclick="resetCwTemplates()" title="Restore default templates">Reset</button>
+                  </div>
+                  <div id="cwTemplatesList" class="cw-hscroll-row"></div>
+                </div>
+
                 <div class="cw-submit-row">
-                  <button type="submit" id="btnCashSubmit" class="btn btn-emerald btn-full" style="border-radius:20px 12px 20px 12px;">+ Add Income</button>
+                  <button type="submit" id="btnCashSubmit" class="btn btn-full cw-save-btn">+ Save Income</button>
                   <button type="button" class="cw-pin-btn" title="Pin current entry as a quick template" onclick="pinCurrentCashTemplate()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Pin</button>
                 </div>
               </form>
@@ -4964,8 +5198,8 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-ghost btn-sm" onclick="resetCashReportFilters()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> All Time</button>
                 <button type="button" class="btn btn-peach btn-sm" onclick="exportMyCashCSV()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download CSV</button>
-                <button type="button" class="cw-pill-btn is-backup" onclick="exportMyCashJSON()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> JSON Backup</button>
-                <button type="button" class="cw-pill-btn is-restore" onclick="triggerImportMyCashJSON()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Restore JSON</button>
+                <button type="button" class="cw-pill-btn" onclick="exportMyCashJSON()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> JSON Backup</button>
+                <button type="button" class="cw-pill-btn" onclick="triggerImportMyCashJSON()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Restore JSON</button>
                 <button type="button" class="btn btn-emerald btn-sm" onclick="printMyCashLetter()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Print / Save PDF</button>
               </div>
             </div>
@@ -5582,7 +5816,7 @@
       <div class="field"><label>Your Wallet Link Command</label><input type="text" id="walletTgCommandPreview" class="mono" readonly style="font-size:0.85rem; border-radius:999px;" /></div>
       <div style="display:flex; gap:10px; margin-top:12px;">
         <button type="button" class="btn btn-ghost btn-full" style="border-radius:999px;" onclick="copyWalletTgCommand()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Command</button>
-        <a id="walletTgBotLink" href="https://t.me/MyCashWalletbot" target="_blank" rel="noopener" class="btn btn-primary btn-full js-wallet-bot-link" style="text-decoration:none; border-radius:999px;">Open Bot <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        <a id="walletTgBotLink" href="https://t.me/MyCashWallet" target="_blank" rel="noopener" class="btn btn-primary btn-full js-wallet-bot-link" style="text-decoration:none; border-radius:999px;">Open Bot <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </div>
       <div class="cw-bot-cmds-wrap">
         <div class="cw-bot-cmds-lbl">Quick Commands</div>
@@ -5776,6 +6010,26 @@
       </form>
     </div>
   </div>
+
+  <!-- MY CASH WALLET MORE MENU (DESKTOP DROPDOWN / MOBILE SHEET) -->
+  <div id="cwMoreBackdrop" class="cw-more-backdrop hidden" onclick="toggleCwMoreMenu(false)"></div>
+  <div id="cwMoreMenu" class="cw-more-menu hidden" role="menu" aria-label="Wallet options">
+    <div class="sheet-handle"></div>
+    <div class="cw-more-priv">
+      <span class="cw-more-priv-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+      <div style="min-width:0;">
+        <div style="font-size:0.82rem; font-weight:800; color:var(--text-main);">Private Wallet</div>
+        <div style="font-size:0.7rem; color:var(--text-muted);">Only visible to you</div>
+      </div>
+    </div>
+    <button type="button" class="cw-more-item" role="menuitem" onclick="toggleCwMoreMenu(false); exportMyCashJSON();"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Backup JSON</span></button>
+    <button type="button" class="cw-more-item" role="menuitem" onclick="toggleCwMoreMenu(false); triggerImportMyCashJSON();"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span>Restore JSON</span></button>
+    <button type="button" class="cw-more-item" role="menuitem" onclick="toggleCwMoreMenu(false); exportMyCashCSV();"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Export CSV</span></button>
+    <button type="button" class="cw-more-item" role="menuitem" onclick="toggleCwMoreMenu(false); openModal('walletTutorialModal');"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Wallet Bot Tutorial</span></button>
+  </div>
+
+  <!-- MOBILE LOG CASH SHEET BACKDROP -->
+  <div id="cwLogBackdrop" class="cw-log-backdrop hidden" onclick="closeCwLogSheet()"></div>
 
   <!-- PARTIAL HAOLAT REPAYMENT MODAL -->
   <div id="cwPartialModal" class="modal-backdrop hidden" onclick="closeModal('cwPartialModal')">
@@ -6439,10 +6693,7 @@
       switchTab("cash");
       switchCashSubTab("wallet");
       setCashEntryType(type);
-      setTimeout(() => {
-        const amt = document.getElementById("cashAmount");
-        if (amt) { amt.scrollIntoView({ behavior: "smooth", block: "center" }); amt.focus(); }
-      }, 180);
+      setTimeout(() => openCwLogOrFocus(), 160);
     }
 
     /* Interactive Inline SVG Mini Charts */
@@ -6610,10 +6861,14 @@
     }
 
     function switchCashSubTab(sub) {
+      if (typeof toggleCwMoreMenu === "function") toggleCwMoreMenu(false);
+      if (typeof closeCwLogSheet === "function") closeCwLogSheet();
       document.getElementById("cash-sub-wallet").classList.toggle("hidden", sub !== "wallet");
       document.getElementById("cash-sub-report").classList.toggle("hidden", sub !== "report");
-      document.getElementById("btnCashSubWallet").classList.toggle("active", sub === "wallet");
-      document.getElementById("btnCashSubReport").classList.toggle("active", sub === "report");
+      const bw = document.getElementById("btnCashSubWallet");
+      const br = document.getElementById("btnCashSubReport");
+      if (bw) { bw.classList.toggle("active", sub === "wallet"); bw.setAttribute("aria-selected", sub === "wallet" ? "true" : "false"); }
+      if (br) { br.classList.toggle("active", sub === "report"); br.setAttribute("aria-selected", sub === "report" ? "true" : "false"); }
       animateTabEnter(document.getElementById(sub === "report" ? "cash-sub-report" : "cash-sub-wallet"));
       if (sub === "report") renderCashLetterReport();
     }
@@ -7754,6 +8009,78 @@
       renderPersonalCash();
     }
 
+    /* ---- Top More Menu (Dropdown Desktop / Slide-Up Sheet Mobile) ---- */
+    let _cwMoreOpen = false;
+    function positionCwMoreMenu() {
+      const btn = document.getElementById("cwTopMoreBtn");
+      const menu = document.getElementById("cwMoreMenu");
+      if (!btn || !menu) return;
+      if (window.innerWidth <= 960) {
+        menu.style.top = "";
+        menu.style.right = "";
+        menu.style.left = "";
+        return;
+      }
+      const r = btn.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 260, Math.max(12, r.bottom + 8));
+      const right = Math.max(12, window.innerWidth - r.right);
+      menu.style.top = `${top}px`;
+      menu.style.right = `${right}px`;
+      menu.style.left = "auto";
+    }
+    function toggleCwMoreMenu(force) {
+      const next = typeof force === "boolean" ? force : !_cwMoreOpen;
+      _cwMoreOpen = next;
+      const bd = document.getElementById("cwMoreBackdrop");
+      const menu = document.getElementById("cwMoreMenu");
+      const btn = document.getElementById("cwTopMoreBtn");
+      if (bd) bd.classList.toggle("hidden", !next);
+      if (menu) menu.classList.toggle("hidden", !next);
+      if (btn) {
+        btn.classList.toggle("is-open", next);
+        btn.setAttribute("aria-expanded", next ? "true" : "false");
+      }
+      if (next) positionCwMoreMenu();
+    }
+
+    /* ---- Mobile Log Cash Bottom Sheet ---- */
+    function openCwLogSheet() {
+      const card = document.getElementById("cwLogCard");
+      const bd = document.getElementById("cwLogBackdrop");
+      if (!card) return;
+      if (window.innerWidth <= 960) {
+        card.classList.add("is-sheet-open");
+        if (bd) bd.classList.remove("hidden");
+      }
+      setTimeout(() => {
+        const amt = document.getElementById("cashAmount");
+        if (amt) amt.focus();
+      }, 90);
+    }
+    function closeCwLogSheet() {
+      const card = document.getElementById("cwLogCard");
+      const bd = document.getElementById("cwLogBackdrop");
+      if (card) card.classList.remove("is-sheet-open");
+      if (bd) bd.classList.add("hidden");
+    }
+    function openCwLogOrFocus() {
+      if (window.innerWidth <= 960) {
+        openCwLogSheet();
+      } else {
+        const amt = document.getElementById("cashAmount");
+        if (amt) { amt.scrollIntoView({ behavior: "smooth", block: "center" }); amt.focus(); }
+      }
+    }
+    function cwJumpFilterFromKpi(type) {
+      setCashFilter(type);
+      const hc = document.getElementById("cwHistoryCard");
+      if (hc) hc.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.addEventListener("resize", () => {
+      if (_cwMoreOpen) positionCwMoreMenu();
+      if (window.innerWidth > 960) closeCwLogSheet();
+    });
+
     /* ---- Quick Templates, Quick Amount & Quick Date ---- */
     function getCwTemplates() {
       if (currentUserProfile && Array.isArray(currentUserProfile.cashTemplates)) {
@@ -7763,25 +8090,40 @@
     }
     function renderCwTemplates() {
       const listEl = document.getElementById("cwTemplatesList");
-      if (!listEl) return;
+      const mobEl = document.getElementById("cwMobileTplRow");
       const tpls = getCwTemplates();
       if (!tpls.length) {
-        listEl.innerHTML = `<span style="font-size:0.74rem; color:var(--text-muted);">No pinned templates yet. Fill the form and click <strong>+ Pin</strong>.</span>`;
+        if (listEl) listEl.innerHTML = `<span style="font-size:0.73rem; color:var(--text-muted);">Fill form &amp; tap <strong>+ Pin</strong> to save templates.</span>`;
+        if (mobEl) mobEl.innerHTML = `<span style="font-size:0.73rem; color:var(--text-muted); white-space:nowrap;">Tap Log Entry →</span>`;
         return;
       }
-      listEl.innerHTML = tpls.map((t) => {
-        const cls = t.type === "income" ? "is-inc" : (t.type === "expense" ? "is-exp" : "");
-        const sign = (t.type === "income" || t.type === "borrowed") ? "+" : "−";
-        const label = t.note || t.category;
-        return `<span class="cw-tpl-pill ${cls}">
-          <button type="button" class="cw-tpl-fill" title="Fill form with ${escText(label)}" onclick="applyCwTemplate('${escText(t.id)}', false)">
-            <span>${escText(label)}</span>
-            <span class="cw-tpl-amt">${sign}৳${cwFmtAmt(t.amount)}</span>
-          </button>
-          <button type="button" class="cw-tpl-go" title="Add instantly today" aria-label="Add ${escText(label)} instantly" onclick="applyCwTemplate('${escText(t.id)}', true)">+</button>
-          <button type="button" class="cw-tpl-del" title="Remove template" aria-label="Remove ${escText(label)}" onclick="deleteCwTemplate('${escText(t.id)}')">×</button>
-        </span>`;
-      }).join("");
+      if (listEl) {
+        listEl.innerHTML = tpls.map((t) => {
+          const cls = t.type === "income" ? "is-inc" : (t.type === "expense" ? "is-exp" : "");
+          const sign = (t.type === "income" || t.type === "borrowed") ? "+" : "−";
+          const label = t.note || t.category;
+          return `<span class="cw-tpl-pill ${cls}">
+            <button type="button" class="cw-tpl-fill" title="Fill form with ${escText(label)}" onclick="applyCwTemplate('${escText(t.id)}', false)">
+              <span>${escText(label)}</span>
+              <span class="cw-tpl-amt">${sign}৳${cwFmtAmt(t.amount)}</span>
+            </button>
+            <button type="button" class="cw-tpl-go" title="Add instantly today" aria-label="Add ${escText(label)} instantly" onclick="applyCwTemplate('${escText(t.id)}', true)">+</button>
+            <button type="button" class="cw-tpl-del" title="Remove template" aria-label="Remove ${escText(label)}" onclick="deleteCwTemplate('${escText(t.id)}')">×</button>
+          </span>`;
+        }).join("");
+      }
+      if (mobEl) {
+        mobEl.innerHTML = tpls.map((t) => {
+          const cls = t.type === "income" ? "is-inc" : (t.type === "expense" ? "is-exp" : "");
+          const sign = (t.type === "income" || t.type === "borrowed") ? "+" : "−";
+          const rawLbl = String(t.note || t.category || "");
+          const shortLbl = rawLbl.length > 12 ? rawLbl.slice(0, 11) + "…" : rawLbl;
+          return `<button type="button" class="cw-mob-tpl-chip" title="Tap to log ${escText(rawLbl)} today" onclick="applyCwTemplate('${escText(t.id)}', true)">
+            <span>${escText(shortLbl)}</span>
+            <span class="cw-mob-tpl-amt ${cls}">${sign}৳${cwFmtAmt(t.amount)}</span>
+          </button>`;
+        }).join("");
+      }
     }
     async function applyCwTemplate(id, instantSave = false) {
       const tpl = getCwTemplates().find((t) => t && t.id === id);
@@ -7903,21 +8245,21 @@
       const btns = { income: ["btnCashTypeInc","active-inc"], expense: ["btnCashTypeExp","active-exp"], borrowed: ["btnCashTypeBor","active-bor"], lent: ["btnCashTypeLen","active-len"] };
       Object.entries(btns).forEach(([k, [id, cls]]) => {
         const el = document.getElementById(id);
-        if (el) el.className = k === type ? `cash-type-btn ${cls}` : "cash-type-btn";
+        if (el) el.className = k === type ? `cw-type-btn ${cls}` : "cw-type-btn";
       });
 
       const isLoan = type === "borrowed" || type === "lent";
       document.getElementById("cashCatField").classList.toggle("hidden", isLoan);
       document.getElementById("cashPersonField").classList.toggle("hidden", !isLoan);
       document.getElementById("cashPerson").required = isLoan;
-      document.getElementById("cashPersonLabel").textContent = type === "borrowed" ? "Borrowed From (কার কাছ থেকে নিসেন)" : "Lent To (কাকে দিসেন)";
+      document.getElementById("cashPersonLabel").textContent = type === "borrowed" ? "From (নিসি)" : "To (দিসি)";
 
       const subBtn = document.getElementById("btnCashSubmit");
-      if (type === "income") { subBtn.className = "btn btn-emerald btn-full"; subBtn.innerHTML = `${ico("plus")} Add Income`; }
-      else if (type === "expense") { subBtn.className = "btn btn-primary btn-full"; subBtn.innerHTML = `${ico("minus")} Add Expense`; }
-      else if (type === "borrowed") { subBtn.className = "btn btn-amber btn-full"; subBtn.innerHTML = `${ico("arrowDownLeft")} Save Borrowed (নিসি)`; }
-      else { subBtn.className = "btn btn-violet btn-full"; subBtn.innerHTML = `${ico("arrowUpRight")} Save Lent (দিসি)`; }
-      subBtn.style.borderRadius = "20px 12px 20px 12px";
+      subBtn.className = "btn btn-full cw-save-btn";
+      if (type === "income") subBtn.innerHTML = `${ico("plus")} Save Income`;
+      else if (type === "expense") subBtn.innerHTML = `${ico("minus")} Save Expense`;
+      else if (type === "borrowed") subBtn.innerHTML = `${ico("arrowDownLeft")} Save Borrowed`;
+      else subBtn.innerHTML = `${ico("arrowUpRight")} Save Lent`;
 
       if (!isLoan) {
         const catSel = document.getElementById("cashCategory");
@@ -7955,6 +8297,7 @@
       document.getElementById("cashAmount").value = "";
       document.getElementById("cashNote").value = "";
       document.getElementById("cashPerson").value = "";
+      if (window.innerWidth <= 960) closeCwLogSheet();
       showToast("Saved to My Cash!", "success");
     }
 
@@ -8552,7 +8895,7 @@
         dl.innerHTML = uniqPeople.map((p) => `<option value="${escText(p)}"></option>`).join("");
       }
 
-      // 1. Top Today / Yesterday / This Month Strip
+      // 1. Unified Hero Footer Summary (Today / Yesterday / This Month)
       const curMk = getCwMonthKey(t.year, t.month);
       const yestKey = addDaysToDateKey(t.key, -1);
       const stripList = allEntries.filter((x) => {
@@ -8563,32 +8906,24 @@
       });
       const stTotals = calcCwTotals(stripList);
       const stFlowNet = cwRound2(stTotals.inc - stTotals.exp);
-      const stLblMap = { today: "Today:", yesterday: "Yesterday:", month: `${SHORT_MONTHS[t.month]}:` };
-      const stLblEl = document.getElementById("cwStripLabel");
-      if (stLblEl) stLblEl.textContent = stLblMap[cwStripMode] || "Today:";
+      const stSel = document.getElementById("cwStripSelect");
+      if (stSel) stSel.value = cwStripMode;
       const stIncEl = document.getElementById("cwStripInc");
-      if (stIncEl) stIncEl.textContent = `+৳${cwFmtAmt(stTotals.inc)} Income`;
+      if (stIncEl) stIncEl.textContent = `+৳${cwFmtAmt(stTotals.inc)}`;
       const stExpEl = document.getElementById("cwStripExp");
-      if (stExpEl) stExpEl.textContent = `−৳${cwFmtAmt(stTotals.exp)} Expense`;
+      if (stExpEl) stExpEl.textContent = `−৳${cwFmtAmt(stTotals.exp)}`;
       const stNetEl = document.getElementById("cwStripNet");
       if (stNetEl) {
         stNetEl.textContent = `Net ${stFlowNet >= 0 ? "+" : "−"}৳${cwFmtAmt(Math.abs(stFlowNet))}`;
-        stNetEl.className = `cw-stat-pill is-net ${stFlowNet < 0 ? "is-neg" : ""}`;
+        stNetEl.className = `cw-hf-net ${stFlowNet < 0 ? "is-neg" : ""}`;
       }
-      ["today", "yesterday", "month"].forEach((m) => {
-        const bid = m === "today" ? "cwStripBtnToday" : (m === "yesterday" ? "cwStripBtnYest" : "cwStripBtnMonth");
-        const b = document.getElementById(bid);
-        if (b) b.classList.toggle("active", cwStripMode === m);
-      });
 
-      // 2. Month Switcher & Range Bar
+      // 2. Unified Hero Month Switcher & Range Pill Select
       const range = getCwRangeBounds();
       const ml = document.getElementById("cwMonthLabel");
-      if (ml) ml.textContent = `${MONTH_NAMES[cwViewMonth]} ${cwViewYear}`;
-      [["today", "cwRngToday"], ["week", "cwRngWeek"], ["month", "cwRngMonth"], ["all", "cwRngAll"]].forEach(([m, id]) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("active", cwRangeMode === m);
-      });
+      if (ml) ml.textContent = `${SHORT_MONTHS[cwViewMonth]} ${cwViewYear}`;
+      const rSel = document.getElementById("cwRangeSelect");
+      if (rSel) rSel.value = cwRangeMode;
 
       const periodEntries = (cwRangeMode === "all")
         ? allEntries
@@ -8618,27 +8953,27 @@
       const pNetChip = document.getElementById("cwPeriodNetChip");
       if (carryChip) {
         carryChip.textContent = cwRangeMode === "all"
-          ? `${allEntries.length} total entries`
-          : `Opening: ${openTotals.net >= 0 ? "৳" : "-৳"}${cwFmtAmt(Math.abs(openTotals.net))}`;
+          ? `${allEntries.length} total items`
+          : `Opening ${openTotals.net >= 0 ? "৳" : "-৳"}${cwFmtAmt(Math.abs(openTotals.net))}`;
       }
       if (pNetChip) {
         pNetChip.textContent = cwRangeMode === "all"
           ? "All-time cash"
-          : `${range.label} net: ${pTotals.net >= 0 ? "+" : "−"}৳${cwFmtAmt(Math.abs(pTotals.net))}`;
+          : `Period net ${pTotals.net >= 0 ? "+" : "−"}৳${cwFmtAmt(Math.abs(pTotals.net))}`;
       }
 
       setAnimatedValue("cashKpiInc", totalInc, (v) => `৳${cwFmtAmt(v)}`);
-      document.getElementById("cashKpiIncSub").textContent = `${pTotals.incCnt} entr${pTotals.incCnt === 1 ? "y" : "ies"} · ${cwRangeMode === "all" ? "all time" : range.label}`;
+      document.getElementById("cashKpiIncSub").textContent = `${pTotals.incCnt} item${pTotals.incCnt === 1 ? "" : "s"}`;
       setAnimatedValue("cashKpiExp", totalExp, (v) => `৳${cwFmtAmt(v)}`);
-      document.getElementById("cashKpiExpSub").textContent = `${pTotals.expCnt} entr${pTotals.expCnt === 1 ? "y" : "ies"} · ${cwRangeMode === "all" ? "all time" : range.label}`;
+      document.getElementById("cashKpiExpSub").textContent = `${pTotals.expCnt} item${pTotals.expCnt === 1 ? "" : "s"}`;
       setAnimatedValue("cashKpiBor", totalBor, (v) => `৳${cwFmtAmt(v)}`);
       document.getElementById("cashKpiBorSub").textContent = (cwRangeMode !== "all" && allTotals.bor !== totalBor)
-        ? `${pTotals.activeBorCnt} in range · Total ৳${cwFmtAmt(allTotals.bor)}`
-        : `${pTotals.activeBorCnt} active (owe)`;
+        ? `Total ৳${cwFmtAmt(allTotals.bor)} owe`
+        : `${pTotals.activeBorCnt} active · owe`;
       setAnimatedValue("cashKpiLen", totalLen, (v) => `৳${cwFmtAmt(v)}`);
       document.getElementById("cashKpiLenSub").textContent = (cwRangeMode !== "all" && allTotals.len !== totalLen)
-        ? `${pTotals.activeLenCnt} in range · Total ৳${cwFmtAmt(allTotals.len)}`
-        : `${pTotals.activeLenCnt} active (get)`;
+        ? `Total ৳${cwFmtAmt(allTotals.len)} get`
+        : `${pTotals.activeLenCnt} active · get`;
 
       // 3. Existing Cash Flow Graph (VISUAL MARKUP & LOGIC UNTOUCHED!)
       const totalFlow = totalInc + totalExp + totalBor + totalLen;
@@ -8735,7 +9070,7 @@
         const hasAnyFilter = !!(q || cwHistDateMode !== "all" || cashHistoryFilter !== "all");
         groupWrap.innerHTML = emptyStateHtml(hasAnyFilter
           ? { icon: "search", title: "No matching transactions", subtitle: q ? `Nothing matched "${q}".` : `No entries in ${histScopeLbl}.`, ctaLabel: q ? "Clear Search" : "Show All Dates", ctaAction: q ? "clearSearch('cashSearchInput', renderPersonalCash)" : "setCwHistDateMode('all')" }
-          : { icon: "wallet", title: "No transactions yet", subtitle: "Log your first income, expense, or haolat entry above.", ctaLabel: "Add Entry", ctaAction: "document.getElementById('cashAmount').focus()" }
+          : { icon: "wallet", title: "No transactions yet", subtitle: "Log your first income, expense, or haolat entry above.", ctaLabel: "Add Entry", ctaAction: "openCwLogOrFocus()" }
         );
         renderCashLetterReport();
         return;
@@ -8819,7 +9154,7 @@
                 ${avatarHtml(item.category, true)}
                 <div class="cw-tx-info">
                   <div class="cw-tx-top">
-                    <span class="cw-tx-title ${st === "settled" ? "settled-strike" : ""}">${escText(item.category)}</span>
+                    <span class="cw-type-dot type-${escText(item.type)}" aria-hidden="true"></span><span class="cw-tx-title ${st === "settled" ? "settled-strike" : ""}">${escText(item.category)}</span>
                     <span class="pill inline-ico" style="font-size:0.68rem; padding:2px 8px;">${ico(tm.icon)} ${tm.label}</span>${statusPill}
                   </div>
                   ${item.note ? `<div class="cw-tx-note">${escText(item.note)}</div>` : ""}
@@ -9752,14 +10087,14 @@
       if (unsubUser) { unsubUser(); unsubUser = null; }
       if (unsubMess) { unsubMess(); unsubMess = null; }
       currentAuthUser = user; currentUserProfile = null; currentMess = null; currentMessId = null;
-      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+      if (!user) { lastHydratedTgMessId = null; tgSettingsDirty = false; tgBcSelectedUids.clear(); selectedManualArchiveKey = null; _ledgerDefaultRoleKey = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); toggleCwMoreMenu(false); closeCwLogSheet(); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
       selectedCalMemberId = user.uid; setCashEntryType("income");
       const userRef = doc(db, "users", user.uid);
       unsubUser = onSnapshot(userRef, async (snap) => {
         if (!snap.exists()) { await setDoc(userRef, { uid: user.uid, name: user.displayName || (user.email ? user.email.split("@")[0] : "Member"), email: user.email || "", messId: null, personalCash: [] }); return; }
         currentUserProfile = snap.data();
         const messId = currentUserProfile.messId;
-        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
+        if (!messId) { if (unsubMess) { unsubMess(); unsubMess = null; } currentMess = null; currentMessId = null; toggleNotifPopover(false); _qmDateStr = null; _qmTargetUid = null; _cwPartialLoanId = null; _cwPendingRestore = null; _cwExpandedLoans.clear(); _cwCollapsedDays.clear(); closeModal("quickMealModal"); closeModal("cwPartialModal"); closeModal("cwRestoreModal"); closeModal("walletBotModal"); toggleCwMoreMenu(false); closeCwLogSheet(); document.getElementById("loadingView").classList.add("hidden"); renderApp(); return; }
         if (messId !== currentMessId) {
           if (unsubMess) unsubMess();
           currentMessId = messId;
@@ -11156,6 +11491,8 @@
       }
       toggleMobileMore(false);
       toggleNotifPopover(false);
+      if (typeof toggleCwMoreMenu === "function") toggleCwMoreMenu(false);
+      if (typeof closeCwLogSheet === "function") closeCwLogSheet();
       const isMgr = !!(currentMess && currentAuthUser && currentAuthUser.uid === currentMess.managerId);
       activeMainTab = (isMgr && tabName === "fullledger") ? "ledger" : tabName;
       topOverviewExpanded = false;
@@ -12147,6 +12484,9 @@
         if (dlg && !dlg.classList.contains("hidden")) { resolveUiDialog(false); return; }
         const openModals = Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)"));
         if (openModals.length) { const top = openModals[openModals.length - 1]; if (top.id === "changePasswordModal") closeChangePasswordModal(); else top.classList.add("hidden"); return; }
+        if (_cwMoreOpen) { toggleCwMoreMenu(false); return; }
+        const cwLogEl = document.getElementById("cwLogCard");
+        if (cwLogEl && cwLogEl.classList.contains("is-sheet-open")) { closeCwLogSheet(); return; }
         if (_notifPopoverOpen) { toggleNotifPopover(false); return; }
         const ms = document.getElementById("mobileMoreSheet");
         if (ms && !ms.classList.contains("hidden")) toggleMobileMore(false);
@@ -12171,7 +12511,7 @@
       setAuthMode, toggleAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleTopOverview, toggleSidebar, toggleMobileMore,
       openTelegramModal, copyTgCommand, openWalletBotModal, copyWalletTgCommand,
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, selectBazarBar, selectRatePoint,
-      setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
+      toggleCwMoreMenu, openCwLogSheet, closeCwLogSheet, openCwLogOrFocus, cwJumpFilterFromKpi, setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
       openQuickMealModal, qmOnMemberChange, qmStepMember, qmSetQuickDateOffset, qmStepDate, qmOnDateChange, qmToggleMealSlot, qmSetMealSlot, qmAdjustGuest, qmSetPreset, qmOpenFullCalendar,
