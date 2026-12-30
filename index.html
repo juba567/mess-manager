@@ -414,7 +414,7 @@
       .bubble-stage, .sidebar, .top-strip, #globalMonthBar, .bento-top-grid, #messChartsStrip, .fab-btn, .mobile-dock, .mobile-more-sheet, #btnSideCollapse, #btnSideExpand, #sideRailTooltip, #topOverviewToggleBar, #topOverviewWrap, #quickAddSheet, #bazarCalcBackdrop, #bazarCalcPanel, #notifBackdrop, #notifPopover, #topNotifBtn, #pwaInstallBanner,
       #tab-ledger, #tab-calendar, #tab-leave, #tab-manager, #tab-bazar, #tab-payments,
       #tab-utilities, #tab-owner, .report-toolbar, #toast, .modal-backdrop,
-      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard, #cwMoreBackdrop, #cwMoreMenu, #cwLogBackdrop { display: none !important; }
+      #cashSubNavBar, #cash-sub-wallet, #cashRepControlsCard, #cwMoreBackdrop, #cwMoreMenu, #cwLogBackdrop, #cwLogCard.is-sheet-open { display: none !important; }
       .main-area { width: 100% !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .report-sheet { max-width: 100% !important; }
 
@@ -3664,19 +3664,35 @@
     .cw-hf-net.is-neg { color: #FCA5A5; }
     .cw-hf-sep { opacity: 0.42; color: #FDFBD4; }
 
-    /* --- 3. Compact 4-Column KPI Strip (14px Squircle, Calm Neutral Glass) --- */
+    /* --- 2B. Desktop Showcase: 1 Big Hero Box + 4 Boxes (2x2) Beside It --- */
+    .cw-top-showcase {
+      display: grid;
+      grid-template-columns: minmax(290px, 1.12fr) minmax(0, 1.6fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .cw-top-showcase > * { min-width: 0; }
+    .cw-top-showcase .cw-hero-unified {
+      height: 100%;
+      justify-content: space-between;
+      min-height: 204px;
+    }
+
+    /* --- 3. KPI 4-Box Grid (2x2 Beside Hero on Desktop / Compact 2x2 Under Hero on Mobile) --- */
     .cw-kpi-strip-4 {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 0;
+      align-content: stretch;
     }
     .cw-kpi-tile {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 12px 14px;
-      border-radius: 14px;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 16px 18px;
+      border-radius: 18px;
       background: var(--card-surface);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -3688,6 +3704,38 @@
       min-width: 0;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
       touch-action: manipulation;
+    }
+    .cw-kpi-tile.is-inc {
+      background: linear-gradient(135deg, rgba(45, 106, 79, 0.08), var(--card-surface) 64%);
+      border-left: 3.5px solid #2d6a4f;
+    }
+    .cw-kpi-tile.is-exp {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.07), var(--card-surface) 64%);
+      border-left: 3.5px solid #b91c1c;
+    }
+    .cw-kpi-tile.is-bor {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.09), var(--card-surface) 64%);
+      border-left: 3.5px solid #d97706;
+    }
+    .cw-kpi-tile.is-len {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), var(--card-surface) 64%);
+      border-left: 3.5px solid #7c3aed;
+    }
+    body[data-theme="dark"] .cw-kpi-tile.is-inc {
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.09), rgba(26, 19, 14, 0.92) 66%);
+      border-left-color: #4ADE80;
+    }
+    body[data-theme="dark"] .cw-kpi-tile.is-exp {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.09), rgba(26, 19, 14, 0.92) 66%);
+      border-left-color: #FB7185;
+    }
+    body[data-theme="dark"] .cw-kpi-tile.is-bor {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), rgba(26, 19, 14, 0.92) 66%);
+      border-left-color: #F59E0B;
+    }
+    body[data-theme="dark"] .cw-kpi-tile.is-len {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.10), rgba(26, 19, 14, 0.92) 66%);
+      border-left-color: #C084FC;
     }
     .cw-kpi-tile:hover { transform: translateY(-2px); border-color: var(--rose); }
     .cw-kpi-tile:active { transform: scale(0.98); }
@@ -3726,7 +3774,7 @@
       text-overflow: ellipsis;
     }
     .cw-tile-val {
-      font-size: 1.24rem;
+      font-size: 1.44rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
@@ -4342,15 +4390,24 @@
     .cw-restore-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
 
     /* --- 8. Mobile Responsive Layout (Compact & Bottom Sheet Log Drawer) --- */
+    body.cw-sheet-lock { overflow: hidden; }
     @media (max-width: 960px) {
       .cw-top-bar { gap: 8px; margin-bottom: 11px; }
       .cw-subtab-btn { height: 31px; padding: 0 12px; font-size: 0.79rem; }
+      .cw-top-showcase { grid-template-columns: 1fr; gap: 0; }
+      .cw-top-showcase .cw-hero-unified { min-height: 0; height: auto; }
       .cw-hero-unified { padding: 15px 16px 12px; border-radius: 26px 26px 26px 10px; gap: 11px; }
       .cw-hero-val { font-size: 2.05rem; }
       .cw-hero-footer { padding-top: 9px; gap: 6px; }
       .cw-hf-metrics { font-size: 0.73rem; gap: 4px; }
       .cw-kpi-strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-      .cw-kpi-tile { padding: 10px 12px; gap: 2px; }
+      .cw-kpi-tile {
+        padding: 10px 12px;
+        gap: 2px;
+        border-radius: 14px;
+        border-left: 1px solid var(--border-soft) !important;
+        background: var(--card-surface) !important;
+      }
       .cw-tile-val { font-size: 1.12rem; }
       .cw-tile-sub { font-size: 0.67rem; }
 
@@ -4429,6 +4486,10 @@
         z-index: 1090;
         max-height: 90dvh;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: auto;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         border-radius: 24px 24px 0 0 !important;
         padding: 12px 16px calc(22px + env(safe-area-inset-bottom)) !important;
         background: var(--card-strong) !important;
@@ -4436,6 +4497,7 @@
         box-shadow: 0 -18px 46px rgba(0, 0, 0, 0.62);
         animation: sheetUp 0.22s ease;
       }
+      .cw-log-card.is-sheet-open:hover { transform: none !important; }
       .cw-log-card.is-sheet-open .cw-log-sheet-handle { display: block; }
       .cw-log-card.is-sheet-open .cw-log-close-btn { display: inline-flex; }
 
@@ -4539,7 +4601,7 @@
             <svg class="ico" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
           </div>
           <div class="mw-feat-title">Telegram Bot Sync</div>
-          <div class="mw-feat-desc">Mess sync via @DhakaBasaBot &amp; wallet via <span class="js-wallet-bot-at">@MyCashWallet</span>.</div>
+          <div class="mw-feat-desc">Mess sync via @DhakaBasaBot &amp; wallet via <span class="js-wallet-bot-at">@MyCashWalletbot</span>.</div>
         </div>
         <div class="mw-feat-card">
           <div class="mw-feat-icon" aria-hidden="true">
@@ -4951,6 +5013,8 @@
 
         <!-- SUB-TAB A: WALLET -->
         <div id="cash-sub-wallet">
+          <!-- 2. TOP SHOWCASE: 1 BIG HERO BOX + 4 BOXES (2x2) BESIDE IT ON DESKTOP -->
+          <div class="cw-top-showcase">
           <!-- 2. UNIFIED HERO BALANCE CARD (Month + Range + Balance + Today Footer) -->
           <div id="cwHeroCard" class="cw-hero-unified">
             <div class="cw-hero-nav-row">
@@ -5008,7 +5072,7 @@
 
           <!-- 3. COMPACT 4-COLUMN KPI STRIP (14px Squircle, Tap to Filter History) -->
           <div class="cw-kpi-strip-4">
-            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('income')" title="Show Income in History">
+            <button type="button" class="cw-kpi-tile is-inc" onclick="cwJumpFilterFromKpi('income')" title="Show Income in History">
               <div class="cw-kpi-head">
                 <span class="cw-kpi-dot is-inc" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
                 <span class="cw-kpi-lbl">Income</span>
@@ -5017,7 +5081,7 @@
               <div id="cashKpiIncSub" class="cw-tile-sub">0 items</div>
             </button>
 
-            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('expense')" title="Show Expense in History">
+            <button type="button" class="cw-kpi-tile is-exp" onclick="cwJumpFilterFromKpi('expense')" title="Show Expense in History">
               <div class="cw-kpi-head">
                 <span class="cw-kpi-dot is-exp" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
                 <span class="cw-kpi-lbl">Expense</span>
@@ -5026,7 +5090,7 @@
               <div id="cashKpiExpSub" class="cw-tile-sub">0 items</div>
             </button>
 
-            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('borrowed')" title="Show Borrowed in History">
+            <button type="button" class="cw-kpi-tile is-bor" onclick="cwJumpFilterFromKpi('borrowed')" title="Show Borrowed in History">
               <div class="cw-kpi-head">
                 <span class="cw-kpi-dot is-bor" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
                 <span class="cw-kpi-lbl">Borrowed</span>
@@ -5035,7 +5099,7 @@
               <div id="cashKpiBorSub" class="cw-tile-sub">You owe</div>
             </button>
 
-            <button type="button" class="cw-kpi-tile" onclick="cwJumpFilterFromKpi('lent')" title="Show Lent in History">
+            <button type="button" class="cw-kpi-tile is-len" onclick="cwJumpFilterFromKpi('lent')" title="Show Lent in History">
               <div class="cw-kpi-head">
                 <span class="cw-kpi-dot is-len" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
                 <span class="cw-kpi-lbl">Lent</span>
@@ -5043,6 +5107,7 @@
               <div id="cashKpiLen" class="cw-tile-val mono" style="color:#8b5cf6;">৳0</div>
               <div id="cashKpiLenSub" class="cw-tile-sub">You get</div>
             </button>
+          </div>
           </div>
 
           <!-- 4. MOBILE QUICK-LOG BAR (1-line templates + "+ Log Entry" Bottom Sheet trigger) -->
@@ -5053,6 +5118,7 @@
 
           <div class="cash-grid">
             <!-- 5. FINTECH LOG PERSONAL CASH CARD (Inline Desktop / Bottom Sheet Mobile) -->
+            <span id="cwLogCardHome" class="hidden" aria-hidden="true"></span>
             <div id="cwLogCard" class="bento-card panel cw-log-card">
               <div class="sheet-handle cw-log-sheet-handle"></div>
               <div class="panel-title" style="margin-bottom:12px;">
@@ -5801,7 +5867,7 @@
         <a href="https://t.me/DhakaBasaBot" target="_blank" rel="noopener" class="btn btn-primary btn-full" style="text-decoration:none;">Open Bot <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </div>
       <button type="button" class="btn btn-peach btn-full" style="margin-top:10px;" onclick="closeModal('telegramModal'); openModal('tutorialModal');"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Watch Mess Bot Tutorial</button>
-      <button type="button" class="btn btn-ghost btn-full btn-sm" style="margin-top:8px; border-radius:999px;" onclick="closeModal('telegramModal'); openWalletBotModal();"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> Personal Wallet Bot (<span class="js-wallet-bot-at">@MyCashWallet</span>)</button>
+      <button type="button" class="btn btn-ghost btn-full btn-sm" style="margin-top:8px; border-radius:999px;" onclick="closeModal('telegramModal'); openWalletBotModal();"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> Personal Wallet Bot (<span class="js-wallet-bot-at">@MyCashWalletbot</span>)</button>
     </div>
   </div>
 
@@ -5812,11 +5878,11 @@
         <h3 class="panel-title inline-ico" style="margin-bottom:0; color:#0369a1;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> Connect Wallet Bot</h3>
         <button type="button" class="qm-close-btn" aria-label="Close" onclick="closeModal('walletBotModal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px; line-height:1.45;">Link directly with <strong class="js-wallet-bot-at">@MyCashWallet</strong> (no mess code or approval needed) to log private income, expense, haolat, templates, daily summaries &amp; monthly PDF statements.</p>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px; line-height:1.45;">Link directly with <strong class="js-wallet-bot-at">@MyCashWalletbot</strong> (no mess code or approval needed) to log private income, expense, haolat, templates, daily summaries &amp; monthly PDF statements.</p>
       <div class="field"><label>Your Wallet Link Command</label><input type="text" id="walletTgCommandPreview" class="mono" readonly style="font-size:0.85rem; border-radius:999px;" /></div>
       <div style="display:flex; gap:10px; margin-top:12px;">
         <button type="button" class="btn btn-ghost btn-full" style="border-radius:999px;" onclick="copyWalletTgCommand()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Command</button>
-        <a id="walletTgBotLink" href="https://t.me/MyCashWallet" target="_blank" rel="noopener" class="btn btn-primary btn-full js-wallet-bot-link" style="text-decoration:none; border-radius:999px;">Open Bot <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        <a id="walletTgBotLink" href="https://t.me/MyCashWalletbot" target="_blank" rel="noopener" class="btn btn-primary btn-full js-wallet-bot-link" style="text-decoration:none; border-radius:999px;">Open Bot <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </div>
       <div class="cw-bot-cmds-wrap">
         <div class="cw-bot-cmds-lbl">Quick Commands</div>
@@ -8043,25 +8109,43 @@
       if (next) positionCwMoreMenu();
     }
 
-    /* ---- Mobile Log Cash Bottom Sheet ---- */
+    /* ---- Mobile Log Cash Bottom Sheet (portaled to document.body to escape .tab-enter stacking context) ---- */
     function openCwLogSheet() {
       const card = document.getElementById("cwLogCard");
       const bd = document.getElementById("cwLogBackdrop");
       if (!card) return;
       if (window.innerWidth <= 960) {
+        if (bd && card.parentNode !== document.body) {
+          bd.insertAdjacentElement("afterend", card);
+        } else if (card.parentNode !== document.body) {
+          document.body.appendChild(card);
+        }
         card.classList.add("is-sheet-open");
         if (bd) bd.classList.remove("hidden");
-      }
-      setTimeout(() => {
+        document.body.classList.add("cw-sheet-lock");
+        setTimeout(() => {
+          const amt = document.getElementById("cashAmount");
+          if (amt && card.classList.contains("is-sheet-open")) {
+            try { amt.focus({ preventScroll: true }); } catch (_) { amt.focus(); }
+          }
+        }, 180);
+      } else {
         const amt = document.getElementById("cashAmount");
         if (amt) amt.focus();
-      }, 90);
+      }
     }
     function closeCwLogSheet() {
       const card = document.getElementById("cwLogCard");
       const bd = document.getElementById("cwLogBackdrop");
-      if (card) card.classList.remove("is-sheet-open");
+      const home = document.getElementById("cwLogCardHome");
+      if (card) {
+        card.classList.remove("is-sheet-open");
+        if (home && home.parentNode && card.parentNode !== home.parentNode) {
+          home.parentNode.insertBefore(card, home.nextSibling);
+        }
+      }
       if (bd) bd.classList.add("hidden");
+      document.body.classList.remove("cw-sheet-lock");
     }
     function openCwLogOrFocus() {
       if (window.innerWidth <= 960) {
