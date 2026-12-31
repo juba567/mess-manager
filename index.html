@@ -17034,10 +17034,10 @@
       document.getElementById("repSumTotalCost").textContent = fmtInt(totalOverallCost);
       document.getElementById("repSumCollected").textContent = fmtInt(totalCollected);
       document.getElementById("repFooterLeft").textContent =
-      if (typeof syncMessReportMobHeader === "function") syncMessReportMobHeader();
         ctx.mode === "archive" && ctx.archivedAt
           ? `${mess.name} · archived ${ctx.archivedAt}`
           : `${mess.name} · generated ${t.day} ${SHORT_MONTHS[t.month]} ${t.year}`;
+      if (typeof syncMessReportMobHeader === "function") syncMessReportMobHeader();
 
       renderMessMiniCharts(ctx);
       renderPersonalCash();
