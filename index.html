@@ -7568,6 +7568,781 @@
         top: calc(60px + env(safe-area-inset-top)) !important;
       }
     }
+
+    /* ====== MESS WORKSPACE: ROOMY WIDTH + SOFT GLOW ON LIGHT/DARK + 4 MATTE THEMES ====== */
+
+    /* --- A. 4 Color Versions (Espresso default + Slate Blue + Forest Mint + Muted Plum) ---
+       Colored chrome (hero, sidebar, buttons, badges) stays flat/matte.
+       Only the white (light mode) / black (dark mode) canvas & card halos get a subtle glow of the active color. */
+
+    /* 1. Espresso / Coffee (Original Theme — Default) */
+    html:not(.in-cash-world)[data-mess-vibe="espresso"],
+    body:not(.in-cash-world)[data-mess-vibe="espresso"] {
+      --wine: #38240D; --rose: #A85008; --coral: #713600; --sand: #F8F5EE; --blush: #ECE4CD;
+      --bg-stage:
+        radial-gradient(ellipse 60% 48% at 14% 8%, rgba(168, 80, 8, 0.13) 0%, transparent 62%),
+        radial-gradient(ellipse 56% 48% at 88% 90%, rgba(113, 54, 0, 0.10) 0%, transparent 60%),
+        #F8F5EE;
+      --card-surface: #FFFDF8; --card-strong: #FAF5E8; --input-bg: #F6F1E4;
+      --border-soft: rgba(120, 62, 12, 0.14); --row-hover: rgba(168, 80, 8, 0.07);
+      --text-main: #38240D; --text-muted: #71451B; --text-light: #FDFBD4;
+      --hero-bg: #3A250E;
+      --sidebar-bg: #38240D; --sidebar-text: rgba(253, 251, 212, 0.78);
+      --sidebar-active: #9A4A06;
+      --dock-bg: #38240D;
+      --btn-pri: #38240D; --btn-sec: #A85008;
+      --pos-col: #236346; --neg-col: #A62626;
+      --shadow-soft: 0 8px 26px -10px rgba(168, 80, 8, 0.20), 0 0 0 1px rgba(168, 80, 8, 0.04), 0 2px 6px rgba(56, 36, 13, 0.04);
+      --shadow-hero: 0 4px 16px rgba(56, 36, 13, 0.18);
+      --mv-accent-soft: rgba(168, 80, 8, 0.10);
+      --mv-focus: rgba(168, 80, 8, 0.18);
+      --mv-scroll: rgba(113, 69, 27, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #A85008; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #38240D;
+      --mv-dot-active: #C05800;
+      --mv-mob-logo-bg: #B45309; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #FDE68A; --mv-mob-fab: #8C4408;
+      --mm-bg: #F8F5EE; --mm-surface: #FFFDF8; --mm-surface-2: #F2ECE0;
+      --mm-line: rgba(120, 62, 12, 0.11); --mm-line-strong: rgba(120, 62, 12, 0.17);
+      --mm-brand: #38240D; --mm-brand-grad: #3A250E;
+      --mm-accent: #A85008; --mm-accent-soft: rgba(168, 80, 8, 0.10);
+      --mm-nav-bg: #FFFDF9; --mm-nav-ink: #6B533B; --mm-nav-act: #A85008;
+      --mm-shadow: 0 8px 24px -10px rgba(168, 80, 8, 0.18), 0 1px 5px rgba(56, 36, 13, 0.05);
+      --mm-fab-shadow: 0 4px 14px rgba(56, 36, 13, 0.28);
+    }
+    html:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="espresso"],
+    body:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="espresso"] {
+      --wine: #F5EBD6; --rose: #D98A36; --coral: #D98A36; --sand: #0B0806; --blush: #241A13;
+      --bg-stage:
+        radial-gradient(ellipse 58% 48% at 14% 10%, rgba(217, 138, 54, 0.17) 0%, transparent 56%),
+        radial-gradient(ellipse 56% 50% at 86% 88%, rgba(146, 64, 14, 0.22) 0%, transparent 58%),
+        #0B0806;
+      --card-surface: #15100C; --card-strong: #1D1611; --input-bg: #0F0B08;
+      --border-soft: rgba(217, 138, 54, 0.16); --row-hover: rgba(217, 138, 54, 0.08);
+      --text-main: #F5EBD6; --text-muted: #B2A08C; --text-light: #1C1006;
+      --hero-bg: #261A11;
+      --sidebar-bg: #120D0A; --sidebar-text: rgba(245, 235, 214, 0.72);
+      --sidebar-active: #A15407;
+      --dock-bg: #120D0A;
+      --btn-pri: #8F4A06; --btn-sec: #B45309;
+      --pos-col: #4EB57A; --neg-col: #E06C75;
+      --shadow-soft: 0 0 28px -12px rgba(217, 138, 54, 0.22), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --shadow-hero: 0 6px 20px rgba(0, 0, 0, 0.48);
+      --mv-accent-soft: rgba(217, 138, 54, 0.13);
+      --mv-focus: rgba(217, 138, 54, 0.22);
+      --mv-scroll: rgba(181, 140, 96, 0.36);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #B45309; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #1D1611;
+      --mv-dot-active: #D98A36;
+      --mv-mob-logo-bg: #B45309; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #F3D19C; --mv-mob-fab: #A15407;
+      --mm-bg: #0B0806; --mm-surface: #15100C; --mm-surface-2: #1E1610;
+      --mm-line: rgba(217, 138, 54, 0.14); --mm-line-strong: rgba(217, 138, 54, 0.22);
+      --mm-brand: #120D0A; --mm-brand-grad: #241911;
+      --mm-accent: #D98A36; --mm-accent-soft: rgba(217, 138, 54, 0.13);
+      --mm-nav-bg: #120D0A; --mm-nav-ink: #A89480; --mm-nav-act: #D98A36;
+      --mm-shadow: 0 0 26px -12px rgba(217, 138, 54, 0.20), 0 5px 16px rgba(0, 0, 0, 0.44);
+      --mm-fab-shadow: 0 4px 16px rgba(0, 0, 0, 0.50);
+    }
+
+    /* 2. Slate Blue (blue) */
+    html:not(.in-cash-world)[data-mess-vibe="blue"],
+    body:not(.in-cash-world)[data-mess-vibe="blue"] {
+      --wine: #12263A; --rose: #1C5D85; --coral: #2B5D7C; --sand: #F4F7FB; --blush: #E4EAF1;
+      --bg-stage:
+        radial-gradient(ellipse 60% 48% at 14% 8%, rgba(30, 96, 137, 0.13) 0%, transparent 62%),
+        radial-gradient(ellipse 56% 48% at 88% 90%, rgba(21, 62, 92, 0.10) 0%, transparent 60%),
+        #F4F7FB;
+      --card-surface: #FFFFFF; --card-strong: #F4F7FA; --input-bg: #F5F8FB;
+      --border-soft: rgba(28, 93, 133, 0.14); --row-hover: rgba(28, 93, 133, 0.07);
+      --text-main: #142230; --text-muted: #526478; --text-light: #FFFFFF;
+      --hero-bg: #153E5C;
+      --sidebar-bg: #12263A; --sidebar-text: rgba(226, 234, 242, 0.78);
+      --sidebar-active: #1E6089;
+      --dock-bg: #12263A;
+      --btn-pri: #153E5C; --btn-sec: #1E6089;
+      --pos-col: #1E6F50; --neg-col: #B23042;
+      --shadow-soft: 0 8px 26px -10px rgba(30, 96, 137, 0.20), 0 0 0 1px rgba(30, 96, 137, 0.04), 0 2px 6px rgba(18, 38, 58, 0.04);
+      --shadow-hero: 0 4px 16px rgba(18, 38, 58, 0.18);
+      --mv-accent-soft: rgba(28, 93, 133, 0.10);
+      --mv-focus: rgba(28, 93, 133, 0.18);
+      --mv-scroll: rgba(82, 100, 120, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #1E6089; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #12263A;
+      --mv-dot-active: #1E6089;
+      --mv-mob-logo-bg: #1E6089; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #CBE4F5; --mv-mob-fab: #153E5C;
+      --mm-bg: #F4F7FB; --mm-surface: #FFFFFF; --mm-surface-2: #EEF3F8;
+      --mm-line: rgba(28, 93, 133, 0.11); --mm-line-strong: rgba(28, 93, 133, 0.17);
+      --mm-brand: #153E5C; --mm-brand-grad: #153E5C;
+      --mm-accent: #1C5D85; --mm-accent-soft: rgba(28, 93, 133, 0.10);
+      --mm-nav-bg: #FFFFFF; --mm-nav-ink: #5A6B7D; --mm-nav-act: #1C5D85;
+      --mm-shadow: 0 8px 24px -10px rgba(30, 96, 137, 0.18), 0 1px 5px rgba(18, 38, 58, 0.05);
+      --mm-fab-shadow: 0 4px 14px rgba(18, 38, 58, 0.28);
+    }
+    html:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="blue"],
+    body:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="blue"] {
+      --wine: #E2ECF6; --rose: #64A6D1; --coral: #7EB6DB; --sand: #090E14; --blush: #1B2532;
+      --bg-stage:
+        radial-gradient(ellipse 58% 48% at 14% 10%, rgba(100, 166, 209, 0.17) 0%, transparent 56%),
+        radial-gradient(ellipse 56% 50% at 86% 88%, rgba(21, 62, 92, 0.26) 0%, transparent 58%),
+        #090E14;
+      --card-surface: #111821; --card-strong: #17202C; --input-bg: #0C1219;
+      --border-soft: rgba(100, 166, 209, 0.16); --row-hover: rgba(100, 166, 209, 0.08);
+      --text-main: #E6EDF5; --text-muted: #8FA0B5; --text-light: #0C1117;
+      --hero-bg: #16293D;
+      --sidebar-bg: #0D131C; --sidebar-text: rgba(203, 213, 225, 0.72);
+      --sidebar-active: #22618C;
+      --dock-bg: #0D131C;
+      --btn-pri: #1E4F73; --btn-sec: #22618C;
+      --pos-col: #4EB57A; --neg-col: #E06C75;
+      --shadow-soft: 0 0 28px -12px rgba(100, 166, 209, 0.22), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --shadow-hero: 0 6px 20px rgba(0, 0, 0, 0.48);
+      --mv-accent-soft: rgba(100, 166, 209, 0.13);
+      --mv-focus: rgba(100, 166, 209, 0.22);
+      --mv-scroll: rgba(143, 160, 181, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #22618C; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #17202C;
+      --mv-dot-active: #64A6D1;
+      --mv-mob-logo-bg: #22618C; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #B7D8EE; --mv-mob-fab: #1E4F73;
+      --mm-bg: #090E14; --mm-surface: #111821; --mm-surface-2: #17202D;
+      --mm-line: rgba(100, 166, 209, 0.14); --mm-line-strong: rgba(100, 166, 209, 0.22);
+      --mm-brand: #132538; --mm-brand-grad: #16293D;
+      --mm-accent: #64A6D1; --mm-accent-soft: rgba(100, 166, 209, 0.13);
+      --mm-nav-bg: #0D131C; --mm-nav-ink: #8FA0B5; --mm-nav-act: #64A6D1;
+      --mm-shadow: 0 0 26px -12px rgba(100, 166, 209, 0.20), 0 5px 16px rgba(0, 0, 0, 0.44);
+      --mm-fab-shadow: 0 4px 16px rgba(0, 0, 0, 0.50);
+    }
+
+    /* 3. Forest Mint (mint) */
+    html:not(.in-cash-world)[data-mess-vibe="mint"],
+    body:not(.in-cash-world)[data-mess-vibe="mint"] {
+      --wine: #122D25; --rose: #1D6B53; --coral: #266A59; --sand: #F3F8F6; --blush: #E1EAE5;
+      --bg-stage:
+        radial-gradient(ellipse 60% 48% at 14% 8%, rgba(29, 107, 83, 0.13) 0%, transparent 62%),
+        radial-gradient(ellipse 56% 48% at 88% 90%, rgba(22, 74, 59, 0.10) 0%, transparent 60%),
+        #F3F8F6;
+      --card-surface: #FFFFFF; --card-strong: #F3F7F5; --input-bg: #F5F9F7;
+      --border-soft: rgba(29, 107, 83, 0.14); --row-hover: rgba(29, 107, 83, 0.07);
+      --text-main: #122620; --text-muted: #4E6B62; --text-light: #FFFFFF;
+      --hero-bg: #164A3B;
+      --sidebar-bg: #122D25; --sidebar-text: rgba(220, 235, 229, 0.78);
+      --sidebar-active: #1D6B53;
+      --dock-bg: #122D25;
+      --btn-pri: #164A3B; --btn-sec: #1F6E56;
+      --pos-col: #1B6A4A; --neg-col: #B23042;
+      --shadow-soft: 0 8px 26px -10px rgba(29, 107, 83, 0.20), 0 0 0 1px rgba(29, 107, 83, 0.04), 0 2px 6px rgba(18, 45, 37, 0.04);
+      --shadow-hero: 0 4px 16px rgba(18, 45, 37, 0.18);
+      --mv-accent-soft: rgba(29, 107, 83, 0.10);
+      --mv-focus: rgba(29, 107, 83, 0.18);
+      --mv-scroll: rgba(78, 107, 98, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #1D6B53; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #122D25;
+      --mv-dot-active: #1D6B53;
+      --mv-mob-logo-bg: #1F6E56; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #C6EAE0; --mv-mob-fab: #164A3B;
+      --mm-bg: #F3F8F6; --mm-surface: #FFFFFF; --mm-surface-2: #ECF2EF;
+      --mm-line: rgba(29, 107, 83, 0.11); --mm-line-strong: rgba(29, 107, 83, 0.17);
+      --mm-brand: #164A3B; --mm-brand-grad: #164A3B;
+      --mm-accent: #1D6B53; --mm-accent-soft: rgba(29, 107, 83, 0.10);
+      --mm-nav-bg: #FFFFFF; --mm-nav-ink: #577169; --mm-nav-act: #1D6B53;
+      --mm-shadow: 0 8px 24px -10px rgba(29, 107, 83, 0.18), 0 1px 5px rgba(18, 45, 37, 0.05);
+      --mm-fab-shadow: 0 4px 14px rgba(18, 45, 37, 0.28);
+    }
+    html:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="mint"],
+    body:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="mint"] {
+      --wine: #DFF0E9; --rose: #58B594; --coral: #6EC2A4; --sand: #080F0D; --blush: #192823;
+      --bg-stage:
+        radial-gradient(ellipse 58% 48% at 14% 10%, rgba(88, 181, 148, 0.16) 0%, transparent 56%),
+        radial-gradient(ellipse 56% 50% at 86% 88%, rgba(22, 74, 59, 0.25) 0%, transparent 58%),
+        #080F0D;
+      --card-surface: #101916; --card-strong: #16231E; --input-bg: #0B1310;
+      --border-soft: rgba(88, 181, 148, 0.16); --row-hover: rgba(88, 181, 148, 0.08);
+      --text-main: #E6F2EE; --text-muted: #8BA59C; --text-light: #0B1210;
+      --hero-bg: #15332A;
+      --sidebar-bg: #0B1310; --sidebar-text: rgba(209, 232, 223, 0.72);
+      --sidebar-active: #1E6E55;
+      --dock-bg: #0B1310;
+      --btn-pri: #1B5E49; --btn-sec: #21735A;
+      --pos-col: #58B594; --neg-col: #E06C75;
+      --shadow-soft: 0 0 28px -12px rgba(88, 181, 148, 0.21), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --shadow-hero: 0 6px 20px rgba(0, 0, 0, 0.48);
+      --mv-accent-soft: rgba(88, 181, 148, 0.13);
+      --mv-focus: rgba(88, 181, 148, 0.22);
+      --mv-scroll: rgba(139, 165, 156, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #1E6E55; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #16231E;
+      --mv-dot-active: #58B594;
+      --mv-mob-logo-bg: #21735A; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #BBE4D4; --mv-mob-fab: #1B5E49;
+      --mm-bg: #080F0D; --mm-surface: #101916; --mm-surface-2: #16231E;
+      --mm-line: rgba(88, 181, 148, 0.14); --mm-line-strong: rgba(88, 181, 148, 0.22);
+      --mm-brand: #132C24; --mm-brand-grad: #15332A;
+      --mm-accent: #58B594; --mm-accent-soft: rgba(88, 181, 148, 0.13);
+      --mm-nav-bg: #0B1310; --mm-nav-ink: #8BA59C; --mm-nav-act: #58B594;
+      --mm-shadow: 0 0 26px -12px rgba(88, 181, 148, 0.19), 0 5px 16px rgba(0, 0, 0, 0.44);
+      --mm-fab-shadow: 0 4px 16px rgba(0, 0, 0, 0.50);
+    }
+
+    /* 4. Muted Plum (plum) */
+    html:not(.in-cash-world)[data-mess-vibe="plum"],
+    body:not(.in-cash-world)[data-mess-vibe="plum"] {
+      --wine: #2B1824; --rose: #7C2D50; --coral: #69304B; --sand: #F9F5F8; --blush: #EADFE6;
+      --bg-stage:
+        radial-gradient(ellipse 60% 48% at 14% 8%, rgba(124, 45, 80, 0.12) 0%, transparent 62%),
+        radial-gradient(ellipse 56% 48% at 88% 90%, rgba(74, 29, 51, 0.09) 0%, transparent 60%),
+        #F9F5F8;
+      --card-surface: #FFFFFF; --card-strong: #F7F2F5; --input-bg: #F8F4F7;
+      --border-soft: rgba(124, 45, 80, 0.14); --row-hover: rgba(124, 45, 80, 0.07);
+      --text-main: #26161F; --text-muted: #6C5261; --text-light: #FFFFFF;
+      --hero-bg: #4A1D33;
+      --sidebar-bg: #2B1824; --sidebar-text: rgba(238, 224, 232, 0.78);
+      --sidebar-active: #7C2D50;
+      --dock-bg: #2B1824;
+      --btn-pri: #4A1D33; --btn-sec: #7C2D50;
+      --pos-col: #1E6F50; --neg-col: #B23042;
+      --shadow-soft: 0 8px 26px -10px rgba(124, 45, 80, 0.19), 0 0 0 1px rgba(124, 45, 80, 0.04), 0 2px 6px rgba(43, 24, 36, 0.04);
+      --shadow-hero: 0 4px 16px rgba(43, 24, 36, 0.18);
+      --mv-accent-soft: rgba(124, 45, 80, 0.10);
+      --mv-focus: rgba(124, 45, 80, 0.18);
+      --mv-scroll: rgba(108, 82, 97, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #7C2D50; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #2B1824;
+      --mv-dot-active: #7C2D50;
+      --mv-mob-logo-bg: #7C2D50; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #EACAD8; --mv-mob-fab: #4A1D33;
+      --mm-bg: #F9F5F8; --mm-surface: #FFFFFF; --mm-surface-2: #F2ECF0;
+      --mm-line: rgba(124, 45, 80, 0.11); --mm-line-strong: rgba(124, 45, 80, 0.17);
+      --mm-brand: #4A1D33; --mm-brand-grad: #4A1D33;
+      --mm-accent: #7C2D50; --mm-accent-soft: rgba(124, 45, 80, 0.10);
+      --mm-nav-bg: #FFFFFF; --mm-nav-ink: #705866; --mm-nav-act: #7C2D50;
+      --mm-shadow: 0 8px 24px -10px rgba(124, 45, 80, 0.17), 0 1px 5px rgba(43, 24, 36, 0.05);
+      --mm-fab-shadow: 0 4px 14px rgba(43, 24, 36, 0.28);
+    }
+    html:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="plum"],
+    body:not(.in-cash-world)[data-theme="dark"][data-mess-vibe="plum"] {
+      --wine: #F2E3EC; --rose: #C97A9D; --coral: #D493B0; --sand: #0E090D; --blush: #2A1D26;
+      --bg-stage:
+        radial-gradient(ellipse 58% 48% at 14% 10%, rgba(201, 122, 157, 0.16) 0%, transparent 56%),
+        radial-gradient(ellipse 56% 50% at 86% 88%, rgba(74, 29, 51, 0.26) 0%, transparent 58%),
+        #0E090D;
+      --card-surface: #171116; --card-strong: #20171E; --input-bg: #110B10;
+      --border-soft: rgba(201, 122, 157, 0.16); --row-hover: rgba(201, 122, 157, 0.08);
+      --text-main: #F2E9EF; --text-muted: #AA94A2; --text-light: #110C10;
+      --hero-bg: #311B27;
+      --sidebar-bg: #130C11; --sidebar-text: rgba(235, 214, 226, 0.72);
+      --sidebar-active: #7E3052;
+      --dock-bg: #130C11;
+      --btn-pri: #692744; --btn-sec: #823054;
+      --pos-col: #4EB57A; --neg-col: #E06C75;
+      --shadow-soft: 0 0 28px -12px rgba(201, 122, 157, 0.21), 0 6px 18px rgba(0, 0, 0, 0.42);
+      --shadow-hero: 0 6px 20px rgba(0, 0, 0, 0.48);
+      --mv-accent-soft: rgba(201, 122, 157, 0.13);
+      --mv-focus: rgba(201, 122, 157, 0.22);
+      --mv-scroll: rgba(170, 148, 162, 0.34);
+      --mv-cta-ink: #FFFFFF; --mv-badge-bg: #823054; --mv-badge-ink: #FFFFFF;
+      --mv-panel-solid: #20171E;
+      --mv-dot-active: #C97A9D;
+      --mv-mob-logo-bg: #823054; --mv-mob-logo-ink: #FFFFFF;
+      --mv-mob-code-ink: #E8C1D2; --mv-mob-fab: #692744;
+      --mm-bg: #0E090D; --mm-surface: #171116; --mm-surface-2: #20171E;
+      --mm-line: rgba(201, 122, 157, 0.14); --mm-line-strong: rgba(201, 122, 157, 0.22);
+      --mm-brand: #2E1723; --mm-brand-grad: #311B27;
+      --mm-accent: #C97A9D; --mm-accent-soft: rgba(201, 122, 157, 0.13);
+      --mm-nav-bg: #130C11; --mm-nav-ink: #AA94A2; --mm-nav-act: #C97A9D;
+      --mm-shadow: 0 0 26px -12px rgba(201, 122, 157, 0.19), 0 5px 16px rgba(0, 0, 0, 0.44);
+      --mm-fab-shadow: 0 4px 16px rgba(0, 0, 0, 0.50);
+    }
+
+    /* --- B. Soft Glow on White/Black Background + Clean Matte Chrome --- */
+    html:not(.in-cash-world) {
+      background: var(--sand);
+    }
+    body:not(.in-cash-world) {
+      background: var(--bg-stage) !important;
+      background-attachment: fixed !important;
+    }
+    body:not(.in-cash-world) .bubble-stage {
+      background: var(--bg-stage) !important;
+      background-attachment: fixed !important;
+    }
+    body:not(.in-cash-world) .big-bubble {
+      display: none !important;
+    }
+    body:not(.in-cash-world) .bento-card {
+      background: var(--card-surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    body:not(.in-cash-world) .bento-card:hover {
+      transform: none;
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    body:not(.in-cash-world) .wallet-hero,
+    body:not(.in-cash-world) .mem-hero-card,
+    body:not(.in-cash-world)[data-theme="dark"] .mem-hero-card {
+      background: var(--hero-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-hero);
+      color: #F9F6F0;
+    }
+    body:not(.in-cash-world) .wallet-hero::after,
+    body:not(.in-cash-world) .mem-hero-card::after {
+      display: none;
+    }
+    body:not(.in-cash-world) .mem-sub-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body:not(.in-cash-world) .qa-circle {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body:not(.in-cash-world) .qa-btn:hover .qa-circle {
+      background: rgba(255, 255, 255, 0.22);
+      transform: none;
+    }
+    body:not(.in-cash-world) .btn {
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .btn-primary,
+    body:not(.in-cash-world) .sub-tab-btn.active {
+      background: var(--btn-pri);
+      color: #FFFFFF;
+    }
+    body:not(.in-cash-world) .btn-peach,
+    body:not(.in-cash-world)[data-theme="dark"] .btn-peach {
+      background: var(--btn-sec);
+      color: var(--mv-cta-ink) !important;
+    }
+    body:not(.in-cash-world) .btn-emerald { background: #236346; color: #FFFFFF; }
+    body:not(.in-cash-world) .btn-danger  { background: #A62626; color: #FFFFFF; }
+    body:not(.in-cash-world) .btn-amber   { background: #A15407; color: #FFFFFF; }
+    body:not(.in-cash-world) .btn-violet  { background: #5B3FA8; color: #FFFFFF; }
+    body:not(.in-cash-world)[data-theme="dark"] .btn-telegram {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-soft);
+      color: var(--text-main);
+    }
+    body:not(.in-cash-world) .side-logo,
+    body:not(.in-cash-world)[data-theme="dark"] .side-logo {
+      background: var(--btn-sec);
+      color: var(--mv-cta-ink);
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .side-item.active {
+      background: var(--sidebar-active);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .sidebar {
+      border-right-color: var(--border-soft);
+    }
+    body:not(.in-cash-world) .side-collapse-btn {
+      background: var(--card-strong);
+      border-color: var(--border-soft);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    body:not(.in-cash-world) .side-collapse-btn:hover {
+      background: var(--btn-sec);
+      border-color: transparent;
+      color: var(--mv-cta-ink);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+    }
+    body:not(.in-cash-world) .workspace:has(.side-collapse-btn:hover) .sidebar {
+      border-right-color: var(--rose);
+    }
+    body:not(.in-cash-world) .side-rail-tooltip {
+      background: var(--mv-panel-solid);
+      color: #F8F8F8;
+      border-color: var(--border-soft);
+    }
+    body:not(.in-cash-world) .side-theme-switch .sts-thumb,
+    body:not(.in-cash-world)[data-theme="dark"] .side-theme-switch .sts-thumb {
+      background: var(--btn-sec);
+      box-shadow: none;
+    }
+    body:not(.in-cash-world)[data-theme="light"] .sts-light,
+    body:not(.in-cash-world)[data-theme="dark"] .sts-dark {
+      color: var(--mv-cta-ink);
+    }
+    body:not(.in-cash-world) .side-theme-switch:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    body:not(.in-cash-world) input:focus,
+    body:not(.in-cash-world) select:focus,
+    body:not(.in-cash-world) textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 2px var(--mv-focus);
+    }
+    body:not(.in-cash-world) .mem-act-btn.is-primary,
+    body:not(.in-cash-world)[data-theme="dark"] .mem-act-btn.is-primary {
+      background: var(--btn-sec);
+      color: var(--mv-cta-ink);
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .mem-side-ico.is-rate,
+    body:not(.in-cash-world) .mem-side-ico.is-collected,
+    body:not(.in-cash-world) .mem-side-ico.is-fund {
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .mem-side-ico.is-rate {
+      background: var(--btn-sec);
+      color: var(--mv-cta-ink);
+    }
+    body:not(.in-cash-world) .mem-side-ico.is-collected {
+      background: #1E6F50;
+      color: #FFFFFF;
+    }
+    body:not(.in-cash-world) .mem-side-ico.is-fund {
+      background: #1C5D85;
+      color: #FFFFFF;
+    }
+    body:not(.in-cash-world)[data-theme="dark"] .mem-side-card,
+    body:not(.in-cash-world)[data-theme="dark"] .mem-side-card.is-collected-card,
+    body:not(.in-cash-world)[data-theme="dark"] .mem-side-card.is-fund-card {
+      background: var(--card-surface);
+      border-color: var(--border-soft);
+    }
+    body:not(.in-cash-world) .top-ov-toggle-bar {
+      background: var(--card-surface);
+      border-color: var(--border-soft);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: var(--shadow-soft);
+    }
+    body:not(.in-cash-world) .ov-arrow-pill,
+    body:not(.in-cash-world)[data-theme="dark"] .ov-arrow-pill {
+      background: var(--mv-accent-soft);
+      border-color: var(--border-soft);
+      color: var(--rose);
+    }
+    body:not(.in-cash-world) .top-ov-toggle-bar:hover .ov-arrow-pill {
+      background: var(--btn-sec);
+      color: var(--mv-cta-ink);
+      border-color: transparent;
+    }
+    body:not(.in-cash-world) .top-notif-btn {
+      background: var(--card-surface);
+      border-color: var(--border-soft);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: var(--shadow-soft);
+    }
+    body:not(.in-cash-world) .top-notif-btn.has-unread:not(.is-open) {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    body:not(.in-cash-world) .top-notif-btn.is-open,
+    body:not(.in-cash-world)[data-theme="dark"] .top-notif-btn.is-open {
+      background: var(--btn-pri);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .top-notif-badge,
+    body:not(.in-cash-world)[data-theme="dark"] .top-notif-badge,
+    body:not(.in-cash-world) .nav-badge,
+    body:not(.in-cash-world) .dock-dot {
+      background: var(--mv-badge-bg);
+      color: var(--mv-badge-ink);
+    }
+    body:not(.in-cash-world) .notif-popover,
+    body:not(.in-cash-world)[data-theme="dark"] .notif-popover,
+    body:not(.in-cash-world)[data-theme="dark"] .bcalc-panel {
+      background: var(--card-strong);
+      border-color: var(--border-soft);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: var(--shadow-soft);
+    }
+    body:not(.in-cash-world) .notif-pending-box,
+    body:not(.in-cash-world)[data-theme="dark"] .notif-pending-box,
+    body:not(.in-cash-world) .notif-item.is-unread,
+    body:not(.in-cash-world)[data-theme="dark"] .notif-item.is-unread,
+    body:not(.in-cash-world) .req-info-banner {
+      background: var(--mv-accent-soft);
+      border-color: var(--border-soft);
+    }
+    body:not(.in-cash-world) .notif-unread-dot {
+      background: var(--rose);
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .cost-calc-btn,
+    body:not(.in-cash-world)[data-theme="dark"] .cost-calc-btn,
+    body:not(.in-cash-world) .bcalc-key-op,
+    body:not(.in-cash-world)[data-theme="dark"] .bcalc-key-op {
+      background: var(--mv-accent-soft);
+      border-color: var(--border-soft);
+      color: var(--rose);
+    }
+    body:not(.in-cash-world) .cost-calc-btn:hover,
+    body:not(.in-cash-world)[data-theme="dark"] .cost-calc-btn:hover,
+    body:not(.in-cash-world) .bcalc-entry-btn,
+    body:not(.in-cash-world)[data-theme="dark"] .bcalc-entry-btn {
+      background: var(--btn-sec);
+      color: var(--mv-cta-ink);
+      box-shadow: none;
+    }
+    body:not(.in-cash-world) .pill-code,
+    body:not(.in-cash-world)[data-theme="dark"] .pill-code {
+      background: var(--mv-panel-solid);
+      border-color: var(--border-soft);
+      color: #F8F8F8;
+    }
+    body:not(.in-cash-world) .toast,
+    body:not(.in-cash-world)[data-theme="dark"] .toast {
+      background: var(--mv-panel-solid);
+      border-color: var(--border-soft);
+      color: #F8F8F8;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.30);
+    }
+    body:not(.in-cash-world) .tg-preview-head { background: var(--mv-panel-solid); }
+    body:not(.in-cash-world)[data-theme="dark"] .tg-switch input:checked + .tg-slider { background: var(--rose); }
+    html:not(.in-cash-world)::-webkit-scrollbar-thumb,
+    html:not(.in-cash-world) ::-webkit-scrollbar-thumb,
+    body:not(.in-cash-world)::-webkit-scrollbar-thumb {
+      background: var(--mv-scroll);
+    }
+
+    /* --- C. Matte Color Switcher (Top Bar Dot + Mobile More Sheet; Side Panel Clean) --- */
+    .mess-vibe-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .mess-vibe-btn:hover { border-color: var(--rose); }
+    .mess-vibe-btn:active { transform: scale(0.94); }
+    body.in-cash-world .mess-vibe-btn { display: none !important; }
+    .mess-vibe-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--mv-dot-active);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      display: inline-block;
+    }
+    .mv-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .mv-swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .mv-swatch-dot.is-espresso { background: #A85008; }
+    .mv-swatch-dot.is-blue     { background: #1E6089; }
+    .mv-swatch-dot.is-mint     { background: #1D6B53; }
+    .mv-swatch-dot.is-plum     { background: #7C2D50; }
+    .mob-vibe-row {
+      margin-top: -4px;
+    }
+    .mob-vibe-row .mv-swatch-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--mm-surface);
+      border: 1px solid var(--mm-line);
+    }
+    .mob-vibe-row .mv-swatch-btn {
+      height: 30px;
+      padding: 0 9px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+    .mob-vibe-row .mv-swatch-btn:hover { color: var(--text-main); background: transparent; }
+    .mob-vibe-row .mv-swatch-btn.active {
+      background: var(--mv-accent-soft);
+      border-color: var(--rose);
+      color: var(--text-main);
+    }
+
+    /* --- D. Roomier Box Width on Desktop (> 960px) --- */
+    @media screen and (min-width: 961px) {
+      body:not(.in-cash-world) .main-area {
+        padding: 20px 24px 74px;
+      }
+      body:not(.in-cash-world) .main-area > :not(#tab-cash):not(#tab-report) {
+        width: 100%;
+        max-width: 1160px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      body:not(.in-cash-world) #tab-report {
+        max-width: 860px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      body:not(.in-cash-world) .top-strip {
+        margin-bottom: 15px;
+      }
+      body:not(.in-cash-world) .bento-card {
+        border-radius: 20px;
+      }
+      body:not(.in-cash-world) #globalMonthBar {
+        padding: 11px 16px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+      body:not(.in-cash-world) .bento-top-grid,
+      body:not(.in-cash-world) .member-top-grid {
+        grid-template-columns: 1.28fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      body:not(.in-cash-world) .wallet-hero {
+        padding: 20px 22px;
+        min-height: 186px;
+        border-radius: 22px;
+      }
+      body:not(.in-cash-world) .hero-amount { font-size: 2.15rem; }
+      body:not(.in-cash-world) .quick-actions { gap: 12px; margin-top: 15px; }
+      body:not(.in-cash-world) .qa-circle { width: 42px; height: 42px; }
+      body:not(.in-cash-world) .bento-mini-grid { gap: 11px; }
+      body:not(.in-cash-world) .mini-kpi { padding: 14px 16px; }
+      body:not(.in-cash-world) .mini-kpi-val { font-size: 1.32rem; }
+
+      body:not(.in-cash-world) .mem-hero-card {
+        padding: 20px 22px 18px;
+        gap: 15px;
+        min-height: 186px;
+        border-radius: 22px;
+      }
+      body:not(.in-cash-world) .mem-hero-amount { font-size: 2.32rem; }
+      body:not(.in-cash-world) .mem-sub-grid { gap: 10px; }
+      body:not(.in-cash-world) .mem-sub-card { padding: 11px 13px; border-radius: 13px; }
+      body:not(.in-cash-world) .mem-sub-val { font-size: 1.14rem; }
+      body:not(.in-cash-world) .mem-act-btn { height: 37px; padding: 0 14px; font-size: 0.8rem; border-radius: 11px; }
+      body:not(.in-cash-world) .mem-right-stack { gap: 11px; }
+      body:not(.in-cash-world) .mem-side-card { padding: 16px 18px; }
+      body:not(.in-cash-world) .mem-side-val { font-size: 1.68rem; margin-top: 7px; }
+      body:not(.in-cash-world) .mem-bottom-pair { gap: 11px; }
+      body:not(.in-cash-world) .mem-bottom-pair .mem-side-card { padding: 13px 15px; gap: 8px; }
+      body:not(.in-cash-world) .mem-bottom-pair .mem-side-val { font-size: 1.36rem; }
+
+      body:not(.in-cash-world) .panel { padding: 18px 20px; }
+      body:not(.in-cash-world) .panel-title { font-size: 1.04rem; margin-bottom: 13px; }
+      body:not(.in-cash-world) .personal-ledger-grid { gap: 12px; }
+      body:not(.in-cash-world) .pl-box { padding: 16px 18px; border-radius: 16px; gap: 8px; }
+      body:not(.in-cash-world) .pl-big { font-size: 1.78rem; }
+      body:not(.in-cash-world) #tab-ledger table.app-table th,
+      body:not(.in-cash-world) #tab-ledger table.app-table td {
+        padding: 10px 10px;
+        font-size: 0.85rem;
+      }
+
+      body:not(.in-cash-world) .charts-strip { gap: 14px; margin-top: 16px; }
+      body:not(.in-cash-world) .chart-card { padding: 16px 18px; }
+      body:not(.in-cash-world) .cal-layout { grid-template-columns: 1.35fr 1fr; gap: 14px; }
+      body:not(.in-cash-world) .forms-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+      body:not(.in-cash-world) .tg-ctrl-grid { grid-template-columns: 1.22fr 0.88fr; gap: 14px; }
+    }
+
+    /* --- E. Roomier Margins + Soft Glow on Mobile & Tablet (<= 960px) --- */
+    @media screen and (max-width: 960px) {
+      body:not(.in-cash-world) .main-area > section:not(#tab-report):not(#tab-cash),
+      body:not(.in-cash-world) #topOverviewWrap {
+        width: calc(100% - 20px);
+        max-width: 780px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      body:not(.in-cash-world) #topOverviewToggleBar {
+        width: calc(100% - 20px) !important;
+        max-width: 780px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      body:not(.in-cash-world) #messChartsStrip {
+        width: calc(100% - 20px);
+        max-width: 780px;
+        margin: 12px auto 4px !important;
+      }
+      body:not(.in-cash-world) .top-strip {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      }
+      body:not(.in-cash-world) #mobLogoMark {
+        background: var(--mv-mob-logo-bg) !important;
+        color: var(--mv-mob-logo-ink) !important;
+      }
+      body:not(.in-cash-world) #dashCodeBadge {
+        color: var(--mv-mob-code-ink) !important;
+      }
+      body:not(.in-cash-world) .mess-vibe-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.13);
+        box-shadow: none;
+      }
+      body:not(.in-cash-world) #topNotifBadge {
+        border-color: var(--mm-brand) !important;
+        background: var(--mv-badge-bg) !important;
+        color: var(--mv-badge-ink) !important;
+      }
+      body:not(.in-cash-world) .mm-fab-circle {
+        background: var(--mv-mob-fab) !important;
+      }
+      body:not(.in-cash-world) .bento-card {
+        background: var(--mm-surface) !important;
+        border: 1px solid var(--mm-line) !important;
+        border-radius: 17px !important;
+        box-shadow: var(--mm-shadow) !important;
+      }
+      body:not(.in-cash-world) .wallet-hero,
+      body:not(.in-cash-world) .mem-hero-card {
+        border-radius: 19px !important;
+        box-shadow: var(--shadow-hero) !important;
+      }
+      body:not(.in-cash-world) .mobile-dock {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12) !important;
+      }
+    }
+
+    @media print {
+      #messVibeBtn, #mobVibeRow { display: none !important; }
+    }
   </style>
 </head>
 <body data-theme="light">
@@ -7784,7 +8559,7 @@
         <nav class="side-nav">
           <button class="side-item active" data-tab="ledger" data-tip="Home" aria-label="Home" onclick="switchTab('ledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
           <button id="sideBtnFullLedger" class="side-item hidden" data-tab="fullledger" data-tip="Ledger" aria-label="Ledger" onclick="switchTab('fullledger')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg><span>Ledger</span></button>
-          <a class="side-item" data-tab="cash" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" data-tip="My Cash Wallet" aria-label="My Cash Wallet (opens in new tab)" title="Open Cash Vault in a new tab" onclick="onCashWalletLinkClick()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>My Cash Wallet</span></a>
+          <a class="side-item" data-tab="cash" data-cash-wallet-link data-base-label="My Cash Wallet" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" data-tip="My Cash Wallet" aria-label="My Cash Wallet (opens in new tab)" title="Open Cash Vault in a new tab" onclick="return onCashWalletLinkClick(event);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>My Cash Wallet</span></a>
           <button class="side-item" data-tab="calendar" data-tip="Meal Calendar" aria-label="Meal Calendar" onclick="switchTab('calendar')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Meal Calendar</span></button>
           <button class="side-item" data-tab="leave" data-tip="Leave" aria-label="Leave" onclick="switchTab('leave')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg><span>Leave</span><span id="sideLeaveBadge" class="nav-badge hidden">0</span></button>
           <button id="sideBtnManager" class="side-item" data-tab="manager" data-tip="Manager Desk" aria-label="Manager Desk" onclick="switchTab('manager')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg><span>Manager Desk</span><span id="sideMgrBadge" class="nav-badge hidden">0</span></button>
@@ -7823,6 +8598,7 @@
         </div>
         <div class="top-brand-right">
           <span id="currentUserTag" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);"></span>
+          <button type="button" id="messVibeBtn" class="mess-vibe-btn" onclick="cycleMessVibe()" title="Change Mess Color (Espresso / Blue / Mint / Plum)" aria-label="Change Mess Color"><span class="mess-vibe-dot" aria-hidden="true"></span></button>
           <button type="button" id="topNotifBtn" class="top-notif-btn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPopover" title="Notifications" onclick="toggleNotifPopover()">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
             <span id="topNotifBadge" class="top-notif-badge hidden">0</span>
@@ -7875,7 +8651,7 @@
             </div>
           </div>
           <div class="quick-actions">
-            <a class="qa-btn" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" aria-label="My Cash (opens in new tab)" title="Open Cash Vault in a new tab" onclick="onCashWalletLinkClick()"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>My Cash</span></a>
+            <a class="qa-btn" data-cash-wallet-link data-base-label="My Cash" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" aria-label="My Cash (opens in new tab)" title="Open Cash Vault in a new tab" onclick="return onCashWalletLinkClick(event);"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>My Cash</span></a>
             <button id="mgrBtnQuickMeals" class="qa-btn" onclick="openQuickMealModal()"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>Meals</span></button>
             <button class="qa-btn" onclick="openTelegramModal()"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><span>Telegram</span></button>
             <button class="qa-btn" onclick="switchTab('report')"><span class="qa-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Report</span></button>
@@ -8988,7 +9764,7 @@
     <!-- MOBILE FLOATING DOCK -->
     <nav class="mobile-dock">
       <button class="dock-btn active" data-tab="ledger" onclick="switchTab('ledger')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Home</span></button>
-      <a class="dock-btn" data-tab="cash" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" aria-label="My Cash (opens in new tab)" title="Open Cash Vault in a new tab" onclick="onCashWalletLinkClick()"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>My Cash</span></a>
+      <a class="dock-btn" data-tab="cash" data-cash-wallet-link data-base-label="My Cash" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" aria-label="My Cash (opens in new tab)" title="Open Cash Vault in a new tab" onclick="return onCashWalletLinkClick(event);"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>My Cash</span></a>
       <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>Meals</span></button>
       <button class="dock-btn" data-tab="leave" onclick="switchTab('leave')"><span class="dock-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg></span><span>Leave</span></button>
       <button type="button" id="dockBtnCenterAdd" aria-label="Quick Add" onclick="openQuickAddSheet()"><span class="mm-fab-circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button>
@@ -9010,6 +9786,15 @@
             <span class="sts-opt sts-light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span></span>
             <span class="sts-opt sts-dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span></span>
           </button>
+        </div>
+        <div id="mobVibeRow" class="mob-theme-row mob-vibe-row">
+          <span class="inline-ico" style="font-size:0.84rem; font-weight:700; color:var(--text-main);">Color</span>
+          <div class="mv-swatch-group" role="group" aria-label="Mess color theme">
+            <button type="button" class="mv-swatch-btn" data-mess-vibe-opt="espresso" onclick="setMessVibe('espresso')"><span class="mv-swatch-dot is-espresso" aria-hidden="true"></span><span>Espresso</span></button>
+            <button type="button" class="mv-swatch-btn" data-mess-vibe-opt="blue" onclick="setMessVibe('blue')"><span class="mv-swatch-dot is-blue" aria-hidden="true"></span><span>Blue</span></button>
+            <button type="button" class="mv-swatch-btn" data-mess-vibe-opt="mint" onclick="setMessVibe('mint')"><span class="mv-swatch-dot is-mint" aria-hidden="true"></span><span>Mint</span></button>
+            <button type="button" class="mv-swatch-btn" data-mess-vibe-opt="plum" onclick="setMessVibe('plum')"><span class="mv-swatch-dot is-plum" aria-hidden="true"></span><span>Plum</span></button>
+          </div>
         </div>
         <div class="more-grid">
           <button type="button" id="mobBtnLeave" class="btn btn-ghost btn-sm" onclick="switchTab('leave')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18"/><path d="M21 15.5V6a2 2 0 0 0-2-2H9.5"/><path d="M16 2v4"/><path d="M3 10h7"/><path d="M21 10h-5.5"/><path d="m2 2 20 20"/></svg> Leave</button>
@@ -9259,19 +10044,19 @@
       </div>
       <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">Personal Wallet</div>
       <div class="qa-sheet-grid">
-        <a class="qa-sheet-item" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="closeModal('quickAddSheet'); onCashWalletLinkClick();">
+        <a class="qa-sheet-item" data-cash-wallet-link data-cash-type="income" data-base-label="Income" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="return onCashWalletLinkClick(event, 'income');">
           <span class="qa-sheet-ico" style="background:rgba(45,106,79,0.2); color:var(--pos-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
           <span>Income</span>
         </a>
-        <a class="qa-sheet-item" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="closeModal('quickAddSheet'); onCashWalletLinkClick();">
+        <a class="qa-sheet-item" data-cash-wallet-link data-cash-type="expense" data-base-label="Expense" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="return onCashWalletLinkClick(event, 'expense');">
           <span class="qa-sheet-ico" style="background:rgba(185,28,28,0.18); color:var(--neg-col);"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span>
           <span>Expense</span>
         </a>
-        <a class="qa-sheet-item" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="closeModal('quickAddSheet'); onCashWalletLinkClick();">
+        <a class="qa-sheet-item" data-cash-wallet-link data-cash-type="borrowed" data-base-label="Borrowed (নিসি)" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="return onCashWalletLinkClick(event, 'borrowed');">
           <span class="qa-sheet-ico" style="background:rgba(217,119,6,0.2); color:#f59e0b;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
           <span>Borrowed (নিসি)</span>
         </a>
-        <a class="qa-sheet-item" data-cash-wallet-link href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="closeModal('quickAddSheet'); onCashWalletLinkClick();">
+        <a class="qa-sheet-item" data-cash-wallet-link data-cash-type="lent" data-base-label="Lent (দিসি)" href="./wallet-updated.html" target="_blank" rel="noopener noreferrer" onclick="return onCashWalletLinkClick(event, 'lent');">
           <span class="qa-sheet-ico" style="background:rgba(124,58,237,0.2); color:#a78bfa;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
           <span>Lent (দিসি)</span>
         </a>
@@ -10107,20 +10892,87 @@
 
     const CASH_WALLET_URL = "./wallet-updated.html";
 
+    function isMobileOrAppCashMode() {
+      const mm = (q) => {
+        try { return !!(window.matchMedia && window.matchMedia(q).matches); }
+        catch (_) { return false; }
+      };
+      const isStandaloneApp = mm("(display-mode: standalone)") ||
+                              mm("(display-mode: minimal-ui)") ||
+                              mm("(display-mode: fullscreen)") ||
+                              window.navigator.standalone === true;
+      const isCapacitorNative = !!(
+        window.Capacitor &&
+        typeof window.Capacitor.isNativePlatform === "function" &&
+        window.Capacitor.isNativePlatform()
+      );
+      const isMobileViewport = window.matchMedia
+        ? mm("(max-width: 960px)")
+        : window.innerWidth <= 960;
+      return isStandaloneApp || isCapacitorNative || isMobileViewport;
+    }
+
+    function shouldOpenCashWalletInNewTab() {
+      return !isMobileOrAppCashMode();
+    }
+
     function syncCashWalletLinks() {
+      const openInNewTab = shouldOpenCashWalletInNewTab();
       document.querySelectorAll("a[data-cash-wallet-link]").forEach((el) => {
-        el.setAttribute("href", CASH_WALLET_URL);
-        el.setAttribute("target", "_blank");
-        el.setAttribute("rel", "noopener noreferrer");
+        const baseLabel = el.getAttribute("data-base-label") || "";
+        if (openInNewTab) {
+          el.setAttribute("href", CASH_WALLET_URL);
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+          el.setAttribute("title", "Open Cash Vault in a new tab");
+          if (baseLabel) el.setAttribute("aria-label", `${baseLabel} (opens in new tab)`);
+        } else {
+          el.setAttribute("href", "#cash");
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
+          el.removeAttribute("title");
+          if (baseLabel) el.setAttribute("aria-label", baseLabel);
+        }
       });
     }
     syncCashWalletLinks();
+    window.addEventListener("resize", syncCashWalletLinks);
+    try {
+      ["(max-width: 960px)", "(display-mode: standalone)", "(display-mode: minimal-ui)", "(display-mode: fullscreen)"].forEach((q) => {
+        const mql = window.matchMedia(q);
+        if (mql && typeof mql.addEventListener === "function") mql.addEventListener("change", syncCashWalletLinks);
+        else if (mql && typeof mql.addListener === "function") mql.addListener(syncCashWalletLinks);
+      });
+    } catch (_) {}
 
-    function onCashWalletLinkClick() {
+    function openEmbeddedCashWallet(type) {
+      switchTab("cash");
+      switchCashSubTab("wallet");
+      if (window.innerWidth <= 960 && typeof openCwMfsAddSheet === "function") {
+        setTimeout(() => openCwMfsAddSheet(type || "expense"), 60);
+      } else {
+        setCashEntryType(type || "expense");
+        setTimeout(() => openCwLogOrFocus(), 160);
+      }
+    }
+
+    function onCashWalletLinkClick(event, cashType = "") {
       toggleMobileMore(false);
       toggleNotifPopover(false);
       if (typeof toggleCwMoreMenu === "function") toggleCwMoreMenu(false);
       if (typeof closeCwLogSheet === "function") closeCwLogSheet();
+      if (cashType) closeModal("quickAddSheet");
+
+      if (!shouldOpenCashWalletInNewTab()) {
+        if (event && typeof event.preventDefault === "function") event.preventDefault();
+        if (cashType) {
+          openEmbeddedCashWallet(cashType);
+        } else {
+          switchTab("cash");
+        }
+        return false;
+      }
+      return true;
     }
 
     function openCashWalletTab(url = CASH_WALLET_URL) {
@@ -10134,8 +10986,12 @@
 
     function quickAddPersonal(type) {
       closeModal("quickAddSheet");
-      onCashWalletLinkClick();
-      openCashWalletTab();
+      if (shouldOpenCashWalletInNewTab()) {
+        onCashWalletLinkClick();
+        openCashWalletTab();
+      } else {
+        openEmbeddedCashWallet(type);
+      }
     }
 
     /* Interactive Inline SVG Mini Charts */
@@ -10261,15 +11117,58 @@
       emerald: { name: "Mint Emerald", themeLight: "#04211D", themeDark: "#030E0C", mfsLight: "#047857", mfsDark: "#063829" },
       cyber:   { name: "Berry Plum",   themeLight: "#1B0B2E", themeDark: "#0B0514", mfsLight: "#B8175A", mfsDark: "#4A0D31" }
     };
+    const MESS_VIBES = ["espresso", "blue", "mint", "plum"];
+    const MESS_VIBE_META = {
+      espresso: { name: "Espresso",    deskLight: "#38240D", deskDark: "#0E0A07", mobLight: "#38240D", mobDark: "#140F0B" },
+      blue:     { name: "Slate Blue",  deskLight: "#12263A", deskDark: "#0C1117", mobLight: "#153E5C", mobDark: "#132538" },
+      mint:     { name: "Forest Mint", deskLight: "#122D25", deskDark: "#0B1210", mobLight: "#164A3B", mobDark: "#132C24" },
+      plum:     { name: "Muted Plum",  deskLight: "#2B1824", deskDark: "#110C10", mobLight: "#4A1D33", mobDark: "#2E1723" }
+    };
+
     let currentCwVibe = localStorage.getItem("alloy_cw_vibe_v1") || "aurora";
     if (!CW_VIBES.includes(currentCwVibe)) currentCwVibe = "aurora";
+    let currentMessVibe = localStorage.getItem("alloy_mess_vibe_v2") || "espresso";
+    if (!MESS_VIBES.includes(currentMessVibe)) currentMessVibe = "espresso";
     let _wasInCashWorld = false;
+
+    function syncMessVibeUI() {
+      document.documentElement.setAttribute("data-mess-vibe", currentMessVibe);
+      document.body.setAttribute("data-mess-vibe", currentMessVibe);
+      const mObj = MESS_VIBE_META[currentMessVibe] || MESS_VIBE_META.espresso;
+      const mBtn = document.getElementById("messVibeBtn");
+      if (mBtn) {
+        mBtn.setAttribute("title", `Color: ${mObj.name} (tap to change)`);
+        mBtn.setAttribute("aria-label", `Change mess color, current ${mObj.name}`);
+      }
+      document.querySelectorAll("[data-mess-vibe-opt]").forEach((el) => {
+        const isAct = el.getAttribute("data-mess-vibe-opt") === currentMessVibe;
+        el.classList.toggle("active", isAct);
+        el.setAttribute("aria-pressed", isAct ? "true" : "false");
+      });
+    }
+
+    function setMessVibe(vibe, notify = true) {
+      if (!MESS_VIBES.includes(vibe)) return;
+      currentMessVibe = vibe;
+      localStorage.setItem("alloy_mess_vibe_v2", currentMessVibe);
+      applyTheme();
+      if (notify) {
+        const mObj = MESS_VIBE_META[currentMessVibe] || MESS_VIBE_META.espresso;
+        showToast(`Mess Color: ${mObj.name}`, "info");
+      }
+    }
+
+    function cycleMessVibe() {
+      const idx = MESS_VIBES.indexOf(currentMessVibe);
+      setMessVibe(MESS_VIBES[(idx + 1) % MESS_VIBES.length], true);
+    }
 
     let currentTheme = localStorage.getItem("alloy_ui_theme_v2") || "light";
     function applyTheme() {
       const isDark = currentTheme === "dark";
       document.documentElement.setAttribute("data-theme", currentTheme);
       document.body.setAttribute("data-theme", currentTheme);
+      syncMessVibeUI();
       ["sideThemeSwitch", "mobThemeSwitch"].forEach((id) => {
         const sw = document.getElementById(id);
         if (!sw) return;
@@ -10286,7 +11185,8 @@
           const v = CW_VIBE_META[currentCwVibe] || CW_VIBE_META.aurora;
           meta.setAttribute("content", window.innerWidth <= 960 ? (isDark ? v.mfsDark : v.mfsLight) : (isDark ? v.themeDark : v.themeLight));
         } else {
-          meta.setAttribute("content", isDark ? (window.innerWidth <= 960 ? "#140E0A" : "#0E0A07") : "#38240D");
+          const m = MESS_VIBE_META[currentMessVibe] || MESS_VIBE_META.espresso;
+          meta.setAttribute("content", window.innerWidth <= 960 ? (isDark ? m.mobDark : m.mobLight) : (isDark ? m.deskDark : m.deskLight));
         }
       }
     }
@@ -10330,8 +11230,10 @@
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const isDark = currentTheme === "dark";
+        const mObj = MESS_VIBE_META[currentMessVibe] || MESS_VIBE_META.espresso;
         const cwCol = window.innerWidth <= 960 ? (isDark ? metaObj.mfsDark : metaObj.mfsLight) : (isDark ? metaObj.themeDark : metaObj.themeLight);
-        meta.setAttribute("content", inCash ? cwCol : (isDark ? (window.innerWidth <= 960 ? "#140E0A" : "#0E0A07") : "#38240D"));
+        const msCol = window.innerWidth <= 960 ? (isDark ? mObj.mobDark : mObj.mobLight) : (isDark ? mObj.deskDark : mObj.deskLight);
+        meta.setAttribute("content", inCash ? cwCol : msCol);
       }
       const mfsThemeLbl = document.getElementById("cwMfsMoreThemeLbl");
       if (mfsThemeLbl) mfsThemeLbl.textContent = currentTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
@@ -16532,7 +17434,7 @@
         toggleNotifPopover(true);
         return;
       }
-      if (tabName === "cash") {
+      if (tabName === "cash" && shouldOpenCashWalletInNewTab()) {
         onCashWalletLinkClick();
         openCashWalletTab();
         return;
@@ -17571,7 +18473,7 @@
       setAuthMode, toggleAuthMode, handleAuth, handleGoogleSignIn, togglePasswordVisibility, openChangePasswordModal, closeChangePasswordModal, handleChangePassword, sendResetEmailForCurrentUser, handleForgotPassword, logout, createMess, joinMess, copyInviteCode, switchTab, toggleTopOverview, toggleSidebar, toggleMobileMore,
       openTelegramModal, copyTgCommand, openWalletBotModal, copyWalletTgCommand,
       setCashEntryType, setCashFilter, toggleCashSort, addPersonalCashEntry, deletePersonalCashEntry, toggleCashSettled, openEditPersonalCash, onEditCashTypeChange, saveEditedPersonalCash, clearSearch, renderBazarTable, renderPaymentsTable, triggerToastUndo, resolveUiDialog, openQuickAddSheet, quickAddPersonal, onCashWalletLinkClick, openCashWalletTab, selectBazarBar, selectRatePoint,
-      cycleCwVibe, toggleCwMoreMenu, openCwLogSheet, closeCwLogSheet, openCwLogOrFocus, cwJumpFilterFromKpi, setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
+      cycleCwVibe, setMessVibe, cycleMessVibe, toggleCwMoreMenu, openCwLogSheet, closeCwLogSheet, openCwLogOrFocus, cwJumpFilterFromKpi, setCwStripMode, jumpCwStripToHistory, setCwRangeMode, stepCwMonth, setCwHistDateMode, onCwHistDatePick, toggleCwDayGroup, toggleCwLoanDrawer, applyCwTemplate, pinCurrentCashTemplate, deleteCwTemplate, resetCwTemplates, cwAddQuickAmount, cwSetFormDateOffset, syncCwFormDateChips, duplicatePersonalCashEntry, openCwPartialModal, setCwPartialQuickAmt, submitCwPartialRepay, deleteCwRepayment, exportMyCashJSON, triggerImportMyCashJSON, onCwJsonFileSelected, applyCwJsonRestore,
       cwMfsHaptic, toggleCwPrivacy, switchCwMfsScreen, openCwMfsReport, closeCwMfsReport, closeMessMobReport, syncMessReportMobHeader, toggleCwMfsScope, jumpCwMfsActivity, jumpCwMfsCatSearch, onCwMfsSearch, setCwMfsActFilter, setCwMfsHaolatTab, cwMfsTouchStart, cwMfsTouchMove, cwMfsTouchEnd, cwMfsRowTap, openCwMfsAddSheet, closeCwMfsAddSheet, cwMfsKbFocus, setCwMfsAddType, setCwMfsAddCat, setCwMfsPersonChip, toggleCwMfsDetailReveal, renderCwMfsCatGrid, setCwMfsDateOffset, syncCwMfsDateChips, cwMfsPadKey, saveCwMfsEntry, cwMfsPinTemplate, openCwMfsDetail, closeCwMfsDetail, renderCwMfsDetail,
       renderPersonalCash, renderCashLetterReport, resetCashReportFilters, exportMyCashCSV, printMyCashLetter,
       changeCalMonth, onGlobalMonthSelect, goToCurrentMonth, onCalMemberChange, selectCalDate, toggleMealSlot, adjustGuestMeal, setDayPreset, markAllMembersDefaultOn,
